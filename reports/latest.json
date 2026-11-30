@@ -1,12 +1,168 @@
 {
-  "generated": "2026-11-30T04:50:14.880298+00:00",
-  "total": 0,
-  "kev": 0,
+  "generated": "2026-11-30T17:37:42.900543+00:00",
+  "total": 5,
+  "kev": 1,
   "zero_day": 0,
   "enriched": 0,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "46355667640",
-  "changes": [],
-  "findings": []
+  "run_id": "46475234006",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-46300",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.02959,
+      "new_epss": 0.23562
+    }
+  ],
+  "findings": [
+    {
+      "id": "https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/",
+      "title": "30th November \u2013 Threat Intelligence Report",
+      "summary": "For the latest discoveries in cyber research for the week of 30th November, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The US Air Force\u2019s computing platform has been breached by attackers who reportedly exploited an undisclosed software vulnerability. The incident disrupted application migrations and software updates, potentially exposing sensitive military, personnel, and [\u2026] The post 30th November \u2013 Threat Intelligence Report appeared first on Check Point Research .",
+      "link": "https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/",
+      "published": "2026-11-30T14:54:33+00:00",
+      "source": "Check Point Research",
+      "tags": [
+        "network",
+        "checkpoint",
+        "research",
+        "threat-intel"
+      ],
+      "cve_ids": [
+        "CVE-2026-76466",
+        "CVE-2026-123903",
+        "CVE-2026-120705",
+        "CVE-2026-129243",
+        "CVE-2026-134624"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-11-20",
+      "kev_due_date": "2026-11-23",
+      "kev_vendor": "Cisco",
+      "kev_product": "Expressway Series",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": 0.09228,
+      "epss_percentile": 0.96093,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-69200",
+      "title": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
+      "summary": "### Summary\n\nA Prototype Pollution vulnerability exists in `node-opcua-client@2.144.0` due to an unsafe internal implementation of the `fieldsToJson()` function, which allows attackers to inject malicious properties into the global prototype chain via unsanitized field names.\n\nAlthough [CVE-2024-57086](https://nvd.nist.gov/vuln/detail/CVE-2024-57086) addressed this issue in the `node-opcua-alarm-condition` package, this is a **distinct vulnerability** in `node-opcua-client` which implements its own `fieldsToJson()` logic.\n\n---\n\n### Details\n\nIn `node-opcua-client@2.144.0`, the internal file `client_alarm.ts` contains a method `fieldsToJson()` that performs direct assignments like:\n\n```ts\noutput[field] = value;\n```\n\n### PoC\n```javascript\nimport { fieldsToJson } from 'node-opcua-client/dist/alarms_and_conditions/client_alarm.js';\n\nconsole.log(\"Before:\", JSON.stringify({}.__proto__));\n\nfieldsToJson([\"__proto__.pollutedKey\"], [{ value: { value: \"pollutedValue\" } }]);\n\nconsole.log(\"After:\", JSON.stringify({}.__proto__));\n\n// Cleanup\ndelete Object.prototype.pollutedKey;\n```\n\n\n### Impact\nThis vulnerability allows attackers to perform Prototype Pollution, which may lead to Denial of Service (DoS), logic corruption, or even arbitrary code execution if polluted keys reach sensitive paths. Applications that use node-opcua-client and expose user-controlled data to fieldsToJson() are at risk.",
+      "link": "https://github.com/advisories/GHSA-cv5q-7543-48q4",
+      "published": "2026-11-30T17:33:43Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-69200"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00346,
+      "epss_percentile": 0.20624,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+      "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+      "summary": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+      "published": "2026-11-30T16:20:14+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [
+        "CVE-2026-125812"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01307,
+      "epss_percentile": 0.70681,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages",
+      "title": "CVE-2026-125958: N-able N-central Privilege Escalation via Unsigned Upgrade Packages",
+      "summary": "Overview Earlier this year Rapid7 Intelligence conducted research into N-able N-central and developed an unauthenticated RCE exploitation chain that was disclosed to N-able in late August. The exploit chain consisted of three vulnerabilities that allowed a remote unauthenticated attacker to execute arbitrary code with root privileges on the underlying OS. N-able and Rapid7 disclosed the first two vulnerabilities in the chain, CVE-2026-86206 and CVE-2026-86207 , on September 8, 2026 in conjunction with the availability of vendor supplied updates to remediate the two issues. Today we are disclosing the third vulnerability in the chain, CVE-2026-125958 . CVE ID Description CWE CVSSv4 CVE-2026-125958 Unsigned NSP upgrade packages allow for arbitrary code execution as root CWE-494 7.5 (High) N-able has published an advisory for CVE-2026-125958, but has not confirmed if remediation is available or not. An unauthenticated attacker can chain CVE-2026-86206 and CVE-2026-86207 (Remediated via N-central 2026.3 Hotfix 3) with CVE-2026-125958 to achieve RCE with root privileges on an affected appliance. A proof-of-concept is now available to demonstrate the full chain against a vulnerable 2026.3.1.10 appliance, as shown below in Figure 1. Figure 1: Unauth RCE chaining CVE-2026-86206, CVE-2026-86207, and CVE-2026-125958. Product description N-able N-central is an enterprise-grade Remote Monitoring and Management (RMM) platform designed for Managed Service Providers (MSPs) and IT departments to monitor, manage, and secure complex, large-scale networks from a centralized dashboard. Credit This vulnerability was discovered by Stephen Fewer, Senior Principal Security Researcher at Rapid7 , and is being disclosed in accordance with Rapid7's vulnerability disclosure policy . Technical overview CVE-2026-125958 allows a remote attacker to go from an authenticated N-central administrator user to arbitrary code execution with root privileges on the underlying Operating System by leveraging",
+      "link": "https://www.rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages",
+      "published": "2026-11-30T14:00:00+00:00",
+      "source": "Rapid7 Blog",
+      "tags": [
+        "research",
+        "metasploit"
+      ],
+      "cve_ids": [
+        "CVE-2026-125958",
+        "CVE-2026-86206",
+        "CVE-2026-86207",
+        "CVE-2026-129271"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01254,
+      "epss_percentile": 0.69513,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+      "summary": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication.\n\nThe vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0.\n\n\"An Erlang/OTP TLS client configured with full server authentication completes a",
+      "link": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "published": "2026-11-30T05:46:07+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-124286"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00368,
+      "epss_percentile": 0.22848,
+      "stack_match": []
+    }
+  ]
 }
