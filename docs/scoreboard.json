@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T17:37:30.715847+00:00",
+  "generated_at": "2026-12-01T08:00:23.530475+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -38,7 +38,7 @@
         "collecting": true
       },
       "excluded": {
-        "warm_up": 26,
+        "warm_up": 28,
         "old_cve": 0
       }
     },
@@ -64,14 +64,14 @@
         "collecting": true
       },
       "excluded": {
-        "warm_up": 26,
+        "warm_up": 28,
         "old_cve": 0
       }
     }
   },
   "top_leads_window": 90,
   "top_leads": [],
-  "total_rows": 26,
+  "total_rows": 28,
   "rows": [
     {
       "bucket": "missed",
@@ -384,11 +384,35 @@
       "product": "Core",
       "source": "The Hacker News Security",
       "vendor": "Drupal"
+    },
+    {
+      "cve": "CVE-2026-125160",
+      "kev_date_added": "2026-11-30",
+      "vendor": "TYPO3",
+      "product": "TYPO3 CMS",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-61500",
+      "kev_date_added": "2026-11-30",
+      "vendor": "Rejetto",
+      "product": "HTTP File Server (HFS)",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
     }
   ],
   "run": {
-    "new_signals": 0,
-    "new_rows": 0,
+    "new_signals": 1,
+    "new_rows": 2,
     "capped_entries": 0
   }
 }

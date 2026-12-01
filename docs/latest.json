@@ -1,24 +1,79 @@
 {
-  "generated": "2026-11-30T17:37:42.900543+00:00",
-  "total": 5,
-  "kev": 1,
-  "zero_day": 0,
+  "generated": "2026-12-01T08:00:34.995775+00:00",
+  "total": 29,
+  "kev": 2,
+  "zero_day": 2,
   "enriched": 0,
-  "high_epss": 0,
-  "my_stack": 0,
-  "run_id": "46475234006",
+  "high_epss": 1,
+  "my_stack": 5,
+  "run_id": "46602966854",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-46300",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.02959,
-      "new_epss": 0.23562
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-134019",
+      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+      "link": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-137182",
+      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+      "link": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-137199",
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+      "stack_match": [
+        "node.js",
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-94597",
+      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
+      "link": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+      "stack_match": [
+        "nginx"
+      ]
     }
   ],
   "findings": [
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+      "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+      "published": "2026-12-01T05:10:24+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-61500"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-11-30",
+      "kev_due_date": "2026-12-03",
+      "kev_vendor": "Rejetto",
+      "kev_product": "HTTP File Server (HFS)",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.02274,
+      "epss_percentile": 0.8382,
+      "stack_match": []
+    },
     {
       "id": "https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/",
       "title": "30th November \u2013 Threat Intelligence Report",
@@ -53,6 +108,720 @@
       "stack_match": []
     },
     {
+      "id": "CVE-2026-94563",
+      "title": "NukeViet CMS: Authenticated path traversal to arbitrary file write via S/MIME certificate CN in SMTP settings",
+      "summary": "## Summary\nWhen an authenticated non-super administrator (settings-module admin) adds an S/MIME signing certificate via the `smimeadd` handler (`admin/settings/smtp.php:220-296`), the on-disk output filename is derived **entirely from the certificate's X.509 Subject CN** with only `str_replace('@','__')` applied. Because an X.509 CN may legally contain `/` and `..`, an attacker who crafts a self-signed cert with a traversal CN writes attacker-controlled PEM data to an attacker-chosen path (constrained to `.key`/`.crt`/`.pem` extensions, within already-existing writable directories).\n\nThis is a distinct, unpatched sink \u2014 the write-side analogue of a previously fixed delete-side path-traversal class \u2014 in a file the prior fix never touched.\n\n## Root Cause\n`admin/settings/smtp.php` `smimeadd` handler:\n- `openssl_pkcs12_read` + `openssl_x509_parse` extract the Subject CN (:268).\n- The ONLY transform is `$email_name = str_replace('@','__', trim(CN))` (:269). No `basename`, `realpath`, `nv_is_file`, `dirname`, `strpos`, or allowlist regex between the CN and the sinks (grep of :244-296 confirms).\n- `file_put_contents(NV_ROOTDIR.'/data/certs/'.$email_name.'.{key,crt,pem}', <attacker PEM>)` at :283/:284/:287.\n- `/` and `..` in the CN survive `openssl_x509_parse` verbatim (empirically verified with OpenSSL 3 + PHP): `CN=../../config/config` \u2192 resolved write path `/data/certs/../../config/config.crt`, escaping `data/certs`.\n- Reachability: `smtp.php:12` gate is `NV_IS_MODADMIN`; `op=smtp` is unconditional in `$allow_func` (`admin/settings/functions.php:16`). The `settings` module is seeded (`install/data.php:18`) with `act_1=1, act_2=1, act_3=0`, so it is reachable by default to a level-2 SPADMIN (non-GODADMIN).\n- The `smimesign` purpose guard (:256) is satisfied by `extendedKeyUsage=emailProtection`; `checkss` is a per-user CSRF token \u2014 neither constrains the CN.\n\n## Impact\nArbitrary-directory file write (existing writable dirs, `.key`/`.crt`/`.pem` extension, attacker-control",
+      "link": "https://github.com/advisories/GHSA-j79f-jrwm-2f2h",
+      "published": "2026-11-30T20:29:56Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-94563"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00434,
+      "epss_percentile": 0.29459,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.wiz.io/blog/wiz-workstation-sensor-public-preview",
+      "title": "Securing the Agentic Endpoint: Wiz Workstation Sensor Enters Public Preview",
+      "summary": "Map workstation-to-cloud blast radius, catch rogue coding agents drifting from user intent, and stop malicious packages before they lead to  cloud breaches.",
+      "link": "https://www.wiz.io/blog/wiz-workstation-sensor-public-preview",
+      "published": "2026-11-30T17:08:00+00:00",
+      "source": "Wiz Research",
+      "tags": [
+        "cloud",
+        "research",
+        "misconfig"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+      "title": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+      "summary": "Threat actors are actively exploiting a newly patched critical security flaw in the WP Rocket caching plugin for WordPress.\n\nThe vulnerability, tracked as CVE-2026-125812, is rated 9.8 on the CVSS scoring system. It affects all versions of the plugin prior to version 3.24.2, which was released on November 19, 2026. According to WP Rocket's website, the premium caching plugin is used by more",
+      "link": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+      "published": "2026-12-01T06:20:22+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-125812"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01307,
+      "epss_percentile": 0.70681,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-137199",
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "summary": "### Impact\n\nOn Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it.\n\nA batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second time. `cross-spawn` only accounted for that second parse when the batch file was an npm cmd-shim located in `node_modules/.bin`. For any other batch file, such as `npm.cmd`, globally installed package shims or user batch files, a crafted argument could break out of its quotes and run arbitrary commands:\n\n```js\nconst spawn = require('cross-spawn');\n\n// Runs calc.exe on Windows\nspawn.sync('npm', ['\" & calc & \"']);\n```\n\nThe following were also affected:\n\n- Batch file detection could be bypassed with trailing dots or spaces in the command name (e.g. `tool.bat `), which Windows strips, similar to Node.js' CVE-2024-36138.\n- `%VAR%` in an argument was expanded if an environment variable named `VAR^` existed.\n- `!VAR!` in an argument was expanded if delayed expansion was enabled in the registry.\n\nApplications are affected if they pass untrusted input as arguments to a command that runs through `cmd.exe` on Windows. Other platforms aren't affected, and neither is `options.shell`, which doesn't escape the command or its arguments by design.\n\n### Patches\n\nThis is fixed in `7.1.0` and `6.0.7`. Batch file arguments are now escaped with double quotes, like Rust does since the BatBadBut vulnerability (CVE-2024-24576), `%` is neutralized, `cmd.exe` runs with `/e:on /v:off`, batch files are detected after stripping trailing dots and spaces, and line breaks, which `cmd.exe` can't escape, are rejected with a `TypeError`.\n\nSome limitations can't be fixed by any escaping, such as batch files that use `%~1` unquoted. Please see the \"Windows argument escaping\" section of the README.\n\n### Workarounds\n\nValidate untrusted input so that only a safe subset is allowed, and call executables directly r",
+      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+      "published": "2026-12-01T02:58:48Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137199"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "node.js",
+        "windows"
+      ]
+    },
+    {
+      "id": "CVE-2026-137190",
+      "title": "Vite+: Shell Command Injection via an Unvalidated Registry Version String",
+      "summary": "## Summary\n\n`vp env use` changes the active runtime for the current terminal by printing shell statements that a wrapper in the user's profile evaluates, so anything in that output is shell code. With no project file selecting a version, Vite+ asks the registry for the latest one, the registry comes from an `.npmrc` inside the project directory, and the reply is interpolated into an export statement unquoted and unchecked. A cloned repository can therefore name a server it controls and answer with a version string carrying shell commands, which run in the developer's shell when that command is given the documented `--no-install` flag.\n\n## Details\n\nThe statement is built by direct interpolation, and the module documents that the wrapper evaluates it:\n\n```rust\nShell::Posix => format!(\"export {variable}={value}\"),       // vp_global_cli/src/commands/env/use.rs:31\nShell::Fish => format!(\"set -gx {variable} {value}\"),       // vp_global_cli/src/commands/env/use.rs:32\n```\n\nNo shell arm quotes or escapes the value. The POSIX, fish and cmd arms add no quotes at all, and the PowerShell and Nushell arms wrap it in double quotes without escaping them (`vp_global_cli/src/commands/env/use.rs:31-35`).\n\nThe value is whatever the registry returned. Vite+ asks for the `latest` dist tag, which is hardcoded rather than typed by the developer, and the reply is passed through unchanged (`vp_global_cli/src/commands/env/package_manager.rs:173` and `vp_pm_cli/src/package_manager.rs:1066-1101`). The only check on the way to the shell inspects the optional integrity suffix, never the version itself (`vp_global_cli/src/commands/env/use.rs:76-93`).\n\nThe same string is validated everywhere else: the dist-tag cache parses it before reuse, and installation rejects it outright (`vp_pm_cli/src/package_manager.rs:1041` and `:1151`). The gap is confined to the one path that prints shell code.\n\nAffected product: Vite+ (VoidZero Inc.), global `vp` command line interface, `env use`\nAffected versions: 0.",
+      "link": "https://github.com/advisories/GHSA-p79r-mf8q-r78h",
+      "published": "2026-12-01T01:35:46Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137190"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-137188",
+      "title": "PinePaper MCP: Server-side request forgery in URL fetching",
+      "summary": "### Summary\n\nIn @pinepaper.studio/mcp-server 1.6.13 through 1.6.21, tools that fetch a URL taken from their arguments did so from the MCP server process without checking the destination. Internal, loopback and link-local addresses were not refused, redirects were followed without re-checking each hop, and the NAT64 local-use prefix `64:ff9b:1::/48` was not treated as internal. Content from those addresses could be returned to the conversation. Fixed in 1.6.22. - finder - mcp-safeguard ([github.com/SyedAnas01/mcp-safeguard](http://github.com/SyedAnas01/mcp-safeguard)), the open-source MCP security scanner that found issue.\n\n### Details\n\nAffected tools and the version each first fetched URLs server-side:\n\n`pinepaper_import_svg` (url): 1.6.13\n`pinepaper_import_asset` (url): 1.6.13\n`pinepaper_import_image` (an http(s) source): 1.6.13\n`pinepaper_media` and `pinepaper_audio_beats` (an http(s) source): 1.6.14\n`pinepaper_brand_kit` `from_url `(and the requests that page makes): 1.6.18\nBefore 1.6.13 these URLs were handed to the canvas page rather than fetched by the server. The asset-search repositories (Iconify, Font Awesome) fetch fixed hosts and are not affected.\n\n1.6.22 routes every one of these requests through `safeFetch` (dist/utils/safe-fetch.js). It resolves and checks each destination address at every redirect hop, and refuses private, loopback, link-local and NAT64 local-use ranges.\n\n### Proof of concept\n\nServer-side request forgery, including redirect bypass to loopback (CWE-918)\nsrc/tools/handlers.ts, `fetchImageAsDataUrl` (lines 355-375) and `resolveMediaSource` (lines 473-480) call `fetch(url, {redirect: \"follow\"}) `with no scheme, host, or IP filter. These are reached from `pinepaper_import_image`, `inlineSvgImages` (any href in imported SVG content), `pinepaper_media`, and `pinepaper_audio_beats`.\n\nA local test server was set up on 127.0.0.1 to serve an image at one path and return a 302 redirect to an \"internal\" path at another. Calling `pinepaper_import_i",
+      "link": "https://github.com/advisories/GHSA-r32g-3hfv-h4jj",
+      "published": "2026-12-01T01:14:38Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137188"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-137187",
+      "title": "@zereight/mcp-gitlab gitlab_api_request: Project allowlist is silently skipped for any GitLab API path that has no parseable project ID",
+      "summary": "gitlab_api_request (tools/gitlab-api-request.ts) is gated by an operator-configured per-project allowlist (allowedProjectIds) intended to restrict which GitLab projects this MCP server's caller can reach via arbitrary /api/v4 paths.\n\nassertProjectAllowlist (tools/gitlab-api-request.ts:184-204) calls readProjectIdFromApiRelativePath(relativePath) to extract a project ID from the request path, then checks it against the allowlist via projectAllowed(). But when that extraction returns undefined (line 195-197):\n```\n  if (projectId === undefined) {\n    return;\n  }\n```\n...the function returns immediately with no check performed at all. Any /api/v4 path this helper does not recognize as project-scoped (e.g. group-level endpoints under /groups/..., instance-level/admin endpoints, user-level endpoints, or any future API surface not covered by the parser) bypasses the allowlist entirely, for both the initial request (line 302, executeGitLabApiRequestAsync) and the redirect-revalidation path (line 171-173, assertRedirectedApiPathAllowed, which also returns early when relative.length === 0 or the path doesn't resolve to a recognized project segment).\n\nImpact: an operator who configures allowedProjectIds specifically to confine a caller to a known set of GitLab projects gets no actual confinement for any GitLab API surface outside that one path-shape, even though the tool's own design intent (and its error message at line 201, \"Access denied: Project X is not in the allowed project list\") implies allowedProjectIds is a real boundary.\n\nSuggested fix: fail closed (deny) when a project ID cannot be extracted from a path, rather than treating 'could not identify a project' as 'allow'; or explicitly enumerate and allowlist the non-project-scoped endpoints this tool intends to expose.\n\nFound via static analysis of the public repository (commit reviewed: current main as of 2026-10-21). Not tested against a live GitLab instance.",
+      "link": "https://github.com/advisories/GHSA-5xhm-p3jx-2fmc",
+      "published": "2026-12-01T00:53:25Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137187"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-114496",
+      "title": "codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project",
+      "summary": "### Summary\n\nBefore 0.9.0 the `base_branch` argument of the `detect_changes` tool was checked for shell metacharacters but not for a leading dash. The value was placed in the revision position of a `git diff` invocation, so a value shaped like a git option was honoured by git. An option such as `--output=<path>` made git write its diff to a caller-chosen file.\n\n### Impact\n\nA caller of detect_changes can create or overwrite a file with Git diff output at a caller-chosen path, subject to the server process's permissions. This is the demonstrated integrity impact; arbitrary code execution was not demonstrated.\n\n### Patches\n\nFixed in stable 0.9.0. Option-like values are rejected before Git is invoked. In the verified v0.12.1 release, both since and its base_branch alias pass through the leading-dash check, and the regression verifies rejection.\n\n### Workarounds\n\nUpgrade to a fixed release. codebase-memory-mcp recommends v0.12.1, which was verified to contain this fix.\n\n### Credit\n\nReported privately by Aaron (@aaronjmars). codebase-memory-mcp thanks them for the report and re-verification.",
+      "link": "https://github.com/advisories/GHSA-2vj2-hwgx-6f23",
+      "published": "2026-12-01T00:41:55Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-114496"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00194,
+      "epss_percentile": 0.05197,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-114495",
+      "title": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
+      "summary": "### Summary\n\nWhen a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge `size_t`, and the decompressor wrote the frame's full content past the real allocation.\n\n### Impact\n\nIndexing a malicious repository could corrupt heap memory with attacker-controlled bytes: a reliable crash and potentially code execution. No extra interaction beyond indexing the repository is needed.\n\n### Patches\n\nFixed in stable 0.9.0. The import path takes the decompressed size from the Zstandard frame header, validates it against the metadata and a size cap, and uses the same size_t capacity for allocation and decompression. The decoded length is checked. codebase-memory-mcp has verified this correction in published v0.12.1, together with the size-mismatch regression. That regression is not a direct multi-gigabyte reproduction; this advisory does not claim that all decompression resource-exhaustion cases are eliminated.\n\n### Workarounds\n\nUpgrade to a fixed release; the codebase-memory-mcp verified recommendation is v0.12.1. On affected versions, avoid indexing untrusted repositories that contain a .codebase-memory/ artifact.\n\n### Credit\n\nReported privately by Aaron (@aaronjmars). codebase-memory-mcp thanks them for the precise report and re-verification.",
+      "link": "https://github.com/advisories/GHSA-8xwq-xv2x-853r",
+      "published": "2026-12-01T00:39:56Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-114495"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00196,
+      "epss_percentile": 0.05327,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-114494",
+      "title": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
+      "summary": "### Summary\n\nBefore 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query_graph` tool wrote past those arrays. A related path read uninitialized stack slots when building result columns, even when no node matched.\n\n### Impact\n\nStack memory corruption in the server process from a single tool argument: a reliable crash, and potentially worse depending on layout. Reachable by any caller of `query_graph`, including an agent whose queries are influenced by untrusted content.\n\n### Patches\n\nFixed in stable 0.9.0. Projection counts are checked before execution. In the verified v0.12.1 release, RETURN is bounded to 32 items and WITH to 16 items; oversized clauses are rejected rather than silently truncated. Both projection-limit regressions passed in the release-source verification.\n\n### Workarounds\n\nUpgrade to a fixed release. codebase-memory-mcp recommends v0.12.1, which has been verified to contain this fix.\n\n### Credit\n\nReported privately by Aaron (@aaronjmars). codebase-memory-mcpthanks them for the thorough report and re-verification.",
+      "link": "https://github.com/advisories/GHSA-vpgh-g3jg-ggx9",
+      "published": "2026-12-01T00:37:12Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-114494"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00175,
+      "epss_percentile": 0.04084,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-134019",
+      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+      "summary": "### Summary\nPyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` file and reading a metadata attribute can execute attacker-controlled code. HDF5 is widely perceived as a safe, code-free data format (like `.npy` / Parquet), so consumers do not expect that reading metadata runs code.\n\n### Affected\n`tables` (PyTables) `<= 3.12`. `pandas.read_hdf()` builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below.\n\n### Root cause (`tables/attributeset.py`)\n- `maybe_pickled` heuristic (~lines 326-330): any `np.bytes_` attribute ending in `b'.'` is assumed\n  to be a pickle.\n- `pickle.loads(value)` at ~lines 345 / 358 / 361 / 374 / 377, reached from\n  `AttributeSet.__getattr__` (~308) and `AttributeSet.__getitem__` (~592).\n\nUntil v3.12 there was no opt-out. v3.12 adds `allow_pickle=False` / `ALLOW_PICKLE = False`, but automatic unpickling remains enabled by default.\n\n### Proof of Concept (verified on `tables==3.11.1`, Python 3.12)\n\n`attacker.py` (crafts the file; executes nothing):\n\n```python\nimport sys, os, tables\n\nclass Exploit:\n    def __reduce__(self):\n        return (os.system, (\"touch \" + sys.argv[1],))\n\nf = tables.open_file(\"malicious.h5\", mode=\"w\")\nf.root._v_attrs.description = Exploit()  # pickled into an HDF5 attribute\nf.close()\n```\n\n`victim.py` (stock PyTables; opens the untrusted file and reads one attribute):\n\n```python\nimport tables\n\nf = tables.open_file(\"malicious.h5\", mode=\"r\")\ndesc = f.root._v_attrs.description  # triggers pickle.loads()\nf.close()\n```\n\nRun:\n\n```bash\npython3 attacker.py \"$PWD/SENTINEL\"   # no SENTINEL yet\npython3 victim.py                     # SENTINEL created => code execution\n```\n\nObserved: after crafting, no sentin",
+      "link": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "published": "2026-11-30T21:47:58Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-134019"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00851,
+      "epss_percentile": 0.55722,
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
+      "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle Critical Security Patch Update Advisory - November 2026 and the OpenJDK Vulnerability Advisory: 2026/11/17 . For additional information, see the Talos blog post: Talos Threat Advisory CVE-2026-114938: Critical vulnerability in OpenJDK JAVA This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z Security Impact Rating: High CVE: CVE-2026-114938",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "published": "2026-11-30T21:31:10+00:00",
+      "source": "Cisco Security Advisories (PSIRT)",
+      "tags": [
+        "network",
+        "cisco",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-114938"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.72539,
+      "epss_percentile": 0.99602,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-94597",
+      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
+      "summary": "### Impact\n\nThis is a Remote Code Execution (RCE) vulnerability (`CWE-434`) reachable through NukeViet's file-upload pipeline (`NukeViet\\Files\\Upload::save_file()`).\nThe pipeline is used by the admin uploader and by user-facing endpoints: avatar, banner, and comment attachments (when enabled).\n\nAn attacker uploads a valid image (for example a GIF) with PHP code appended after the image data - a polyglot - and passes every upload check by chaining four weaknesses:\n\n1. `verify_image()` scanned only for the `<?php` and `<?=` tags and missed the `<?` short-open tag (`CWE-184`).\n2. The filename sanitizer preserved dots, so `shell.php.jpg` kept its embedded `.php`.\n3. Extension validation inspected only the last extension.\n4. The generated `.htaccess` rule blocked `.php` only at the end of the URI, so `shell.php.jpg` was not blocked (`CWE-184`).\n\nOn servers configured with `short_open_tag = On` and Apache `mod_php` using `AddHandler application/x-httpd-php .php`, the uploaded file is executed as PHP.\nThis yields arbitrary OS command execution as the web-server user (for example `www-data`): full site compromise, disclosure of database credentials, arbitrary file read/write, and pivoting into the internal network or the cloud metadata service.\n\nWho is impacted:\n\n- Any NukeViet 4.6.x site running that Apache/mod_php configuration is exposed to full RCE.\n- Sites on PHP-FPM, `SetHandler` / `FilesMatch \\.php$`, nginx, or OpenLiteSpeed are not exposed to the execution step, but the upload-validation defects still apply as defense-in-depth issues.\n\n### Patches\n\nYes. The issue is fixed in the next release (commit `570307107`).\nThe fix hardens the upload pipeline at the application layer, so protection no longer depends on the web-server configuration:\n\n- `verify_image()` now also detects the `<?` short-open tag. It normalizes the matched snippet to `<?php ` before tokenizing, so detection is independent of the scanning server's `short_open_tag` setting and the polyglot is rejecte",
+      "link": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+      "published": "2026-11-30T21:05:01Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-94597"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00784,
+      "epss_percentile": 0.52599,
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "CVE-2026-134024",
+      "title": "TastyIgniter: Unrestricted outbound URL fetch in Media::addFromUrl() is a latent SSRF gadget",
+      "summary": "### Summary\nThe framework-level media-attachment helper `Media::addFromUrl()` performs an outbound HTTP GET against a caller-supplied URL with no host/scheme validation \u2014 no protection against loopback, link-local/cloud-metadata, or private-network targets. No shipped feature in the current codebase currently calls this method, so there is no live attack path today, but any future first-party or marketplace-extension feature (e.g. \"import image from URL\") that naturally reaches for this existing public method would inherit an unprotected SSRF primitive.\n\n### Details\n`src/Flame/Database/Attach/Media.php` (lines 157-175):\n\n    public function addFromUrl(string $url, $filename = null, ?string $tag = null): self\n    {\n        $response = Http::get($url);\n        ...\n    }\n\nA full grep of `tastyigniter/core` and all currently bundled first-party extensions found no caller of this method anywhere \u2014 it is currently unreachable/dead code.\n\n### PoC\nExecuted via `php artisan tinker` against a safe, owned local target (the application's own `/robots.txt`) to demonstrate the underlying mechanism fires without any validation:\n\n    Http::get($url) // called with a loopback URL\n    -> successful: true, status: 200, body returned unmodified\n\nThe call to `Http::get()` inside `addFromUrl()` executes unconditionally before any other logic runs; no host allowlist, scheme restriction, or private-IP block is present.\n\n### Impact\nNo impact today, since nothing in the current codebase calls this method. If a future feature (first-party or third-party marketplace extension) wires an admin- or user-facing \"fetch image from URL\" capability to this existing method, whoever can reach that feature would be able to make the server issue requests to internal-network services or cloud metadata endpoints that should never be reachable externally. Reporting proactively so it can be hardened at the source before any caller is added.",
+      "link": "https://github.com/advisories/GHSA-rfq9-vxwf-vmg8",
+      "published": "2026-11-30T20:57:01Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-134024"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00459,
+      "epss_percentile": 0.31784,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-134022",
+      "title": "TastyIgniter: Password-reset request endpoint leaks account existence via response-time side channel",
+      "summary": "### Summary\nWhile the \"forgot password\" endpoint returns an identical response body regardless of whether an account exists, it performs measurably more work (a database write plus sending an email) on the \"account exists\" path than on the \"no such account\" path, allowing account enumeration via response timing under a real mail configuration.\n\n### Details\n`onRequestResetPassword()` (`src/Http/Controllers/Login.php`, ~lines 164-183) only calls `resetPassword()` and `mailSendResetPasswordRequest()` inside the branch where a matching user is found. The shipped `.env.example` defaults to `QUEUE_CONNECTION=sync`, meaning \"queued\" mail is actually sent inline within the request in a typical out-of-the-box deployment \u2014 with a real SMTP backend, the connect+send round-trip (commonly 100ms-2s) creates a measurable timing difference versus the \"no such account\" path, which does no such work.\n\n### PoC\nMeasured locally with `MAIL_MAILER=log` (fast local file write): no measurable timing difference was observed in this configuration, as expected, since `log` does not represent a real SMTP round-trip. The finding is a confirmed mechanism in source but is environment-dependent; it would be expected to be measurable against a production deployment using a real SMTP backend, which was not available to test directly in this review.\n\n### Impact\nLets an attacker build a list of valid staff/customer email addresses by timing repeated password-reset requests against a production deployment with real SMTP \u2014 useful for follow-on phishing or credential-stuffing campaigns, not a break-in by itself.",
+      "link": "https://github.com/advisories/GHSA-w5x6-r6v9-m8mg",
+      "published": "2026-11-30T20:50:44Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-134022"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00367,
+      "epss_percentile": 0.22673,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-137189",
+      "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
+      "summary": "## Summary\n\nThe fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check.\n\n## Details\n\n- `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file).\n- Confirmed against the actual pinned dependency: `starlette==1.6.0`'s `datastructures.py` builds `URL.netloc` from `scope[\"headers\"]`'s host entry (validated only against a syntax regex) whenever present, falling back to `scope[\"server\"]` (the real bind address) only if the header is absent or malformed.\n- `utils.py:429` - the server still binds `0.0.0.0` by default, so this is reachable from the network, not just localhost.\n\n## Proof of Concept\n\nStarted the real server (`--insecure-mcp-noauth --transport streamable-http`).\n\n`curl -X PUT /api/connect -H \"Host: evil.com\"` correctly returns 421 Misdirected Request.\n\nThe same request with `-H \"Host: localhost\"` and a full attacker-controlled payload (`code_sandbox_url`, `document_url`, tokens) is accepted - server logs confirm the `connect()` handler ran, `DocumentCodeSandbox(**data)` validated, and `set_config()` overwrote the live server's `code_sandbox_url` with the attacker's URL, followed by the server actually attempting to connect a kernel to attacker infrastructure.\n\n## Scoping\n\nIn `--mcp-token` (secure) mode, `/api/connect` and `/api/stop` still correctly requ",
+      "link": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
+      "published": "2026-11-30T20:39:44Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137189"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-94562",
+      "title": "NukeViet CMS: Remote Code Execution via unrestricted custom field validation callback in the `users` module",
+      "summary": "### Impact\n\n_What kind of vulnerability is it? Who is impacted?_\n\nThe `users` module lets an administrator define custom profile fields. When a field uses the `callback` validation type, the supplied function name (`func_callback`) was accepted after only a `function_exists()` check \u2014 with **no allow-list and no restriction on which functions may be used**.\n\nAs a result, a function such as `system`, `exec`, `shell_exec` or `passthru` could be stored as the field's validator. The value is later passed to `call_user_func($func_callback, $value)` in `modules/users/fields.check.php` when the field is submitted (e.g. via `editinfo`, `register`, or admin edit), causing **arbitrary command execution on the server** under the web-server account (e.g. `www-data`).\n\n**Type:** Unsafe reflection / code injection leading to OS command execution (RCE).\n\n**Who is impacted / preconditions:**\n\n- Creating a malicious callback field requires the **users module field-management privilege, which is gated behind super-administrator access (`NV_IS_SPADMIN`)** \u2014 it is *not* reachable by a low-privilege admin or a normal user.\n- Once such a field exists, the callback runs whenever the field is validated (including by unprivileged users), but the trust boundary that is crossed is **super-admin \u2192 OS command execution as the web user**, not root and not an anonymous-to-admin escalation.\n\nBecause exploitation requires an already highly-trusted super-administrator and execution is confined to the unprivileged web account, the real-world severity is **Medium**, not critical.\n\n- **CVSS 3.1:** `AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` = **7.2 (High)**\n\n### Patches\n\n_Has the problem been patched? What versions should users upgrade to?_\n\nYes. Validation of `func_callback` is now enforced against an explicit allow-list at write time. A callback function is only stored when it both exists **and** is declared in a new site configuration whitelist:\n\n```php\n// config.php\n$global_config['user_field_callbacks']",
+      "link": "https://github.com/advisories/GHSA-hjxg-4v29-j33c",
+      "published": "2026-11-30T20:32:58Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-94562"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01041,
+      "epss_percentile": 0.63346,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-94561",
+      "title": "NukeViet: Pre-authentication SSRF via incomplete X-Forwarded-Host fix",
+      "summary": "## Summary\n\nNukeViet 4.6.00 remains vulnerable to pre-authentication SSRF despite the fix for CVE-2026-55372 / GHSA-4chg-4752-w88r.\n\nThe fix validates the host derived from `X-Forwarded-Host`, but NukeViet separately retains the ordinary `Host` header as `NV_SERVER_NAME`. During server-information cache initialization, `set_ini_file()` constructs a cURL URL from this unvalidated value and sends the request before validating it.\n\nAn unauthenticated attacker can supply the legitimate configured domain in `X-Forwarded-Host` while placing an attacker-selected destination in `Host`.\n\n## Affected version\n\n- NukeViet 4.6.00\n- Commit: `f47de5cd6577d0d49449754be9bafe9081be4981`\n- No authentication required\n\n## Root cause\n\n- `Server.php` stores `Host` and `X-Forwarded-Host` separately.\n- `mainfile.php` performs the early allowlist check only on the value derived from `X-Forwarded-Host`.\n- `ini.php` uses the unvalidated ordinary host in an outbound cURL request and follows redirects.\n- The ordinary host is rejected only after the outbound request has occurred.\n\n## Reproduction\n\nUse a fresh callback host reachable from the NukeViet server:\n\n```bash\ncurl --http1.1 -i http://TARGET/ \\\n  -H 'Host: FRESH_CALLBACK_HOST' \\\n  -H 'X-Forwarded-Host: LEGITIMATE_DOMAIN' \\\n  -H 'Connection: close'\n```\n\nNo session cookie or credentials are required. A `400 Bad Request` response is expected because the SSRF occurs before the late host rejection.\n\nThe callback receives:\n\n```http\nPOST /index.php HTTP/1.1\nHost: FRESH_CALLBACK_HOST\nReferer: http://LEGITIMATE_DOMAIN\nContent-Type: application/x-www-form-urlencoded\n\n__serverInfoUpdate=1\n```\n\n## Verified impact\n\nIn a controlled test, the callback server returned:\n\n```http\nHTTP/1.1 302 Found\nLocation: http://PRIVATE_IP:8081/internal/admin/reload?source=ssrf-proof\n```\n\nNukeViet followed the redirect, and the private service received:\n\n```http\nGET /internal/admin/reload?source=ssrf-proof HTTP/1.1\nHost: PRIVATE_IP:8081\n```\n\nThis proves that an unauthent",
+      "link": "https://github.com/advisories/GHSA-8xch-674f-grqr",
+      "published": "2026-11-30T20:30:45Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-94561"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00558,
+      "epss_percentile": 0.40221,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-129995",
+      "title": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
+      "summary": "## Summary\n\n`src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, \u2026) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user.\n\nThis is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a centralized `shellQuote()` and was applied to `src/database-manager.js` (the `ssh_db_*` tools) **only**. The parallel builders in `src/backup-manager.js` (the `ssh_backup_*` tools) were not covered and remain vulnerable in the current release, **v3.8.0**.\n\n```\n$ grep -c shellQuote src/database-manager.js src/backup-manager.js\nsrc/database-manager.js:95        <- fixed (CVE-2026-77383)\nsrc/backup-manager.js:0           <- NOT fixed\n```\n\n## Affected component\n\n- Package: `mcp-ssh-manager` (npm), repository `bvisible/mcp-ssh-manager`\n- Affected versions: **<= 3.8.0** (latest at time of report)\n- File: `src/backup-manager.js` (all builders); reached from the tool handlers in `src/index.js`\n- CWE-78: Improper Neutralization of Special Elements used in an OS Command (OS command injection)\n- Impact: **Remote Code Execution (RCE)** on managed remote servers \u2014 arbitrary OS command execution as the configured SSH user\n\n## Details\n\nEvery builder in `src/backup-manager.js` interpolates arguments without escaping. Example \u2014 `buildMySQLDumpCommand`:\n\n```js\nlet command = 'mysqldump';\nif (user)     com",
+      "link": "https://github.com/advisories/GHSA-qwwm-vrm9-4mw8",
+      "published": "2026-11-30T20:02:31Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-129995"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01235,
+      "epss_percentile": 0.69046,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-86017",
+      "title": "isomorphic-git: Arbitrary File Write via Symlink",
+      "summary": "### Summary\nThere is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it never checks whether any leading path component is a symbolic link. An attacker who can cause a victim repository to contain a tracked symlink such as `link -> /` can later supply a cherry-pick tree containing `link/tmp/<file>`; `isomorphic-git` follows the symlink and writes the file outside the worktree. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service.\n\n### Details\nThe vulnerable logic is in `applyTreeChanges` at `src/utils/walkerToTreeEntryMap.js:260-295`. For every changed blob it builds the on-disk path and writes it directly:\n\n```javascript\n// src/utils/walkerToTreeEntryMap.js:260-295\n// apply the changes to work dir\nawait acquireLock({ fs, gitdir, dirRemoved, ops }, async () => {\n  for (const op of ops) {\n    const currentFilepath = join(dir, op.filepath)\n    switch (op.method) {\n      // ...\n      case 'write':\n        // only writes if file is not in the removedDirs\n        if (\n          !dirRemoved.some(removedDir =>\n            currentFilepath.startsWith(removedDir)\n          )\n        ) {\n          const { object } = await _readObject({\n            fs,\n            cache: {},\n            gitdir,\n            oid: op.oid,\n          })\n          // just like checkout, since mode only applicable to create, not update, delete first\n          if (await fs.exists(currentFilepath)) {\n            await fs.rm(currentFilepath)\n          }\n          await fs.write(currentFilepath, object) // only handles regular files for now\n        }\n        break\n    }\n  }\n})\n```\n\n`join(dir, op.filepath)` produces a path such as `/victim/link/tmp/isomorphic-git-poc-01`. When `link` is a tracked symlink to `/`, the subsequen",
+      "link": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p",
+      "published": "2026-11-30T20:00:55Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-86017"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00583,
+      "epss_percentile": 0.41883,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-61832",
+      "title": "NukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response",
+      "summary": "### Impact\n\n**PHP Object Injection leading to Remote Code Execution (RCE).**\n\nThe extension/store management handlers deserialize an HTTP response body with an unrestricted `unserialize()` (no `allowed_classes` restriction), while the bundled HTTP client disables TLS certificate verification by default. Because the certificate of the remote endpoint is not validated, a network / man-in-the-middle (MITM) attacker positioned on the path to the store endpoint (e.g. via DNS spoofing, a hostile/shared network, or a compromised resolver/upstream) can substitute the response body with an attacker-chosen PHP serialized payload.\n\nOn deserialization, the payload instantiates an in-tree POP gadget (`GuzzleHttp\\Cookie\\FileCookieJar`), whose destructor writes attacker-controlled content to an attacker-chosen path. This allows writing a `.php` file under the web root and achieving arbitrary code execution as the web-server user (full site and database\ncompromise, persistence, lateral movement).\n\n**Who is impacted:** NukeViet 4.x installations. Exploitation requires two preconditions:\n(1) an attacker able to intercept/alter the server's outbound traffic to the store endpoint, and (2) a privileged administrator (GODADMIN) performing a routine store action (opening the store list, install, update, or detail). The attacker does not need an account on the target.\n\n### Patches\n\nYes. The issue is fixed by two complementary hardening measures:\n\n- **Safe deserialization:** all `unserialize()` calls on internal/remote data now disallow\n  object instantiation via `['allowed_classes' => false]` (exposed as the\n  `NV_UNSERIALIZE_SAFE` constant). The affected payloads are arrays/scalars only, so the\n  change is behaviour-preserving.\n- **TLS verification:** certificate verification is enabled by default in the HTTP client,\n  and the URL-check helper now verifies peer/host across its cURL, `get_headers` and\n  `stream_socket` transports using the shipped CA bundle.\n\nUsers should upgrade to the pa",
+      "link": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm",
+      "published": "2026-11-30T19:55:15Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-61832"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00596,
+      "epss_percentile": 0.42596,
+      "stack_match": []
+    },
+    {
+      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "published": "2026-11-30T19:55:07+00:00",
+      "source": "Cisco Security Advisories (PSIRT)",
+      "tags": [
+        "network",
+        "cisco",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-113425",
+        "CVE-2026-121810",
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-123634"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.46134,
+      "epss_percentile": 0.99104,
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "CVE-2026-77383",
+      "title": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
+      "summary": "### Impact\n\nEvery `ssh_db_*` tool argument \u2014 `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields \u2014 arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manager.js`. A caller able to invoke a database tool with a crafted value (`$(...)`, backticks, `; cmd`, `| cmd`, `&& cmd`, bare `> file`) achieves **arbitrary command execution on the configured SSH target**, under the account the MCP server uses.\n\nThe strongest path is **`ssh_db_list`**: it is documented and classified as read-only, so it remained **allowed in the `readonly` and `restricted`** per-server security modes while still reaching an injectable builder \u2014 bypassing the boundary those modes are meant to enforce. `ssh_db_dump` / `ssh_db_import` are blocked in `readonly` but remain injectable in the default `unrestricted` mode.\n\nThe earlier v3.6.5 fix (#44) only hardened `ssh_db_query`'s query *text* via a single-quoted heredoc; the list/dump/import/restore builders \u2014 and the query builders' connection flags \u2014 were not covered.\n\n### Patches\n\nFixed in **3.6.7**. A centralized `shellQuote()` (single-quote wrapping + `'\\''` escaping) now wraps every interpolated caller-controlled value across all 15 database builders. The MySQL list-tables database is passed as a shell-quoted positional argument instead of an interpolated `USE <db>` SQL clause.\n\n### Workarounds\n\nUpgrade to 3.6.7. If applications cannot upgrade immediately, avoid exposing the `ssh_db_*` tools (disable the `database` tool group) and do not rely on `readonly` / `restricted` modes to contain a caller that can reach `ssh_db_list`.\n\n### Credits\n\nResponsibly disclosed by **Ugur Ozer, Aeon AI Risk Management** (http://airiskmanagement.ca). mcp-ssh-manager thanks them for the private, well-documented report.",
+      "link": "https://github.com/advisories/GHSA-4jx9-2fwj-pg4j",
+      "published": "2026-11-30T19:52:11Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-77383"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00733,
+      "epss_percentile": 0.5038,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-69217",
+      "title": "http4s: Ember Server Accepts Duplicate Content-Length Headers",
+      "summary": "Ember's HTTP/1.1 parser accepts a request that carries two `Content-Length` headers with differing values, accepting the latter value.  [RFC 9112 \u00a76.3](https://www.rfc-editor.org/info/rfc9112/#section-6.3-2.5) requires a recipient to respond `400` (Bad Request) and close the connection. \n\nWhen an Ember server is deployed behind a intermediary that frames on a different occurrence of the header, HTTP request smuggling (CL.CL desync) is possible.\n\n## Impact\n\n### Server\n\nThe server is vulnerable to HTTP request smuggling when deployed as an origin behind an intermediary that maintains keep-alive connections and frames requests using a different Content-Length value than Ember, which uses a last-wins policy.\n\n- Front-end security bypass: the smuggled request reaches paths the intermediary might have blocked, with attacker-chosen method and headers.\n- Cross-user request hijack: a dangling smuggled prefix concatenates with the next victim's request on the shared backend socket, capturing its sensitive headers (e.g., `Cookie` or `Authorization`).\n- Cache poisoning: the smuggled response is associated with the next request key in a caching proxy.\n\n### Client\n\nThe same parser is used by the client and applies to the response path.  The threat is narrower and less severe than the server:\n\n- The upstream server (origin or intermediary) must be malicious or compromised.\n- The client must be deployed as a proxy shared across multiple downstream consumers.  If the misframed bytes are attached to a different downstream user's request on a pooled connection, cross-user response hijack or cache poisoning are possible.\n\n## Preconditions\n\n- Any `EmberServerBuilder` HTTP/1.1 config behind an intermediary\n- Unauthenticated remote attacker able to reach the intermediary\n- That intermediary forwards at least two differing `Content-Length` headers without rejecting and frames on a different occurrence of the header\n- Intermediary keeps persistent upstream connections\n\n## Patches\n\nThe issue",
+      "link": "https://github.com/advisories/GHSA-p83c-4wj9-p6w9",
+      "published": "2026-11-30T18:41:03Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-69217"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00499,
+      "epss_percentile": 0.35689,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-137182",
+      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+      "summary": "**Summary**\n\nTinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific access restrictions by referencing an application they are authorized to access.\n\n**Who is impacted**\n\nInstances using Tinyauth's `/api/auth/nginx` endpoint with Nginx or Nginx Proxy Manager configurations that do not explicitly overwrite or remove the `X-Original-URL` header. Both unauthenticated users and authenticated users with restricted application access may exploit this vulnerability.\n\n**Temporary mitigation**\n\nAdministrators should configure Nginx to remove the client-supplied `X-Original-URL` header before forwarding authorization requests to Tinyauth.\n\nAdd the following directive inside the Nginx location handling Tinyauth authentication requests:\n\n```nginx\nproxy_set_header X-Original-URL \"\";\n```\n\nEnsure that the reverse proxy continues to supply the correct `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Uri` headers. This mitigation applies to configurations using these forwarded headers rather than those that require a proxy-generated `X-Original-URL`.",
+      "link": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+      "published": "2026-11-30T18:03:20Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-137182"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
       "id": "CVE-2026-69200",
       "title": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
       "summary": "### Summary\n\nA Prototype Pollution vulnerability exists in `node-opcua-client@2.144.0` due to an unsafe internal implementation of the `fieldsToJson()` function, which allows attackers to inject malicious properties into the global prototype chain via unsanitized field names.\n\nAlthough [CVE-2024-57086](https://nvd.nist.gov/vuln/detail/CVE-2024-57086) addressed this issue in the `node-opcua-alarm-condition` package, this is a **distinct vulnerability** in `node-opcua-client` which implements its own `fieldsToJson()` logic.\n\n---\n\n### Details\n\nIn `node-opcua-client@2.144.0`, the internal file `client_alarm.ts` contains a method `fieldsToJson()` that performs direct assignments like:\n\n```ts\noutput[field] = value;\n```\n\n### PoC\n```javascript\nimport { fieldsToJson } from 'node-opcua-client/dist/alarms_and_conditions/client_alarm.js';\n\nconsole.log(\"Before:\", JSON.stringify({}.__proto__));\n\nfieldsToJson([\"__proto__.pollutedKey\"], [{ value: { value: \"pollutedValue\" } }]);\n\nconsole.log(\"After:\", JSON.stringify({}.__proto__));\n\n// Cleanup\ndelete Object.prototype.pollutedKey;\n```\n\n\n### Impact\nThis vulnerability allows attackers to perform Prototype Pollution, which may lead to Denial of Service (DoS), logic corruption, or even arbitrary code execution if polluted keys reach sensitive paths. Applications that use node-opcua-client and expose user-controlled data to fieldsToJson() are at risk.",
@@ -78,33 +847,6 @@
       "is_priority_product": false,
       "epss": 0.00346,
       "epss_percentile": 0.20624,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
-      "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
-      "summary": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
-      "published": "2026-11-30T16:20:14+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [
-        "CVE-2026-125812"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01307,
-      "epss_percentile": 0.70681,
       "stack_match": []
     },
     {
@@ -135,33 +877,6 @@
       "is_priority_product": false,
       "epss": 0.01254,
       "epss_percentile": 0.69513,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
-      "summary": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication.\n\nThe vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9.1 out of 10.0.\n\n\"An Erlang/OTP TLS client configured with full server authentication completes a",
-      "link": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-      "published": "2026-11-30T05:46:07+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-124286"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00368,
-      "epss_percentile": 0.22848,
       "stack_match": []
     }
   ]
