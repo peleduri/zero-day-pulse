@@ -1,42 +1,131 @@
 {
-  "run_id": "46602966854",
-  "generated_at": "2026-12-01T08:00:34.995775+00:00",
+  "run_id": "46852835764",
+  "generated_at": "2026-12-02T09:38:40.533280+00:00",
   "changes": [
     {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-102764",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.03154,
+      "new_epss": 0.60662
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-109618",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.45083,
+      "new_epss": 0.99999
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-109619",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.20754,
+      "new_epss": 0.99999
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-123903",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.09228,
+      "new_epss": 0.20709
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-129448",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.24159,
+      "new_epss": 0.51769
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-40217",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.2063,
+      "new_epss": 0.83124
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-59309",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.02284,
+      "new_epss": 0.56032
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-59726",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.06244,
+      "new_epss": 0.36425
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-76461",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.03285,
+      "new_epss": 0.4016
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-90436",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.06551,
+      "new_epss": 0.6022
+    },
+    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-134019",
-      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
-      "link": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc",
+      "cve": "CVE-2026-123125",
+      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
+      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc",
       "stack_match": [
-        "python"
+        "linux"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-137182",
-      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
-      "link": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf",
+      "cve": "CVE-2026-140014",
+      "title": "cookie: Private cookie nonces can repeat in processes that fork",
+      "link": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm",
       "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-137199",
-      "title": "cross-spawn: Command injection on Windows when spawning batch files",
-      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
-      "stack_match": [
-        "node.js",
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-94597",
-      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
-      "link": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq",
+      "cve": "CVE-2026-140099",
+      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+      "link": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
       "stack_match": [
-        "nginx"
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-140244",
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "link": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+      "stack_match": [
+        "docker"
       ]
     }
   ]
