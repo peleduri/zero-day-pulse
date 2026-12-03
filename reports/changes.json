@@ -1,131 +1,88 @@
 {
-  "run_id": "46852835764",
-  "generated_at": "2026-12-02T09:38:40.533280+00:00",
+  "run_id": "47121637827",
+  "generated_at": "2026-12-03T14:00:55.539013+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-102764",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.03154,
-      "new_epss": 0.60662
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-109618",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.45083,
-      "new_epss": 0.99999
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-109619",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.20754,
-      "new_epss": 0.99999
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-123903",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.09228,
-      "new_epss": 0.20709
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-129448",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.24159,
-      "new_epss": 0.51769
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-40217",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.2063,
-      "new_epss": 0.83124
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-59309",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.02284,
-      "new_epss": 0.56032
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-59726",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.06244,
-      "new_epss": 0.36425
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-76461",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.03285,
-      "new_epss": 0.4016
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-90436",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.06551,
-      "new_epss": 0.6022
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-123125",
-      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
-      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc",
+      "cve": "CVE-2012-1823",
+      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
+      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
       "stack_match": [
-        "linux"
+        "nginx"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-140014",
-      "title": "cookie: Private cookie nonces can repeat in processes that fork",
-      "link": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm",
+      "cve": "CVE-2019-11043",
+      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
+      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2024-36129",
+      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
+      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w",
       "stack_match": [
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-140099",
-      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "link": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
+      "cve": "CVE-2024-4577",
+      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
+      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
       "stack_match": [
-        "node.js"
+        "nginx"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-140244",
-      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-      "link": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+      "cve": "CVE-2026-114625",
+      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
+      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
       "stack_match": [
-        "docker"
+        "nginx"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-141546",
+      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5",
+      "stack_match": [
+        "docker",
+        "linux",
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-14535",
+      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
+      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-64858",
+      "title": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
+      "link": "https://github.com/advisories/GHSA-6v6c-4cxg-cc93",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-97229",
+      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
+      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
+      "stack_match": [
+        "nginx"
       ]
     }
   ]
