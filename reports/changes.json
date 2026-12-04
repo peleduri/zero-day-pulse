@@ -1,32 +1,14 @@
 {
-  "run_id": "47305606538",
-  "generated_at": "2026-12-04T09:21:30.499184+00:00",
+  "run_id": "47413932404",
+  "generated_at": "2026-12-04T20:00:20.277412+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-61500",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.06452,
-      "new_epss": 0.5532
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-139281",
-      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
-      "link": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+      "cve": "CVE-2026-137197",
+      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
       "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-87887",
-      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-      "link": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "stack_match": [
-        "linux"
+        "windows"
       ]
     }
   ]

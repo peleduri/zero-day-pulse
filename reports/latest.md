@@ -1,18 +1,18 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-04 09:21 UTC &nbsp;|&nbsp; **Total:** 13 &nbsp;|&nbsp; 🔴 KEV: 3 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-04 20:00 UTC &nbsp;|&nbsp; **Total:** 15 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 6 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: collecting data since 2026-11-18 — Counted 1 · Earlier 0 · Same day/late 0 · Missed 1
+- All: collecting data since 2026-11-18 — Counted 4 · Earlier 0 · Same day/late 0 · Missed 4
 - Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0
 - Excluded: 28 warm-up, 0 old CVEs
 
 **Last 90 days**  
-- All: collecting data since 2026-11-18 — Counted 1 · Earlier 0 · Same day/late 0 · Missed 1
+- All: collecting data since 2026-11-18 — Counted 4 · Earlier 0 · Same day/late 0 · Missed 4
 - Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0
 - Excluded: 28 warm-up, 0 old CVEs
 
@@ -20,28 +20,24 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (3)
+## ⚡ Changed since last run (1)
 
-- 📈 CVE-2026-61500 EPSS 6% → 55% (crossed 50%)
-- 🎯 New My Stack hit: CVE-2026-139281 [linux] — Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets <https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html>
-- 🎯 New My Stack hit: CVE-2026-87887 [linux] — Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign <https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html>
+- 🎯 New My Stack hit: CVE-2026-137197 [windows] — cross-spawn: Command injection on Windows when the command is not a plain program name or path <https://github.com/advisories/GHSA-w3gc-668g-rf8f>
 
 ---
 
 ## 🎯 My Stack Highlights
 
-- 🔴 CISA KEV — A costly disconnect between marketed vulnerability disclosures and practical reality — `CVE-2026-111497`, `CVE-2026-123007`, `CVE-2026-132825`, `CVE-2012-1823`, `CVE-2019-11043`, `CVE-2024-4577`, `CVE-2026-109618`, `CVE-2026-109619`, `CVE-2026-97229`, `CVE-2026-114625` — EPSS 100% — `nginx`
 - 🔴 CISA KEV — Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026 — `CVE-2026-111497`, `CVE-2026-105482`, `CVE-2026-105483`, `CVE-2026-106069` — EPSS 100% — `node.js`
-- 🔴 CISA KEV — Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign — `CVE-2026-87887` — EPSS n/a — `linux`
-- 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 46% — `nginx`
-- 🟡 High Severity — Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets — `CVE-2026-139281` — EPSS 1% — `linux`
-- 🟠 Zero-Day — Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware — _No CVE_ — EPSS n/a — `windows`
+- 🔴 CISA KEV — Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign — `CVE-2026-87887` — EPSS 2% — `linux`
+- 🟡 High Severity — cross-spawn: Command injection on Windows when the command is not a plain program name or path — `CVE-2026-137197` — EPSS 1% — `windows`
 
 ---
 
 ## 1. 🔴 CISA KEV — Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign
 
 **CVE:** `CVE-2026-87887` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 1.8% (percentile 80%)
 **KEV:** in catalog, due 2026-12-17
 **My Stack:** `linux`
 **Reference:** <https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html>
@@ -52,7 +48,29 @@ The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been
 
 ---
 
-## 2. 🔴 CISA KEV — Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026
+## 2. 🔴 CISA KEV — CVE-2026-139934 — Microsoft Azure API Management Incorrect Authorization Vulnerability
+
+**CVE:** `CVE-2026-139934` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 1.5% (percentile 75%)
+**KEV:** in catalog, due 2026-12-07
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-139934>
+
+> Vendor: Microsoft | Product: Azure API Management (APIM). Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations. Required action: Apply mitigations in accordance wi…
+
+---
+
+## 3. 🔴 CISA KEV — CVE-2026-80325 — Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability
+
+**CVE:** `CVE-2026-80325` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 0.7% (percentile 54%)
+**KEV:** in catalog, due 2026-12-07
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-80325>
+
+> Vendor: Ping Identity | Product: PingIDM. Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. Required action: Apply mitigations in accordance with vendor instru…
+
+---
+
+## 4. 🔴 CISA KEV — Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026
 
 **CVE:** `CVE-2026-111497` | `CVE-2026-105482` | `CVE-2026-105483` | `CVE-2026-106069` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-03
 **EPSS:** 100.0% (percentile 100%)
@@ -64,19 +82,27 @@ The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been
 
 ---
 
-## 3. 🔴 CISA KEV — A costly disconnect between marketed vulnerability disclosures and practical reality
+## 5. 🔴 CISA KEV — CVE-2026-80326 — Ping Identity PingIDM Improper Preservation of Permissions Vulnerability
 
-**CVE:** `CVE-2026-111497` | `CVE-2026-123007` | `CVE-2026-132825` | `CVE-2012-1823` | `CVE-2019-11043` | `CVE-2024-4577` | `CVE-2026-109618` | `CVE-2026-109619` | `CVE-2026-97229` | `CVE-2026-114625` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-03
-**EPSS:** 100.0% (percentile 100%)
-**KEV:** in catalog, due 2022-04-15
-**My Stack:** `nginx`
-**Reference:** <https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality>
+**CVE:** `CVE-2026-80326` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 0.6% (percentile 50%)
+**KEV:** in catalog, due 2026-12-07
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-80326>
 
-> AI-driven discovery is accelerating vulnerability disclosures, but the level of attention a disclosure garners does not indicate how likely it is that a threat actor may exploit it. That likelihood, not the headline, should drive response and remediation decisions. Key takeaways Headline attention isn’t a measure of exploitability. The recent 2Shell disclosures (PHP, Brotli, nginx, Ruby) were mark…
+> Vendor: Ping Identity | Product: PingIDM. Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application. Required action: Apply mitigations in accordance with vendor i…
 
 ---
 
-## 4. 🟠 Zero-Day — Another Acronis Backup Plugin Zero-Day Exploited in Attacks
+## 6. 🟠 Zero-Day — Hackers now exploiting critical Veeam flaws patched in August
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
+**Reference:** <https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/>
+
+> Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]
+
+---
+
+## 7. 🟠 Zero-Day — Another Acronis Backup Plugin Zero-Day Exploited in Attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-04
 **Reference:** <https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/>
@@ -85,7 +111,7 @@ The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been
 
 ---
 
-## 5. 🟠 Zero-Day — Hackers exploit new Acronis Backup vulnerability in the wild
+## 8. 🟠 Zero-Day — Hackers exploit new Acronis Backup vulnerability in the wild
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
 **Reference:** <https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/>
@@ -94,28 +120,7 @@ The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been
 
 ---
 
-## 6. 🟠 Zero-Day — Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-03
-**My Stack:** `windows`
-**Reference:** <https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html>
-
-> Malicious MCP servers on GitHub run a stealer and a clipboard hijacker on Windows the moment an AI coding agent starts them, the application-security firm Apiiro reported last week.
-
-The servers pose as tools for the Lighter and Aster crypto exchanges, and a user has to clone one from GitHub and point an agent such as Claude, Cursor, or Cline at it before it runs. In an isolated test, the
-
----
-
-## 7. 🟠 Zero-Day — Zero-Click attacks in Microsoft 365 Copilot enabled data theft
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-03
-**Reference:** <https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/>
-
-> Three zero-click attacks, collectively called ReLeak, bypass prompt injection protections in Microsoft 365 Copilot and could let an attacker extract confidential information from internal emails without any interaction from the target. [...]
-
----
-
-## 8. 🟠 Zero-Day — New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets
+## 9. 🟠 Zero-Day — New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-04
 **Reference:** <https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html>
@@ -128,7 +133,40 @@ Zimbra released version 10.1.22 the same day, but the
 
 ---
 
-## 9. 🟡 High Severity — Kotlin Ecosystem Security Digest #1
+## 10. 🟡 High Severity — cross-spawn: Command injection on Windows when the command is not a plain program name or path
+
+**CVE:** `CVE-2026-137197` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 0.8% (percentile 59%)
+**My Stack:** `windows`
+**Reference:** <https://github.com/advisories/GHSA-w3gc-668g-rf8f>
+
+> ### Impact
+
+On Windows, cross-spawn runs commands that aren&#x27;t executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA…
+
+---
+
+## 11. 🟡 High Severity — Critical JetBrains TeamCity flaw exploited to hijack build agents
+
+**CVE:** `CVE-2026-136858` &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 1.4% (percentile 73%)
+**Reference:** <https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/>
+
+> Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]
+
+---
+
+## 12. 🟡 High Severity — Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)
+
+**CVE:** `CVE-2026-114938` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 72.5% (percentile 99%)
+**Reference:** <https://isc.sans.edu/diary/rss/33576>
+
+> About two weeks ago, the &quot;Java4Shell&quot; vulnerability was announced and patched (CVE-2026-114938). This memory corruption vulnerability in Java&amp;#;x26;#;39;s BASE64 decoder can be exploited by passing specially crafted BASE64 strings to a Java application. Web applications do, of course, love to use BASE64, and are often exposed. One application specifically identified as vulnerable and…
+
+---
+
+## 13. 🟡 High Severity — Kotlin Ecosystem Security Digest #1
 
 **CVE:** `CVE-2026-135284` | `CVE-2026-135282` | `CVE-2026-135283` | `CVE-2026-135285` | `CVE-2026-142044` | `CVE-2026-142047` | `CVE-2026-142043` | `CVE-2026-142046` | `CVE-2026-142048` | `CVE-2026-142045` &nbsp;|&nbsp; **Source:** JetBrains Security Blog &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.7% (percentile 54%)
@@ -138,48 +176,26 @@ Zimbra released version 10.1.22 the same day, but the
 
 ---
 
-## 10. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
+## 14. 🟡 High Severity — Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`
 
-**CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-03
-**EPSS:** 46.1% (percentile 99%)
-**My Stack:** `nginx`
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
+**CVE:** `CVE-2026-142596` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
+**EPSS:** 0.7% (percentile 54%)
+**Reference:** <https://github.com/advisories/GHSA-xfcm-rmv3-crmq>
 
-> On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…
+> ### Summary
 
----
+Since Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.
 
-## 11. 🟡 High Severity — Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets
-
-**CVE:** `CVE-2026-139281` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-03
-**EPSS:** 1.0% (percentile 65%)
-**My Stack:** `linux`
-**Reference:** <https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html>
-
-> A critical flaw in the Linux kernel&#x27;s Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block.
-
-The bug, tracked as CVE-2026-139281, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction. It comes into play only where fragmented IPv6 traffic reaches a vulnerable kernel…
+Mongoose versions before 8.5.0…
 
 ---
 
-## 12. 🟡 High Severity — Cisco Finesse Server-Side Request Forgery Vulnerability
+## 15. 🟡 High Severity — openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data
 
-**CVE:** `CVE-2026-20362` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-03
-**EPSS:** 0.6% (percentile 51%)
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Finesse%20Server-Side%20Request%20Forgery%20Vulnerability%26vs_k=1>
+**CVE:** `CVE-2026-74870` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-03
+**EPSS:** 0.2% (percentile 9%)
+**Reference:** <https://github.com/advisories/GHSA-p9g8-wvh4-2jmx>
 
-> A vulnerability in the web-based management interface of Cisco Finesse could allow an unauthenticated, remote attacker to conduct server-side request forgery (SSRF) attacks through an affected device. This vulnerability is due to improper input validation for specific HTTP requests. An attacker could exploit this vulnerability by sending a crafted HTTP request to an affected device. A successful e…
-
----
-
-## 13. 🟡 High Severity — Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution
-
-**CVE:** `CVE-2026-137330` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-03
-**EPSS:** 1.0% (percentile 65%)
-**Reference:** <https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html>
-
-> A proof-of-concept exploit is now public for a critical flaw in vBulletin that allows anyone without an account to run operating system commands on a self-hosted forum server.
-
-The flaw, tracked as CVE-2026-137330 and named vBulletin2Shell, was fixed in a November 19 update, and security researcher Duarte Santos published his full analysis on Tuesday. No confirmed attacks using the flaw have
+> The &#x27;openssl-encrypt hsm fido2-test&#x27; and &#x27;hsm onlykey-test&#x27; diagnostic commands unconditionally print the full derived hardware pepper as hex to the terminal (openssl_encrypt/modules/crypt_cli.py, handle_hsm_command). An earlier fix for this finding (H1 [HSM-1], 2026-07-07) landed in modules/hsm_cli.py, which is not wired into the CLI entry point, so the reachable code path kep…
 
 ---

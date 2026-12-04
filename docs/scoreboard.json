@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:21:14.222939+00:00",
+  "generated_at": "2026-12-04T20:00:02.631636+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 1,
+        "counted": 4,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 1,
+        "missed": 4,
         "collecting": true
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 1,
+        "counted": 4,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 1,
+        "missed": 4,
         "collecting": true
       },
       "edge": {
@@ -71,7 +71,7 @@
   },
   "top_leads_window": 90,
   "top_leads": [],
-  "total_rows": 29,
+  "total_rows": 32,
   "rows": [
     {
       "bucket": "missed",
@@ -410,10 +410,46 @@
       "vendor": "Rejetto"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-87887",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-03",
-      "vendor": "Acronis",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "Acronis Backup",
+      "source": null,
+      "vendor": "Acronis"
+    },
+    {
+      "cve": "CVE-2026-139934",
+      "kev_date_added": "2026-12-04",
+      "vendor": "Microsoft",
+      "product": "Azure API Management (APIM)",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-80325",
+      "kev_date_added": "2026-12-04",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-80326",
+      "kev_date_added": "2026-12-04",
+      "vendor": "Ping Identity",
+      "product": "PingIDM",
       "cve_year": 2026,
       "observed_at": null,
       "source": null,
@@ -424,7 +460,7 @@
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 1,
+    "new_rows": 3,
     "capped_entries": 0
   }
 }
