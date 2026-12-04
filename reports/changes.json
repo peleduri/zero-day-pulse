@@ -1,88 +1,32 @@
 {
-  "run_id": "47121637827",
-  "generated_at": "2026-12-03T14:00:55.539013+00:00",
+  "run_id": "47305606538",
+  "generated_at": "2026-12-04T09:21:30.499184+00:00",
   "changes": [
     {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-61500",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.06452,
+      "new_epss": 0.5532
+    },
+    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2012-1823",
-      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
-      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
+      "cve": "CVE-2026-139281",
+      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
+      "link": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
       "stack_match": [
-        "nginx"
+        "linux"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2019-11043",
-      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
-      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
+      "cve": "CVE-2026-87887",
+      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+      "link": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
       "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-36129",
-      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
-      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-4577",
-      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
-      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
-      "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-114625",
-      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
-      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
-      "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-141546",
-      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
-      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5",
-      "stack_match": [
-        "docker",
-        "linux",
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-14535",
-      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
-      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-64858",
-      "title": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
-      "link": "https://github.com/advisories/GHSA-6v6c-4cxg-cc93",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-97229",
-      "title": "A costly disconnect between marketed vulnerability disclosures and practical reality",
-      "link": "https://www.tenable.com/blog/marketed-vulnerability-disclosure-vs-reality",
-      "stack_match": [
-        "nginx"
+        "linux"
       ]
     }
   ]

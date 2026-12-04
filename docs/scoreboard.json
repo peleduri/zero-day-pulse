@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:00:37.669549+00:00",
+  "generated_at": "2026-12-04T09:21:14.222939+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 0,
+        "counted": 1,
         "earlier": 0,
-        "earlier_pct": null,
+        "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 0,
+        "missed": 1,
         "collecting": true
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 0,
+        "counted": 1,
         "earlier": 0,
-        "earlier_pct": null,
+        "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 0,
+        "missed": 1,
         "collecting": true
       },
       "edge": {
@@ -71,7 +71,7 @@
   },
   "top_leads_window": 90,
   "top_leads": [],
-  "total_rows": 28,
+  "total_rows": 29,
   "rows": [
     {
       "bucket": "missed",
@@ -408,11 +408,23 @@
       "product": "HTTP File Server (HFS)",
       "source": null,
       "vendor": "Rejetto"
+    },
+    {
+      "cve": "CVE-2026-87887",
+      "kev_date_added": "2026-12-03",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
     }
   ],
   "run": {
-    "new_signals": 1,
-    "new_rows": 0,
+    "new_signals": 0,
+    "new_rows": 1,
     "capped_entries": 0
   }
 }
