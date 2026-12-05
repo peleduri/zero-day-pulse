@@ -1,12 +1,68 @@
 {
-  "run_id": "47413932404",
-  "generated_at": "2026-12-04T20:00:20.277412+00:00",
+  "run_id": "47481242021",
+  "generated_at": "2026-12-05T04:57:27.625641+00:00",
   "changes": [
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-137197",
-      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-141548",
+      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
+      "stack_match": [
+        "docker",
+        "linux",
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145237",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145366",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145368",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145369",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145372",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-68548",
+      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
       "stack_match": [
         "windows"
       ]

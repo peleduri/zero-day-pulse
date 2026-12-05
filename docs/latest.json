@@ -1,174 +1,80 @@
 {
-  "generated": "2026-12-04T20:00:20.277412+00:00",
-  "total": 15,
-  "kev": 5,
+  "generated": "2026-12-05T04:57:27.625641+00:00",
+  "total": 24,
+  "kev": 0,
   "zero_day": 4,
   "enriched": 0,
-  "high_epss": 2,
-  "my_stack": 3,
-  "run_id": "47413932404",
+  "high_epss": 1,
+  "my_stack": 8,
+  "run_id": "47481242021",
   "changes": [
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-137197",
-      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+      "cve": "CVE-2026-141548",
+      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
+      "stack_match": [
+        "docker",
+        "linux",
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145237",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145366",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145368",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145369",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145372",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-68548",
+      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
       "stack_match": [
         "windows"
       ]
     }
   ],
   "findings": [
-    {
-      "id": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been",
-      "link": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "published": "2026-12-04T04:19:14+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-87887"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-03",
-      "kev_due_date": "2026-12-17",
-      "kev_vendor": "Acronis",
-      "kev_product": "Acronis Backup",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01841,
-      "epss_percentile": 0.79733,
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "id": "CVE-2026-139934",
-      "title": "CVE-2026-139934 \u2014 Microsoft Azure API Management Incorrect Authorization Vulnerability",
-      "summary": "Vendor: Microsoft | Product: Azure API Management (APIM). Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-07)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
-      "published": "2026-12-04",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-139934"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-04",
-      "kev_due_date": "2026-12-07",
-      "kev_vendor": "Microsoft",
-      "kev_product": "Azure API Management (APIM)",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01499,
-      "epss_percentile": 0.75151,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-80325",
-      "title": "CVE-2026-80325 \u2014 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-      "summary": "Vendor: Ping Identity | Product: PingIDM. Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-07)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
-      "published": "2026-12-04",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-80325"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-04",
-      "kev_due_date": "2026-12-07",
-      "kev_vendor": "Ping Identity",
-      "kev_product": "PingIDM",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00697,
-      "epss_percentile": 0.54434,
-      "stack_match": []
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1",
-      "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
-      "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate validation. The vulnerabilities pose risks for remote code execution and traffic interception. For more information, see Node.js Security Release . The following vulnerabilities have a Security Impact Rating (SIR) of High and are addressed in this advisory: CVE-2026-111497 - Brotli decoder out-of-bounds write; potential remote code execution CVE-2026-105482 - DNS resolution truncation involving embedded NUL characters CVE-2026-105483 - TLS hostname validation bypass using fullwidth IP digits CVE-2026-106069 - TLS hostname validation bypass with noncanonical IP addresses For information about Splunk products and offerings, including AppDynamics, see Vulnerabilities in Node.js (CVE-2026-111497, CVE-2026-105482, CVE-2026-105483, CVE-2026-106069) on Splunk Products - October 2026 This investigation was expanded to cover Brotli outside of Node.js on October 30, 2026. The Brotli decoder flaw (CVE-2026-111497), which is in the Google Brotli C decoder, is often bundled with or linked to other software, so products beyond Node.js may be affected. For software that may be affected, see Broccoli2Shell . Important: If a product is not listed within this advisory, Cisco's review indicates that the product is not affected by these vulnerabilities. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u Security Impact Rating: High CVE: CVE-2026-105482,CVE-2026-105483,CVE-2026-106069,CVE-2026-111497",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1",
-      "published": "2026-12-03T20:23:42+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-111497",
-        "CVE-2026-105482",
-        "CVE-2026-105483",
-        "CVE-2026-106069"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-10-27",
-      "kev_due_date": "2026-11-10",
-      "kev_vendor": "Google",
-      "kev_product": "Brotli",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.99987,
-      "epss_percentile": 0.99983,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-80326",
-      "title": "CVE-2026-80326 \u2014 Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-      "summary": "Vendor: Ping Identity | Product: PingIDM. Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-07)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-      "published": "2026-12-04",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-80326"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-04",
-      "kev_due_date": "2026-12-07",
-      "kev_vendor": "Ping Identity",
-      "kev_product": "PingIDM",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00605,
-      "epss_percentile": 0.5041,
-      "stack_match": []
-    },
     {
       "id": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
       "title": "Hackers now exploiting critical Veeam flaws patched in August",
@@ -267,6 +173,470 @@
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-145366",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "summary": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry.\n\nThe signer authorizes only the real identity, the issuer copies the whole SAN into the leaf, and istiod's client-certificate authenticator (CA gRPC server and XDS mTLS) then acts on the extra one. The impersonated identity can be any namespace/service account that passes the Kubernetes SubjectAccessReview for listing secrets in that namespace, not only istiod's. The built-in Istio CA and plugged-in `cacerts` are not affected, since istiod builds the SAN from the authenticated caller.\n\nFixes are available in 1.30.9, 1.31.5 and 1.32.1.\n\n### Details\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class `0x46`), a constructed `0xa6`, or a `spiffe://` value carried in a dNSName/rfc822Name slot was returned as an identity. Go `crypto/x509` and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entry. ztunnel's `x509-parser` decodes `0xa6` as a second",
+      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "published": "2026-12-04T23:01:14Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145366"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "CVE-2026-145368",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "summary": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workload that can reach istiod can crash the control plane, and repeating the request keeps it down.\n\n### Details\n\nWhen a discovery request carries error_detail, istiod records the error against the stream's WatchedResource for that type URL, inside the UpdateWatchedResource closure of ShouldRespond (pkg/xds/server.go) for state-of-the-world ADS, and shouldRespondDelta (pilot/pkg/xds/delta.go) for delta ADS. Neither closure handles a type the stream never subscribed to: Proxy.UpdateWatchedResource (pilot/pkg/model/context.go) passes a nil WatchedResource into the closure, which dereferences it.\n\nNothing on the xDS stream path recovers the panic \u2014 istiod registers gRPC interceptors for unary calls only \u2014 so the whole process exits. The request does not need to be the first on the stream; any NACK naming an unwatched type triggers it.\n\nPort 15010 serves xDS over plaintext without authenticating the client (XDS_AUTH_PLAINTEXT defaults to false). Port 15012 requires mTLS but accepts any valid workload identity in the mesh.\n\nThe fix returns early from the closure when there is no WatchedResource to update. The NACK is still logged and counted in the pilot_total_xds_rejects metric.\n\nFixes are available in 1.32.1, 1.31.5 and 1.30.9.\n\n### Workaround\n\n* Restrict network access to istiod port 15010 with a Kubernetes NetworkPolicy (or an equivalent firewall rule) so only trusted sources can reach it. Sidecars and gateways connect over the mTLS port 15012 by default and do not need 15010.\n* No configuration-only mitigation exists for port 15012: any workload with a valid mesh identity can trigger the crash there, so upgrading is the only complete fix.\n\n### Proof of concept\n\n1. Install any",
+      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+      "published": "2026-12-04T22:57:53Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145368"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "CVE-2026-145372",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "summary": "### Summary\n\nWhen Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths:\n\n1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or\n2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy).\n\nBoth can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed.\n\n### Details\n\nThe `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilot/pkg/bootstrap/configcontroller.go`); with the flag off it stays nil, and so does `PushContext.GatewayAPIController`. Two code paths call methods on it without a nil check.\n\n**`gateway-name` pod label.** In the common sidecar inbound HTTP filter chain \u2014 not a Gateway-API-specific path \u2014 `buildHTTPConnectionManager` (`pilot/pkg/networking/core/listener_builder.go`) checks whether the proxy carries the `gateway.networking.k8s.io/gateway-name` label and, if so, calls `lb.push.GatewayAPIController.HasInferencePool(...)` to decide whether to attach the InferencePool ExtProc filter. The call is not guarded against a nil controller, so with Gateway API disabled and the label present it is a nil method call and istiod panics.\n\nThe label is an ordinary, attacker-settable pod label \u2014 it is not restricted to Gateway-API-managed workloads. Any pod that actually joins the mesh and connects to the vulnerable istiod triggers the panic when it requests listeners. After each istiod restart the labeled proxy reconnects and requests LDS again, so the crash repeats.\n\n**Cross-namespace `credentialN",
+      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "published": "2026-12-04T22:54:05Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145372"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "CVE-2026-145369",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "summary": "### Summary\n\nIstio validation rejects the internal annotations `internal.istio.io/parent-namespace` and `internal.istio.io/parents` when users set them, but it does not reject `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`. A user who can create an Istio `Gateway` in one namespace can set these two annotations to make the `Gateway` look like one generated by the Kubernetes Gateway API controller. This bypasses the strict gateway merging protection (`PILOT_ENABLE_STRICT_GATEWAY_MERGING`, enabled by default), so the `Gateway` is merged into a managed Gateway API gateway proxy in a different namespace. Because istiod read these annotations from stored resources and trusted them at merge time, a `Gateway` stored before the fix, or created while the validation webhook was unavailable, was also exploitable.\n\n\nStrict gateway merging is implemented in `filterStrictGatewayMerging` in `pilot/pkg/model/push_context.go`. When a proxy matches at least one managed Gateway API gateway, Istio `Gateway` resources from other namespaces are dropped from the merge. The function decides whether a config is a managed Gateway API gateway, and which namespace it belongs to, only from two annotations on the config: `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`.\n\nThese annotations are meant to be set only by Istio's Kubernetes Gateway API controller (`pilot/pkg/config/kube/gateway/gateway_collection.go`). The metadata validation wrapper `validateMetadata` in `pkg/config/validation/validation.go` rejects user-set `internal.istio.io/parent-namespace` and `internal.istio.io/parents`, but it did not reject these two. A user-created `Gateway` carrying both annotations is therefore accepted. In `filterStrictGatewayMerging` it is then treated as a Gateway API gateway: its namespace is added to the set of managed namespaces and the config is kept in the merge. A `Gateway` in an unrelated namespace that selects the same gateway ",
+      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3",
+      "published": "2026-12-04T22:53:30Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145369"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "CVE-2026-145370",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "summary": "### Summary\n\nistiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing istiod to buffer the entire body in memory and be `OOMKilled`. Because this runs in istiod's default JWKS fetch mode and the background refresher re-fetches the malicious endpoint after every restart, istiod enters a crash loop and stops distributing configuration to the whole mesh.\n\n### Details\n\nIn `pilot/pkg/model/jwks_resolver.go`, `getRemoteContentWithRetry` reads the HTTP response body using an unbounded `io.ReadAll(resp.Body)`. Both the HTTP status check and `validateJWKSFormat` run only *after* the full body is read, meaning non-2xx and non-JWKS responses are completely buffered before rejection. Because `io.ReadAll` grows its buffer by doubling, peak heap usage reaches roughly twice the response size.\n\nThis method serves all three JWKS fetch paths:\n- `GetPublicKey` (called from `BuildLocalJwks`)\n- `resolveJwksURIUsingOpenID` (OpenID discovery)\n- `refresh` (background refresher)\n\nThe **default configuration is affected**. `PILOT_JWT_ENABLE_REMOTE_JWKS` defaults to `false`, which enables `istiod`-side fetching.\n\nBecause `istiod` is a shared control plane, a namespace-scoped actor who can create a single `RequestAuthentication`\u2014or an attacker who compromises a legitimate JWKS/IdP endpoint already referenced by one\u2014can exhaust `istiod` memory for the entire mesh. `istiod` does not self-heal: on restart, the background refresher re-fetches the same `jwksUri`, causing repeated `OOMKilled` events and a `CrashLoopBackOff` that disrupts configuration distribution to all proxies.\n\n**Note:** This is distinct from the earlier `jwksUri` SSRF issue (GHSA-fgw5-hp8f-xfhc / CVE-2026-41413), which concerned *where* `istiod` connects rather than the volume of bytes read.\n\nFixes are avai",
+      "link": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6",
+      "published": "2026-12-04T22:52:55Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145370"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144351",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery keeps foreign-owned records away from the public lock path. [PR #975](https://github.com/tox-dev/filelock/pull/975)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-5VU02NND).",
+      "link": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh",
+      "published": "2026-12-04T22:42:51Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144351"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00204,
+      "epss_percentile": 0.10945,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144350",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery leaves a break record in place while the process identified by its name is running. PID reuse can therefore delay cleanup. [PR #974](https://github.com/tox-dev/filelock/pull/974)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-01PM0HYF).",
+      "link": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq",
+      "published": "2026-12-04T22:42:12Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144350"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00149,
+      "epss_percentile": 0.04268,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144385",
+      "title": "filelock: ReadWriteLock write holds overlap after WAL header race",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the lock checks SQLite's active journal mode and refuses a WAL transaction. [PR #980](https://github.com/tox-dev/filelock/pull/980)\n\n## Workaround\n\nRestrict write access to the lock database and its directory to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-HQPO34NX).",
+      "link": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j",
+      "published": "2026-12-04T22:41:08Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144385"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00204,
+      "epss_percentile": 0.10944,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144393",
+      "title": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now checks the ownership and permissions of every protocol directory against the sticky lock parent and rejects unsafe trees. Use a private lock directory. If an unsafe tree already exists, stop all clients before removing it and letting filelock recreate it. [Fix in PR #988](https://github.com/tox-dev/filelock/pull/988).\n\n## Credits\n\nOSS Scanner: ANT-2026-UHV8G0TA.",
+      "link": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v",
+      "published": "2026-12-04T22:20:30Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144393"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00177,
+      "epss_percentile": 0.07605,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144403",
+      "title": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlapping holds.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nStrict acquisition now refuses a sentinel owned by an untrusted account. Use a directory writable only by the participating account, or use strict clients consistently. Where a shared sticky directory is required, provision the sentinel under the locking account or directory owner before adding clients. [Fix in PR #992](https://github.com/tox-dev/filelock/pull/992)\n\n## Credits\n\nOSS Scanner: ANT-2026-DYZMWIDJ (mixed strict/soft variant).",
+      "link": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp",
+      "published": "2026-12-04T22:20:00Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144403"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00177,
+      "epss_percentile": 0.07605,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-141548",
+      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "summary": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` still fills about `nb_blocks` blocks of 1 KiB (it rounds the count down to a multiple of 4). Whenever that small allocation succeeds, the result is a heap buffer overflow (write). The three such cases I ran ended in a segmentation fault, where a caller would expect `MemoryError`. For some values the wrapped size is itself too large (for example `nb_blocks = 2**32 - 1`); then `malloc` fails and the call raises `MemoryError`.\n\nThe scope is narrow:\n\n- Only 32-bit builds are affected. Every wheel on PyPI for the affected releases is 64-bit, and there the product cannot wrap. A 32-bit build comes from the sdist (for example on i386 or armhf) or from piwheels, which publishes `linux_armv6l` and `linux_armv7l` wheels for the affected releases.\n- `nb_blocks` is normally a constant chosen by the developer, and a request for 4 GiB or more cannot succeed on a 32-bit platform anyway. An application is exposed only if it passes an `nb_blocks` value that it does not control (for example a cost parameter read from a stored record or a file header) without capping it below `2**22`. I did not find a public project that does this. Without such a caller this is a robustness fix, and the severity below is conditional on one existing.\n\nGHSA-8f95-v3jq-cj86 was about the same buffer and the same parameter. It covered `nb_blocks < 8`; this report covers large values. The lower-bound check added for that advisory (90ff5b1) and the `NULL` check added in 4.0.3.2 (e6b933a) are both present in 4.0.3.5, and neither covers the multiplication.\n\n## Affected versions\n\nEverything was run on linux/386 (Docker image `i386/python:3.12`: CPython 3.12.16, GCC 14.2.0, glibc 2.41, 32-bit userland on an x86_64 kern",
+      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
+      "published": "2026-12-04T21:51:37Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-141548"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00205,
+      "epss_percentile": 0.11111,
+      "stack_match": [
+        "docker",
+        "linux",
+        "python"
+      ]
+    },
+    {
+      "id": "CVE-2026-141557",
+      "title": "Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "summary": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Two kinds of input get past that check, and the proxy returns the internal response to the caller:\n\n1. A public URL that answers with a redirect to an internal address. The hostname is checked once and `requests` follows the redirect.\n2. A URL like `http://127.0.0.1:8080\\@x.invalid/../latest/meta-data/iam`. The check resolves `x.invalid`, the lookup fails, and the check allows it. `requests` then connects to `127.0.0.1:8080` and requests `/latest/meta-data/iam`.\n\nGHSA-9394 fixed `/api/audio/proxy` by moving it to `server_utils/url_guard.fetch`, but the web proxy still uses its own validator. The `url_guard.py` module docstring already notes that this validator allows names it cannot resolve and does not check redirects.\n\n### Details\n\nCode references are to 2.14.0. `potato/web_proxy.py` on master has the same git blob (53d0c48) as the 2.14.0 tag.\n\n- The blueprint is registered when a config has an `instance_display` field of type `web_agent_trace` or `web_agent_recorder` (`flask_server.py:5916-5933`). The example `examples/agent-traces/web-agent-review/config.yaml` does this.\n- `proxy()` requires a logged-in session or a proxy token (`web_proxy.py:134-136`). `user_config.allow_all_users` defaults to true, so while open enrolment stays on and local registration is allowed (it is refused in SSO-only setups), anyone who can reach the site can register an annotator account with `POST /register`.\n- `_validate_url` (`web_proxy.py:106-122`) takes `urlparse(url).hostname` and passes it to `_is_private_ip` (`:80-103`). That function calls `getaddrinfo` once and returns \"not private\" on `socket.gaierror` (`:99-101`).\n- The fetch is `requests.get(target_url, ..., allow_redirects=True)`",
+      "link": "https://github.com/advisories/GHSA-hh7f-fmp2-c679",
+      "published": "2026-12-04T21:51:09Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-141557"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00575,
+      "epss_percentile": 0.48915,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-144291",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "summary": "### Summary\n\n`glob`'s `ignore` option composes an absolute ignore pattern by pasting the\nresolved `root`/`cwd` path into a glob *string*, then re-parsing that string\nwith `minimatch`. The path is escaped with `minimatch`'s `escape()`, but\n`escape()` only escapes `{` and `}` when `magicalBraces` is enabled \u2014 which\n`glob` does not do. A root path containing braces is therefore brace-expanded\nduring re-parsing, and the resulting ignore pattern no longer matches the real\npath. The exclusion is silently dropped and the excluded file is returned.\n\n### Root cause\n\n`src/ignore.ts:84-88`\n\n```ts\nconst slashRoot = cwd?.resolve(root ?? '/').fullpath() ?? '/'\nthis.slashRoot = escape(\n  slashRoot.replace(/\\\\/g, '/').replace(/\\/$/, ''),\n  { windowsPathsNoEscape },        // <-- no `magicalBraces`\n)\n```\n\n`src/ignore.ts:121-125`\n\n```ts\nconst glob =\n  p.root() === '/' ?\n    `${this.slashRoot}/${p.rest()?.globString() ?? ''}`\n  : p.globString()\nconst m = new Minimatch(glob, this.mmopts)   // <-- brace expansion happens here\n```\n\nThe composed string is parsed as a glob, so `{7,8}` becomes two alternatives.\n\n### Why this is a vulnerability and not a cosmetic issue\n\nThe `root` option exists precisely so that absolute patterns and absolute\nignore rules are anchored at a chosen directory. The two code paths handle\n`root` differently:\n\n| path | `root` handling | braces in root |\n|---|---|---|\n| pattern (`src/processor.ts`) | `t.resolve(this.opts.root)` \u2014 **path resolution** | works correctly |\n| ignore (`src/ignore.ts`) | pasted into a **glob string** | silently broken |\n\nSo the *pattern* still finds the file at the literal path, while the *ignore*\nrule that was supposed to exclude it stops matching. The caller asked for\n`ignore: ['/skip.log']` anchored at `root` and did not get it.\n\n### Impact\n\n`ignore` is routinely used to exclude secrets, credentials, lockfiles, build\nartifacts, or tenant-scoped paths. When the rule is dropped, those files are\nreturned to the caller instead.\n\nThe trigger",
+      "link": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "published": "2026-12-04T21:47:55Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-144291"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00904,
+      "epss_percentile": 0.61013,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-145237",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "summary": "### Summary\n\nIn multicluster installations, a proxy can report a different cluster in its node metadata than the one its token was validated against, and istiod serves it secrets from the claimed cluster.\n\n### Details\n\nistiod validates an XDS client's Kubernetes token against the cluster named in the `clusterid` gRPC header, but then uses the client-supplied `CLUSTER_ID` from node metadata for everything cluster-scoped, including SDS. The two were never compared. For a `kubernetes://` credential, SDS runs both the SubjectAccessReview and the secret lookup in the claimed cluster, keyed only on the proxy's namespace and service account. A workload whose token is valid in cluster A can claim `CLUSTER_ID=B` and receive TLS private keys from cluster B whenever a service account with the same namespace and name may read secrets there, which is the default for gateways installed with the same Helm chart in every cluster.\n\n### Patches\nFixes are available in 1.30.8 and 1.31.4\n\n### Workarounds\nUse distinct gateway namespaces or service account names per cluster, so the SubjectAccessReview in another cluster fails for a spoofed identity. Setting `PILOT_ENABLE_REMOTE_CREDENTIALS_CONTROLLER=false` stops istiod from reading secrets in remote clusters, but secrets in the config cluster stay exposed.\n\n\n### Proof of concept\n\n1. Multicluster mesh, clusters A and B, each with an ingress gateway in istio-system using the istio-ingressgateway service account (default Helm install). A TLS secret `b-cert` exists only in cluster B.\n2. From the cluster A gateway pod, open an ADS stream to istiod with the pod's istio-ca token and gRPC header `clusterid: A`.\n3. Send the first request with node metadata `CLUSTER_ID: B`, type `type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.Secret`, resource `kubernetes://b-cert`.\n4. istiod returns the certificate and private key of cluster B's `b-cert`. Sending the same token with `clusterid: B` is rejected, so the token alone is not valid in B.\n",
+      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4",
+      "published": "2026-12-04T21:28:18Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145237"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "CVE-2026-68548",
+      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "summary": "## Summary\nAlgernon's URL-prefix authorization gate matches its protected prefixes (`/admin`, `/repo`, `/data`) with **case-sensitive** `strings.HasPrefix`, while the exact same raw `req.URL.Path` is later resolved against the filesystem. On case-insensitive filesystems (Windows NTFS \u2014 always; macOS APFS/HFS+ \u2014 default), a request for `/Admin/secret.lua` evades every protected-prefix check, falls through to the public-prefix accept branch, and then resolves on disk to `admin/secret.lua`. The result is an **unauthenticated bypass** of the `/admin`, `/repo`, and `/data` authorization boundary, enabling read (and, for Lua files, execution) of protected content. The permission system is active in the **default** configuration.\n\n## Root Cause\nThe permission gate `Rejected()` (default BoltDB backend: `vendor/github.com/xyproto/permissionbolt/v2/permissionbolt.go:118-149`; identical logic in `vendor/github.com/xyproto/permissions/permissions.go:136-171`) iterates protected prefixes with byte-exact `strings.HasPrefix(req.URL.Path, prefix)`:\n- `HasPrefix(\"/Admin/secret.lua\", \"/admin\")` == `false` (byte `A` != `a`) \u2192 admin check skipped.\n- No `/repo` / `/data` match either.\n- The public loop then evaluates `HasPrefix(\"/Admin/secret.lua\", \"/\")` == `true` (root is a default public prefix) \u2192 `return false` (accept).\n\nThe identical mixed-case `req.URL.Path` is passed to `utils.URL2filename` (`engine/handlers.go:591`) and then to `os.Stat` / `os.Open` via `datablock.Exists`. On a case-insensitive filesystem the OS resolves `Admin/secret.lua` to the real `admin/secret.lua`. No case normalization occurs anywhere between the authorization gate and the filesystem read (the `ToLower` at `handlers.go:143` is applied only to compute the MIME extension, after the gate).\n\n## Impact\nUnauthenticated bypass of the `/admin`, `/repo`, `/data` authorization boundary on Windows and macOS deployments:\n- Protected Lua under a protected prefix can be executed by requesting a case-variant path.\n- Pro",
+      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
+      "published": "2026-12-04T21:14:58Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-68548"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00754,
+      "epss_percentile": 0.56456,
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "id": "CVE-2026-68538",
+      "title": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
+      "summary": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.15.0 up to (but not including) the patched release, resolving the CSS `counters(name, sep)` function in generated content was bounded neither in the size of a single expansion nor in the aggregate work across an element tree.\n\nA CSS counter chain grows by one entry per `counter-reset`, and per CSS Lists 3 \u00a74.4 a reset is scoped to the originating element, its descendants, and its following siblings \u2014 so among N sibling elements the i-th element's active chain has about `i` entries. `counters(name, sep)` joins that chain with an attacker-controlled separator string, and each matching element emits its own resolved copy. A document such as:\n\n```html\n<style>\n  div { counter-reset: x }\n  div::before { content: counters(x, \"\u2026\u2026long separator\u2026\u2026\") }\n</style>\n<div></div>  <!-- repeated many times -->\n```\n\ntherefore expands to roughly `separator_len \u00d7 N\u00b2 / 2` bytes of generated content from a few kilobytes of input \u2014 a super-linear amplification. The same `counters()` resolution feeds three sinks: the generated CSS injected for `::before` / `::after`, the PDF outline built from `bookmark-label`, and the per-node counter-state snapshots retained during resolution (the last is an O(N\u00b2) **memory** sink even when it produces no visible output). An attacker able to submit HTML/CSS to a fulgur-based conversion service can trigger CPU and memory exhaustion with a trivially small payload, denying service to the host and any co-tenants.\n\n## Patches\n\nFixed in **0.27.0**. Each single `counters()` expansion is capped\n(`MAX_COUNTER_CHAIN_BYTES`), and the aggregate of each sink \u2014 the generated CSS\n(`MAX_GENERATED_CSS_BYTES`), the outline labels (`MAX_OUTLINE_LABEL_BYTES`), and\nthe retained per-node counter snapshots (`MAX_COUNTER_SNAPSHOT_ENTRIES`) \u2014 is\nseparately bounded, so a crafted document can no longer amplify a small input                             ",
+      "link": "https://github.com/advisories/GHSA-395p-pj7r-jm42",
+      "published": "2026-12-04T21:13:48Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-68538"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00638,
+      "epss_percentile": 0.51997,
       "stack_match": []
     },
     {
@@ -388,62 +758,6 @@
       "is_priority_product": false,
       "epss": 0.00682,
       "epss_percentile": 0.53881,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-142596",
-      "title": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
-      "summary": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.\n\nMongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0.\n\n### Details\n\nGiven:\n\n```javascript\nconst User = mongoose.model('User', new Schema({\n  name: String,\n  password: { type: String, select: false },\n  profile: { bio: String, ssn: { type: String, select: false } },\n  secrets: { type: Map, of: String, select: false },\n  recoveryCodes: { type: [String], select: false },\n  tags: [String],\n  comments: [{ text: String, secret: { type: String, select: false } }]\n}));\n```\n\neach of the following returned `select: false` data with `sanitizeProjection` enabled:\n\n| Projection | Why it got through |\n| --- | --- |\n| `select('-name +password')` | `+path` was only blocked in inclusive projections |\n| `select('-+password')` | Collapsing `-` paths turned it into `+password` |\n| `select('+secrets')` | `+path` was not blocked for map paths |\n| `select({ name: { $concat: ['$password'] } })`, `select({ name: ['$password'] })` | Object and array values are aggregation expressions; only string values were sanitized |\n| `select({ tags: { $slice: ['$recoveryCodes', 1] } })` | A two-element `$slice` with an expression is an aggregation expression |\n| `select({ name: { $meta: 'sortKey' } }).sort({ password: 1 })`, `{ $meta: 'indexKey' }` | `$meta` returned sort and index key values |\n| `select({ name: '$password' })` called before `sanitizeProjection(true)` | String values were only sanitized if the option was set first |\n| `select({ profile: { ssn: 1 } })`, `select({ profile: { bio: '$password' } })` |",
-      "link": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq",
-      "published": "2026-12-04T00:02:36Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-142596"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00685,
-      "epss_percentile": 0.54,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-74870",
-      "title": "openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
-      "summary": "The 'openssl-encrypt hsm fido2-test' and 'hsm onlykey-test' diagnostic commands unconditionally print the full derived hardware pepper as hex to the terminal (openssl_encrypt/modules/crypt_cli.py, handle_hsm_command). An earlier fix for this finding (H1 [HSM-1], 2026-07-07) landed in modules/hsm_cli.py, which is not wired into the CLI entry point, so the reachable code path kept printing the pepper.\n\nImpact is limited: the pepper is derived from a random per-invocation test salt, so the printed value cannot be used to decrypt any real file (peppers are salt-bound). It is nevertheless hardware-derived key material written to stdout/stderr, where it can end up in terminal scrollback, session recordings, or CI logs.\n\nAlso covered by the fix: the asymmetric_core __main__ self-test printed a random throwaway test password on roundtrip failure, and the fido2_pepper plugin logged raw prf_data at debug level outside the secret-redaction chokepoint.\n\nFixed in 1.4.8 by removing the hex dumps (length and success status are still reported) and routing plugin debug output through the redaction layer.\n\nCommit d69ecf25 (feature/hsm-test-pepper-leak-14x) \u2014 live pepper hex dumps removed from crypt_cli.py fido2-test/onlykey-test (length-only); fido2_pepper plugin no longer interpolates raw prf_data into debug logs or error messages; asymmetric_core self-test prints lengths only. Regression tests extended to live paths + challenge-response plugins. Ships with 1.4.8.\n\nCommit 75c92bd5 (1.5.x port, merged as 5a6a7cd1) \u2014 both maintenance lines fixed. Fix ships in 1.4.8 and 1.5.0.",
-      "link": "https://github.com/advisories/GHSA-p9g8-wvh4-2jmx",
-      "published": "2026-12-03T22:59:52Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-74870"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00188,
-      "epss_percentile": 0.08753,
       "stack_match": []
     }
   ]
