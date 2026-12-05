@@ -1,167 +1,55 @@
 {
-  "generated": "2026-12-05T04:57:27.625641+00:00",
-  "total": 24,
-  "kev": 0,
-  "zero_day": 4,
+  "generated": "2026-12-05T14:49:34.519275+00:00",
+  "total": 21,
+  "kev": 1,
+  "zero_day": 1,
   "enriched": 0,
   "high_epss": 1,
   "my_stack": 8,
-  "run_id": "47481242021",
-  "changes": [
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-141548",
-      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
-      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
-      "stack_match": [
-        "docker",
-        "linux",
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145237",
-      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
-      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145366",
-      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
-      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145368",
-      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
-      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145369",
-      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
-      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145372",
-      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
-      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-68548",
-      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
-      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
-      "stack_match": [
-        "windows"
-      ]
-    }
-  ],
+  "run_id": "47532606240",
+  "changes": [],
   "findings": [
     {
-      "id": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
-      "title": "Hackers now exploiting critical Veeam flaws patched in August",
-      "summary": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
-      "published": "2026-12-04T10:50:25+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
-      "title": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
-      "summary": "A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Another Acronis Backup Plugin Zero-Day Exploited in Attacks appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
-      "published": "2026-12-04T08:02:45+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
-      "summary": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-      "published": "2026-12-04T07:37:14+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
-      "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
-      "summary": "An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.\n\nThe technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix.\n\nZimbra released version 10.1.22 the same day, but the",
-      "link": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
-      "published": "2026-12-04T07:26:58+00:00",
+      "id": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-80325 (CVSS score: 9.3)",
+      "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "published": "2026-12-05T05:51:09+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
         "zeroday"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-80325"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-04",
+      "kev_due_date": "2026-12-07",
+      "kev_vendor": "Ping Identity",
+      "kev_product": "PingIDM",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00697,
+      "epss_percentile": 0.54434,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.\n\nThe vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below -\n\n\n  CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published": "2026-12-05T11:04:59+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-58072"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
@@ -169,10 +57,10 @@
       "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": false,
+      "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00474,
+      "epss_percentile": 0.42586,
       "stack_match": []
     },
     {
@@ -721,43 +609,6 @@
       "is_priority_product": false,
       "epss": 0.72539,
       "epss_percentile": 0.9945,
-      "stack_match": []
-    },
-    {
-      "id": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/",
-      "title": "Kotlin Ecosystem Security Digest #1",
-      "summary": "Welcome to the first Kotlin Ecosystem Security Digest. This issue covers security fixes in Kotlin 2.5.0, Ktor, kotlinx.serialization, and kotlinx-io. We\u2019ve also included a critical SQL injection fix in Exposed and other earlier disclosures. Check the versions and features your projects use against the advisories below. The fixed versions show where each patch shipped. When [\u2026]",
-      "link": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/",
-      "published": "2026-12-04T08:31:16+00:00",
-      "source": "JetBrains Security Blog",
-      "tags": [
-        "ide",
-        "jetbrains",
-        "plugin"
-      ],
-      "cve_ids": [
-        "CVE-2026-135284",
-        "CVE-2026-135282",
-        "CVE-2026-135283",
-        "CVE-2026-135285",
-        "CVE-2026-142044",
-        "CVE-2026-142047",
-        "CVE-2026-142043",
-        "CVE-2026-142046",
-        "CVE-2026-142048",
-        "CVE-2026-142045"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00682,
-      "epss_percentile": 0.53881,
       "stack_match": []
     }
   ]

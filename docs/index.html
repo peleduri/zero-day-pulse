@@ -154,18 +154,17 @@
               <h1>Zero Day Pulse</h1>
             </div>
             <div class="stats">
-              <div class="stat"><span class="stat-value kev">0</span><span class="stat-label">In KEV</span></div>
+              <div class="stat"><span class="stat-value kev">1</span><span class="stat-label">In KEV</span></div>
               <div class="stat"><span class="stat-value epss">1</span><span class="stat-label">High EPSS</span></div>
-              <div class="stat"><span class="stat-value zeroday">4</span><span class="stat-label">Zero-Days</span></div>
+              <div class="stat"><span class="stat-value zeroday">1</span><span class="stat-label">Zero-Days</span></div>
               <div class="stat"><span class="stat-value stack">8</span><span class="stat-label">My Stack</span></div>
-              <div class="stat"><span class="stat-value">24</span><span class="stat-label">Total</span></div>
+              <div class="stat"><span class="stat-value">21</span><span class="stat-label">Total</span></div>
               <div class="stat"><span class="stat-value enriched">0</span><span class="stat-label">Enriched</span></div>
             </div>
-            <div class="generated">Updated 2026-12-05 04:57 UTC</div>
+            <div class="generated">Updated 2026-12-05 14:49 UTC</div>
           </header>
           <main>
             <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: collecting data since 2026-11-18 — Counted 4 · Earlier 0 · Same day/late 0 · Missed 4</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0</div><div class="sb-muted">Excluded: 28 warm-up, 0 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: collecting data since 2026-11-18 — Counted 4 · Earlier 0 · Same day/late 0 · Missed 4</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0</div><div class="sb-muted">Excluded: 28 warm-up, 0 old CVEs</div></div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
-<section class="section changes-section"><h2 class="section-head changes-head">⚡ Changed since last run <span class="section-count">7</span></h2><ul class="changes"><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-141548 [docker, linux, python] — <a href="https://github.com/advisories/GHSA-q7gf-2v9f-xq2p" target="_blank" rel="noopener noreferrer">pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks &gt;= 2**22 (work area size wraps)</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-145237 [kubernetes] — <a href="https://github.com/advisories/GHSA-gf6w-6mxv-5fj4" target="_blank" rel="noopener noreferrer">Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-145366 [kubernetes] — <a href="https://github.com/advisories/GHSA-jjv7-h974-mjch" target="_blank" rel="noopener noreferrer">Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-145368 [kubernetes] — <a href="https://github.com/advisories/GHSA-r567-vfff-9c27" target="_blank" rel="noopener noreferrer">Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-145369 [kubernetes] — <a href="https://github.com/advisories/GHSA-94hp-7c48-x2x3" target="_blank" rel="noopener noreferrer">Istio Gateway can bypass strict gateway merging via internal annotations</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-145372 [kubernetes] — <a href="https://github.com/advisories/GHSA-vwc3-94w5-r373" target="_blank" rel="noopener noreferrer">istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled</a></li><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-68548 [windows] — <a href="https://github.com/advisories/GHSA-vm84-8c4p-64hx" target="_blank" rel="noopener noreferrer">Algernon: Authorization bypass on case-insensitive filesystems</a></li></ul></section>
 <section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">8</span></h2>        <article class="card card-high">
           <div class="card-top">
             <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">windows</span></div>
@@ -326,74 +325,46 @@ istiod validates an XDS client&#x27;s Kubernetes token against the cluster named
 
         </article>
 </section>
-<section class="section"><h2 class="section-head">All Findings <span class="section-count">24</span></h2><article class="card card-zeroday">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener noreferrer">Hackers now exploiting critical Veeam flaws patched in August</a></h2>
-  </div>
-  <div class="card-meta">
-    <span class="no-cve">No CVE</span>
-    <span class="meta-sep">·</span>
-    <span>Bleeping Computer</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-04</span>
-  </div>
-  <p class='summary'>Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]</p>
-
-
-</article>
-
-<article class="card card-zeroday">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Another Acronis Backup Plugin Zero-Day Exploited in Attacks</a></h2>
-  </div>
-  <div class="card-meta">
-    <span class="no-cve">No CVE</span>
-    <span class="meta-sep">·</span>
-    <span>SecurityWeek</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-04</span>
-  </div>
-  <p class='summary'>A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Another Acronis Backup Plugin Zero-Day Exploited in Attacks appeared first on SecurityWeek .</p>
-
-
-</article>
-
-<article class="card card-zeroday">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Hackers exploit new Acronis Backup vulnerability in the wild</a></h2>
-  </div>
-  <div class="card-meta">
-    <span class="no-cve">No CVE</span>
-    <span class="meta-sep">·</span>
-    <span>Bleeping Computer</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-04</span>
-  </div>
-  <p class='summary'>Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]</p>
-
-
-</article>
-
-        <article class="card card-zeroday">
+<section class="section"><h2 class="section-head">All Findings <span class="section-count">21</span></h2>        <article class="card card-kev">
           <div class="card-top">
-            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" target="_blank" rel="noopener noreferrer">New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets</a></h2>
+            <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2026-12-07</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation</a></h2>
           </div>
           <div class="card-meta">
-            <span class="no-cve">No CVE</span>
+            <code class="cve">CVE-2026-80325</code>
             <span class="meta-sep">·</span>
             <span>The Hacker News Security</span>
             <span class="meta-sep">·</span>
-            <span>2026-12-04</span>
+            <span>2026-12-05</span>
           </div>
-          <p class='summary'>An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.
+          <p class='summary'>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.
 
-The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix.
+The vulnerabilities are listed below -
 
-Zimbra released version 10.1.22 the same day, but the</p>
+
+  CVE-2026-80325 (CVSS score: 9.3)</p>
+
+
+        </article>
+
+        <article class="card card-zeroday">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks</a></h2>
+          </div>
+          <div class="card-meta">
+            <code class="cve">CVE-2026-58072</code>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-05</span>
+          </div>
+          <p class='summary'>The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.
+
+The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below -
+
+
+  CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which</p>
 
 
         </article>
@@ -786,23 +757,6 @@ On Windows, cross-spawn runs commands that aren&#x27;t executables, such as batc
     <span>2026-12-04</span>
   </div>
   <p class='summary'>About two weeks ago, the &quot;Java4Shell&quot; vulnerability was announced and patched (CVE-2026-114938). This memory corruption vulnerability in Java&amp;#;x26;#;39;s BASE64 decoder can be exploited by passing specially crafted BASE64 strings to a Java application. Web applications do, of course, love to use BASE64, and are often exposed. One application specifically identified as vulnerable and exploitable w…</p>
-
-
-</article>
-
-<article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
-    <h2 class="card-title"><a href="https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/" target="_blank" rel="noopener noreferrer">Kotlin Ecosystem Security Digest #1</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-135284</code> <code class="cve">CVE-2026-135282</code> <code class="cve">CVE-2026-135283</code> <code class="cve">CVE-2026-135285</code> <code class="cve">CVE-2026-142044</code> <code class="cve">CVE-2026-142047</code> <code class="cve">CVE-2026-142043</code> <code class="cve">CVE-2026-142046</code> <code class="cve">CVE-2026-142048</code> <code class="cve">CVE-2026-142045</code>
-    <span class="meta-sep">·</span>
-    <span>JetBrains Security Blog</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-04</span>
-  </div>
-  <p class='summary'>Welcome to the first Kotlin Ecosystem Security Digest. This issue covers security fixes in Kotlin 2.5.0, Ktor, kotlinx.serialization, and kotlinx-io. We’ve also included a critical SQL injection fix in Exposed and other earlier disclosures. Check the versions and features your projects use against the advisories below. The fixed versions show where each patch shipped. When […]</p>
 
 
 </article>

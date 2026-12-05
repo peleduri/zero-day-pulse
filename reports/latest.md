@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-05 04:57 UTC &nbsp;|&nbsp; **Total:** 24 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 20 &nbsp;|&nbsp; 🎯 My Stack: 8 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-05 14:49 UTC &nbsp;|&nbsp; **Total:** 21 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 19 &nbsp;|&nbsp; 🎯 My Stack: 8 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -20,18 +20,6 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (7)
-
-- 🎯 New My Stack hit: CVE-2026-141548 [docker, linux, python] — pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks &gt;= 2**22 (work area size wraps) <https://github.com/advisories/GHSA-q7gf-2v9f-xq2p>
-- 🎯 New My Stack hit: CVE-2026-145237 [kubernetes] — Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod <https://github.com/advisories/GHSA-gf6w-6mxv-5fj4>
-- 🎯 New My Stack hit: CVE-2026-145366 [kubernetes] — Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer <https://github.com/advisories/GHSA-jjv7-h974-mjch>
-- 🎯 New My Stack hit: CVE-2026-145368 [kubernetes] — Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type <https://github.com/advisories/GHSA-r567-vfff-9c27>
-- 🎯 New My Stack hit: CVE-2026-145369 [kubernetes] — Istio Gateway can bypass strict gateway merging via internal annotations <https://github.com/advisories/GHSA-94hp-7c48-x2x3>
-- 🎯 New My Stack hit: CVE-2026-145372 [kubernetes] — istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled <https://github.com/advisories/GHSA-vwc3-94w5-r373>
-- 🎯 New My Stack hit: CVE-2026-68548 [windows] — Algernon: Authorization bypass on case-insensitive filesystems <https://github.com/advisories/GHSA-vm84-8c4p-64hx>
-
----
-
 ## 🎯 My Stack Highlights
 
 - 🟡 High Severity — cross-spawn: Command injection on Windows when the command is not a plain program name or path — `CVE-2026-137197` — EPSS 1% — `windows`
@@ -45,47 +33,38 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 1. 🟠 Zero-Day — Hackers now exploiting critical Veeam flaws patched in August
+## 1. 🔴 CISA KEV — CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
-**Reference:** <https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/>
+**CVE:** `CVE-2026-80325` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-05
+**EPSS:** 0.7% (percentile 54%)
+**KEV:** in catalog, due 2026-12-07
+**Reference:** <https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html>
 
-> Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]
+> The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.
 
----
+The vulnerabilities are listed below -
 
-## 2. 🟠 Zero-Day — Another Acronis Backup Plugin Zero-Day Exploited in Attacks
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-04
-**Reference:** <https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/>
-
-> A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Another Acronis Backup Plugin Zero-Day Exploited in Attacks appeared first on SecurityWeek .
+  CVE-2026-80325 (CVSS score: 9.3)
 
 ---
 
-## 3. 🟠 Zero-Day — Hackers exploit new Acronis Backup vulnerability in the wild
+## 2. 🟠 Zero-Day — Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
-**Reference:** <https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/>
+**CVE:** `CVE-2026-58072` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-05
+**EPSS:** 0.5% (percentile 43%)
+**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html>
 
-> Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]
+> The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.
 
----
+The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below -
 
-## 4. 🟠 Zero-Day — New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-04
-**Reference:** <https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html>
-
-> An attacker who takes over a mailbox in Zimbra Collaboration Suite, a self-hosted email and calendar platform, can quietly retain access after the owner changes their password, cybersecurity company Rapid7 said on Wednesday.
-
-The technique is one of nine vulnerabilities detailed in the report, five of which it lists as having no public fix.
-
-Zimbra released version 10.1.22 the same day, but the
+  CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which
 
 ---
 
-## 5. 🟡 High Severity — Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer
+## 3. 🟡 High Severity — Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer
 
 **CVE:** `CVE-2026-145366` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **My Stack:** `kubernetes`
@@ -97,7 +76,7 @@ A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identi
 
 ---
 
-## 6. 🟡 High Severity — Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type
+## 4. 🟡 High Severity — Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type
 
 **CVE:** `CVE-2026-145368` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **My Stack:** `kubernetes`
@@ -111,7 +90,7 @@ A discovery request with error_detail set (an xDS NACK) for a resource type the 
 
 ---
 
-## 7. 🟡 High Severity — istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled
+## 5. 🟡 High Severity — istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled
 
 **CVE:** `CVE-2026-145372` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **My Stack:** `kubernetes`
@@ -126,7 +105,7 @@ When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false
 
 ---
 
-## 8. 🟡 High Severity — Istio Gateway can bypass strict gateway merging via internal annotations
+## 6. 🟡 High Severity — Istio Gateway can bypass strict gateway merging via internal annotations
 
 **CVE:** `CVE-2026-145369` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **My Stack:** `kubernetes`
@@ -138,7 +117,7 @@ Istio validation rejects the internal annotations `internal.istio.io/parent-name
 
 ---
 
-## 9. 🟡 High Severity — Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`
+## 7. 🟡 High Severity — Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`
 
 **CVE:** `CVE-2026-145370` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **Reference:** <https://github.com/advisories/GHSA-7vw6-2xxx-fch6>
@@ -149,7 +128,7 @@ istiod&#x27;s JWKS resolver reads remote JWKS and OpenID discovery HTTP response
 
 ---
 
-## 10. 🟡 High Severity — filelock: SoftFileLock recovery can admit two holders through a foreign-owned record
+## 8. 🟡 High Severity — filelock: SoftFileLock recovery can admit two holders through a foreign-owned record
 
 **CVE:** `CVE-2026-144351` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.2% (percentile 11%)
@@ -165,7 +144,7 @@ Versions 4.2.1 through 4.2.12 are affected. Upgrade to filelock …
 
 ---
 
-## 11. 🟡 High Severity — filelock: SoftFileLock recovery can admit two holders through a live break name
+## 9. 🟡 High Severity — filelock: SoftFileLock recovery can admit two holders through a live break name
 
 **CVE:** `CVE-2026-144350` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.1% (percentile 4%)
@@ -181,7 +160,7 @@ Versions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later
 
 ---
 
-## 12. 🟡 High Severity — filelock: ReadWriteLock write holds overlap after WAL header race
+## 10. 🟡 High Severity — filelock: ReadWriteLock write holds overlap after WAL header race
 
 **CVE:** `CVE-2026-144385` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.2% (percentile 11%)
@@ -197,7 +176,7 @@ The confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. 
 
 ---
 
-## 13. 🟡 High Severity — filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree
+## 11. 🟡 High Severity — filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree
 
 **CVE:** `CVE-2026-144393` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.2% (percentile 8%)
@@ -213,7 +192,7 @@ The confirmed affected release is filelock…
 
 ---
 
-## 14. 🟡 High Severity — filelock: Mixed strict and soft locks can overlap after foreign sentinel removal
+## 12. 🟡 High Severity — filelock: Mixed strict and soft locks can overlap after foreign sentinel removal
 
 **CVE:** `CVE-2026-144403` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.2% (percentile 8%)
@@ -229,7 +208,7 @@ Confirmed affected: `= 4.2.12`. Upgrade to `4.3.0`…
 
 ---
 
-## 15. 🟡 High Severity — pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks &gt;= 2**22 (work area size wraps)
+## 13. 🟡 High Severity — pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks &gt;= 2**22 (work area size wraps)
 
 **CVE:** `CVE-2026-141548` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.2% (percentile 11%)
@@ -242,7 +221,7 @@ On builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Arg
 
 ---
 
-## 16. 🟡 High Severity — Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL
+## 14. 🟡 High Severity — Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL
 
 **CVE:** `CVE-2026-141557` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.6% (percentile 49%)
@@ -254,7 +233,7 @@ When a task config uses the `web_agent_trace` or `web_agent_recorder` display ty
 
 ---
 
-## 17. 🟡 High Severity — Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces
+## 15. 🟡 High Severity — Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces
 
 **CVE:** `CVE-2026-144291` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.9% (percentile 61%)
@@ -270,7 +249,7 @@ with `minimatch`. The path is escaped with `minimatch`&#x27;s `escape()`, but
 
 ---
 
-## 18. 🟡 High Severity — Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod
+## 16. 🟡 High Severity — Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod
 
 **CVE:** `CVE-2026-145237` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **My Stack:** `kubernetes`
@@ -286,7 +265,7 @@ istiod validates an XDS client&#x27;s Kubernetes token against the cluster named
 
 ---
 
-## 19. 🟡 High Severity — Algernon: Authorization bypass on case-insensitive filesystems
+## 17. 🟡 High Severity — Algernon: Authorization bypass on case-insensitive filesystems
 
 **CVE:** `CVE-2026-68548` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.8% (percentile 56%)
@@ -298,7 +277,7 @@ Algernon&#x27;s URL-prefix authorization gate matches its protected prefixes (`/
 
 ---
 
-## 20. 🟡 High Severity — Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion
+## 18. 🟡 High Severity — Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion
 
 **CVE:** `CVE-2026-68538` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.6% (percentile 52%)
@@ -310,7 +289,7 @@ A CSS counter chain grows by one entry …
 
 ---
 
-## 21. 🟡 High Severity — cross-spawn: Command injection on Windows when the command is not a plain program name or path
+## 19. 🟡 High Severity — cross-spawn: Command injection on Windows when the command is not a plain program name or path
 
 **CVE:** `CVE-2026-137197` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 0.8% (percentile 59%)
@@ -323,7 +302,7 @@ On Windows, cross-spawn runs commands that aren&#x27;t executables, such as batc
 
 ---
 
-## 22. 🟡 High Severity — Critical JetBrains TeamCity flaw exploited to hijack build agents
+## 20. 🟡 High Severity — Critical JetBrains TeamCity flaw exploited to hijack build agents
 
 **CVE:** `CVE-2026-136858` &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 1.4% (percentile 73%)
@@ -333,22 +312,12 @@ On Windows, cross-spawn runs commands that aren&#x27;t executables, such as batc
 
 ---
 
-## 23. 🟡 High Severity — Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)
+## 21. 🟡 High Severity — Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)
 
 **CVE:** `CVE-2026-114938` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-04
 **EPSS:** 72.5% (percentile 99%)
 **Reference:** <https://isc.sans.edu/diary/rss/33576>
 
 > About two weeks ago, the &quot;Java4Shell&quot; vulnerability was announced and patched (CVE-2026-114938). This memory corruption vulnerability in Java&amp;#;x26;#;39;s BASE64 decoder can be exploited by passing specially crafted BASE64 strings to a Java application. Web applications do, of course, love to use BASE64, and are often exposed. One application specifically identified as vulnerable and…
-
----
-
-## 24. 🟡 High Severity — Kotlin Ecosystem Security Digest #1
-
-**CVE:** `CVE-2026-135284` | `CVE-2026-135282` | `CVE-2026-135283` | `CVE-2026-135285` | `CVE-2026-142044` | `CVE-2026-142047` | `CVE-2026-142043` | `CVE-2026-142046` | `CVE-2026-142048` | `CVE-2026-142045` &nbsp;|&nbsp; **Source:** JetBrains Security Blog &nbsp;|&nbsp; **Published:** 2026-12-04
-**EPSS:** 0.7% (percentile 54%)
-**Reference:** <https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/>
-
-> Welcome to the first Kotlin Ecosystem Security Digest. This issue covers security fixes in Kotlin 2.5.0, Ktor, kotlinx.serialization, and kotlinx-io. We’ve also included a critical SQL injection fix in Exposed and other earlier disclosures. Check the versions and features your projects use against the advisories below. The fixed versions show where each patch shipped. When […]
 
 ---
