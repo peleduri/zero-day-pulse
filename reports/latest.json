@@ -1,67 +1,12 @@
 {
-  "generated": "2026-12-06T04:36:28.804585+00:00",
-  "total": 2,
-  "kev": 1,
-  "zero_day": 1,
+  "generated": "2026-12-06T14:48:24.278898+00:00",
+  "total": 0,
+  "kev": 0,
+  "zero_day": 0,
   "enriched": 0,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "47608976688",
+  "run_id": "47662956421",
   "changes": [],
-  "findings": [
-    {
-      "id": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-80325 (CVSS score: 9.3)",
-      "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
-      "published": "2026-12-05T05:51:09+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-80325"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-04",
-      "kev_due_date": "2026-12-07",
-      "kev_vendor": "Ping Identity",
-      "kev_product": "PingIDM",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00697,
-      "epss_percentile": 0.54434,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
-      "summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild.\n\nThe vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below -\n\n\n  CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-      "published": "2026-12-05T11:04:59+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-58072"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00474,
-      "epss_percentile": 0.42586,
-      "stack_match": []
-    }
-  ]
+  "findings": []
 }
