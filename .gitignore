@@ -1,16 +1,11 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
+# Shared Workspace .gitignore
 .venv/
 venv/
-dist/
-build/
+__pycache__/
+*.pyc
+node_modules/
+.pnpm-store/
+.pytest_cache/
+.npm/
+.cache/
 .env
-# M2: only latest.* is committed; timestamped archives stay local
-reports/pulse_*.json
-reports/pulse_*.md
-
-# Rendered only for the tracker-issue comment (changes.json is committed)
-reports/changes.md
-# Temp file from the atomic state write
-state/*.tmp
