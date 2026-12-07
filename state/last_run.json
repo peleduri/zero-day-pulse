@@ -174,8 +174,10 @@
       "epss": 0.72539,
       "first_seen": "2026-11-18T00:07:12.176714+00:00",
       "in_kev": false,
-      "last_seen": "2026-12-05T14:49:34.518757+00:00",
-      "stack_match": [],
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "stack_match": [
+        "linux"
+      ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-115560": {
@@ -226,9 +228,9 @@
       "epss": 0.45977,
       "first_seen": "2026-11-18T23:40:14.042412+00:00",
       "in_kev": false,
-      "last_seen": "2026-12-04T09:21:30.498667+00:00",
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
       "stack_match": [
-        "nginx"
+        "linux"
       ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -334,6 +336,14 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-125690": {
+      "epss": null,
+      "first_seen": "2026-12-07T17:44:38.502220+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-125812": {
       "epss": 0.07323,
       "first_seen": "2026-11-30T17:37:42.899884+00:00",
@@ -371,6 +381,14 @@
       "first_seen": "2026-11-30T17:37:42.899884+00:00",
       "in_kev": false,
       "last_seen": "2026-12-01T08:00:34.994954+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-129817": {
+      "epss": 0.01899,
+      "first_seen": "2026-12-07T17:44:38.502220+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -602,7 +620,7 @@
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-139281": {
-      "epss": 0.01715,
+      "epss": 0.01762,
       "first_seen": "2026-12-04T09:21:30.498667+00:00",
       "in_kev": false,
       "last_seen": "2026-12-04T09:21:30.498667+00:00",
@@ -615,7 +633,7 @@
       "epss": 0.02827,
       "first_seen": "2026-12-04T20:00:20.276610+00:00",
       "in_kev": true,
-      "last_seen": "2026-12-04T20:00:20.276610+00:00",
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -954,6 +972,18 @@
       "last_seen": "2026-12-05T14:49:34.518757+00:00",
       "stack_match": [
         "kubernetes"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-145693": {
+      "epss": null,
+      "first_seen": "2026-12-07T17:44:38.502220+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "stack_match": [
+        "outlook",
+        "exchange server",
+        "microsoft exchange"
       ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -1324,7 +1354,7 @@
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     }
   },
-  "generated_at": "2026-12-07T04:55:31.425709+00:00",
-  "run_id": "47752517776",
+  "generated_at": "2026-12-07T17:44:38.502220+00:00",
+  "run_id": "47882233189",
   "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
 }

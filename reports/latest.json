@@ -1,12 +1,305 @@
 {
-  "generated": "2026-12-07T04:55:31.426248+00:00",
-  "total": 0,
-  "kev": 0,
-  "zero_day": 0,
+  "generated": "2026-12-07T17:44:38.502832+00:00",
+  "total": 10,
+  "kev": 1,
+  "zero_day": 7,
   "enriched": 0,
-  "high_epss": 0,
-  "my_stack": 0,
-  "run_id": "47752517776",
-  "changes": [],
-  "findings": []
+  "high_epss": 1,
+  "my_stack": 3,
+  "run_id": "47882233189",
+  "changes": [
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-114938",
+      "title": "Don't wait for the patch: how to find your risk before vendor coverage arrives",
+      "link": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145693",
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "stack_match": [
+        "outlook",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+      "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+      "published": "2026-12-07T09:34:17+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-04",
+      "kev_due_date": "2026-12-07",
+      "kev_vendor": "Microsoft",
+      "kev_product": "Azure API Management (APIM)",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.02827,
+      "epss_percentile": 0.87091,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "title": "\u26a1 Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+      "summary": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news.\n\nWhat's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get",
+      "link": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "published": "2026-12-07T16:12:42+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+      "title": "The Detection Gap AI-driven Attackers Are Exploiting\u2014And How to Close It",
+      "summary": "Attackers using AI only have to change one thing to beat a single-stage detection.\n\nAn AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across",
+      "link": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+      "published": "2026-12-07T13:44:30+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+      "summary": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+      "published": "2026-12-07T08:30:41+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "outlook",
+        "exchange server"
+      ]
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+      "summary": "Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions.\n\nThe vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication.\n\nAt a high level, the issue allows authorization rules on the API to be bypassed,",
+      "link": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "published": "2026-12-07T05:42:14+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-129817"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01899,
+      "epss_percentile": 0.8043,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "title": "TeamViewer urges customers to patch max severity RCE chain",
+      "summary": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "published": "2026-12-07T12:21:42+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+      "title": "Microsoft Warns of Exploited Exchange Zero-Day",
+      "summary": "The flaw allows an unauthenticated attacker to read a recipient\u2019s emails or send mail on their behalf. The post Microsoft Warns of Exploited Exchange Zero-Day appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+      "published": "2026-12-07T07:48:45+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "summary": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday.\n\nA specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met.\n\nThe flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects",
+      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "published": "2026-12-07T06:16:21+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "outlook",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "id": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
+      "title": "Don't wait for the patch: how to find your risk before vendor coverage arrives",
+      "summary": "Plugins confirm you\u2019re vulnerable, and exposure data tells you where to start. Here\u2019s a 24-hour playbook after vulnerability disclosure. Key takeaways Start with \u201cwhere does this software run?\u201d Software inventory, attack surface data, and cloud emerging threats views let you act the day of a vulnerability disclosure. Use what Tenable One already knows. Software inventory, attack surface management, cloud security emerging threats, vulnerability intelligence, and VPR/ACR are designed to help you find, locate, and rank affected installs before detections exist. Let Tenable Hexa AI do the legwork. One prompt template inventories the software, classifies each install as Fixed, Vulnerable, or Unknown; ranks by exposure; flags scan gaps; and tags hosts for remediation. Follow a 24-hour playbook. Refresh scan data, find every install, check the internet edge and cloud, classify and rank, tag and route, patch or mitigate and hunt, then rescan when plugins publish. Know the limits. Inventory shows where to look; only the CVE-specific plugin confirms you\u2019re vulnerable. Treat backported Linux fixes and unscanned assets as Unknown until then. The last few weeks have been relentless. PHP2Shell in October, then Java4Shel l, Able2Shell , and NGINX2Root in November. Each one landed with a catchy name, a high severity score, and the same question from every security team I talked to: \u201cWhen will Tenable have a plugin?\u201d It\u2019s a fair question, and the Tenable Research team works around the clock to answer it. But your first question should be a simpler one: where does this software run in my environment? How to respond to critical vulnerabilities before vendor patches and plugins ship Your security team can reduce cyber risk before official patches or detection signatures exist by querying continuous exposure data in the Tenable One Exposure Management Platform . This pre-patch window opens whenever a critical vulnerability goes public, since vendors ship fixes on their own schedules an",
+      "link": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
+      "published": "2026-12-07T16:00:00+00:00",
+      "source": "Tenable Security Research",
+      "tags": [
+        "cloud",
+        "research",
+        "vuln"
+      ],
+      "cve_ids": [
+        "CVE-2026-114938",
+        "CVE-2026-123007"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.72539,
+      "epss_percentile": 0.99452,
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+      "summary": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network.\n\nThe vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity.\n\n\"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
+      "link": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "published": "2026-12-07T12:56:26+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-125690"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    }
+  ]
 }

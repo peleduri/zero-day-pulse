@@ -1,5 +1,26 @@
 {
-  "run_id": "47752517776",
-  "generated_at": "2026-12-07T04:55:31.426248+00:00",
-  "changes": []
+  "run_id": "47882233189",
+  "generated_at": "2026-12-07T17:44:38.502832+00:00",
+  "changes": [
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-114938",
+      "title": "Don't wait for the patch: how to find your risk before vendor coverage arrives",
+      "link": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-145693",
+      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "stack_match": [
+        "outlook",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    }
+  ]
 }
