@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-06 23:42 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-07 04:55 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
