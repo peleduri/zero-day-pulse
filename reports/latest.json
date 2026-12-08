@@ -1,76 +1,66 @@
 {
-  "generated": "2026-12-08T05:51:42.413632+00:00",
+  "generated": "2026-12-08T17:21:03.023267+00:00",
   "total": 19,
-  "kev": 2,
+  "kev": 1,
   "zero_day": 7,
   "enriched": 0,
-  "high_epss": 1,
-  "my_stack": 5,
-  "run_id": "47997418647",
+  "high_epss": 0,
+  "my_stack": 7,
+  "run_id": "48116956108",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-145693",
-      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "kev_date_added": "2026-12-07",
-      "kev_due_date": "2026-12-10",
-      "kev_ransomware": false
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-125812",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.07323,
+      "new_epss": 0.21548
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-136716",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.05559,
+      "new_epss": 0.54725
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-80325",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.03063,
+      "new_epss": 0.32436
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-62970",
-      "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
-      "link": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+      "cve": "CVE-2026-115761",
+      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44",
       "stack_match": [
-        "python"
+        "terraform"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-77284",
-      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
-      "link": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+      "cve": "CVE-2026-143532",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+      "link": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
       "stack_match": [
-        "python",
-        "windows"
+        "linux"
       ]
     }
   ],
   "findings": [
     {
-      "id": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
-      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks",
-      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
-      "published": "2026-12-07T09:34:17+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [
-        "CVE-2026-139934"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-04",
-      "kev_due_date": "2026-12-07",
-      "kev_vendor": "Microsoft",
-      "kev_product": "Azure API Management (APIM)",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.02827,
-      "epss_percentile": 0.87091,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-      "summary": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday.\n\nA specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met.\n\nThe flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects",
-      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "published": "2026-12-07T06:16:21+00:00",
+      "id": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+      "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added a critical security flaw impacting Microsoft Exchange to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerability, tracked as CVE-2026-145693 (CVSS score: 9.3), has been described as a spoofing vulnerability impacting Exchange Server.\n\n\"Microsoft Exchange Server",
+      "link": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+      "published": "2026-12-08T06:10:57+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
@@ -86,15 +76,92 @@
       "kev_product": "Exchange Server",
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.03058,
+      "epss_percentile": 0.88066,
+      "stack_match": [
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
+      "title": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
+      "summary": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
+      "published": "2026-12-08T15:01:11+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "title": "A patching playbook built from 500+ merged fixes",
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we\u2019re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the playbook using lessons we\u2019ve learned from our work on Patch the Planet, which has produced over 500 merged fixes for critical open-source software like PHP, Node.js, SQLite, and OpenSSL. At its core are plugins that streamline the essential workflows involved in patching: reproducing bugs, proving repairs, checking for regressions, and packaging evidence for reviewers. Before you start, do the following: Apply for Daybreak access . Choose one confirmed or suspected bug from your backlog to use with this workflow as a starting point. Install the skills. Add patching-bugs , regression-hunt , and review-walkthrough from the Trail of Bits skills marketplace as well as $threat-model from OpenAI. Prepare the repository. Start from a clean checkout with a working build. Put build, test, and contribution instructions in AGENTS.md . Put project-specific reproduction requirements, information on how to verify fixes, and behavior that patches must preserve in PATCHING_GUIDELINES.md . For an example of what to write, see the patching skill we wrote for GPAC , which documents how to reproduce and test fixes within GPAC\u2019s own architecture, following its coding conventions and maintainers\u2019 evidence requirements. The playbook for shipping fixes faster We created this playbook by analyzing our engineers\u2019 experiences with maintainers who reviewed their patches. It\u2019s the result of about 33,500 upstream commits we checked for breakage, thousands of our engineers\u2019 Codex sessions, and the threat models, guides, and skills that maintainers improved or adopted from our work. 1. Give your agent a threat model With a threat model, agents can check a bug report\u2019s assumptions about how the software is used and what an attack",
+      "link": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "published": "2026-12-08T12:00:00+00:00",
+      "source": "Trail of Bits Blog",
+      "tags": [
+        "ai",
+        "research",
+        "audit"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,
       "stack_match": [
-        "outlook",
-        "exchange server",
-        "microsoft exchange"
+        "node.js"
       ]
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "title": "5 AI Attacks of 2026: What to Test on Your Website Now",
+      "summary": "TL;DR\n\n\n  AI agents did real operational work in 2026. They scanned applications, exploited weaknesses, and helped steal data. Human involvement varied across campaigns.\n  Several campaigns repurposed open-source pentesting tools built for defenders and pointed them at real organizations.\n  See what your web app exposes. Start your 30-day free trial \u2192\n\nThe systems in these attacks were familiar:",
+      "link": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "published": "2026-12-08T11:39:46+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
     },
     {
       "id": "CVE-2026-64853",
@@ -120,8 +187,8 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00852,
+      "epss_percentile": 0.59657,
       "stack_match": []
     },
     {
@@ -148,66 +215,16 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.01189,
+      "epss_percentile": 0.6908,
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-      "title": "\u26a1 Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
-      "summary": "How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news.\n\nWhat's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get",
-      "link": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
-      "published": "2026-12-07T16:12:42+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
-      "title": "The Detection Gap AI-driven Attackers Are Exploiting\u2014And How to Close It",
-      "summary": "Attackers using AI only have to change one thing to beat a single-stage detection.\n\nAn AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across",
-      "link": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
-      "published": "2026-12-07T13:44:30+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
-      "summary": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-      "published": "2026-12-07T08:30:41+00:00",
+      "id": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
+      "title": "CISA orders feds to mitigate exploited Exchange flaw by Thursday",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited\u00a0Exchange Server flaw. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/",
+      "published": "2026-12-08T11:35:20+00:00",
       "source": "Bleeping Computer",
       "tags": [
         "news",
@@ -221,25 +238,24 @@
       "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,
       "stack_match": [
-        "outlook",
         "exchange server"
       ]
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
-      "title": "TeamViewer urges customers to patch max severity RCE chain",
-      "summary": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
-      "published": "2026-12-07T12:21:42+00:00",
-      "source": "Bleeping Computer",
+      "id": "https://seclists.org/fulldisclosure/2026/Dec/16",
+      "title": "0day Rubbish batch 20 - 6 advisories (1 unauthenticated) in closed-source products",
+      "summary": "Posted by disclosure via Fulldisclosure on Dec 07 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. D-Link DAP-1350 - CVSS 9.8 unauthenticated root command execution via SQL injection login bypass and the diagnostics field https://0day-rubbish.com/blog/sqli-login-bypass-ping-command-injection-root-rce 2. 2N Access Commander - CVSS 7.2 authenticated root command execution...",
+      "link": "https://seclists.org/fulldisclosure/2026/Dec/16",
+      "published": "2026-12-08T07:14:18+00:00",
+      "source": "Full Disclosure",
       "tags": [
-        "news",
-        "malware"
+        "disclosure",
+        "exploit"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -256,29 +272,91 @@
       "stack_match": []
     },
     {
-      "id": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
-      "title": "Microsoft Warns of Exploited Exchange Zero-Day",
-      "summary": "The flaw allows an unauthenticated attacker to read a recipient\u2019s emails or send mail on their behalf. The post Microsoft Warns of Exploited Exchange Zero-Day appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
-      "published": "2026-12-07T07:48:45+00:00",
-      "source": "SecurityWeek",
+      "id": "CVE-2026-115761",
+      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "summary": "### Summary\n\nTerragrunt's provider cache server runs a local HTTP server so that OpenTofu/Terraform can fetch providers through a shared on-disk cache. Its provider registry API routes are gated by a per-run bearer token, but in affected versions the provider download route, `GET /downloads/<remote_host>/<remote_path>`, was registered as a guessable unauthenticated URI. The route builds `https://<remote_host>/<remote_path>` from caller-supplied values and proxies it through a reverse proxy that attaches the operator's OpenTofu/Terraform registry credentials for the target host and streams the response back. Any process able to reach the server's port could therefore make authenticated requests as the operator against a registry the operator holds credentials for (a confused-deputy attack), and use the server as an open outbound-HTTPS proxy (server-side request forgery).\n\n### Impact\n\nThis affected users who ran Terragrunt with the provider cache server enabled on a host they shared with other local users or processes they did not fully trust, such as a multi-user workstation or a shared CI runner.\n\nThe provider cache server is off by default and starts only when `--provider-cache` / `TG_PROVIDER_CACHE` is set. When enabled it binds to `localhost` on an auto-assigned port and lives only for the duration of a single run, so the adversary is another local user or process on the same host during that window, not a remote attacker. That caller could reach the unauthenticated `/downloads` route and, for any registry host the operator had a credential configured for (via a `TF_TOKEN_<host>` environment variable or a `credentials` block in the CLI config), cause the server to attach that credential to an outbound request and return the response body.\n\nNo credential material was disclosed by this route. The caller could spend a credential the operator already held for the host it named, but never obtained the credential itself, and no access outlived the run. An attacker runn",
+      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44",
+      "published": "2026-12-08T17:15:57Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "news",
-        "research"
+        "github",
+        "advisories",
+        "oss"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-115761"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
       "kev_vendor": null,
       "kev_product": null,
       "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00232,
+      "epss_percentile": 0.1488,
+      "stack_match": [
+        "terraform"
+      ]
+    },
+    {
+      "id": "GHSA-xhgj-x4mj-6c93",
+      "title": "d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop",
+      "summary": "### Summary\nThe URL import feature validates the target IP against a deny list before fetching. The\nDNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket\nIP is re-checked. However the default deny list only contains `0.0.0.0` and\n`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable out of the box, there\nis no allowlist, and no redirect limit is configured. An authenticated user with import\npermission can reach internal services and read their responses (full-read SSRF).\n\n### Details\n- `api/src/services/files.ts:274-278`: `importOne` fetches the user URL via axios.\n- `api/src/request/request-interceptor.ts:16-28`: resolves the hostname and calls\n  `validateIP` before the request.\n- `api/src/request/response-interceptor.ts:5`: re-validates the real\n  `config.request.socket.remoteAddress` (this is what defeats the CVE-2023-26492\n  rebinding vector).\n- `api/src/request/validate-ip.ts:39-81`: only for a `0.0.0.0` entry are loopback and\n  local interfaces added; other private ranges are not blocked unless explicitly listed.\n- `api/src/env.ts:308`: default `IMPORT_IP_DENY_LIST: ['0.0.0.0', '169.254.169.254']`.\n- No `maxRedirects`/`followRedirects` is set anywhere (search negative), so axios\n  follows up to 21 redirects; intermediate hops do not pass the request interceptor, and\n  there is no explicit protocol allowlist.\n\n### PoC\nAs a user with create permission on `directus_files`:\n```\nPOST /files/import\nContent-Type: application/json\n\n{ \"url\": \"http://10.0.0.5/internal-service\", \"data\": {} }\n```\nWith default configuration the request to the private-range host succeeds and the\nresponse is stored as a file, retrievable via `/assets`/`/files`.\n\n### Impact\nServer-side request forgery (CWE-918). Reach and read internal-network services from the\nserver. The specific CVE-2023-26492 rebinding-to-metadata vector is already mitigated;\nthis report covers the residual class weaknesses.\n\n**Suggested fix:** block RFC1918, CGNAT (100.64/10)",
+      "link": "https://github.com/advisories/GHSA-xhgj-x4mj-6c93",
+      "published": "2026-12-08T16:31:50Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2023-26492"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.0096,
+      "epss_percentile": 0.62824,
       "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+      "summary": "A nine-year-old flaw in the Linux kernel allows an unprivileged local user to take over a TCP port that another user's service is listening on, so new connections intended for that service reach the attacker instead.\n\nThe bug, tracked as CVE-2026-143532, was announced on the kernel's CVE list at the close of a two-week stretch, November 24 to December 7, in which the project issued more than",
+      "link": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "published": "2026-12-08T11:20:18+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-143532"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00389,
+      "epss_percentile": 0.35065,
+      "stack_match": [
+        "linux"
+      ]
     },
     {
       "id": "CVE-2026-84991",
@@ -304,8 +382,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.01269,
+      "epss_percentile": 0.70901,
       "stack_match": []
     },
     {
@@ -332,8 +410,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00822,
+      "epss_percentile": 0.58745,
       "stack_match": []
     },
     {
@@ -391,8 +469,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00803,
+      "epss_percentile": 0.58155,
       "stack_match": [
         "python"
       ]
@@ -421,8 +499,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0108,
+      "epss_percentile": 0.66361,
       "stack_match": []
     },
     {
@@ -449,8 +527,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.01393,
+      "epss_percentile": 0.73405,
       "stack_match": []
     },
     {
@@ -477,8 +555,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00252,
+      "epss_percentile": 0.17717,
       "stack_match": []
     },
     {
@@ -505,66 +583,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
-      "title": "Don't wait for the patch: how to find your risk before vendor coverage arrives",
-      "summary": "Plugins confirm you\u2019re vulnerable, and exposure data tells you where to start. Here\u2019s a 24-hour playbook after vulnerability disclosure. Key takeaways Start with \u201cwhere does this software run?\u201d Software inventory, attack surface data, and cloud emerging threats views let you act the day of a vulnerability disclosure. Use what Tenable One already knows. Software inventory, attack surface management, cloud security emerging threats, vulnerability intelligence, and VPR/ACR are designed to help you find, locate, and rank affected installs before detections exist. Let Tenable Hexa AI do the legwork. One prompt template inventories the software, classifies each install as Fixed, Vulnerable, or Unknown; ranks by exposure; flags scan gaps; and tags hosts for remediation. Follow a 24-hour playbook. Refresh scan data, find every install, check the internet edge and cloud, classify and rank, tag and route, patch or mitigate and hunt, then rescan when plugins publish. Know the limits. Inventory shows where to look; only the CVE-specific plugin confirms you\u2019re vulnerable. Treat backported Linux fixes and unscanned assets as Unknown until then. The last few weeks have been relentless. PHP2Shell in October, then Java4Shel l, Able2Shell , and NGINX2Root in November. Each one landed with a catchy name, a high severity score, and the same question from every security team I talked to: \u201cWhen will Tenable have a plugin?\u201d It\u2019s a fair question, and the Tenable Research team works around the clock to answer it. But your first question should be a simpler one: where does this software run in my environment? How to respond to critical vulnerabilities before vendor patches and plugins ship Your security team can reduce cyber risk before official patches or detection signatures exist by querying continuous exposure data in the Tenable One Exposure Management Platform . This pre-patch window opens whenever a critical vulnerability goes public, since vendors ship fixes on their own schedules an",
-      "link": "https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk",
-      "published": "2026-12-07T16:00:00+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-114938",
-        "CVE-2026-123007"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.72539,
-      "epss_percentile": 0.99452,
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
-      "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
-      "summary": "TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network.\n\nThe vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity.\n\n\"Successful exploitation could allow an attacker to execute code on affected devices over a network.",
-      "link": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
-      "published": "2026-12-07T12:56:26+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-125690"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0079,
+      "epss_percentile": 0.57735,
       "stack_match": []
     }
   ]

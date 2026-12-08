@@ -1,33 +1,50 @@
 {
-  "run_id": "47997418647",
-  "generated_at": "2026-12-08T05:51:42.413632+00:00",
+  "run_id": "48116956108",
+  "generated_at": "2026-12-08T17:21:03.023267+00:00",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-145693",
-      "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-      "kev_date_added": "2026-12-07",
-      "kev_due_date": "2026-12-10",
-      "kev_ransomware": false
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-125812",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.07323,
+      "new_epss": 0.21548
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-136716",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.05559,
+      "new_epss": 0.54725
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-80325",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.03063,
+      "new_epss": 0.32436
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-62970",
-      "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
-      "link": "https://github.com/advisories/GHSA-x88r-fhx7-52h6",
+      "cve": "CVE-2026-115761",
+      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44",
       "stack_match": [
-        "python"
+        "terraform"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-77284",
-      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
-      "link": "https://github.com/advisories/GHSA-c57w-9q2x-54pc",
+      "cve": "CVE-2026-143532",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
+      "link": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
       "stack_match": [
-        "python",
-        "windows"
+        "linux"
       ]
     }
   ]

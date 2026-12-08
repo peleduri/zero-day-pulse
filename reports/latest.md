@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-08 05:51 UTC &nbsp;|&nbsp; **Total:** 19 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 7 &nbsp;|&nbsp; 🟡 High: 10 &nbsp;|&nbsp; 🎯 My Stack: 5 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-08 17:21 UTC &nbsp;|&nbsp; **Total:** 19 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 7 &nbsp;|&nbsp; 🟡 High: 11 &nbsp;|&nbsp; 🎯 My Stack: 7 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -20,53 +20,83 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (3)
+## ⚡ Changed since last run (5)
 
-- 🔴 CVE-2026-145693 entered KEV (due 2026-12-10) — New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available <https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html>
-- 🎯 New My Stack hit: CVE-2026-62970 [python] — Nextcloud MCP Server: Unauthenticated cross-user scope tampering &amp; disclosure on the user-management API (`/users/{id}/scopes` &amp; `/access`) <https://github.com/advisories/GHSA-x88r-fhx7-52h6>
-- 🎯 New My Stack hit: CVE-2026-77284 [python, windows] — Morgan: Path traversal via attacker-controlled filenames and URLs from a package index <https://github.com/advisories/GHSA-c57w-9q2x-54pc>
+- 📈 CVE-2026-125812 EPSS 7% → 22% (crossed 10%)
+- 📈 CVE-2026-136716 EPSS 6% → 55% (crossed 50%)
+- 📈 CVE-2026-80325 EPSS 3% → 32% (crossed 10%)
+- 🎯 New My Stack hit: CVE-2026-115761 [terraform] — Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF) <https://github.com/advisories/GHSA-hcvx-6gpv-2x44>
+- 🎯 New My Stack hit: CVE-2026-143532 [linux] — Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw <https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html>
 
 ---
 
 ## 🎯 My Stack Highlights
 
-- 🔴 CISA KEV — New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available — `CVE-2026-145693` — EPSS n/a — `outlook`, `exchange server`, `microsoft exchange`
-- 🟡 High Severity — Don&#x27;t wait for the patch: how to find your risk before vendor coverage arrives — `CVE-2026-114938`, `CVE-2026-123007` — EPSS 73% — `linux`
-- 🟠 Zero-Day — Microsoft warns of Exchange Server zero-day exploited in attacks — _No CVE_ — EPSS n/a — `outlook`, `exchange server`
+- 🔴 CISA KEV — CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts — `CVE-2026-145693` — EPSS 3% — `exchange server`, `microsoft exchange`
+- 🟡 High Severity — Nextcloud MCP Server: Unauthenticated cross-user scope tampering &amp; disclosure on the user-management API (`/users/{id}/scopes` &amp; `/access`) — `CVE-2026-62970` — EPSS 1% — `python`
+- 🟡 High Severity — Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw — `CVE-2026-143532` — EPSS <1% — `linux`
+- 🟡 High Severity — Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF) — `CVE-2026-115761` — EPSS <1% — `terraform`
+- 🟠 Zero-Day — A patching playbook built from 500+ merged fixes — _No CVE_ — EPSS n/a — `node.js`
+- 🟠 Zero-Day — CISA orders feds to mitigate exploited Exchange flaw by Thursday — _No CVE_ — EPSS n/a — `exchange server`
 - 🟡 High Severity — Morgan: Path traversal via attacker-controlled filenames and URLs from a package index — `CVE-2026-77284` — EPSS n/a — `python`, `windows`
-- 🟡 High Severity — Nextcloud MCP Server: Unauthenticated cross-user scope tampering &amp; disclosure on the user-management API (`/users/{id}/scopes` &amp; `/access`) — `CVE-2026-62970` — EPSS n/a — `python`
 
 ---
 
-## 1. 🔴 CISA KEV — CISA warns of Microsoft Azure vulnerability exploited in attacks
+## 1. 🔴 CISA KEV — CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts
 
-**CVE:** `CVE-2026-139934` &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-07
-**EPSS:** 2.8% (percentile 87%)
-**KEV:** in catalog, due 2026-12-07
-**Reference:** <https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/>
-
-> The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]
-
----
-
-## 2. 🔴 CISA KEV — New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available
-
-**CVE:** `CVE-2026-145693` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-07
+**CVE:** `CVE-2026-145693` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
+**EPSS:** 3.1% (percentile 88%)
 **KEV:** in catalog, due 2026-12-10
-**My Stack:** `outlook`, `exchange server`, `microsoft exchange`
-**Reference:** <https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html>
+**My Stack:** `exchange server`, `microsoft exchange`
+**Reference:** <https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html>
 
-> Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday.
+> The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added a critical security flaw impacting Microsoft Exchange to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.
 
-A specially crafted email can run malicious JavaScript in the reader&#x27;s webmail session when it is opened and certain other interaction conditions are met.
+The vulnerability, tracked as CVE-2026-145693 (CVSS score: 9.3), has been described as a spoofing vulnerability impacting Exchange Server.
 
-The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects
+&quot;Microsoft Exchange Serve…
 
 ---
 
-## 3. 🟠 Zero-Day — Versity Gateway: CopyObject/UploadPartCopy object-key path traversal
+## 2. 🟠 Zero-Day — When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-08
+**Reference:** <https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/>
+
+> Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems. [...]
+
+---
+
+## 3. 🟠 Zero-Day — A patching playbook built from 500+ merged fixes
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Trail of Bits Blog &nbsp;|&nbsp; **Published:** 2026-12-08
+**My Stack:** `node.js`
+**Reference:** <https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/>
+
+> Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the playbook using lessons we’ve learned from our work on Patch the Planet, which has produced over 500 merged fixes for critical …
+
+---
+
+## 4. 🟠 Zero-Day — 5 AI Attacks of 2026: What to Test on Your Website Now
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
+**Reference:** <https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html>
+
+> TL;DR
+
+
+  AI agents did real operational work in 2026. They scanned applications, exploited weaknesses, and helped steal data. Human involvement varied across campaigns.
+  Several campaigns repurposed open-source pentesting tools built for defenders and pointed them at real organizations.
+  See what your web app exposes. Start your 30-day free trial →
+
+The systems in these attacks were familiar:
+
+---
+
+## 5. 🟠 Zero-Day — Versity Gateway: CopyObject/UploadPartCopy object-key path traversal
 
 **CVE:** `CVE-2026-64853` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 0.9% (percentile 60%)
 **Reference:** <https://github.com/advisories/GHSA-4j3m-92w4-89g3>
 
 > ## Summary
@@ -75,9 +105,10 @@ versitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.Valid
 
 ---
 
-## 4. 🟠 Zero-Day — unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass
+## 6. 🟠 Zero-Day — unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass
 
 **CVE:** `CVE-2026-59972` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 1.2% (percentile 69%)
 **Reference:** <https://github.com/advisories/GHSA-2756-j7rr-9464>
 
 > A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory.
@@ -86,59 +117,70 @@ Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the curr
 
 ---
 
-## 5. 🟠 Zero-Day — ⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More
+## 7. 🟠 Zero-Day — CISA orders feds to mitigate exploited Exchange flaw by Thursday
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-07
-**Reference:** <https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-08
+**My Stack:** `exchange server`
+**Reference:** <https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/>
 
-> How much can go wrong while you&#x27;re doing everything you&#x27;re supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week&#x27;s security news.
-
-What&#x27;s worth paying attention to is how little some of these attacks need from the victim. Even the soft…
-
----
-
-## 6. 🟠 Zero-Day — The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-07
-**Reference:** <https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html>
-
-> Attackers using AI only have to change one thing to beat a single-stage detection.
-
-An AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across
+> The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw. [...]
 
 ---
 
-## 7. 🟠 Zero-Day — Microsoft warns of Exchange Server zero-day exploited in attacks
+## 8. 🟠 Zero-Day — 0day Rubbish batch 20 - 6 advisories (1 unauthenticated) in closed-source products
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-07
-**My Stack:** `outlook`, `exchange server`
-**Reference:** <https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Full Disclosure &nbsp;|&nbsp; **Published:** 2026-12-08
+**Reference:** <https://seclists.org/fulldisclosure/2026/Dec/16>
 
-> On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]
-
----
-
-## 8. 🟠 Zero-Day — TeamViewer urges customers to patch max severity RCE chain
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-07
-**Reference:** <https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/>
-
-> Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]
+> Posted by disclosure via Fulldisclosure on Dec 07 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. D-Link DAP-1350 - CVSS 9.8 unauthenticated root command execution via SQL injection login bypass and the diagnostics field https://0day-rubbish.com/blog/sqli-login-bypass-ping-command-inject…
 
 ---
 
-## 9. 🟠 Zero-Day — Microsoft Warns of Exploited Exchange Zero-Day
+## 9. 🟡 High Severity — Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-07
-**Reference:** <https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/>
+**CVE:** `CVE-2026-115761` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
+**EPSS:** 0.2% (percentile 15%)
+**My Stack:** `terraform`
+**Reference:** <https://github.com/advisories/GHSA-hcvx-6gpv-2x44>
 
-> The flaw allows an unauthenticated attacker to read a recipient’s emails or send mail on their behalf. The post Microsoft Warns of Exploited Exchange Zero-Day appeared first on SecurityWeek .
+> ### Summary
+
+Terragrunt&#x27;s provider cache server runs a local HTTP server so that OpenTofu/Terraform can fetch providers through a shared on-disk cache. Its provider registry API routes are gated by a per-run bearer token, but in affected versions the provider download route, `GET /downloads/&lt;remote_host&gt;/&lt;remote_path&gt;`, was registered as a guessable unauthenticated URI. The route …
 
 ---
 
-## 10. 🟡 High Severity — whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS
+## 10. 🟡 High Severity — d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop
+
+**CVE:** `CVE-2023-26492` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
+**EPSS:** 1.0% (percentile 63%)
+**Reference:** <https://github.com/advisories/GHSA-xhgj-x4mj-6c93>
+
+> ### Summary
+The URL import feature validates the target IP against a deny list before fetching. The
+DNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket
+IP is re-checked. However the default deny list only contains `0.0.0.0` and
+`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable out of the box, there
+is no allowlist, and no redirect limit is config…
+
+---
+
+## 11. 🟡 High Severity — Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw
+
+**CVE:** `CVE-2026-143532` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
+**EPSS:** 0.4% (percentile 35%)
+**My Stack:** `linux`
+**Reference:** <https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html>
+
+> A nine-year-old flaw in the Linux kernel allows an unprivileged local user to take over a TCP port that another user&#x27;s service is listening on, so new connections intended for that service reach the attacker instead.
+
+The bug, tracked as CVE-2026-143532, was announced on the kernel&#x27;s CVE list at the close of a two-week stretch, November 24 to December 7, in which the project issued more …
+
+---
+
+## 12. 🟡 High Severity — whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS
 
 **CVE:** `CVE-2026-84991` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 1.3% (percentile 71%)
 **Reference:** <https://github.com/advisories/GHSA-647v-fx48-f595>
 
 > ### Summary
@@ -146,9 +188,10 @@ The `whatsapp-api-js` library&#x27;s built-in `node:http` and `vercel` webhook m
 
 ---
 
-## 11. 🟡 High Severity — express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter
+## 13. 🟡 High Severity — express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter
 
 **CVE:** `CVE-2026-85281` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 0.8% (percentile 59%)
 **Reference:** <https://github.com/advisories/GHSA-5r4m-2pw8-7gvw>
 
 > ## Summary
@@ -157,7 +200,7 @@ express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP que
 
 ---
 
-## 12. 🟡 High Severity — Morgan: Path traversal via attacker-controlled filenames and URLs from a package index
+## 14. 🟡 High Severity — Morgan: Path traversal via attacker-controlled filenames and URLs from a package index
 
 **CVE:** `CVE-2026-77284` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
 **My Stack:** `python`, `windows`
@@ -172,9 +215,10 @@ to write attacker-controlled content to arbitrary locations outside the ind…
 
 ---
 
-## 13. 🟡 High Severity — Nextcloud MCP Server: Unauthenticated cross-user scope tampering &amp; disclosure on the user-management API (`/users/{id}/scopes` &amp; `/access`)
+## 15. 🟡 High Severity — Nextcloud MCP Server: Unauthenticated cross-user scope tampering &amp; disclosure on the user-management API (`/users/{id}/scopes` &amp; `/access`)
 
 **CVE:** `CVE-2026-62970` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 0.8% (percentile 58%)
 **My Stack:** `python`
 **Reference:** <https://github.com/advisories/GHSA-x88r-fhx7-52h6>
 
@@ -183,9 +227,10 @@ The management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1
 
 ---
 
-## 14. 🟡 High Severity — Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys
+## 16. 🟡 High Severity — Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys
 
 **CVE:** `CVE-2026-64854` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 1.1% (percentile 66%)
 **Reference:** <https://github.com/advisories/GHSA-h9jm-vfr6-ppcp>
 
 > ### Summary
@@ -198,9 +243,10 @@ When versitygw is configured with the LDAP IAM backend (`--iam-ldap-*` f…
 
 ---
 
-## 15. 🟡 High Severity — OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter
+## 17. 🟡 High Severity — OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter
 
 **CVE:** `CVE-2026-62373` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 1.4% (percentile 73%)
 **Reference:** <https://github.com/advisories/GHSA-qj63-3vrg-vcfx>
 
 > ## Summary
@@ -209,9 +255,10 @@ The CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX auth
 
 ---
 
-## 16. 🟡 High Severity — LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers
+## 18. 🟡 High Severity — LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers
 
 **CVE:** `CVE-2026-77304` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 0.3% (percentile 18%)
 **Reference:** <https://github.com/advisories/GHSA-fpxw-qr53-pxfp>
 
 > ### Impact
@@ -222,9 +269,10 @@ The CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX auth
 
 ---
 
-## 17. 🟡 High Severity — EverOS: Path traversal in the knowledge document upload via unvalidated filename
+## 19. 🟡 High Severity — EverOS: Path traversal in the knowledge document upload via unvalidated filename
 
 **CVE:** `CVE-2026-115875` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-07
+**EPSS:** 0.8% (percentile 58%)
 **Reference:** <https://github.com/advisories/GHSA-grm3-hcqf-hm28>
 
 > **Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges.
@@ -232,29 +280,5 @@ The CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX auth
 ### Impact
 
 The knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `..` or an absolute path could therefore place the uploaded bytes outside the document directory — an…
-
----
-
-## 18. 🟡 High Severity — Don&#x27;t wait for the patch: how to find your risk before vendor coverage arrives
-
-**CVE:** `CVE-2026-114938` | `CVE-2026-123007` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-07
-**EPSS:** 72.5% (percentile 99%)
-**My Stack:** `linux`
-**Reference:** <https://www.tenable.com/blog/dont-wait-for-the-patch-to-find-your-risk>
-
-> Plugins confirm you’re vulnerable, and exposure data tells you where to start. Here’s a 24-hour playbook after vulnerability disclosure. Key takeaways Start with “where does this software run?” Software inventory, attack surface data, and cloud emerging threats views let you act the day of a vulnerability disclosure. Use what Tenable One already knows. Software inventory, attack surface management…
-
----
-
-## 19. 🟡 High Severity — TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution
-
-**CVE:** `CVE-2026-125690` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-07
-**Reference:** <https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html>
-
-> TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network.
-
-The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity.
-
-&quot;Successful exploitation could allow an attacker to execute code on affected devices over a network…
 
 ---

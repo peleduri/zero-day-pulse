@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:51:28.296577+00:00",
+  "generated_at": "2026-12-08T17:20:49.368605+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -458,21 +458,21 @@
       "vendor": "Ping Identity"
     },
     {
+      "bucket": "same_day_or_late",
       "cve": "CVE-2026-145693",
-      "kev_date_added": "2026-12-07",
-      "vendor": "Microsoft",
-      "product": "Exchange Server",
       "cve_year": 2026,
-      "observed_at": "2026-12-07T17:44:27.930443+00:00",
-      "source": "The Hacker News Security",
-      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "kev_date_added": "2026-12-07",
       "lead_days": 0,
-      "bucket": "same_day_or_late"
+      "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "observed_at": "2026-12-07T17:44:27.930443+00:00",
+      "product": "Exchange Server",
+      "source": "The Hacker News Security",
+      "vendor": "Microsoft"
     }
   ],
   "run": {
-    "new_signals": 2,
-    "new_rows": 1,
+    "new_signals": 0,
+    "new_rows": 0,
     "capped_entries": 0
   }
 }
