@@ -86,16 +86,6 @@
       ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
-    "CVE-2026-108398": {
-      "epss": 0.00779,
-      "first_seen": "2026-11-24T03:33:42.183228+00:00",
-      "in_kev": false,
-      "last_seen": "2026-11-24T03:33:42.183228+00:00",
-      "stack_match": [
-        "windows"
-      ],
-      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
-    },
     "CVE-2026-109618": {
       "epss": 0.99999,
       "first_seen": "2026-11-19T04:48:46.316329+00:00",
@@ -174,7 +164,7 @@
       "epss": 0.72539,
       "first_seen": "2026-11-18T00:07:12.176714+00:00",
       "in_kev": false,
-      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [
         "linux"
       ],
@@ -188,6 +178,14 @@
       "stack_match": [
         "aws"
       ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-115875": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-120705": {
@@ -228,7 +226,7 @@
       "epss": 0.45977,
       "first_seen": "2026-11-18T23:40:14.042412+00:00",
       "in_kev": false,
-      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [
         "linux"
       ],
@@ -340,7 +338,7 @@
       "epss": null,
       "first_seen": "2026-12-07T17:44:38.502220+00:00",
       "in_kev": false,
-      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -465,14 +463,6 @@
       "first_seen": "2026-11-23T16:42:04.714781+00:00",
       "in_kev": true,
       "last_seen": "2026-12-01T08:00:34.994954+00:00",
-      "stack_match": [],
-      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
-    },
-    "CVE-2026-134814": {
-      "epss": 0.02126,
-      "first_seen": "2026-11-23T16:42:04.714781+00:00",
-      "in_kev": false,
-      "last_seen": "2026-11-24T03:33:42.183228+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -633,7 +623,7 @@
       "epss": 0.02827,
       "first_seen": "2026-12-04T20:00:20.276610+00:00",
       "in_kev": true,
-      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -978,8 +968,8 @@
     "CVE-2026-145693": {
       "epss": null,
       "first_seen": "2026-12-07T17:44:38.502220+00:00",
-      "in_kev": false,
-      "last_seen": "2026-12-07T17:44:38.502220+00:00",
+      "in_kev": true,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [
         "outlook",
         "exchange server",
@@ -1029,6 +1019,14 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-59972": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-61500": {
       "epss": 0.5532,
       "first_seen": "2026-12-01T08:00:34.994954+00:00",
@@ -1043,6 +1041,24 @@
       "in_kev": false,
       "last_seen": "2026-12-01T08:00:34.994954+00:00",
       "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-62373": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-62970": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [
+        "python"
+      ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-63194": {
@@ -1082,6 +1098,22 @@
       "first_seen": "2026-12-03T14:00:55.538265+00:00",
       "in_kev": false,
       "last_seen": "2026-12-03T14:00:55.538265+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-64853": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-64854": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -1215,6 +1247,25 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-77284": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [
+        "python",
+        "windows"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-77304": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-77383": {
       "epss": 0.00703,
       "first_seen": "2026-12-01T08:00:34.994954+00:00",
@@ -1239,11 +1290,19 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
-    "CVE-2026-84869": {
-      "epss": 0.01317,
-      "first_seen": "2026-11-18T00:07:12.176714+00:00",
-      "in_kev": true,
-      "last_seen": "2026-11-24T03:33:42.183228+00:00",
+    "CVE-2026-84991": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-85281": {
+      "epss": null,
+      "first_seen": "2026-12-08T05:51:42.413006+00:00",
+      "in_kev": false,
+      "last_seen": "2026-12-08T05:51:42.413006+00:00",
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
@@ -1269,16 +1328,6 @@
       "in_kev": false,
       "last_seen": "2026-12-01T08:00:34.994954+00:00",
       "stack_match": [],
-      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
-    },
-    "CVE-2026-87268": {
-      "epss": 0.00161,
-      "first_seen": "2026-11-24T03:33:42.183228+00:00",
-      "in_kev": false,
-      "last_seen": "2026-11-24T03:33:42.183228+00:00",
-      "stack_match": [
-        "windows"
-      ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-87887": {
@@ -1354,7 +1403,7 @@
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     }
   },
-  "generated_at": "2026-12-07T17:44:38.502220+00:00",
-  "run_id": "47882233189",
+  "generated_at": "2026-12-08T05:51:42.413006+00:00",
+  "run_id": "47997418647",
   "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
 }
