@@ -1,50 +1,122 @@
 {
-  "run_id": "48116956108",
-  "generated_at": "2026-12-08T17:21:03.023267+00:00",
+  "run_id": "48217203334",
+  "generated_at": "2026-12-09T02:59:01.885652+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-125812",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.07323,
-      "new_epss": 0.21548
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-136716",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.05559,
-      "new_epss": 0.54725
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-80325",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.03063,
-      "new_epss": 0.32436
+      "kind": "new_stack_hit",
+      "cve": "CVE-2024-49040",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-115761",
-      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
-      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44",
+      "cve": "CVE-2026-102644",
+      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
+      "link": "https://github.com/advisories/GHSA-xgxf-49p8-rqqp",
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-104193",
+      "title": "Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`",
+      "link": "https://github.com/advisories/GHSA-mgh6-c957-m897",
       "stack_match": [
         "terraform"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-143532",
-      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
-      "link": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "cve": "CVE-2026-130134",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
       "stack_match": [
-        "linux"
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-130196",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-135312",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-135353",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-136562",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-139934",
+      "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+      "link": "https://isc.sans.edu/diary/rss/33588",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-142748",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-20961",
+      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
+      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "stack_match": [
+        "windows",
+        "exchange server",
+        "microsoft exchange"
       ]
     }
   ]
