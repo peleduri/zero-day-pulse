@@ -1,122 +1,95 @@
 {
-  "run_id": "48217203334",
-  "generated_at": "2026-12-09T02:59:01.885652+00:00",
+  "run_id": "48387059620",
+  "generated_at": "2026-12-09T19:33:12.720589+00:00",
   "changes": [
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-49040",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-102644",
-      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
-      "link": "https://github.com/advisories/GHSA-xgxf-49p8-rqqp",
-      "stack_match": [
-        "docker"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-104193",
-      "title": "Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`",
-      "link": "https://github.com/advisories/GHSA-mgh6-c957-m897",
-      "stack_match": [
-        "terraform"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-130134",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-130196",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-135312",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-135353",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-136562",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-139934",
-      "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-      "link": "https://isc.sans.edu/diary/rss/33588",
-      "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
+      "kind": "entered_kev",
       "cve": "CVE-2026-142748",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-125812",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.21548,
+      "new_epss": 0.50443
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2017-7269",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
       "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
+        "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-20961",
-      "title": "Microsoft\u2019s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)",
-      "link": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+      "cve": "CVE-2017-8759",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
       "stack_match": [
-        "windows",
-        "exchange server",
-        "microsoft exchange"
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2020-0646",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2020-1147",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2023-38180",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2024-29059",
+      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2024-35233",
+      "title": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+      "link": "https://github.com/advisories/GHSA-hw87-7mx2-47cw",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-77419",
+      "title": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
+      "link": "https://github.com/advisories/GHSA-6w35-hmhh-pv63",
+      "stack_match": [
+        "python"
       ]
     }
   ]

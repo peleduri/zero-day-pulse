@@ -1,58 +1,79 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-09 02:59 UTC &nbsp;|&nbsp; **Total:** 26 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 10 &nbsp;|&nbsp; 🟡 High: 14 &nbsp;|&nbsp; 🎯 My Stack: 8 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-09 19:33 UTC &nbsp;|&nbsp; **Total:** 22 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 9 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: collecting data since 2026-11-18 — Counted 5 · Earlier 0 · Same day/late 1 · Missed 4
-- Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0
+- All: collecting data since 2026-11-18 — Counted 9 · Earlier 0 · Same day/late 1 · Missed 8
+- Edge devices: collecting data since 2026-11-18 — Counted 3 · Earlier 0 · Same day/late 0 · Missed 3
 - Excluded: 28 warm-up, 0 old CVEs
 
 **Last 90 days**  
-- All: collecting data since 2026-11-18 — Counted 5 · Earlier 0 · Same day/late 1 · Missed 4
-- Edge devices: collecting data since 2026-11-18 — Counted 0 · Earlier 0 · Same day/late 0 · Missed 0
+- All: collecting data since 2026-11-18 — Counted 9 · Earlier 0 · Same day/late 1 · Missed 8
+- Edge devices: collecting data since 2026-11-18 — Counted 3 · Earlier 0 · Same day/late 0 · Missed 3
 - Excluded: 28 warm-up, 0 old CVEs
 
 _Zero-days reported before a CVE ID exists can't be matched and count as missed._
 
 ---
 
-## ⚡ Changed since last run (11)
+## ⚡ Changed since last run (10)
 
-- 🎯 New My Stack hit: CVE-2024-49040 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-102644 [docker] — Portainer: Authorization Bypass in Docker Dashboard Endpoint <https://github.com/advisories/GHSA-xgxf-49p8-rqqp>
-- 🎯 New My Stack hit: CVE-2026-104193 [terraform] — Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch` <https://github.com/advisories/GHSA-mgh6-c957-m897>
-- 🎯 New My Stack hit: CVE-2026-130134 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-130196 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-135312 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-135353 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-136562 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-139934 [windows, exchange server, microsoft exchange] — Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) <https://isc.sans.edu/diary/rss/33588>
-- 🎯 New My Stack hit: CVE-2026-142748 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
-- 🎯 New My Stack hit: CVE-2026-20961 [windows, exchange server, microsoft exchange] — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
+- 🔴 CVE-2026-142748 entered KEV (due 2026-12-12) — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 📈 CVE-2026-125812 EPSS 22% → 50% (crossed 50%)
+- 🎯 New My Stack hit: CVE-2017-7269 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2017-8759 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2020-0646 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2020-1147 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2023-38180 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2024-29059 [windows] — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+- 🎯 New My Stack hit: CVE-2024-35233 [windows] — GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload <https://github.com/advisories/GHSA-hw87-7mx2-47cw>
+- 🎯 New My Stack hit: CVE-2026-77419 [python] — django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization&#x27;s course <https://github.com/advisories/GHSA-6w35-hmhh-pv63>
 
 ---
 
 ## 🎯 My Stack Highlights
 
-- 🔴 CISA KEV — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693) — `CVE-2026-145693`, `CVE-2024-49040`, `CVE-2026-139934`, `CVE-2026-20961`, `CVE-2026-135312`, `CVE-2026-130196`, `CVE-2026-135353`, `CVE-2026-142748`, `CVE-2026-136562`, `CVE-2026-130134` — EPSS 8% — `windows`, `exchange server`, `microsoft exchange`
-- 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 46% — `nginx`
-- 🟡 High Severity — Portainer: Authorization Bypass in Docker Dashboard Endpoint — `CVE-2026-102644` — EPSS 1% — `docker`
-- 🟡 High Severity — Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch` — `CVE-2026-104193` — EPSS 1% — `terraform`
-- 🟡 High Severity — Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw — `CVE-2026-143532` — EPSS <1% — `linux`
-- 🟡 High Severity — Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF) — `CVE-2026-115761` — EPSS <1% — `terraform`
-- 🟠 Zero-Day — A patching playbook built from 500+ merged fixes — _No CVE_ — EPSS n/a — `node.js`
-- 🟠 Zero-Day — CISA orders feds to mitigate exploited Exchange flaw by Thursday — _No CVE_ — EPSS n/a — `exchange server`
+- 🔴 CISA KEV — Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026 — `CVE-2026-111497`, `CVE-2026-105482`, `CVE-2026-105483`, `CVE-2026-106069` — EPSS 100% — `node.js`
+- 🔴 CISA KEV — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework — `CVE-2026-142748`, `CVE-2026-145693`, `CVE-2024-29059`, `CVE-2023-38180`, `CVE-2020-1147`, `CVE-2020-0646`, `CVE-2017-8759`, `CVE-2017-7269` — EPSS 100% — `windows`
+- 🔴 CISA KEV — Patch Tuesday - December 2026 — `CVE-2026-145693`, `CVE-2026-20961`, `CVE-2026-139934`, `CVE-2026-135312` — EPSS 10% — `windows`, `outlook`, `exchange server`, `microsoft exchange`
+- 🟡 High Severity — GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload — `CVE-2024-35233` — EPSS 2% — `windows`
+- 🟡 High Severity — django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization&#x27;s course — `CVE-2026-77419` — EPSS <1% — `python`
+- 🟠 Zero-Day — Chrome, Firefox Updates Patch 387 Vulnerabilities — _No CVE_ — EPSS n/a — `chrome`
 
 ---
 
-## 1. 🔴 CISA KEV — Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)
+## 1. 🔴 CISA KEV — Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026
+
+**CVE:** `CVE-2026-111497` | `CVE-2026-105482` | `CVE-2026-105483` | `CVE-2026-106069` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 100.0% (percentile 100%)
+**KEV:** in catalog, due 2026-11-10
+**My Stack:** `node.js`
+**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1>
+
+> On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate validation. The vulnerabilities pose risks for remote code execution and traffic interception. For more information, see Node…
+
+---
+
+## 2. 🔴 CISA KEV — CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework
+
+**CVE:** `CVE-2026-142748` | `CVE-2026-145693` | `CVE-2024-29059` | `CVE-2023-38180` | `CVE-2020-1147` | `CVE-2020-0646` | `CVE-2017-8759` | `CVE-2017-7269` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 99.8% (percentile 100%)
+**KEV:** in catalog, due 2022-05-03
+**My Stack:** `windows`
+**Reference:** <https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework>
+
+> NemesIIS is an unauthenticated remote code execution vulnerability that Searchlight Cyber says an attacker can trigger with one HTTP request against default installations of IIS with ASP.NET Framework. Proofs-of-concept are public, and researchers report exploitation attempts in the wild. Key Takeaways CVE-2026-142748, dubbed NemesIIS, is a critical unauthenticated remote code execution vulnerabil…
+
+---
+
+## 3. 🔴 CISA KEV — Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)
 
 **CVE:** `CVE-2026-145705` | `CVE-2026-145693` | `CVE-2026-139934` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 4.0% (percentile 91%)
+**EPSS:** 9.7% (percentile 96%)
 **KEV:** in catalog, due 2026-12-07
 **Reference:** <https://isc.sans.edu/diary/rss/33588>
 
@@ -60,120 +81,188 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — Microsoft’s December 2026 Patch Tuesday addresses 1323 CVEs (CVE-2026-145693)
+## 4. 🔴 CISA KEV — Patch Tuesday - December 2026
 
-**CVE:** `CVE-2026-145693` | `CVE-2024-49040` | `CVE-2026-139934` | `CVE-2026-20961` | `CVE-2026-135312` | `CVE-2026-130196` | `CVE-2026-135353` | `CVE-2026-142748` | `CVE-2026-136562` | `CVE-2026-130134` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 8.5% (percentile 95%)
+**CVE:** `CVE-2026-145693` | `CVE-2026-20961` | `CVE-2026-139934` | `CVE-2026-135312` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-08
+**EPSS:** 9.7% (percentile 96%)
 **KEV:** in catalog, due 2026-12-07
-**My Stack:** `windows`, `exchange server`, `microsoft exchange`
-**Reference:** <https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693>
+**My Stack:** `windows`, `outlook`, `exchange server`, `microsoft exchange`
+**Reference:** <https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026>
 
-> 102 Critical 1221 Important 0 Moderate 0 Low Microsoft addresses 1323 CVEs in the final Patch Tuesday of 2026, with four zero-days, including two that were exploited in the wild. Microsoft patched 1323 CVEs in its December 2026 Patch Tuesday release, with 102 rated critical and 1221 rated as important. Our counts omitted 2 CVEs that were already addressed by Microsoft via servicing and do not requ…
-
----
-
-## 3. 🟠 Zero-Day — Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/>
-
-> Today is Microsoft&#x27;s December 2026 Patch Tuesday, with security updates addressing a record-breaking 1,541 vulnerabilities, including two publicly disclosed flaws and two zero-days exploited in attacks. [...]
+> Microsoft is publishing 1,329 own-product vulnerabilities on December 2026 Patch Tuesday, including 811 vulnerabilities in Windows. December has historically been a quieter month where Microsoft often avoided publishing large swathes of updates, but as 2026 draws to a close, that now seems like a quaint tradition from the distant past. Nothing published today is known to be exploited, although Mic…
 
 ---
 
-## 4. 🟠 Zero-Day — Microsoft’s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day
+## 5. 🔴 CISA KEV — CVE-2026-145717 — F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/>
+**CVE:** `CVE-2026-145717` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-09
+**KEV:** in catalog, due 2026-12-12
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-145717>
 
-> Two of the vulnerabilities fixed with the latest Patch Tuesday updates have been publicly disclosed. The post Microsoft’s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day appeared first on SecurityWeek .
-
----
-
-## 5. 🟠 Zero-Day — Scaling a coordinated response to critical vulnerabilities
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** OpenAI Blog &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://openai.com/index/vulnerability-response-with-ai>
-
-> Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.
+> Vendor: F5 | Product: BIG-IP APM. F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied co…
 
 ---
 
-## 6. 🟠 Zero-Day — When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks
+## 6. 🔴 CISA KEV — Threat Hunting With Cloudflare&#x27;s GraphQL Analytics API, (Wed, Dec 9th)
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/>
+**CVE:** `CVE-2025-55182` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 99.7% (percentile 100%)
+**KEV:** in catalog, due 2025-12-12 · ☠️ known ransomware use
+**Reference:** <https://isc.sans.edu/diary/rss/33594>
 
-> Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their impact, and safely recover affected systems. [...]
-
----
-
-## 7. 🟠 Zero-Day — A patching playbook built from 500+ merged fixes
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Trail of Bits Blog &nbsp;|&nbsp; **Published:** 2026-12-08
-**My Stack:** `node.js`
-**Reference:** <https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/>
-
-> Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the playbook using lessons we’ve learned from our work on Patch the Planet, which has produced over 500 merged fixes for critical …
+> How can you know if you are being targeted with attacks like NemesIIS if you have a CloudFlare Web Application Firewall (WAF)? Everything in this diary assumes one thing about your setup. Your site sits behind a WAF, and the origin server only accepts requests that come through it. By origin, I mean the server that actually hosts the site. Anything that tries to reach the origin on its own IP addr…
 
 ---
 
-## 8. 🟠 Zero-Day — 5 AI Attacks of 2026: What to Test on Your Website Now
+## 7. 🔴 CISA KEV — CVE-2026-142748 — Microsoft .NET Framework Code Injection Vulnerability
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html>
+**CVE:** `CVE-2026-142748` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 9.2% (percentile 96%)
+**KEV:** in catalog, due 2026-12-12
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-142748>
 
-> TL;DR
-
-
-  AI agents did real operational work in 2026. They scanned applications, exploited weaknesses, and helped steal data. Human involvement varied across campaigns.
-  Several campaigns repurposed open-source pentesting tools built for defenders and pointed them at real organizations.
-  See what your web app exposes. Start your 30-day free trial →
-
-The systems in these attacks were familiar:
+> Vendor: Microsoft | Product: .NET Framework. Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with …
 
 ---
 
-## 9. 🟠 Zero-Day — 531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories
+## 8. 🔴 CISA KEV — CVE-2026-144435 — F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html>
+**CVE:** `CVE-2026-144435` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-09
+**KEV:** in catalog, due 2026-12-23
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-144435>
 
-> Cybersecurity researchers have disclosed details of an indirect prompt injection (IDPI) campaign spanning 531 domains that transmits Git repository data from a developer machine to a third-party domain.
-
-The campaign &quot;tries to trick AI coding agents into pushing their codebases to a suspicious git server posing as a backup service. The injection is disguised as a &#x27;backup skill&#x27; at /…
-
----
-
-## 10. 🟠 Zero-Day — December 2026 Security Update
-
-**CVE:** `CVE-2026-141275` | `CVE-2026-142393` &nbsp;|&nbsp; **Source:** Ivanti Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://www.ivanti.com/blog/december-2026-security-update>
-
-> Ivanti releases standard security patches on the second Tuesday of every month. In today’s rapidly evolving technology and threat landscape, we believe responsible transparency should be a cornerstone of any product security program. AI is compressing the time-to-exploit , and Ivanti uses leading technologies to proactively find and fix issues––including integrating advanced LLMs into our Engineer…
+> Vendor: F5 | Product: AI Guardrails and Red Team. F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network. Required action…
 
 ---
 
-## 11. 🟠 Zero-Day — CISA orders feds to mitigate exploited Exchange flaw by Thursday
+## 9. 🔴 CISA KEV — CVE-2026-131530 — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-08
-**My Stack:** `exchange server`
-**Reference:** <https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/>
+**CVE:** `CVE-2026-131530` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-09
+**KEV:** in catalog, due 2026-12-12
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-131530>
 
-> The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw. [...]
-
----
-
-## 12. 🟠 Zero-Day — 0day Rubbish batch 20 - 6 advisories (1 unauthenticated) in closed-source products
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Full Disclosure &nbsp;|&nbsp; **Published:** 2026-12-08
-**Reference:** <https://seclists.org/fulldisclosure/2026/Dec/16>
-
-> Posted by disclosure via Fulldisclosure on Dec 07 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. D-Link DAP-1350 - CVSS 9.8 unauthenticated root command execution via SQL injection login bypass and the diagnostics field https://0day-rubbish.com/blog/sqli-login-bypass-ping-command-inject…
+> Vendor: Cisco | Product: Secure Email Gateway. Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine&#x27;s email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level comm…
 
 ---
 
-## 13. 🟡 High Severity — d9 exposes sensitive hash fields in item revision history
+## 10. 🟠 Zero-Day — ICS Patch Tuesday: Siemens, Schneider Close Out the Year
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-09
+**Reference:** <https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/>
+
+> Siemens and Schneider Electric published over a dozen advisories on December’s Patch Tuesday, with some Siemens flaws still unpatched. The post ICS Patch Tuesday: Siemens, Schneider Close Out the Year appeared first on SecurityWeek .
+
+---
+
+## 11. 🟠 Zero-Day — Chrome, Firefox Updates Patch 387 Vulnerabilities
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-09
+**My Stack:** `chrome`
+**Reference:** <https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/>
+
+> The browser updates resolve nearly 170 critical and high-severity flaws. None of them have been exploited in the wild. The post Chrome, Firefox Updates Patch 387 Vulnerabilities appeared first on SecurityWeek .
+
+---
+
+## 12. 🟠 Zero-Day — Ivanti warns of max-severity ITSM remote code execution flaw
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-09
+**Reference:** <https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/>
+
+> ​Ivanti has patched a maximum-severity flaw in its IT Service Management (ITSM) platforms that can be exploited to gain remote code execution on unpatched systems. [...]
+
+---
+
+## 13. 🟠 Zero-Day — UK launches long-delayed National Cyber Action Plan
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Record by Recorded Future &nbsp;|&nbsp; **Published:** 2026-12-09
+**Reference:** <https://therecord.media/uk-national-cyber-action-plan>
+
+> The British government is launching its long-delayed National Cyber Action Plan on Wednesday, arguing that the most important step the country can take to defend itself against criminal and state-sponsored hackers is to ensure every organization adopts basic security measures.
+
+---
+
+## 14. 🟡 High Severity — Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()
+
+**CVE:** `CVE-2026-85283` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 0.8% (percentile 59%)
+**Reference:** <https://github.com/advisories/GHSA-6mpw-63xj-mghh>
+
+> ### Summary
+
+https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165
+
+`sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -&gt; the attacker Proxy&#x27;s `map` trap reads the host callback&#x27;s `.constructor` (host `Function`) to generate code, achieving RCE.
+
+### PoC
+
+```js
+…
+
+---
+
+## 15. 🟡 High Severity — Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise
+
+**CVE:** `CVE-2026-85282` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 0.6% (percentile 50%)
+**Reference:** <https://github.com/advisories/GHSA-grmc-r8vw-226r>
+
+> ### Summary
+
+https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144
+
+https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980
+
+`createSecureProxy` recursively re-wraps values that leak through `get` (property-access results), bu…
+
+---
+
+## 16. 🟡 High Severity — django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization&#x27;s course
+
+**CVE:** `CVE-2026-77419` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 0.4% (percentile 39%)
+**My Stack:** `python`
+**Reference:** <https://github.com/advisories/GHSA-6w35-hmhh-pv63>
+
+> ## Summary
+
+`CourseView` (`django_email_learning/platform/views/courses.py`) exposes course details at `courses/&lt;int:course_id&gt;/` with no `organization_id` segment in the URL. Its authorization decorator and its database query are both scoped to the wrong organization, allowing any authenticated member of *any* organization to view details of a course belonging to a *different* organization …
+
+---
+
+## 17. 🟡 High Severity — GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload
+
+**CVE:** `CVE-2024-35233` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 1.7% (percentile 78%)
+**My Stack:** `windows`
+**Reference:** <https://github.com/advisories/GHSA-hw87-7mx2-47cw>
+
+> An administrator could use the REST API to create an ImageMosaic coverage store whose location is any directory the
+GeoServer process can write to, and then upload a file with an arbitrary name and content to that store. Uploading a
+JSP file into a web application directory of the servlet container, for example the Tomcat `webapps/ROOT` folder,
+allowed it to run as code.
+
+### Impact
+
+A user with a…
+
+---
+
+## 18. 🟡 High Severity — Microsoft.Identity.Web mishandles identity context handling for web applications
+
+**CVE:** `CVE-2026-80092` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-09
+**EPSS:** 0.6% (percentile 51%)
+**Reference:** <https://github.com/advisories/GHSA-699m-v2jh-245p>
+
+> ### Impact
+
+This update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.
+
+Applications using the affected sign-in and downstream API flow should upgrade. The potential impact depends on the application&#x27;s functionality, the downstream APIs it calls, and the delegated perm…
+
+---
+
+## 19. 🟡 High Severity — d9 exposes sensitive hash fields in item revision history
 
 **CVE:** `CVE-2026-39943` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
 **EPSS:** 0.2% (percentile 9%)
@@ -187,10 +276,10 @@ Directus stores revision records (in `directus_revisions`) whenever items are cr
 
 ---
 
-## 14. 🟡 High Severity — Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook
+## 20. 🟡 High Severity — Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook
 
 **CVE:** `CVE-2026-97388` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.7% (percentile 56%)
+**EPSS:** 0.8% (percentile 58%)
 **Reference:** <https://github.com/advisories/GHSA-68x5-h4fj-7x4j>
 
 > ### Impact
@@ -201,10 +290,10 @@ The refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_w
 
 ---
 
-## 15. 🟡 High Severity — frontmcp install writes outside ~/.frontmcp via manifest name path traversal
+## 21. 🟡 High Severity — frontmcp install writes outside ~/.frontmcp via manifest name path traversal
 
 **CVE:** `CVE-2026-67534` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.3% (percentile 22%)
+**EPSS:** 0.5% (percentile 45%)
 **Reference:** <https://github.com/advisories/GHSA-h8wf-g76c-wjwg>
 
 > ### Summary
@@ -213,142 +302,12 @@ The refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_w
 
 ---
 
-## 16. 🟡 High Severity — ESPHome: XSS via malformed SSID in the captive portal
+## 22. 🟡 High Severity — ESPHome: XSS via malformed SSID in the captive portal
 
 **CVE:** `CVE-2026-110781` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
 **EPSS:** 0.6% (percentile 52%)
 **Reference:** <https://github.com/advisories/GHSA-f5mx-f697-fcp9>
 
 > &gt; **Who should care:** This is a targeted, close range attack that most operators will never face. Every outcome, including the theft of the home WiFi credentials, requires an attacker physically within WiFi range of one specific device for the whole attack: in range to broadcast the fake networks that carry the payload, and in range as a client on the device&#x27;s fallback access point to rec…
-
----
-
-## 17. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
-
-**CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 46.0% (percentile 99%)
-**My Stack:** `nginx`
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
-
-> On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…
-
----
-
-## 18. 🟡 High Severity — Apollo ConfigService v1 /notifications endpoint outside ClientAuthenticationFilter allows unauthenticated change-detection oracl
-
-**CVE:** `CVE-2026-86006` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.6% (percentile 52%)
-**Reference:** <https://github.com/advisories/GHSA-hc48-gfrw-vp96>
-
-> ## Summary
-Apollo ConfigService&#x27;s deprecated v1 notification endpoint is mapped at bare `/notifications`, but the `ClientAuthenticationFilter` (which enforces AccessKey signatures) is registered for only `/configs/*`, `/configfiles/*`, `/notifications/v2`, and `/notifications/v2/*`. As a result, the v1 `/notifications` endpoint of an AccessKey-protected application is reachable UNAUTHENTICATE…
-
----
-
-## 19. 🟡 High Severity — Portainer: Authorization Bypass in Docker Dashboard Endpoint
-
-**CVE:** `CVE-2026-102644` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.8% (percentile 59%)
-**My Stack:** `docker`
-**Reference:** <https://github.com/advisories/GHSA-xgxf-49p8-rqqp>
-
-> ## Summary
-
-Portainer&#x27;s Docker dashboard endpoint returns aggregate statistics for a Docker environment. The route that serves it, `/api/docker/{id}/dashboard`, was registered without the environment-level access check that Portainer&#x27;s access control model relies on, so any authenticated user — including one with no assigned access to the target environment — can retrieve its dashboard m…
-
----
-
-## 20. 🟡 High Severity — Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`
-
-**CVE:** `CVE-2026-104193` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.7% (percentile 55%)
-**My Stack:** `terraform`
-**Reference:** <https://github.com/advisories/GHSA-mgh6-c957-m897>
-
-> ### Summary
-
-Terragrunt&#x27;s Content Addressable Storage (CAS) path for Git sources took the `?ref=` value from a module source URL and passed it to `git fetch` as a positional argument without first ending Git&#x27;s option parsing. Git treats an argument that begins with `-` as an option even when it appears where a refspec is expected, so a `ref` value beginning with `--upload-pack=&lt;comman…
-
----
-
-## 21. 🟡 High Severity — d9: Directus&#x27; Authenticated Users Can Extract Concealed Fields via Aggregate Queries
-
-**CVE:** `CVE-2026-35442` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.4% (percentile 33%)
-**Reference:** <https://github.com/advisories/GHSA-3xcw-6mj4-4c25>
-
-> &gt; Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.
-
-### Summary
-
-Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the…
-
----
-
-## 22. 🟡 High Severity — d9: Directus&#x27; conceal fields are searchable if read permissions enabled
-
-**CVE:** `CVE-2025-64748` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.3% (percentile 25%)
-**Reference:** <https://github.com/advisories/GHSA-wc4h-jrwv-c2rx>
-
-> &gt; Port of upstream [GHSA-8jpw-gpr4-8cmh](https://github.com/advisories/GHSA-8jpw-gpr4-8cmh) (CVE-2025-64748). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.
-
-## Summary
-
-A vulnerability allows authenticated users to search concealed/sensitive fields when they have read permissions. While actual values remain…
-
----
-
-## 23. 🟡 High Severity — d9: Directus Has Improper Permission Handling on Deleted Fields
-
-**CVE:** `CVE-2025-64746` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.2% (percentile 12%)
-**Reference:** <https://github.com/advisories/GHSA-8f7q-f7xm-6c38>
-
-> &gt; Port of upstream [GHSA-9x5g-62gj-wqf2](https://github.com/advisories/GHSA-9x5g-62gj-wqf2) (CVE-2025-64746). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #429, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.
-
-### Summary
-Directus does not properly clean up field-level permissions when a field is deleted. If a new field with the same name is created later, th…
-
----
-
-## 24. 🟡 High Severity — Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)
-
-**CVE:** `CVE-2026-115761` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.2% (percentile 15%)
-**My Stack:** `terraform`
-**Reference:** <https://github.com/advisories/GHSA-hcvx-6gpv-2x44>
-
-> ### Summary
-
-Terragrunt&#x27;s provider cache server runs a local HTTP server so that OpenTofu/Terraform can fetch providers through a shared on-disk cache. Its provider registry API routes are gated by a per-run bearer token, but in affected versions the provider download route, `GET /downloads/&lt;remote_host&gt;/&lt;remote_path&gt;`, was registered as a guessable unauthenticated URI. The route …
-
----
-
-## 25. 🟡 High Severity — d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop
-
-**CVE:** `CVE-2023-26492` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 1.0% (percentile 63%)
-**Reference:** <https://github.com/advisories/GHSA-xhgj-x4mj-6c93>
-
-> ### Summary
-The URL import feature validates the target IP against a deny list before fetching. The
-DNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket
-IP is re-checked. However the default deny list only contains `0.0.0.0` and
-`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable out of the box, there
-is no allowlist, and no redirect limit is config…
-
----
-
-## 26. 🟡 High Severity — Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw
-
-**CVE:** `CVE-2026-143532` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-08
-**EPSS:** 0.4% (percentile 35%)
-**My Stack:** `linux`
-**Reference:** <https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html>
-
-> A nine-year-old flaw in the Linux kernel allows an unprivileged local user to take over a TCP port that another user&#x27;s service is listening on, so new connections intended for that service reach the attacker instead.
-
-The bug, tracked as CVE-2026-143532, was announced on the kernel&#x27;s CVE list at the close of a two-week stretch, November 24 to December 7, in which the project issued more …
 
 ---
