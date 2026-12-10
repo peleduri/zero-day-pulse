@@ -1,95 +1,86 @@
 {
-  "run_id": "48387059620",
-  "generated_at": "2026-12-09T19:33:12.720589+00:00",
+  "run_id": "48539259447",
+  "generated_at": "2026-12-10T11:50:35.464792+00:00",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-142748",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-12",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-125812",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.21548,
-      "new_epss": 0.50443
+      "kind": "new_stack_hit",
+      "cve": "CVE-2025-30225",
+      "title": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations",
+      "link": "https://github.com/advisories/GHSA-q27g-6v5j-m8v3",
+      "stack_match": [
+        "aws"
+      ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2017-7269",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "cve": "CVE-2025-30350",
+      "title": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests",
+      "link": "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj",
+      "stack_match": [
+        "aws"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-0333",
+      "title": "CVE-2026-0333 Idira Secrets Manager: Man-in-the-Middle Code Execution on Windows (Severity: MEDIUM)",
+      "link": "https://security.paloaltonetworks.com/CVE-2026-0333",
       "stack_match": [
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2017-8759",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "cve": "CVE-2026-110800",
+      "title": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
+      "link": "https://github.com/advisories/GHSA-93hm-8q29-c8cr",
+      "stack_match": [
+        "aws"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-113777",
+      "title": "Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays",
+      "link": "https://github.com/advisories/GHSA-h939-v5pf-p5xq",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-120704",
+      "title": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
+      "link": "https://github.com/advisories/GHSA-wc3v-48j7-xf57",
       "stack_match": [
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2020-0646",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "cve": "CVE-2026-123349",
+      "title": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
+      "link": "https://github.com/advisories/GHSA-6wcq-4vx6-rx53",
+      "stack_match": [
+        "aws"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-133293",
+      "title": "Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability",
+      "link": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27",
       "stack_match": [
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2020-1147",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "cve": "CVE-2026-147577",
+      "title": "Fortinet Warns of Exploited FortiManager Vulnerability",
+      "link": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
       "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2023-38180",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-29059",
-      "title": "CVE-2026-142748 (NemesIIS): Frequently Asked Questions About Remote Code Execution in Microsoft IIS and ASP.NET Framework",
-      "link": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-35233",
-      "title": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
-      "link": "https://github.com/advisories/GHSA-hw87-7mx2-47cw",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-77419",
-      "title": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
-      "link": "https://github.com/advisories/GHSA-6w35-hmhh-pv63",
-      "stack_match": [
-        "python"
+        "fortinet"
       ]
     }
   ]
