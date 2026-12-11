@@ -1,86 +1,223 @@
 {
-  "run_id": "48539259447",
-  "generated_at": "2026-12-10T11:50:35.464792+00:00",
+  "run_id": "48716718493",
+  "generated_at": "2026-12-11T04:55:35.434906+00:00",
   "changes": [
     {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-0342",
+      "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
+      "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "kev_date_added": "2026-12-10",
+      "kev_due_date": "2026-12-24",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-136858",
+      "title": null,
+      "link": null,
+      "kev_date_added": "2026-12-10",
+      "kev_due_date": "2026-12-13",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-147577",
+      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+      "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "kev_date_added": "2026-12-10",
+      "kev_due_date": "2026-12-13",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-142748",
+      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
+      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+      "threshold": 0.5,
+      "old_epss": 0.09176,
+      "new_epss": 0.99064
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-145705",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.01317,
+      "new_epss": 0.10903
+    },
+    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2025-30225",
-      "title": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations",
-      "link": "https://github.com/advisories/GHSA-q27g-6v5j-m8v3",
+      "cve": "CVE-2005-1849",
+      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
       "stack_match": [
-        "aws"
+        "chromium"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2025-30350",
-      "title": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests",
-      "link": "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj",
+      "cve": "CVE-2023-4863",
+      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
       "stack_match": [
-        "aws"
+        "chromium"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-0333",
-      "title": "CVE-2026-0333 Idira Secrets Manager: Man-in-the-Middle Code Execution on Windows (Severity: MEDIUM)",
-      "link": "https://security.paloaltonetworks.com/CVE-2026-0333",
+      "cve": "CVE-2026-105519",
+      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
+      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
       "stack_match": [
         "windows"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-110800",
-      "title": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
-      "link": "https://github.com/advisories/GHSA-93hm-8q29-c8cr",
+      "cve": "CVE-2026-111182",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
       "stack_match": [
-        "aws"
+        "python"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-113777",
-      "title": "Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays",
-      "link": "https://github.com/advisories/GHSA-h939-v5pf-p5xq",
+      "cve": "CVE-2026-111186",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-111189",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-120505",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-120506",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-126835",
+      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
+      "link": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
+      "stack_match": [
+        "node.js",
+        "jira"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-133290",
+      "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
+      "link": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-142748",
+      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
+      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-28920",
+      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "stack_match": [
+        "chromium"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-52910",
+      "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
+      "link": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-77623",
+      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
+      "link": "https://github.com/advisories/GHSA-f72x-6fm6-94rq",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-77624",
+      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
+      "link": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
+      "stack_match": [
+        "kubernetes"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-81512",
+      "title": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
+      "link": "https://github.com/advisories/GHSA-82ww-mx23-fmq6",
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-85273",
+      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
+      "link": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
       "stack_match": [
         "node.js"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-120704",
-      "title": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
-      "link": "https://github.com/advisories/GHSA-wc3v-48j7-xf57",
+      "cve": "CVE-2026-85276",
+      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
+      "link": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
       "stack_match": [
-        "windows"
+        "aws",
+        "python"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-123349",
-      "title": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
-      "link": "https://github.com/advisories/GHSA-6wcq-4vx6-rx53",
+      "cve": "CVE-2026-85722",
+      "title": "tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.",
+      "link": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g",
       "stack_match": [
-        "aws"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-133293",
-      "title": "Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability",
-      "link": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-147577",
-      "title": "Fortinet Warns of Exploited FortiManager Vulnerability",
-      "link": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
-      "stack_match": [
-        "fortinet"
+        "node.js"
       ]
     }
   ]

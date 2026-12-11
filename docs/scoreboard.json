@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T11:50:18.675649+00:00",
+  "generated_at": "2026-12-11T04:55:23.238288+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,23 +18,23 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 11,
+        "counted": 15,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 1,
-        "missed": 10,
+        "missed": 14,
         "collecting": false
       },
       "edge": {
-        "counted": 3,
+        "counted": 5,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 3,
+        "missed": 5,
         "collecting": true
       },
       "excluded": {
@@ -44,23 +44,23 @@
     },
     "90": {
       "all": {
-        "counted": 11,
+        "counted": 15,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 1,
-        "missed": 10,
+        "missed": 14,
         "collecting": false
       },
       "edge": {
-        "counted": 3,
+        "counted": 5,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 0,
-        "missed": 3,
+        "missed": 5,
         "collecting": true
       },
       "excluded": {
@@ -71,7 +71,7 @@
   },
   "top_leads_window": 90,
   "top_leads": [],
-  "total_rows": 39,
+  "total_rows": 43,
   "rows": [
     {
       "bucket": "missed",
@@ -518,10 +518,34 @@
       "vendor": "F5"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-23871",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-09",
-      "vendor": "Meta Platforms",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "WhatsApp",
+      "source": null,
+      "vendor": "Meta Platforms"
+    },
+    {
+      "bucket": "missed",
+      "cve": "CVE-2026-52910",
+      "cve_year": 2026,
+      "kev_date_added": "2026-12-09",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
+      "product": "Kernel",
+      "source": null,
+      "vendor": "Linux"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "kev_date_added": "2026-12-10",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
       "cve_year": 2026,
       "observed_at": null,
       "source": null,
@@ -530,10 +554,34 @@
       "bucket": "missed"
     },
     {
-      "cve": "CVE-2026-52910",
-      "kev_date_added": "2026-12-09",
-      "vendor": "Linux",
-      "product": "Kernel",
+      "cve": "CVE-2026-105519",
+      "kev_date_added": "2026-12-10",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-136858",
+      "kev_date_added": "2026-12-10",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "kev_date_added": "2026-12-10",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
       "cve_year": 2026,
       "observed_at": null,
       "source": null,
@@ -543,8 +591,8 @@
     }
   ],
   "run": {
-    "new_signals": 2,
-    "new_rows": 2,
-    "capped_entries": 1
+    "new_signals": 0,
+    "new_rows": 4,
+    "capped_entries": 2
   }
 }
