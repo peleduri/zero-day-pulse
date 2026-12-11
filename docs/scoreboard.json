@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:55:23.238288+00:00",
+  "generated_at": "2026-12-11T22:34:07.934077+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 15,
+        "counted": 16,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 1,
-        "missed": 14,
+        "missed": 15,
         "collecting": false
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 15,
+        "counted": 16,
         "earlier": 0,
         "earlier_pct": 0.0,
         "median_lead": null,
         "max_lead": null,
         "same_day_or_late": 1,
-        "missed": 14,
+        "missed": 15,
         "collecting": false
       },
       "edge": {
@@ -71,7 +71,7 @@
   },
   "top_leads_window": 90,
   "top_leads": [],
-  "total_rows": 43,
+  "total_rows": 44,
   "rows": [
     {
       "bucket": "missed",
@@ -542,46 +542,58 @@
       "vendor": "Linux"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-0342",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-10",
-      "vendor": "Palo Alto Networks",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "PAN-OS",
-      "cve_year": 2026,
-      "observed_at": null,
       "source": null,
-      "link": null,
-      "lead_days": null,
-      "bucket": "missed"
+      "vendor": "Palo Alto Networks"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-105519",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-10",
-      "vendor": "Microsoft",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "Windows",
-      "cve_year": 2026,
-      "observed_at": null,
       "source": null,
-      "link": null,
-      "lead_days": null,
-      "bucket": "missed"
+      "vendor": "Microsoft"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-136858",
-      "kev_date_added": "2026-12-10",
-      "vendor": "JetBrains",
-      "product": "TeamCity",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-10",
       "lead_days": null,
-      "bucket": "missed"
+      "link": null,
+      "observed_at": null,
+      "product": "TeamCity",
+      "source": null,
+      "vendor": "JetBrains"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-147577",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-10",
-      "vendor": "Fortinet",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "FortiAnalyzer and FortiManager",
+      "source": null,
+      "vendor": "Fortinet"
+    },
+    {
+      "cve": "CVE-2026-140097",
+      "kev_date_added": "2026-12-11",
+      "vendor": "Vite",
+      "product": "Vite",
       "cve_year": 2026,
       "observed_at": null,
       "source": null,
@@ -591,8 +603,8 @@
     }
   ],
   "run": {
-    "new_signals": 0,
-    "new_rows": 4,
+    "new_signals": 1,
+    "new_rows": 1,
     "capped_entries": 2
   }
 }

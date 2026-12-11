@@ -1,223 +1,61 @@
 {
-  "run_id": "48716718493",
-  "generated_at": "2026-12-11T04:55:35.434906+00:00",
+  "run_id": "48890064112",
+  "generated_at": "2026-12-11T22:34:20.616155+00:00",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-0342",
-      "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
-      "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-24",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "entered_kev",
+      "kind": "epss_crossed",
       "cve": "CVE-2026-136858",
       "title": null,
       "link": null,
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-13",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-147577",
-      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
-      "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-13",
-      "kev_ransomware": false
+      "threshold": 0.1,
+      "old_epss": 0.01662,
+      "new_epss": 0.10789
     },
     {
       "kind": "epss_crossed",
-      "cve": "CVE-2026-142748",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "threshold": 0.5,
-      "old_epss": 0.09176,
-      "new_epss": 0.99064
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145705",
+      "cve": "CVE-2026-145693",
       "title": null,
       "link": null,
       "threshold": 0.1,
-      "old_epss": 0.01317,
-      "new_epss": 0.10903
+      "old_epss": 0.03058,
+      "new_epss": 0.23785
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-145717",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.04357,
+      "new_epss": 0.1246
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2005-1849",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "cve": "CVE-2026-85997",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
       "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2023-4863",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
-      "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-105519",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111182",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111186",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111189",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-120505",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-120506",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-126835",
-      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
-      "link": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
-      "stack_match": [
-        "node.js",
-        "jira"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-133290",
-      "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
-      "link": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
-      "stack_match": [
+        "docker",
         "linux"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-142748",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-28920",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
-      "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-52910",
-      "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
-      "link": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-77623",
-      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "link": "https://github.com/advisories/GHSA-f72x-6fm6-94rq",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-77624",
-      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
-      "link": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-81512",
-      "title": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
-      "link": "https://github.com/advisories/GHSA-82ww-mx23-fmq6",
+      "cve": "CVE-2026-85998",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
       "stack_match": [
         "docker"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-85273",
-      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
-      "link": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+      "cve": "CVE-2026-87007",
+      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
       "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85276",
-      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
-      "link": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-      "stack_match": [
-        "aws",
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85722",
-      "title": "tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.",
-      "link": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g",
-      "stack_match": [
-        "node.js"
+        "docker",
+        "chrome"
       ]
     }
   ]

@@ -1,326 +1,77 @@
 {
-  "generated": "2026-12-11T04:55:35.434906+00:00",
-  "total": 32,
-  "kev": 9,
-  "zero_day": 6,
+  "generated": "2026-12-11T22:34:20.616155+00:00",
+  "total": 37,
+  "kev": 4,
+  "zero_day": 5,
   "enriched": 0,
-  "high_epss": 5,
-  "my_stack": 15,
-  "run_id": "48716718493",
+  "high_epss": 3,
+  "my_stack": 12,
+  "run_id": "48890064112",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-0342",
-      "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
-      "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-24",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "entered_kev",
+      "kind": "epss_crossed",
       "cve": "CVE-2026-136858",
       "title": null,
       "link": null,
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-13",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-147577",
-      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
-      "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-13",
-      "kev_ransomware": false
+      "threshold": 0.1,
+      "old_epss": 0.01662,
+      "new_epss": 0.10789
     },
     {
       "kind": "epss_crossed",
-      "cve": "CVE-2026-142748",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "threshold": 0.5,
-      "old_epss": 0.09176,
-      "new_epss": 0.99064
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145705",
+      "cve": "CVE-2026-145693",
       "title": null,
       "link": null,
       "threshold": 0.1,
-      "old_epss": 0.01317,
-      "new_epss": 0.10903
+      "old_epss": 0.03058,
+      "new_epss": 0.23785
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-145717",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.04357,
+      "new_epss": 0.1246
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2005-1849",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "cve": "CVE-2026-85997",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
       "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2023-4863",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
-      "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-105519",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111182",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111186",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-111189",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-120505",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-120506",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-126835",
-      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
-      "link": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
-      "stack_match": [
-        "node.js",
-        "jira"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-133290",
-      "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
-      "link": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
-      "stack_match": [
+        "docker",
         "linux"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-142748",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-28920",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
-      "stack_match": [
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-52910",
-      "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
-      "link": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-77623",
-      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "link": "https://github.com/advisories/GHSA-f72x-6fm6-94rq",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-77624",
-      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
-      "link": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-81512",
-      "title": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
-      "link": "https://github.com/advisories/GHSA-82ww-mx23-fmq6",
+      "cve": "CVE-2026-85998",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
       "stack_match": [
         "docker"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-85273",
-      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
-      "link": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+      "cve": "CVE-2026-87007",
+      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
       "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85276",
-      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
-      "link": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-      "stack_match": [
-        "aws",
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85722",
-      "title": "tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.",
-      "link": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g",
-      "stack_match": [
-        "node.js"
+        "docker",
+        "chrome"
       ]
     }
   ],
   "findings": [
     {
-      "id": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
-      "summary": "A critical vulnerability impacting Fortinet FortiManager and FortiAnalyzer has come under active exploitation in the wild, the company has disclosed.\n\nTracked as CVE-2026-147577 (CVSS score: 9.6), the flaw refers to a case of authentication bypass in the administrative interface.\n\n\"An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated",
-      "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "published": "2026-12-10T18:44:25+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-147577"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-10",
-      "kev_due_date": "2026-12-13",
-      "kev_vendor": "Fortinet",
-      "kev_product": "FortiAnalyzer and FortiManager",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": 0.00991,
-      "epss_percentile": 0.64033,
-      "stack_match": [
-        "fortinet"
-      ]
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
-      "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
-      "summary": "Two security vulnerabilities impacting F5 BIG-IP Access Policy Manager (APM), AI Guardrails, and AI Red Team have come under active exploitation, F5 said Wednesday.\n\nThe first of the two flaws is CVE-2026-144435 (CVSS v3 score: 6.5/CVSS v4 score: 8.5), which affects the Web Interface of F5 AI Guardrails and F5 AI Red Team.\n\n\"When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set",
-      "link": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
-      "published": "2026-12-10T06:25:53+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-144435"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-23",
-      "kev_vendor": "F5",
-      "kev_product": "AI Guardrails and Red Team",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": 0.0249,
-      "epss_percentile": 0.85346,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "title": "CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band",
-      "summary": "CVE-2026-105519 is a zero-day vulnerability in Microsoft Internet Information Services (IIS) that Microsoft says could let an unauthenticated attacker get around certain application access restrictions and, in the worst case, run code remotely. Key Takeaways CVE-2026-105519 is a Critical-rated remote code execution vulnerability in IIS with a CVSSv3 score of 8.1. As of December 10, 2026, Microsoft lists CVE-2026-105519 as exploited, and CISA has added it to its Known Exploited Vulnerabilities (KEV) catalog. Microsoft fixed CVE-2026-105519 in out-of-band Windows updates released December 10. Microsoft's advisory does not list the December 8 .NET Framework updates for NemesIIS (CVE-2026-142748) as a fix for it. Background Tenable's Research Special Operations (RSO) team has compiled this blog to answer Frequently Asked Questions (FAQ) regarding CVE-2026-105519, an exploited vulnerability in Microsoft Internet Information Services (IIS). This blog is updated as new information is published. Current status As of December 10, 2026, Microsoft lists CVE-2026-105519 as exploited, and CISA has added it to its Known Exploited Vulnerabilities (KEV) catalog. Question Answer As of Which applications are at risk? IIS applications that use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint, according to Microsoft . Microsoft notes that not every deployment uses these settings. December 10, 2026 Has it been exploited in the wild? Yes. Microsoft lists it as exploited and publicly disclosed. December 10, 2026 Is it in CISA's KEV catalog? Yes. CISA added it on December 10, with a due date of December 13, 2026, for federal agencies. December 10, 2026 Is a patch available? Yes. Microsoft released out-of-band Windows updates on December 10 and says a restart is needed. Its update table marks some hotpatch packages as not requiring one. See \"Are patches or mitigations available?\" below. December 10, 2026 Does Microsoft list the NemesIIS update",
-      "link": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
-      "published": "2026-12-11T00:00:31+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-105519",
-        "CVE-2026-142748"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-12",
-      "kev_vendor": "Microsoft",
-      "kev_product": ".NET Framework",
-      "kev_ransomware": true,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.99064,
-      "epss_percentile": 0.99933,
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
       "id": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-      "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
-      "summary": "Analysis of CVE-2026-142748 (NemesIIS), a critical unauthenticated RCE flaw in Microsoft IIS .NET Framework. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited appeared first on Unit 42 .",
+      "title": "NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11)",
+      "summary": "Analysis of Microsoft IIS flaws CVE-2026-142748 (NemesIIS), CVE-2026-145705 (IIS2Bleed) and CVE-2026-105519. Read the analysis and patching guidance. The post NemesIIS: Critical Unauthenticated Vulnerabilities in Microsoft IIS, ASP.NET Actively Exploited (Updated Dec 11) appeared first on Unit 42 .",
       "link": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-      "published": "2026-12-10T18:07:29+00:00",
+      "published": "2026-12-11T18:38:29+00:00",
       "source": "Unit 42 (Palo Alto)",
       "tags": [
         "cloud",
@@ -328,7 +79,9 @@
         "threat-intel"
       ],
       "cve_ids": [
-        "CVE-2026-142748"
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
       ],
       "in_kev": true,
       "kev_date_added": "2026-12-09",
@@ -339,94 +92,37 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.99064,
-      "epss_percentile": 0.99933,
+      "epss": 0.9999,
+      "epss_percentile": 0.99987,
       "stack_match": []
     },
     {
-      "id": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
-      "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
-      "summary": "The race condition flaw, tracked as CVE-2026-52910, could lead to arbitrary code execution with root privileges. The post Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
-      "published": "2026-12-10T14:28:05+00:00",
-      "source": "SecurityWeek",
+      "id": "CVE-2026-140097",
+      "title": "CVE-2026-140097 \u2014 Vite Improper Encoding or Escaping of Output Vulnerability",
+      "summary": "Vendor: Vite | Product: Vite. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-14)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+      "published": "2026-12-11",
+      "source": "CISA KEV",
       "tags": [
-        "news",
-        "research"
+        "cisa",
+        "kev",
+        "actively-exploited"
       ],
       "cve_ids": [
-        "CVE-2026-52910"
+        "CVE-2026-140097"
       ],
+      "is_kev": true,
       "in_kev": true,
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-12",
-      "kev_vendor": "Linux",
-      "kev_product": "Kernel",
+      "kev_date_added": "2026-12-11",
+      "kev_due_date": "2026-12-14",
+      "kev_vendor": "Vite",
+      "kev_product": "Vite",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.00407,
-      "epss_percentile": 0.37046,
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "id": "https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong",
-      "title": "Log4Shell 5 years later: What we learned, and what we\u2019re still getting wrong",
-      "summary": "Five years after Log4Shell, PHP2Shell and HTTP2Shell show that attackers and tools have changed, but patching habits and visibility into shared components have not. Key takeaways Log4Shell was a lesson in what you can\u2019t see. PHP2Shell and HTTP2Shell (aka Brotli2Shell) are the same lesson in a new package. Faster detection and increased awareness have not sped up the ability to get a fix running everywhere it matters. According to Tenable data on PHP2Shell, HTTP2Shell, and Log4Shell, roughly half of detected assets were still detected 30 days later. Organizations that closed their exposure quickly had three things in common: continuous asset visibility, clear owners, and compensating controls that bought time. What I wrote in 2021 In December 2021, I wrote that the hardest question in security that week was, \u201chow do I know if I have this out there?\u201d Log4j was inside code, and inside the software supply chain. But most vendors didn\u2019t provide a software bill of materials (SBOM), leaving security leaders to call suppliers one by one while attackers moved. I also wrote that once the initial crisis passed, the temptation would be to declare \u201cmission accomplished\u201d and walk away, and that doing so would be a catastrophic mistake. Five years later, I wish I could say you proved me wrong. How response has changed since Log4Shell Some things are better. For instance, AI is now speeding up how flaws are found and chained together (although that cuts both ways). In addition, CISA now adds exploited flaws to its Known Exploited Vulnerabilities (KEV) catalog within days: PHP2Shell on Oct. 26 and HTTP2Shell on Oct. 27, each less than a week after patches shipped. And the share of Log4j downloads that were still vulnerable fell from 65% in 2021 to about 13% in 2025, according to Sonatype . Tenable\u2019s own response to PHP2Shell was prompt and thorough. We opened incident command at 9:18 a.m. ET, about 90 minutes before vendor patches landed. Within nine hours, we had mapped our global ",
-      "link": "https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong",
-      "published": "2026-12-10T14:00:00+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-109618",
-        "CVE-2026-109619",
-        "CVE-2026-111497"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-10-26",
-      "kev_due_date": "2026-10-29",
-      "kev_vendor": "PHP Group",
-      "kev_product": "PHP",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.99999,
-      "epss_percentile": 1.0,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
-      "title": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
-      "summary": "Cisco has released security updates for a Critical-severity security flaw impacting Secure Email Gateway that has come under active exploitation in the wild.\n\nThe vulnerability, tracked as CVE-2026-131530 (CVSS score: 6.5), is a case of code injection impacting the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway that could allow an unauthenticated, remote attacker to",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
-      "published": "2026-12-10T06:20:08+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-131530"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-12",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Email Gateway",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.02379,
-      "epss_percentile": 0.84616,
+      "epss": 0.0233,
+      "epss_percentile": 0.84358,
       "stack_match": []
     },
     {
@@ -434,7 +130,7 @@
       "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
       "summary": "",
       "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
-      "published": "2026-12-10T20:20:00+00:00",
+      "published": "2026-12-11T17:30:00+00:00",
       "source": "Palo Alto Security Advisories",
       "tags": [
         "network",
@@ -454,47 +150,72 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": true,
-      "epss": 0.00426,
-      "epss_percentile": 0.38758,
+      "epss": 0.01611,
+      "epss_percentile": 0.77164,
       "stack_match": []
     },
     {
-      "id": "https://projectzero.google/2026/12/ubiquitous-binary-zip",
-      "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
-      "summary": "Some of the most ubiquitous attack surfaces are in complex low-level binary parsers - like compression libraries and media decoders - that are tedious to manually audit and test. Over the past few years, I have spent a lot of time manually auditing and using LLMs to audit these codebases. With both of these methods, I noticed that verifying assumptions I had about the codebase (by writing tests or proofs of concept) took an unreasonable amount of time and oftentimes in deep code paths LLMs have trouble verifying vulnerability hypotheses. These codebases are often dense, and constructing an input that reaches a target branch can take hours and thousands of lines of code. To improve testability, we experimented with using agents to build two sets of tools for these types of binary targets: Synthesizers for these complex binary formats that can output syntactically valid but semantically invalid bitstreams, and package the synthesizer libraries behind simple APIs. Fuzzers that can decode and lift bitstreams to an intermediate language, that can then be mutated and lowered back into the bitstream, creating output that is syntactically valid and that can be both semantically valid and invalid. I chose zlib as the first target to showcase this idea, both due to my familiarity with it (I have audited zlib on and off for roughly a decade) and its size and simplicity relative to other targets I also planned on targeting like HEVC and AV1, which we will cover in future blog posts. In this post, I introduce ZForge, our first implementation of this synthesizer and IL fuzzing approach, built for zlib. Using ZForge to construct DEFLATE streams I\u2019ll walk through zlib\u2019s decompression internals, examine one of the last security bugs in zlib decompression code (CVE-2005-1849), and detail CVE-2026-28920 : an uninitialized memory disclosure we discovered using ZForge in apple-zlib\u2019s inflate implementation that works on Apple devices, including those with Memory Integrity Enforcement (M",
-      "link": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
-      "published": "2026-12-10T08:00:00+00:00",
-      "source": "Google Project Zero",
+      "id": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor",
+      "title": "Preventing Active NemesIIS (CVE-2026-142748) Exploitation with the Wiz Runtime Sensor",
+      "summary": "Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.",
+      "link": "https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor",
+      "published": "2026-12-11T16:13:38+00:00",
+      "source": "Wiz Research",
       "tags": [
+        "cloud",
         "research",
-        "zeroday"
+        "misconfig"
       ],
       "cve_ids": [
-        "CVE-2005-1849",
-        "CVE-2026-28920",
-        "CVE-2023-4863"
+        "CVE-2026-142748"
       ],
       "in_kev": true,
-      "kev_date_added": "2023-09-13",
-      "kev_due_date": "2023-10-04",
-      "kev_vendor": "Google",
-      "kev_product": "Chromium WebP",
-      "kev_ransomware": false,
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_vendor": "Microsoft",
+      "kev_product": ".NET Framework",
+      "kev_ransomware": true,
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.99979,
-      "epss_percentile": 0.99979,
-      "stack_match": [
-        "chromium"
-      ]
+      "epss": 0.9999,
+      "epss_percentile": 0.99987,
+      "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-      "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
-      "summary": "Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-      "published": "2026-12-10T20:18:19+00:00",
+      "id": "CVE-2026-95857",
+      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+      "summary": "### Impact\nThe get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath.\n\nAdditionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components.\n\nAny user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user \u2014 potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations.\n\n### Patches\nThe fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later.\n\n### Workarounds\nThere is no workaround other than upgrading. Users who cannot upgrade immediately should avoid using the get_build_failure_logs and download_usage_api_data tools, or restrict the MCP server process's filesystem permissions.",
+      "link": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+      "published": "2026-12-11T22:23:03Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-95857"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00759,
+      "epss_percentile": 0.57011,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "title": "Unpatched critical orjson Python library flaws allow code execution",
+      "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "published": "2026-12-11T17:48:35+00:00",
       "source": "Bleeping Computer",
       "tags": [
         "news",
@@ -512,14 +233,41 @@
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+      "summary": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+      "published": "2026-12-11T09:34:17+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": true,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws",
-      "summary": "Unpatched flaws in orjson, a widely used JSON library for Python, can let attackers run their own code and change what applications read from the JSON they parse, the security firm Trail of Bits and OpenAI said today.\n\nThe attacks work when an application serializes or parses data that an attacker can influence, and both teams demonstrated them in testing. No fixed orjson release exists, and the",
-      "link": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "published": "2026-12-10T17:43:18+00:00",
+      "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+      "summary": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.\n\nThat's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting",
+      "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "published": "2026-12-11T09:19:37+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
@@ -533,81 +281,18 @@
       "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
+      "is_high_severity": false,
+      "is_priority_product": true,
       "epss": null,
       "epss_percentile": null,
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
-      "title": "Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace",
-      "summary": "Two flaws in the Linux kernel's TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday.\n\nHis exploits did not need a user namespace, a kernel feature that defenders often restrict to make this kind of attack harder. Fixes for both are already in the main Linux branches.\n\nThe flaws sit in how the kernel handles network",
-      "link": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
-      "published": "2026-12-10T16:23:21+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "id": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "title": "Unpatched critical vulnerabilities in orjson",
-      "summary": "Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untrusted JSON. Trail of Bits and OpenAI independently found vulnerabilities in the library, and both teams demonstrated code execution in their tests. We consider these vulnerabilities to be a severe risk, as about 3,000 packages depend on orjson directly and 17,000 depend on it indirectly; the library is downloaded around eight million times per day. There is no patched upstream release of orjson . Despite repeated outreach attempts, the maintainer did not acknowledge or fix these vulnerabilities. Starting on August 6, 2026 , Trail of Bits reached out to the maintainer twice, and OpenAI and CERT also tried to make contact. Seth Larson from the Python Software Foundation received only a single reply from the maintainer, and followed up several times. Meanwhile, the maintainer shipped two new orjson releases without fixing the reported issues. If you use orjson , migrate to the Python standard library\u2019s json module or to pydantic_core if they meet your performance and API needs. If you can\u2019t switch right away, use meteorjson , our temporary fork, while you plan a longer-term migration. Affected versions include the latest orjson 3.13.0 version, the entire 3.12.x and 3.11.x series, and releases going back at least to orjson 3.10.6 (released in July 2024). Older versions may also be affected, so do not downgrade as a workaround. What we demonstrated The vulnerabilities we found are exploitable under real-world conditions. The video below shows one of these exploits in a demo app: Video: An orjson exploit in a demo app Meanwhile, a cache-poisoning deserialization vulnerability offers a pathway to privilege escalation. OpenAI researchers discovered that a weak hash function in an orjson key-value caching optimization can be misused to forge or rewrite JSON payl",
-      "link": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
-      "published": "2026-12-10T12:00:00+00:00",
-      "source": "Trail of Bits Blog",
-      "tags": [
-        "ai",
-        "research",
-        "audit"
-      ],
-      "cve_ids": [
-        "CVE-2026-111182",
-        "CVE-2026-111186",
-        "CVE-2026-111189",
-        "CVE-2026-120505",
-        "CVE-2026-120506"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00409,
-      "epss_percentile": 0.37148,
-      "stack_match": [
-        "python"
-      ]
+      "stack_match": []
     },
     {
       "id": "https://isc.sans.edu/diary/rss/33604",
       "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
       "summary": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
       "link": "https://isc.sans.edu/diary/rss/33604",
-      "published": "2026-12-11T00:05:04+00:00",
+      "published": "2026-12-11T12:37:07+00:00",
       "source": "SANS Internet Storm Center",
       "tags": [
         "sans",
@@ -628,33 +313,8 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.55861,
-      "epss_percentile": 0.99076,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
-      "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
-      "summary": "Cisco warned customers to patch an actively exploited\u00a0AsyncOS zero-day flaw that lets attackers gain root-level command execution on\u00a0Secure Email Gateways. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
-      "published": "2026-12-10T09:44:22+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.60586,
+      "epss_percentile": 0.99202,
       "stack_match": []
     },
     {
@@ -662,7 +322,7 @@
       "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)",
       "summary": "",
       "link": "https://security.paloaltonetworks.com/CVE-2026-0343",
-      "published": "2026-12-10T17:30:00+00:00",
+      "published": "2026-12-11T17:30:00+00:00",
       "source": "Palo Alto Security Advisories",
       "tags": [
         "network",
@@ -683,7 +343,379 @@
       "is_high_severity": true,
       "is_priority_product": true,
       "epss": 0.00597,
-      "epss_percentile": 0.50166,
+      "epss_percentile": 0.50246,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-77566",
+      "title": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete",
+      "summary": "### Impact\n\nThe webhook update and delete operations resolve the target webhook integration solely by\nits identifier and never verify that it belongs to the organization in the request path.\nAn authenticated user who is only an administrator of their **own** organization can\ntherefore modify or delete webhook integrations belonging to **any other organization**,\ngiven knowledge of the target webhook's UUID.\n\n```\nPUT    /organizations/{org}/integrations/webhook/{id}\nDELETE /organizations/{org}/integrations/webhook/{id}\n```\n\nBoth routes are placed under the organization \u201cupdate access control\u201d group\n(router/org_router.go:86, 100, 105), which enforces `NeededScope([\"manage\"])` and\n`OrganizationAccessControlMiddleware(ObjectOrganization, ActionUpdate)`. These checks only\nvalidate that the caller is an admin of the **organization named in the path** \u2014 which the\nattacker satisfies using their organization. The handlers never compare the targeted\nwebhook's owning organization against that path organization:\n\n- **Update** (controllers/webhook_controller.go:67-122) reads the webhook ID from the\n  request **body** (`data.ID`), loads the existing record via\n  `GetClientByIntegrationID(uuidID)`, and saves new values. It even copies the original\n  `OrgID`/`ProjectID` from the loaded record (lines 106-107), so a foreign organization's\n  webhook is rewritten in place \u2014 with attacker-controlled `URL`, `Secret`, `Name`,\n  `Description`, `SbomEnabled`, and `VulnEnabled`. No ownership check is performed.\n- **Delete** (controllers/webhook_controller.go:37-53) deletes by the path `id` via\n  `webhookRepository.Delete(uuidID)` with no organization scoping at all.\n\n**Who is impacted:** All multi-tenant DevGuard deployments.\n\n### Preconditions\n- An authenticated account with admin rights over at least one organization (a\n  self-created organization is sufficient).\n- Knowledge of the target webhook integration's UUID.\n\n### Patches\n\n> _To be completed._\n\n### Workarounds\n\nNone.\n\n### Related\n\n-",
+      "link": "https://github.com/advisories/GHSA-gxhm-8569-26mq",
+      "published": "2026-12-11T22:28:03Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-77566"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00621,
+      "epss_percentile": 0.51506,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-77563",
+      "title": "DevGuard: Remote Code Execution via config files (checkov)",
+      "summary": "### Summary\n\nDevGuard allows repository administrators to supply scanner configuration files that are consumed by the DevGuard scanner (e.g. in the CI/CD pipeline) during security scans. Because of a filename mismatch between the configuration the UI manages and the file the scanner actually reads, an attacker who controls an administrator account can write a hidden, UI-invisible Checkov configuration that causes Checkov to download and execute arbitrary code, resulting in Remote Code Execution on the system running the scan (developer machine and/or CI/CD runner).\n\n### Impact\n\n**Vulnerability type:** Remote Code Execution (RCE) via unsafe scanner configuration.\n\n**Who is impacted:** Any DevGuard deployment where the DevGuard scanner or the CI/CD pipeline runs the Checkov (`iac`) scan and where an attacker can obtain administrator-level access to a repository/asset.\n\nThe configuration of the Checkov scanner is normally done through the UI, which requires administrator rights (a member-only account is not sufficient). Saving the configuration sends a `PUT` request to:\n\n```\n/api/devguard-tunnel/api/v1/organizations/<org>/projects/<project>/assets/<asset>/config-files/checkov-config.yaml\n```\n\nwhich writes `checkov-config.yaml`. However, when the scanner runs the `iac` command, it downloads a file with a **different** name, `.checkov.yml` (see `cmd/devguard-scanner/commands/sarif.go`).\n\nBecause of this naming discrepancy, the scanner never reads the configuration shown in the UI. Instead, it reads a separate `.checkov.yml` file, which an administrator can write without restriction via:\n\n```\n/api/devguard-tunnel/api/v1/organizations/<org>/projects/<project>/assets/<asset>/config-files/.checkov.yml\n```\n\nThe file contents are taken directly from the request body. Since `.checkov.yml` is not displayed anywhere in the UI, the effective scanner configuration can be changed **silently** \u2014 there is a discrepancy between the configuration that is displayed and the configuration ",
+      "link": "https://github.com/advisories/GHSA-pr5r-qq8m-ppjq",
+      "published": "2026-12-11T22:27:32Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-77563"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00911,
+      "epss_percentile": 0.61665,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-95858",
+      "title": "CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)",
+      "summary": "### Summary\n@circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network \u2014 but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools \u2014 including run_pipeline, which accepts arbitrary pipeline YAML \u2014 using the server's org PAT, yielding code execution in the org's CI with access to its secrets and OIDC identity.\n\nThis is not a new class of bug for this package: it reopens, for non-browser attackers, the same unauthenticated-network-exposure that the 0.17.0 advisory's Host/Origin guard was meant to close. The guard stops browsers (which can't forge Host); it was never capable of stopping direct clients.\n\n### Impact\nUnder the documented shared-token remote deployment, an unauthenticated, network-adjacent attacker gets code execution in the org's CI environment with access to that CI's secrets and OIDC identity.\n\n### Patches\nFixed in 0.19.2 (PR [#185](https://github.com/CircleCI-Public/mcp-server-circleci/pull/185)):\n\nThe remote transport now refuses to start when REQUIRE_REQUEST_TOKEN=false and the bind address is non-loopback, before ever calling listen(). The error names the ways to resolve it.\nOperators whose port is genuinely restricted to a trusted network can opt back in with MCP_ALLOW_UNAUTHENTICATED_NETWORK_ACCESS=true.\nA warning is logged whenever request auth is off, loopback or not.\nLoopback detection was hardened to cover all of 127.0.0.0/8, localhost, :",
+      "link": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4",
+      "published": "2026-12-11T22:26:20Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-95858"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.0034,
+      "epss_percentile": 0.29346,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-87007",
+      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
+      "summary": "**Summary**\n\nIn `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the CDP-driven JS-rendering tiers (LightPanda \u2014 the default JS renderer \u2014 and Chrome) then drive the target page via `Page.navigate` and follow every subsequent redirect, JS-triggered navigation, and in-page XHR/fetch entirely inside the browser's own network stack, with no further call into `url_safety` at any point, allowing an authenticated (or, on a default no-key deployment, unauthenticated) caller who sets `renderJs:true` to pivot the crawler into RFC1918/loopback/link-local address space via a single external open redirect and read back the internal service's response in the API response body.\n\n**Product**\n\nfastCRW / `crw` \u2014 `crw-server` (REST API, also reachable identically through the in-process `crw-mcp` MCP tool layer, which calls the same `crw_server::routes::mcp::call_tool` code path).\n\n**Tested Version**\n\nCommit `9f1e5ea5555bbf29cd41e454902be0cd804a15e4` (`v0.28.0`, tip of `main` at test time), built and run via the project's own `docker-compose.yml --profile heavy`.\n\n**Estimated CVSS v3.1**\n\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N` \u2014 **7.5 (High)**\n\n- `PR:N`: the shipped self-host default (`config.docker.toml`) has no `[auth]`/`api_keys` section, matching the \"open by design\" default already documented in `GHSA-qq8c-fch4-cxq7`. A deployment that *does* configure API keys downgrades this to `PR:L` (any single authenticated tenant can still pivot the shared engine into whatever internal network it runs on) \u2014 the bug is not mitigated by adding keys, only re-gated.\n- `I:N/A:N`: the PoC demonstrates read-back of an internal HTTP response (confidentiality). No write/state-changing action against an internal target was exercised or is claimed.\n- `S:U`: disclosure is mediated entirely through the vulnerable component's own API response channel.\n\n**Details**\n\nRoot cause: ",
+      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
+      "published": "2026-12-11T22:24:21Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-87007"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01329,
+      "epss_percentile": 0.72422,
+      "stack_match": [
+        "docker",
+        "chrome"
+      ]
+    },
+    {
+      "id": "CVE-2026-87003",
+      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
+      "summary": "## Summary\nAn improper link resolution flaw in gortex's repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim \u2014 including to a fully out-of-root target \u2014 by the `search_text` MCP tool's live re-read sink, which never applies the project's own `guardSymlinkWithinRepo` confinement check.\n\n## Product\n`zzet/gortex` \u2014 https://github.com/zzet/gortex\n\n## Tested Version\nCommit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository HEAD at audit time. Confirmed still present at the latest tagged release `v0.62.0`, i.e. after the fix for the unrelated `GHSA-w42c-h7hr-f67p` (`v0.55.0`) landed.\n\n## Reporter Estimated CVSS v3.1\n**`CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N` \u2014 5.5 (Medium)**\n\n- `AV:L` \u2014 matches this project's own scoring precedent for its MCP surface (`GHSA-w42c-h7hr-f67p` also used `AV:L`): the default deployment is a local MCP daemon reached over stdio by the agent process on the same host; `AV:N` would only apply to the opt-in `--http-addr` mode.\n- `UI:R` \u2014 requires the MCP client (an LLM agent, or a human via `gortex call`) to issue a `search_text` / `search_text regexp:true` call. A broad literal (e.g. a single common character) or a matching regex (`.`) against an indexed repo containing the planted symlink is sufficient to dump the target file \u2014 no secret knowledge of its contents needed \u2014 so this is a low bar, but it is a distinct action from mere indexing.\n- `C:H` \u2014 arbitrary-file-content disclosure, unbounded by repo boundaries, of anything the daemon's OS user can read (SSH keys, cloud credential files, sibling tenants' repos in a multi-repo daemon, etc.), returned verbatim in the tool response.\n- `I:N` / `A:N` \u2014 this is a pure read-path bug; nothing is written or made unavailable.\n\n## Details\n\n### Root cause 1 \u2014 the indexer walk never checks for symlinked file entries\n`internal/indexer/indexer.go:25",
+      "link": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
+      "published": "2026-12-11T22:22:43Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-87003"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00317,
+      "epss_percentile": 0.26501,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-87001",
+      "title": "OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field",
+      "summary": "**Summary**: An attacker who controls the content of a repository analyzed by `openlore generate` can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the `domain` value returned by the Stage-3 LLM extraction call is used verbatim to build a spec's output path with no traversal sanitization and no confinement check before `fs.writeFile`.\n\n## Product\n\nOpenLore (`clay-good/OpenLore`), npm package `openlore`, spec-generation pipeline (`openlore generate` / the OpenSpec-format generator + writer). Not the deterministic `analyze`/`orient`/MCP guardrail path \u2014 this is the one code path in the project that intentionally puts an LLM in the loop for generation, per the project's own README/spec (\"an LLM is used only where generation is unavoidable (spec authoring), never in the retrieval or guardrail path\").\n\n## Tested Version\n\nGit commit `1f2de00dfe75530efb256320c374dce36607ee70` (2026-07-31), `package.json` version `2.1.7`.\n\n## Details\n\n`ExtractedService.domain` (`src/types/pipeline.ts:105`) is populated straight from the Stage 3 LLM call, which is fed **raw file content from the repository being analyzed** and asked to return a JSON array of services:\n\n- `src/core/generator/stages/stage3-services.ts:45-52` builds the prompt from `fileChunks[i]` (literal source text of the analyzed repo) and calls `pipeline.llm.completeJSON<ExtractedService[]>(..., STAGE3_SERVICE_SCHEMA)`.\n- `src/core/generator/schemas.ts:100` \u2014 `STAGE3_SERVICE_SCHEMA.items.properties.domain` is `{ type: 'string' }`: no `pattern`, no `enum`, no allowlist. Any string the model returns is accepted.\n- `src/core/generator/openspec-format-generator.ts:161` \u2014 `const domainName = service.domain || this.inferDomain(...)` uses that string as-is.\n- `src/core/generator/openspec-format-generator.ts:563` \u2014 `path: \\`openspec/specs/${domain.name.toLowerCase()}/spec.md\\`` interpolates it directly into the spec's declared o",
+      "link": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
+      "published": "2026-12-11T22:19:34Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-87001"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00227,
+      "epss_percentile": 0.14169,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-75515",
+      "title": "async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation",
+      "summary": "### Impact\n\nA malicious UPnP device on the local\nnetwork \u2014 or an attacker able to inject SSDP responses \u2014 can cause an\napplication using `async-upnp-client` to issue HTTP requests to arbitrary\ninternal or external hosts, including cloud-metadata endpoints\n(`169.254.169.254`), loopback services, and other internal systems.\n\nTwo weaknesses contribute:\n\n1. **Unvalidated service URLs (primary).** After fetching a device description\n   from a validated `LOCATION`, the library took the `controlURL`, `SCPDURL`,\n   and `eventSubURL` values from the description XML and resolved them with\n   `urljoin()`. Since `urljoin()` returns an absolute URL unchanged, a rogue\n   device could supply absolute URLs to any host, bypassing the `LOCATION`\n   validation entirely; the library would then fetch the SCPD and send SOAP\n   control/eventing requests to those URLs.\n2. **Weak discovery-location validation.** `is_valid_location()` rejected\n   loopback/link-local `LOCATION`s with naive substring matching, which was\n   bypassable via numeric/obfuscated forms (decimal, octal, hex, IPv4-mapped\n   IPv6, percent-encoded), credentials in the authority, and `0.0.0.0`.\n\n**Who is impacted:** applications performing automatic UPnP/SSDP discovery with\n`async-upnp-client <= 0.47.0` on a network reachable by an attacker (e.g. a\nshared LAN). The library is widely used, including by Home Assistant.\n\nThis is a **blind** SSRF: the attacker triggers the requests but does not receive\nthe responses from internal targets, and exploitation depends on the victim\ndiscovering an attacker-supplied device on the local segment\n\n### Patches\n\nYes. Upgrade to **async-upnp-client 0.47.1** or later.\n\n- Service `controlURL` / `SCPDURL` / `eventSubURL` are now validated before use:\n  a value that resolves to a different host than the device description URL, or\n  that is malformed, is refused. Per UDA 1.1/2.0 these elements must be relative\n  to the description URL, so conformant devices are unaffected. In strict mode a\n  `",
+      "link": "https://github.com/advisories/GHSA-94v4-2fvf-ff8p",
+      "published": "2026-12-11T22:17:09Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-75515"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00373,
+      "epss_percentile": 0.33268,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-86057",
+      "title": "btrfs-backup-ng: Raw-target encryption silently ignored \u2014 backups written in plaintext",
+      "summary": "### Summary\nA raw target (`raw://` / `raw+ssh://`) configured with `encrypt = \"gpg\"` or `encrypt = \"openssl_enc\"` was written **unencrypted**. The configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, so the raw endpoint received no encryption method and produced plaintext stream files \u2014 with no error or warning.\n\n### Impact\nAnyone who configured GPG or OpenSSL encryption for a raw target has backups stored in cleartext, potentially on offsite or untrusted destinations. A documented feature silently failed to a security downgrade.\n\n### Patches\nUpgrade to **0.8.4**. The loader now carries the encryption settings and threads them to the endpoint; the whole path **fails closed** \u2014 if encryption is requested but cannot be applied, the backup aborts with an error instead of writing plaintext. Encryption is validated at config load (gpg requires a recipient; encryption is rejected on non-raw targets). Verified end-to-end against real gpg and openssl (local and `raw+ssh`).\n\n### Workarounds\nNone prior to 0.8.4; do not rely on raw-target encryption before then.\n\n### Remediation for existing backups\nThe fix protects **future** backups only; it cannot retroactively encrypt or un-expose data already written in cleartext (it may already have been replicated, cloud-synced, or written to media that cannot be reliably wiped). Treat existing raw \"encrypted\" backups as cleartext and, where practical, recreate them from source with 0.8.4. A utility to encrypt existing raw backups in place is planned for a follow-up release.",
+      "link": "https://github.com/advisories/GHSA-vr25-6vrh-869j",
+      "published": "2026-12-11T22:15:09Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-86057"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00119,
+      "epss_percentile": 0.01902,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-85710",
+      "title": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+      "summary": "### Summary\n\nThe `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20\u201334`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials.\n\n### Details\n\n**Vulnerable function \u2014 `index.js:20\u201334`**\n\n```js\nfunction fastHashEndpoints (endpoints) {\n  if (!Array.isArray(endpoints) || endpoints.length === 0) return ''\n\n  let hash = endpoints.length.toString()\n  const first = endpoints[0]\n  const last = endpoints[endpoints.length - 1]\n\n  hash += '|' + (typeof first === 'string' ? first : (first.url || '') + (first.methods ? first.methods.join(',') : ''))\n  hash += '|' + (typeof last === 'string' ? last : (last.url || '') + (last.methods ? last.methods.join(',') : ''))\n\n  return hash\n}\n```\n\nThe function produces the string `\"3|/health|/status\"` for both `['/health', '/admin', '/status']` and `['/health', '/public', '/status']`, colliding on the middle element.\n\n**Cache lookup and stale router reuse \u2014 `index.js:91\u201392` and `index.js:112`**\n\n```js\nconst cacheKey = fastHashEndpoints(endpoints)\nrouter = cache.get(cacheKey)          // returns stale router on collision\n// ...\ncache.set(cacheKey, router)           // overwrites with stale value; second caller never builds its own router\n```\n\n**Route evaluation against the wrong router \u2014 `index.js:132`**\n\n```js\nshouldExecute = router.lookup(req, res)\n```\n\nWhen the cache key collides, `router` was built for the first endpoint array (which li",
+      "link": "https://github.com/advisories/GHSA-qh3v-q696-68m4",
+      "published": "2026-12-11T17:59:31Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-85710"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00697,
+      "epss_percentile": 0.54797,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-85998",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "summary": "### Summary\n\nA validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries \u2014 which, per DNSSEC, must receive SERVFAIL.\n\nThe effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it.\n\n### Affected version\n\n- Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image).\n\n### PoC\n\nMinimal validating config sdns.conf:\n\n```\nbind = \":53\"\ndnssec = \"on\"\n# root trust anchors auto-bootstrap on first start\n```\n\nStart a fresh instance (cold cache):\n```\ndocker run --rm -d --name sdns \\\n-p 127.0.0.1:1053:53/udp -p 127.0.0.1:1053:53/tcp \\\n-v \"$PWD/sdns.conf:/sdns.conf:ro\" c1982/sdns:1.7.2\nsleep 6   # let trust anchors bootstrap\n```\n\nTest domain: dnssec-failed.org (Verisign's deliberately-Bogus DNSSEC test zone; brokendnssec.net reproduces identically).\n\nBaseline \u2014 cold cache, CD=0 (proves sdns validates):\n```\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +noall +comment\n# \u2192 status: SERVFAIL      \u2705 correctly rejects Bogus\n```\n\nPoisoning \u2014 fresh cold cache, CD=1 first, then CD=0:\n```\n# recreate the container to guarantee a cold cache, then:\ndig @127.0.0.1 -p 1053 dnssec-failed.org A +cd  +noall +comment   # attacker/opt-out query\n# \u2192 status: NOERROR       (expected: CD=1 suppresses SERVFAIL for THIS client)\n\ndig @127.0.0.1 -p 1053 dnssec-failed.org A       +noall +comment   # victim, validating\n# \u2192 status: NOERROR       \u274c BUG: must be SERVFAIL\n```\n\n## Expected vs actual\n\n| Query (same cold cache) | Expected | sdns 1.7.2 actual |\n|---|---|---|\n| CD=0, Bogus name | SERVFAIL | SERVFAIL \u2705 |\n| CD=1, Bogus name (poison) | NOERROR (answer returned to this",
+      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+      "published": "2026-12-11T17:58:38Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-85998"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.0032,
+      "epss_percentile": 0.26856,
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "id": "CVE-2026-85997",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "summary": "## Summary\n\nThere appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled.\n\nIn a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child.\n\nThe key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server.\n\nGenerative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue.\n\n## Tested version\n\n```text\nsdns v1.7.2\ngo version: go1.26.5\nplatform: linux/arm64\n```\n\nThe GitHub release/tag checked during the test was:\n\n```text\ntag: v1.7.2\ncommit: 5c33725d7cf8d01a30465fd0db63bf1dbba5f326\nrelease: https://github.com/semihalev/sdns/releases/tag/v1.7.2\n```\n\n## Preconditions and assumptions\n\nThis report is based on a controlled resolver lab, not an Internet-wide claim about all deployments.\n\nThe confirmed reproduction used these conditions:\n\n- SDNS is acting as a recursive resolver with caching enabled.\n- `prefetch` is enabled.\n- DNSSEC validation is disabled for the synthetic test namespace.\n- QNAME minimization is disabled in the lab (`qname_min_level = 0`).\n- The former child authoritative server remains reachable after the parent withdraws the delegation.\n- The former child can delay `NS` responses so that refresh timing crosses the prior lease boundary.\n- The lab uses synthetic root, parent, and child authorities inside one Docker network.\n\nThe attacker model in this lab is not spoofing-only. The attacker controls the former child authoritative server and can cause/observe recursive queries. The parent withdrawal b",
+      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
+      "published": "2026-12-11T17:54:42Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-85997"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00767,
+      "epss_percentile": 0.57252,
+      "stack_match": [
+        "docker",
+        "linux"
+      ]
+    },
+    {
+      "id": "CVE-2026-67532",
+      "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "summary": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology \u2014 a token's own claimed issuer is always accepted \u2014 allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode.\n\n### Details\n\n**Flaw 1 \u2014 Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112\u2013118`)**\n\n`verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`:\n\n```ts\n// libs/auth/src/jwks/jwks.service.ts:112-118\nconst draftPayload = decodeJwtPayloadSafe(token);\nconst JWKS = createLocalJWKSet(jwks);\nconst { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n  issuer: [normalizeIssuer(p.issuerUrl)].concat(\n    (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n  ),\n});\n```\n\nBecause `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verification. An attacker who holds a JWT signed by the JWKS key (e.g. a legitimate token issued to them by the same IdP for a different service) can set an arbitrary `iss` value and have it accepted by the victim service.\n\n**Flaw 2 \u2014 Missing audience validation (`libs/sdk/src/auth/flows/session.verify.flow.ts:414\u2013443`)**\n\nAfter `verifyTransparentToken()` returns `ok: true`, the `session:verify` flow only checks the `scope` claim; the `aud` claim is never validated:\n\n```ts\n// libs/sdk/sr",
+      "link": "https://github.com/advisories/GHSA-hvvp-67p3-j379",
+      "published": "2026-12-11T17:53:21Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-67532"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00419,
+      "epss_percentile": 0.38221,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-85991",
+      "title": "deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands",
+      "summary": "## Summary\n\nTwo security weaknesses were found while reviewing deja-vu's trust boundaries around agent-config installation and session resume. Both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc075e4663` (2026-07-18).\n\n1. `deja install` creates long-lived `.bak` copies of agent configuration files with mode `0644`, and creates new agent config files with mode `0644`. These files can contain API keys in existing `mcpServers.*.env` blocks, exposing credentials to other local users on multi-user systems.\n2. `deja resume` builds commands from session IDs read from transcript files or SQLite stores without validating the ID. A crafted ID can inject extra arguments into the harness under `--exec`, or shell syntax into the command printed for the user to paste.\n\n## Finding 1: owner-readable agent configs copied or created as `0644`\n\n**Affected code:** `cmd/deja/install.go`, functions `backupOnce` and `writeIfChanged`.\n\n`backupOnce` reads the existing config and writes `<path>.bak` with `os.WriteFile(..., 0o644)`. Agent configurations edited by deja include `~/.claude.json`, `~/.claude/settings.json`, `~/.cursor/mcp.json`, Gemini/Qwen settings, and Codex/Grok TOML. Users commonly place third-party MCP credentials in `mcpServers.*.env` within these files.\n\nOn a multi-user Unix host, running `deja install` therefore produces a world-readable, persistent copy of a possibly-`0600` credentials-bearing config. The backup can remain after credentials are rotated or removed from the live file. `writeIfChanged(..., 0o644)` also creates a new config as world-readable. Existing live files are not downgraded because `os.WriteFile` applies the supplied mode only when creating the file.\n\n### Reproduction\n\n```sh\nmkdir -p \"$HOME/.claude\"\nprintf '%s\\n' '{\"mcpServers\":{\"example\":{\"env\":{\"API_KEY\":\"example-secret-value\"}}}}' > \"$HOME/.claude.json\"\nchmod 600 \"$HOME/.claude.json\"\ndeja install claude-code\nstat -c '%a %n' \"$HOME/.claude.json\" \"$HOME/",
+      "link": "https://github.com/advisories/GHSA-x885-hr98-9crg",
+      "published": "2026-12-11T17:49:50Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-85991"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00346,
+      "epss_percentile": 0.30033,
       "stack_match": []
     },
     {
@@ -710,8 +742,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00799,
+      "epss_percentile": 0.58268,
       "stack_match": [
         "node.js"
       ]
@@ -740,8 +772,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.004,
+      "epss_percentile": 0.36315,
       "stack_match": [
         "aws",
         "python"
@@ -771,8 +803,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00392,
+      "epss_percentile": 0.35406,
       "stack_match": [
         "node.js"
       ]
@@ -801,8 +833,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00835,
+      "epss_percentile": 0.59375,
       "stack_match": []
     },
     {
@@ -830,7 +862,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.01586,
-      "epss_percentile": 0.76715,
+      "epss_percentile": 0.76826,
       "stack_match": [
         "docker"
       ]
@@ -860,7 +892,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.01645,
-      "epss_percentile": 0.77535,
+      "epss_percentile": 0.77648,
       "stack_match": []
     },
     {
@@ -888,7 +920,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.01152,
-      "epss_percentile": 0.68364,
+      "epss_percentile": 0.68472,
       "stack_match": []
     },
     {
@@ -916,7 +948,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00886,
-      "epss_percentile": 0.60825,
+      "epss_percentile": 0.60929,
       "stack_match": [
         "kubernetes"
       ]
@@ -946,7 +978,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00913,
-      "epss_percentile": 0.61608,
+      "epss_percentile": 0.6172,
       "stack_match": [
         "kubernetes"
       ]
@@ -975,8 +1007,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00351,
+      "epss_percentile": 0.30677,
       "stack_match": []
     },
     {
@@ -1004,7 +1036,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00591,
-      "epss_percentile": 0.49815,
+      "epss_percentile": 0.49896,
       "stack_match": []
     },
     {
@@ -1032,7 +1064,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.01022,
-      "epss_percentile": 0.64957,
+      "epss_percentile": 0.65066,
       "stack_match": []
     },
     {
@@ -1060,7 +1092,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00444,
-      "epss_percentile": 0.40384,
+      "epss_percentile": 0.40427,
       "stack_match": [
         "linux"
       ]
@@ -1090,73 +1122,11 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00354,
-      "epss_percentile": 0.31098,
+      "epss_percentile": 0.31115,
       "stack_match": [
         "node.js",
         "jira"
       ]
-    },
-    {
-      "id": "https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3",
-      "title": "Breaking the Document-Service Boundary: SSRF and Remote Code Execution in Zimbra (Part 3)",
-      "summary": "Overview Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Today we are publishing Part 3 of our four-part blog series about the findings. Part 1 covered account compromise, email impersonation and unauthorized mailbox access. Part 2 covered calendar forgery, stored cross-site scripting (XSS) and persistent mailbox delegation. This third part examines four vulnerabilities in Zimbra's external-account and document-editing services. These flaws allow server-side request forgery (SSRF), arbitrary file writes and two independent routes to command execution as the zimbra operating-system account. An existing public Office document can expose the document-service flaws without a Zimbra account. An ordinary mailbox account provides a second route, while stored XSS can reach the same operations through a recipient's signed-in browser. Selected document-service findings and attack chains appeared in our September BruCON presentation, Signed, Sealed, Compromised: Weaponizing Enterprise Mail Infrastructure . Part 4 of this blog series, scheduled for December 17, will cover local privilege escalation from zimbra to root . The live technical tracker contains the complete analyses, PoCs and attack chains. CVE Finding Rapid7 CVSS Patch status CVE-2026-93632 DataSource connection-test SSRF 5.0 Medium No public fix through 10.1.22 CVE-2026-93644 Response-readable OnlyOffice SSRF 5.3 Medium No public fix through 10.1.22 CVE-2026-93643 OnlyOffice arbitrary write and RCE Anonymous: 9.8 Critical Authenticated: 8.8 High 10.1.21 blocks the demonstrated library write; administrator-run zmfixperms -e restores vulnerable ownership CVE-2026-93646 Editor token accepted by DocBuilder Anonymous: 9.8 Critical Authenticated: 8.8 High ZCS 10.1.21 blocks the public proxy route Product description Zimbra Collaboration Suite is a self-hosted platform for email, calendars, contacts, tasks and file sharing. Its commercial server is sold as Network Ed",
-      "link": "https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3",
-      "published": "2026-12-10T13:13:46+00:00",
-      "source": "Rapid7 Blog",
-      "tags": [
-        "research",
-        "metasploit"
-      ],
-      "cve_ids": [
-        "CVE-2026-93632",
-        "CVE-2026-93644",
-        "CVE-2026-93643",
-        "CVE-2026-93646",
-        "CVE-2026-93647",
-        "CVE-2026-93641",
-        "CVE-2026-93642"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.02149,
-      "epss_percentile": 0.82943,
-      "stack_match": []
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20IOS%20and%20IOS%20XE%20Software%20SNMPv3%20Configuration%20Restriction%20Vulnerability%26vs_k=1",
-      "title": "Cisco IOS and IOS XE Software SNMPv3 Configuration Restriction Vulnerability",
-      "summary": "A vulnerability in the implementation of the Simple Network Management Protocol Version 3 (SNMPv3) feature of Cisco IOS Software and Cisco IOS XE Software could allow an authenticated, remote attacker to poll an affected device using SNMP, even if the device is configured to deny SNMP traffic from an unauthorized source or the SNMPv3 username is removed from the configuration. This vulnerability exists because of the way that the SNMPv3 configuration is stored in the Cisco IOS Software and Cisco IOS XE Software startup configuration. An attacker could exploit this vulnerability by polling an affected device from a source address that should have been denied. A successful exploit could allow the attacker to perform SNMP operations from a source that should be denied. Note: The attacker has no control of the SNMPv3 configuration. To exploit this vulnerability, the attacker must have valid SNMPv3 user credentials. For more information, see the Details section of this advisory. Cisco has not released software updates that address this vulnerability. However, there is a new method for configuring SNMPv3 so that it will not be affected by this vulnerability. There are workarounds that address this vulnerability. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy This advisory is part of the May 2025 release of the Cisco IOS and IOS XE Software Security Advisory Bundled Publication. For a complete list of the advisories and links to them, see Cisco Event Response: May 2025 Semiannual Cisco IOS and IOS XE Software Security Advisory Bundled Publication . Security Impact Rating: Medium CVE: CVE-2025-20151",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20IOS%20and%20IOS%20XE%20Software%20SNMPv3%20Configuration%20Restriction%20Vulnerability%26vs_k=1",
-      "published": "2026-12-10T22:30:25+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2025-20151"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": false,
-      "is_priority_product": true,
-      "epss": 0.00426,
-      "epss_percentile": 0.38819,
-      "stack_match": []
     }
   ]
 }
