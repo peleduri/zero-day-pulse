@@ -1,61 +1,32 @@
 {
-  "run_id": "48890064112",
-  "generated_at": "2026-12-11T22:34:20.616155+00:00",
+  "run_id": "48975685837",
+  "generated_at": "2026-12-12T12:44:54.199740+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-136858",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.01662,
-      "new_epss": 0.10789
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145693",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.03058,
-      "new_epss": 0.23785
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145717",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.04357,
-      "new_epss": 0.1246
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-85997",
-      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
-      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
-      "stack_match": [
-        "docker",
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85998",
-      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
-      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+      "cve": "CVE-2026-130175",
+      "title": "Snipe-IT: FMCS tenant isolation bypass for company-less users \u2014 regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
+      "link": "https://github.com/advisories/GHSA-8hq6-r8cw-gqwh",
       "stack_match": [
         "docker"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-87007",
-      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
-      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
+      "cve": "CVE-2026-135352",
+      "title": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
       "stack_match": [
-        "docker",
-        "chrome"
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-139922",
+      "title": "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "link": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9",
+      "stack_match": [
+        "windows"
       ]
     }
   ]

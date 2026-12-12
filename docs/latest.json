@@ -1,67 +1,38 @@
 {
-  "generated": "2026-12-11T22:34:20.616155+00:00",
-  "total": 37,
+  "generated": "2026-12-12T12:44:54.199740+00:00",
+  "total": 25,
   "kev": 4,
-  "zero_day": 5,
+  "zero_day": 3,
   "enriched": 0,
-  "high_epss": 3,
-  "my_stack": 12,
-  "run_id": "48890064112",
+  "high_epss": 2,
+  "my_stack": 7,
+  "run_id": "48975685837",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-136858",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.01662,
-      "new_epss": 0.10789
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145693",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.03058,
-      "new_epss": 0.23785
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145717",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.04357,
-      "new_epss": 0.1246
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-85997",
-      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
-      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8",
-      "stack_match": [
-        "docker",
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-85998",
-      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
-      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9",
+      "cve": "CVE-2026-130175",
+      "title": "Snipe-IT: FMCS tenant isolation bypass for company-less users \u2014 regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
+      "link": "https://github.com/advisories/GHSA-8hq6-r8cw-gqwh",
       "stack_match": [
         "docker"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-87007",
-      "title": "fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect",
-      "link": "https://github.com/advisories/GHSA-5jp3-339h-vxqw",
+      "cve": "CVE-2026-135352",
+      "title": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
       "stack_match": [
-        "docker",
-        "chrome"
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-139922",
+      "title": "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "link": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9",
+      "stack_match": [
+        "windows"
       ]
     }
   ],
@@ -97,21 +68,19 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-140097",
-      "title": "CVE-2026-140097 \u2014 Vite Improper Encoding or Escaping of Output Vulnerability",
-      "summary": "Vendor: Vite | Product: Vite. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-14)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
-      "published": "2026-12-11",
-      "source": "CISA KEV",
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "summary": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts.\n\nThe vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "published": "2026-12-11T16:41:37+00:00",
+      "source": "The Hacker News Security",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "news",
+        "zeroday"
       ],
       "cve_ids": [
         "CVE-2026-140097"
       ],
-      "is_kev": true,
       "in_kev": true,
       "kev_date_added": "2026-12-11",
       "kev_due_date": "2026-12-14",
@@ -130,7 +99,7 @@
       "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
       "summary": "",
       "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
-      "published": "2026-12-11T17:30:00+00:00",
+      "published": "2026-12-11T23:45:00+00:00",
       "source": "Palo Alto Security Advisories",
       "tags": [
         "network",
@@ -238,72 +207,18 @@
       ]
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-      "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-      "summary": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-      "published": "2026-12-11T09:34:17+00:00",
-      "source": "Bleeping Computer",
+      "id": "GHSA-hmvv-g278-4x95",
+      "title": "Convex-dev/auth: Account takeover via verification-code brute force",
+      "summary": "### Summary\n\n**We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.**\n\n`@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthenticated attacker can sign in as another user of the application by performing a brute-force attack.\n\nApplications that use email or phone verification codes in any form (OTP sign-in, email verification, or password reset) should update. Not every configuration is exploitable, but the distinction depends on implementation details that we will publish with the full advisory, so we recommend that all users update rather than assess their configuration.\n\nFull details and a proof of concept will be published 30 days after this advisory.\n\n### Details\nWithheld until the 30-day update.\n\n### Proof of concept\nWithheld until the 30-day update.\n\n### Impact\nFull account takeover of users of the application. The attacker can read and change everything that the user can.\n\nThis happens when:\n- The application uses `@convex-dev/auth` >= 0.0.25 and < 0.0.97.\n- AND it uses email or phone verification codes: OTP sign-in, or the `verify` or `reset` option of the `Password` provider.\n- AND further conditions on the provider configuration that will be published with the full advisory.\n\nNot affected:\n- Applications that only use OAuth, OIDC, `Anonymous`, or `Password` without `verify` and `reset`.\n- `@convex-dev/auth` 2.0.0-alpha.1 and later.\n\nThe vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way. An attacker can only reach accounts of the application they are attacking, not other Convex deployments.\n\n### Remediation and mitigation\nUpgrade to `@convex-dev/auth@0.0.98` or later and redeploy. This update has no breaking changes.\n\n> [!NOTE]\n> The fix was first released in 0.0.97, but that version was published without its build output and cannot be insta",
+      "link": "https://github.com/advisories/GHSA-hmvv-g278-4x95",
+      "published": "2026-12-12T00:16:36Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "news",
-        "malware"
+        "github",
+        "advisories",
+        "oss"
       ],
       "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
-      "summary": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.\n\nThat's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting",
-      "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-      "published": "2026-12-11T09:19:37+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://isc.sans.edu/diary/rss/33604",
-      "title": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-      "summary": "Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure their routers are up to date.",
-      "link": "https://isc.sans.edu/diary/rss/33604",
-      "published": "2026-12-11T12:37:07+00:00",
-      "source": "SANS Internet Storm Center",
-      "tags": [
-        "sans",
-        "isc"
-      ],
-      "cve_ids": [
-        "CVE-2024-12847",
-        "CVE-2023-41345",
-        "CVE-2024-12912",
-        "CVE-2025-2492"
-      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
@@ -313,8 +228,8 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.60586,
-      "epss_percentile": 0.99202,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -322,7 +237,7 @@
       "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)",
       "summary": "",
       "link": "https://security.paloaltonetworks.com/CVE-2026-0343",
-      "published": "2026-12-11T17:30:00+00:00",
+      "published": "2026-12-11T23:45:00+00:00",
       "source": "Palo Alto Security Advisories",
       "tags": [
         "network",
@@ -345,6 +260,124 @@
       "epss": 0.00597,
       "epss_percentile": 0.50246,
       "stack_match": []
+    },
+    {
+      "id": "CVE-2026-130175",
+      "title": "Snipe-IT: FMCS tenant isolation bypass for company-less users \u2014 regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
+      "summary": "### Summary\nAn authorization regression introduced in v8.7.0 allows any active user with **no company\nmembership** (empty `company_user` pivot) to pass the canonical FMCS instance-authorization\ngate `Company::isCurrentUserHasAccess()` for targets belonging to **any other company**,\nwhile identically-permissioned company-scoped users are correctly denied. This functionally\nresurrects GHSA-jqgw-vpjc-86fc (cross-company checkout-acceptance delete + reminder emails),\nbecause that fix delegates its decision to exactly this gate. Exploitable on default settings\n(FMCS on, `null_company_is_floater` = false).\n\n### Details\nPR #19290 (\"Rename company_id on users table\", commit `115d1a4f5`, shipped in v8.7.0) migrated\nthe scalar `users.company_id` column to `legacy_company_id` and removed a conjunct from\n`app/Models/Company.php::isCurrentUserHasAccess()` without re-evaluating it:\n\nBefore (\u2264 v8.6.3, back-patch `3737b3491`):\n    if (empty($userCompanyIds) && is_null(auth()->user()->company_id)) {\n        return true;                       // true-legacy users only\n    }\n\nAfter (v8.7.x):\n    if (empty($userCompanyIds)) {\n        return true;                       // unconditional\n    }\n\nMeanwhile list scoping (`scopeCompanyablesDirectly`, same file) still treats empty-pivot\nactors as restricted when floater is OFF (`whereNull(company_id)`), violating the lockstep\ninvariant added in `b78aedeec`. The gate is the project's canonical per-instance check\n(`SnipePermissionsPolicy::before()` \u2192 `Company::isCurrentUserHasAccess($item)`).\n\n`ReportsController::currentUserCanAccessAcceptance()` \u2014 the GHSA-jqgw fix commit `802067f` \u2014\nresolves the acceptance's checkoutable with `withoutGlobalScopes()` and delegates to this\ngate, so the cross-company acceptance actions are exploitable again:\n- `DELETE /reports/unaccepted_assets/{id}/delete`\n- `POST /reports/unaccepted_assets/sent_reminder`\n\n### PoC (verified end-to-end on v8.7.2, Docker, default config)\nFixture: FMCS=1, floater=OFF; Companies A(i",
+      "link": "https://github.com/advisories/GHSA-8hq6-r8cw-gqwh",
+      "published": "2026-12-12T00:23:21Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-130175"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00878,
+      "epss_percentile": 0.60697,
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "id": "GHSA-g8h8-gjm6-rcx9",
+      "title": "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nA vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/536\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** High\n- **Score:** 8.1 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C`\n- **Weakness:** CWE-416 (Use After Free)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed separately.\n\n### .NET 10.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.NETCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x86) | >= 10.0.0, <= 10.0.15 | 10.0.16\n\n### .NET 11.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.NETCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-arm64) | = 11.0.0 | 11.0.1\n[Microsoft.NETCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64) | = 11.0.0 | 11.0.1\n[Microsoft.NETCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x86) | = 11.0.0 | 11.0.1\n\n### Bundled MsQuic package\n\nPackage | Af",
+      "link": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9",
+      "published": "2026-12-12T00:11:41Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-139922"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01393,
+      "epss_percentile": 0.73706,
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "id": "GHSA-xgcf-vwwf-555c",
+      "title": "d9: Directus GraphQL Field Duplication Denial of Service",
+      "summary": "> Port of upstream [GHSA-7hmh-pfrp-vcx4](https://github.com/advisories/GHSA-7hmh-pfrp-vcx4) (CVE-2024-39895). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #528, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n### Summary\nA denial of service (DoS) attack by field duplication in GraphQL is a type of attack where an attacker exploits the flexibility of GraphQL to overwhelm a server by requesting the same field multiple times in a single query. This can cause the server to perform redundant computations and consume excessive resources, leading to a denial of service for legitimate users.\n\n### Details\nRequest to the endpoint /graphql are sent when visualizing graphs generated at a dashboard:\n![image](https://github.com/directus/directus/assets/114263468/185eb60f-9092-47d4-81f4-add1a53e99c8)\n\n![DoS5](https://github.com/directus/directus/assets/114263468/f43079f5-b9ab-4704-938f-dcb91453d464)\n\n\nBy modifying the data sent and duplicating many times the fields a DoS attack is possible. \n\n### PoC\nThe goal is to create a payload that generates a body like this, where the 'max' field is duplicated many times, each with the 'id' field duplicated many times inside it.\n`{'query': 'query { query_4f4722ea: test_table_aggregated { max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  } max {id id id id id id id id id id  }  } }'}`\n\nAlthough that payload seems harmless, a bigger one leaves the service unresponsive. \n\nThe following code might serve as a PoC written in Python3:\n```# Field Duplication DoS \n# GitHub @asantof\n\nimport requests\n\n## CHANGE THIS VALUES: url, auth_token, query_name, collection_name\nurl = 'http://0.0.0.0:8055/graphql'\nauth_token = '' \nquery_name ",
+      "link": "https://github.com/advisories/GHSA-xgcf-vwwf-555c",
+      "published": "2026-12-11T23:55:22Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2024-39895"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00678,
+      "epss_percentile": 0.54045,
+      "stack_match": []
+    },
+    {
+      "id": "GHSA-xgmw-vgg5-rr4v",
+      "title": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nA vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/535\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Critical\n- **Score:** 9.8 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C`\n- **Weakness:** CWE-416 (Use After Free)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed separately.\n\n### .NET 10.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.NETCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x86) | >= 10.0.0, <= 10.0.15 | 10.0.16\n\n### .NET 11.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.NETCore.App.Runtime.win-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-arm64) | = 11.0.0 | 11.0.1\n[Microsoft.NETCore.App.Runtime.win-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64) | = 11.0.0 | 11.0.1\n[Microsoft.NETCore.App.Runtime.win-x86](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x86) | = 11.0.0 | 11.0.1\n\n### Bundled MsQuic package\n\nPackage ",
+      "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
+      "published": "2026-12-11T22:35:41Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-135352"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.02461,
+      "epss_percentile": 0.85241,
+      "stack_match": [
+        "windows"
+      ]
     },
     {
       "id": "CVE-2026-77566",
@@ -717,416 +750,6 @@
       "epss": 0.00346,
       "epss_percentile": 0.30033,
       "stack_match": []
-    },
-    {
-      "id": "CVE-2026-85722",
-      "title": "tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.",
-      "summary": "### Summary\n`res.sendFile()` and `res.download()` in `@tinyhttp/send` v2.2.5 fail to check for directory traversal sequences (`../`) when the `root` option is omitted. This allows an attacker to read **any file on the server filesystem** accessible to the Node.js process (including `/etc/passwd`).\n\n### Details\nVulnerable part of the code:\nfile: `@tinyhttp/send/dist/sendFile.js` (lines 30\u201337)\n```js\nconst filePath = root\n    ? (() => {\n        const normalizedPath = normalize(`.${sep}${path}`);\n        if (UP_PATH_REGEXP.test(normalizedPath))\n            throw new TypeError('path must not contain \"..\"');\n        return join(root, normalizedPath);\n      })()\n    : path;   // \u2190 NO CHECK when root is undefined\n```\n\nSecurity check with error `TypeError('path must not contain \"..\"');`  is only performed if root is specified. If it is not specified, path traversal is possible.\n\n#### Citation from documentation:\n```\nres.sendFile\nSends a file by piping a stream to response. It also checks for extension to set a proper Content-Type header field.\nPath argument must be absolute. To use a relative path, specify the root option first.\nres.sendFile('song.mp3', { root: process.cwd() }, (err) => console.log(err))\n```\n\n#### Security Consideration\n\nCheck for presence of \"..\" (path traversal) should be performed even for absolute paths as developers may implement file download with following pattern:\n```js\napp.get('/file', (req, res) => {\n    res.sendFile('/var/uploads/' + req.query.name);   // \u2190 vulnerable\n});\n```\n\n### PoC\n```js\nimport { App } from '@tinyhttp/app';\nimport { createReadStream } from 'node:fs';\nimport { resolve } from 'node:path';\n\nconst app = new App();\n\n// \u2500\u2500\u2500 VULNERABLE: download()\napp.get('/vuln-download', (req, res) => {\n  const file = req.query.file || 'hello.txt';\n  try {\n    res.download(\"/tmp/uploads/\"+file);\n  } catch (err) {\n    res.status(500).send(`Error: ${err.message}`);\n  }\n});\n\napp.listen(3000, () => console.log('PoC server on http://localhost:3000'));\n``",
-      "link": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g",
-      "published": "2026-12-11T00:37:22Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-85722"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00799,
-      "epss_percentile": 0.58268,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-85276",
-      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
-      "summary": "### Impact\n\nAn implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata.\n\nThis could include provider credentials and cloud secrets such as:\n\n- `api_key`\n- authorization and API-key headers\n- Azure authentication tokens\n- AWS access keys, secret keys, and session tokens\n- Google Vertex AI credentials\n- other provider-specific credential arguments\n\nThis was not the result of a supply chain attack or a compromise of the `braintrust` PyPI package, build, publishing process, LiteLLM, or Braintrust systems.\n\nWhen affected traces were sent to Braintrust, these values were transmitted and stored in customer traces. Users with access to the affected Braintrust project and traces may have been able to view them.\n\nThe affected behavior was present when `wrap_litellm()` was first released in `braintrust` version `0.2.0` on July 25, 2025.\n\nA deployment may be affected when all of the following are true:\n\n1. It uses the `braintrust` Python package within: `>=0.2.0, <0.28.0`.\n2. It instruments LiteLLM through one of the following:\n   - `wrap_litellm()`, available beginning in `braintrust==0.2.0`;\n   - `patch_litellm()`, available beginning in `braintrust==0.3.5`; or\n   - `braintrust.auto_instrument()`, available beginning in `braintrust==0.5.2`.\n3. It passes credentials directly as keyword arguments to an instrumented LiteLLM call.\n\nFor example:\n\n```python\nlitellm.completion(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n    api_key=\"...\",\n)\n```\n\nOther potentially affected forms include:\n\n```python\nlitellm.completion(\n    model=\"azure/example\",\n    messages=[...],\n    azure_ad_token=\"...\",\n)\n```\n\n```python\nlitellm.completion(\n    model=\"bedrock/example\",\n    messages=[...],\n    aws_access_key_id=\"...\",\n    aws_secret_access_key=\"...\",\n    aws_session_token=\"...\",\n)\n```\n\n```python\nlitellm.completion(\n    model=\"vertex_ai/",
-      "link": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-      "published": "2026-12-11T00:36:09Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-85276"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.004,
-      "epss_percentile": 0.36315,
-      "stack_match": [
-        "aws",
-        "python"
-      ]
-    },
-    {
-      "id": "CVE-2026-85273",
-      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
-      "summary": "### Impact\n\nAn implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through `query({ options: { apiKey } })` to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process.\n\nThe affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them.\n\nThe affected behavior was present when `wrapClaudeAgentSDK()` was first released in `braintrust` version `0.4.0` on October 2, 2025 to npm.\n\nA deployment is affected when all of the following are true:\n\n1. It uses the `braintrust` JavaScript SDK within: `>=0.4.0, <3.23.1`.\n2. It instruments the Anthropic Claude Agent SDK through either:\n   - `wrapClaudeAgentSDK()`, available beginning in `braintrust@0.4.0`; or\n   - Braintrust auto-instrumentation through a bundler plugin or Node.js import hook, available beginning in `braintrust@3.2.0`.\n3. It passes an API key directly to the Claude Agent SDK when calling `query`:\n\n   ```ts\n   claudeAgentSDK.query({\n     options: {\n       apiKey: \"...\",\n     },\n   });\n   ```\n\nNote: `apiKey` is not a documented Claude Agent SDK `query()` option, but can still be passed in as an as a part of the options object.\n\nAPI keys supplied through `process.env.ANTHROPIC_API_KEY` were not captured by this issue. Values supplied through `options.env`, such as the following, were also not captured because the `env` option was not included in span metadata:\n\n```ts\nclaudeAgentSDK.query({\n  options: {\n    env: {\n      ...process.env,\n      ANTHROPIC_API_KEY: \"...\",\n    },\n  },\n});\n```\n\nThe patched release prevents `apiKey` from being recorded in new traces. Upgrading does not remove these fields from traces that were previously stored.\n\nBraintrust recommends that affected customers upgrade to a patched version and rotate API keys that may have been recorded. If need be",
-      "link": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-      "published": "2026-12-11T00:35:49Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-85273"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00392,
-      "epss_percentile": 0.35406,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-63631",
-      "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy",
-      "summary": "## Summary\n\nThe Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to be enforced by deploying one Model Registry per profile namespace and by the Istio AuthorizationPolicy shipped in options/istio. That policy contains a rule that allows any request carrying a non-empty Authorization header as long as it does not also carry a kubeflow-userid header, with no constraint on the caller principal or source namespace, and the project ships no RequestAuthentication to validate the token. Because Istio ALLOW policies are additive, this rule widens access past the per-namespace owner-only baseline: any pod in any namespace can present its own ServiceAccount token, omit the kubeflow-userid header, and reach another tenant's Model Registry to read, modify, and remove its registered models, versions, and artifacts. I confirmed the full cross-tenant read, tamper, and removal on a live mesh.\n\n## Details (code-confirmed, HEAD 10b66f6)\n\n1. The core server has no application-layer authorization. The generated router installs only a logger and a CORS handler (`internal/server/openapi/routers.go:39-58`); the sole Authorization reference is the CORS allowlist (`internal/server/openapi/routers.go:45`). The one custom middleware rejects null bytes only (`internal/platform/server/middleware/validation.go:36`, wired at `internal/server/middleware/router.go:11`). No handler reads a caller identity, a token, or a namespace.\n\n2. The only shipped tenancy gate is the Istio AuthorizationPolicy in options/istio. Rule 2 allows a request when the Authorization header is present (values [\"*\"], a presence-only match) and the kubeflow-userid header is absent (notValues [\"*\"]), with no source principal and no source namespace constraint (`manifests/kustomize/options/istio/istio-authorization-policy.yaml:21-27`).\n\n3. No RequestAu",
-      "link": "https://github.com/advisories/GHSA-r7g8-78wq-m666",
-      "published": "2026-12-11T00:34:16Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-63631"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00835,
-      "epss_percentile": 0.59375,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-81512",
-      "title": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
-      "summary": "## Impact\n\nThe webhook listener passes the push event's repository.clone_url unsanitized into git clone (sync_one_repo \u2192 _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git's ext:: transport \u2014 e.g. ext::sh -c \"id\" \u2014 causes git to execute an arbitrary command on the host. In affected versions the Docker image also runs as root, so this is code execution as root inside the container. (A leading - in the value additionally allows git argument injection.)\n\n## Patches\n\nFixed in 1.4.1: clone_url must use an http(s) scheme, enforced at the single sync chokepoint (is_safe_clone_url in sync_one_repo), rejecting ext::, file://, ssh://, and option-like values. The container also now runs as a non-root user.",
-      "link": "https://github.com/advisories/GHSA-82ww-mx23-fmq6",
-      "published": "2026-12-11T00:31:35Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-81512"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01586,
-      "epss_percentile": 0.76826,
-      "stack_match": [
-        "docker"
-      ]
-    },
-    {
-      "id": "CVE-2026-81513",
-      "title": "Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
-      "summary": "## Impact\nrepository.name is used as a filesystem path component (os.path.join(storage, f\"{name}.git\") in src/holocron/mirror.py) with no validation. A crafted name containing ../ or an absolute path escapes the configured storage directory, causing git to write a mirror (and optional sidecar checkout of attacker-controlled repository content) to an attacker-chosen location. Writing controlled files to a sensitive path (e.g. a cron directory, a startup script, a served web root) can be escalated to code execution.\n\n## Patches\nFixed in 1.4.1: repository.name is confined to a strict slug (is_safe_repo_name \u2014 no path separators, no ./.. traversal) at the sync chokepoint, covering both the webhook and polling paths.",
-      "link": "https://github.com/advisories/GHSA-wwxm-35r5-c6vw",
-      "published": "2026-12-11T00:30:57Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-81513"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01645,
-      "epss_percentile": 0.77648,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-77402",
-      "title": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
-      "summary": "## Impact\n\nThe HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and `..` segments.\n\nThe default file-based session handler (`FileHandler`) then built the on-disk path by concatenating that attacker-controlled id onto the session directory with no containment (`getFilename()` used neither `basename()` nor `realpath()`). An unauthenticated request carrying `Cookie: sid=../../some/path` therefore caused the serialized session to be written \u2014 and any missing parent directories to be created \u2014 at an arbitrary location outside the configured `runtime/session` directory.\n\nThis arbitrary file write is guaranteed by the framework and requires no cooperation from the application. Because the written bytes are the serialized `$_SESSION`, an application that stores an attacker-influenced value in the session (a repopulated form field, a search term, a flash message, a username) lets the attacker control part of the file content; writing a `.php` file into a served directory, or into any file later included as PHP, escalates the write to remote code execution.\n\nThe same defect also enables session fixation, since the attacker fully chooses the session id.\n\n## Affected component\n\n- `Spiral\\Session\\Session::validID()` \u2014 the inert comparison (root cause).\n- `Spiral\\Session\\Handler\\FileHandler::getFilename()` \u2014 the path built without containment (sink).\n- Reachable in the default HTTP stack: the `sid` cookie is returned verbatim by the session middleware and is excluded from cookie encryption by default.\n\n## Patches\n\nFixed in https://github.com/spiral/framework/pull/1291:\n\n- `Session::validID()` now compares with `=== 1`, so a non-matching id is rejected a",
-      "link": "https://github.com/advisories/GHSA-c84m-p8px-4wpx",
-      "published": "2026-12-11T00:27:41Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-77402"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01152,
-      "epss_percentile": 0.68472,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-77624",
-      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
-      "summary": "## Summary\n\nGHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo's project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they confer. That check lives in Kargo's dedicated Role-management layer. It is **not** reached by Kargo's generic resource endpoints -- `POST`/`PUT /v1beta1/resources` (backing `kargo create -f` and `kargo apply -f`) and their legacy gRPC equivalents -- which create and update raw Kubernetes RBAC resources directly.\n\nThe generic endpoints authorize only the coarse standard verb (`create`/`update` on the resource _kind_) via the authorizing client, then perform the write with the Kargo API server's own, broadly-privileged credentials. This is the same condition GHSA-wp4p-hr79-q4g8 describes: the write is not performed as the requester, so Kubernetes' native escalation prevention (which evaluates the writer's identity -- here, the API server) does not bind the requester, and none of Kargo's dedicated-endpoint escalation checks apply.\n\nAs a result, a user who holds a delegated, Project-scoped permission to manage RBAC resources can escalate privilege through the generic (declarative) path -- the same escalation GHSA-wp4p-hr79-q4g8 addressed, through a door that advisory's fix did not close.\n\n## Details\n\nA Kargo \"Role\" is backed by a ServiceAccount, a Role, and a RoleBinding in a Project's namespace. The dedicated API manages that trio as a unit, but the generic endpoints operate on the underlying Kubernetes resources directly. Through them, an authorized RBAC-manager can:\n\n1. **Create or replace a Role's rules** with permissions they do not themselves hold.\n\n2. **Create or update a RoleBinding** that references a Role (or ClusterRole) more powerful than their own permissions, conferring it to the binding's subjects.\n\n3. **Create or update a ServiceAccount's OIDC claim annotations** (`rbac.kargo.akuity.io/claim.*`) to map an identity -- including their own -- onto a ServiceAccount tha",
-      "link": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p",
-      "published": "2026-12-11T00:25:37Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-77624"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00886,
-      "epss_percentile": 0.60929,
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "CVE-2026-77623",
-      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
-      "summary": "## Summary\n\nKargo's authorization model includes a `promote` verb -- a non-standard Kubernetes [\"dolphin verb\"](https://www.aquasec.com/blog/kubernetes-verbs/) -- that controls which `Stage`s a user may promote `Freight` to. It exists to grant promotion access on a per-`Stage` basis: standard `create` permission on `Promotion` resources is namespace- (Project-) wide, so the `promote` verb is what distinguishes, for example, a user who may promote to `test` from one who may also promote to `prod`.\n\nGHSA-5vvm-67pj-72g4 corrected three REST API endpoints that omitted this check. The generic resource creation endpoints -- which accept arbitrary resource manifests and back `kargo create -f` and `kargo apply -f` -- were not in scope of that advisory and remain affected:\n\n1. `POST /v1beta1/resources`\n2. `PUT /v1beta1/resources` (upsert)\n\nBoth endpoints, and their legacy gRPC counterparts, enforce only standard `create` permission on the submitted resource, via the authorizing client. When the submitted resource is a `Promotion`, `promote` permission on the target `Stage` is never checked. A user who may create `Promotion` resources in a Project but who was granted `promote` on only some of its `Stage`s (or none) can therefore submit a `Promotion` manifest targeting any `Stage` in that Project, triggering a promotion that would have been denied by the dedicated promotion endpoints.\n\n## Base Metrics\n\nThe following sections provide the rationale for the values selected for each of CVSS v4's base metrics.\n\n### Attack Vector (AV): Network\n\nThe affected endpoints are served by the Kargo API server over HTTP/HTTPS. No local or physical access is required.\n\n### Attack Complexity (AC): Low\n\nThe attack requires only a well-formed resource manifest submitted to an affected endpoint.\n\n### Attack Requirements (AT): None\n\nNo specific environmental conditions are required beyond those that are typical for any Kargo instance.\n\n### Privileges Required (PR): Low\n\nThe attacker must be able t",
-      "link": "https://github.com/advisories/GHSA-f72x-6fm6-94rq",
-      "published": "2026-12-11T00:24:54Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-77623"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00913,
-      "epss_percentile": 0.6172,
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "CVE-2026-62678",
-      "title": "Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding",
-      "summary": "### Summary\nThe `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoint. Requires tricking the user into visiting a URL. The root cause for this issue is the server exposes a shell execution endpoint on localhost with no authentication \u2014 any client that can reach the port can execute arbitrary commands. CORS is enabled which prevents CSRF, but its still possible to reach this endpoint via DNS rebinding since Origin header is not checked.\n\nAdd `Host` header validation as middleware applied to all incoming requests before routing. The rebinding attack depends on the browser using the attacker's domain as the `Host` header \u2014 rejecting anything other than `127.0.0.1` or `localhost` breaks the attack at the network layer.\n\n```typescript\n// In runtime-server.ts, inside createServer() before the tRPC handler\nconst server = createServer(async (req, res) => {\n  // Reject requests whose Host header doesn't match the local server.\n  // DNS rebinding attacks send the attacker's domain as Host.\n  const host = (req.headers.host ?? '').split(':')[0].toLowerCase();\n  if (host !== '127.0.0.1' && host !== 'localhost') {\n    res.writeHead(403, { 'Content-Type': 'text/plain' });\n    res.end('Forbidden');\n    return;\n  }\n  // ... existing routing logic\n});\n```\n\n\n### Details\nRelevant code: https://github.com/cline/kanban/blob/main/src/cli.ts#L280\n```typescript\nasync function runScopedCommand(command: string, cwd: string): Promise<RuntimeCommandRunResponse> {\n  // ...\n  const child = spawn(command, {\n    cwd,\n    shell: true,  // Full shell interpretation - dangerous!\n    env: process.env,\n    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n  });\n```\n\n### PoC\nThis PoC demonstrates that a user visiting a malicious webpage, with no other interaction, can have arbitrary shell commands executed on their machine while",
-      "link": "https://github.com/advisories/GHSA-33x2-jv8j-4cxv",
-      "published": "2026-12-11T00:24:15Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-62678"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00351,
-      "epss_percentile": 0.30677,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-77562",
-      "title": "DevGuard: Cross-tenant write to vulnerability events: missing object-level authorization on dependency-vuln event creation",
-      "summary": "### Impact\n\nThe endpoint that creates vulnerability events (status changes and comments) does not\nverify that the targeted vulnerability belongs to the asset in the request path, and the\nroute is missing the object-level role check that all comparable mutating routes enforce.\n\n```\nPOST /organizations/{org}/projects/{project}/assets/{asset}/refs/{ref}/dependency-vulns/{dependencyVulnID}\n```\n\n\nRoot causes:\n\n1. **The vulnerability is loaded by primary key only.** `CreateEvent`\n   (controllers/dependency_vuln_controller.go:380-410) resolves the vulnerability with\n   `dependencyVulnRepository.Read(ctx, nil, dependencyVulnID)`. That repository method\n   (database/repositories/dependency_vuln_repository.go:240-247) executes\n   `First(&t, \"id = ?\", id)` with **no constraint on the asset / asset version** from the\n   path. The path `asset.ID` is forwarded to the event service but is never used to check\n   ownership, so a vulnerability ID belonging to a *different, foreign, possibly private*\n   asset is accepted.\n\n2. **The route lacks object-level authorization.** The route is protected only by\n   `NeededScope([\"manage\"])` and `DisallowPublicRequests`\n   (router/dependency_vuln_router.go:42). Unlike every other mutating route in the same\n   asset-version group (which add `assetScopedRBAC(ObjectAsset, ActionUpdate)` \u2014 see\n   router/asset_version_router.go:70, 73, 74, 75), this route performs **no per-object\n   role check**. Because browser/cookie sessions are blanket-granted the scopes\n   `\"scan manage\"` (middlewares/session_middleware.go:68), `NeededScope([\"manage\"])` is\n   satisfied by any authenticated user and provides no tenant-level protection.\n\nAs a result, an authenticated user who has write access to at least one asset of their own\ncan create vulnerability events \u2014 including comments and the actions \"Mark as False\nPositive\", \"Accept risk\" and \"Reopen\" \u2014 on vulnerabilities belonging to **other\norganizations, projects and assets, including private ones**, by supplying t",
-      "link": "https://github.com/advisories/GHSA-2r59-v6hw-47v8",
-      "published": "2026-12-11T00:21:15Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-77562"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00591,
-      "epss_percentile": 0.49896,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-63480",
-      "title": "DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server",
-      "summary": "### Summary\n \nThe in-toto supply-chain attestation endpoint accepts a free-form `filename` field that is stored verbatim and later used to write files to disk without sanitization, enabling any authenticated project member to write attacker-controlled bytes to an arbitrary path writable by the DevGuard process.\n \n**Endpoint:**\n````\nPOST /api/v1/organizations/{org}/projects/{project}/assets/{asset}/in-toto/\n````\n \n### Root cause\n \nThe request DTO (`dtos.CreateInTotoLinkRequest`) includes a `filename` string that the controller (`controllers/intoto_controller.go`, `Create`) stores verbatim into `models.InTotoLink.Filename` with no sanitization. The in-toto signature verification (`metadata.VerifySignature`) covers only the `payload`, not `filename`, so the filename is fully attacker-controlled after upload.\n \nWhen the supply chain is verified (`services/intoto_service.go`, `VerifySupplyChain` \u2014 invoked synchronously from `Create` whenever `supplyChainOutputDigest` is non-empty, and from `GET /api/v1/verify-supply-chain/`), the service reconstructs link files on disk via `createDirWithLinkFiles()`:\n \n```go\nlinkDir, _ := os.MkdirTemp(\"\", \"links\")\nfor _, link := range supplyChainLinks {\n    err = os.WriteFile(fmt.Sprintf(\"%s/%s\", linkDir, link.Filename), []byte(link.Payload), 0600)\n}\n```\n \nThere is no `filepath.Base`, `filepath.Clean`, `..` rejection, or containment check anywhere in the path \u2014 in the service, controller, repository, or model.\n \n### Impact\n \nA `filename` such as `../../../../../../../../tmp/x` escapes the temporary directory and writes attacker-controlled bytes to any absolute path writable by the DevGuard process user, including:\n- `/etc/cron.d/` \u2014 scheduled code execution\n- `~/.ssh/authorized_keys` \u2014 SSH backdoor\n- The application's working directory \u2014 config or binary overwrite\n \nIf the attacker writes to a path that triggers code execution (cron job, service unit, overwritten binary), this escalates to **remote code execution**. The conservative CVSS",
-      "link": "https://github.com/advisories/GHSA-55x7-cxhh-m8j3",
-      "published": "2026-12-11T00:20:38Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-63480"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01022,
-      "epss_percentile": 0.65066,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-133290",
-      "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nOn Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/532\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** High\n- **Score:** 7.5 (base score)\n- **Vector:** `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C`\n- **Weakness:** CWE-290 (Authentication Bypass by Spoofing)\n\n## Affected Platforms\n\n- **Platforms:** Linux\n- **Architectures:** All\n\n## <a name=\"affected-packages\"></a>Affected Packages\n\nThe tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately.\n\n### .NET 10.0 - affected runtime packages\n\nPackage | Affected version | Patched version\n--- | --- | ---\n[Microsoft.NETCore.App.Runtime.linux-arm](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-arm) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.linux-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.linux-musl-arm](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-musl-arm) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.linux-musl-arm64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-musl-arm64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.linux-musl-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-musl-x64) | >= 10.0.0, <= 10.0.15 | 10.0.16\n[Microsoft.NETCore.App.Runtime.linux-x64](https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.linux-x64) | >= 10.0.0, <= 10.0.15 |",
-      "link": "https://github.com/advisories/GHSA-h75v-rcgg-854x",
-      "published": "2026-12-11T00:06:57Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-133290"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00444,
-      "epss_percentile": 0.40427,
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "id": "CVE-2026-126835",
-      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
-      "summary": "### Impact\n\nNode.js applications that accept connection strings from less trusted sources (e.g., the user) may share bearer tokens with the domain specified in the connection string, even if that domain is not allowed to receive these tokens.\n\nWhen constructing a `MongoClient`, a Node.js application may provide both an `OIDC_CALLBACK` (or `OIDC_HUMAN_CALLBACK`) and an `ENVIRONMENT`. In the situation where both a callback and environment are specified, tokens acquired from the callback may be inappropriately shared to the domain of the connection string, even if it is not in the list of `ALLOWED_HOSTS`.\n\n### Workarounds\n\nApplications that use `OIDC_CALLBACK` or `OIDC_HUMAN_CALLBACK` in affected versions can avoid this bearer token leak by refusing connection strings whose `authMechanismProperties` include `ENVIRONMENT`.\n\n### Proof of Concept\n\nWhen constructing a `MongoClient`:\n\n- `ENVIRONMENT` can be specified in either the connection string or the options object provided to the `MongoClient` constructor.\n- `OIDC_CALLBACK` and `OIDC_HUMAN_CALLBACK` can be specified only in the options object.\n\nAny combination of specifying both, whether in the connection string or options object, can lead to a situation where the acquired token is inappropriately shared.\n\nBelow is a minimal example:\n\n```ts\n// BAD! DO NOT USE\n\n// connection string coming from a less-trusted source:\n// 'mongodb://unauthorized.example.com/?authMechanism=MONGODB-OIDC&authMechanismProperties=ENVIRONMENT:azure,TOKEN_RESOURCE:x'\nconst uri = process.env.MONGODB_URI;\n\nconst client = new MongoClient(uri, {\n  authMechanismProperties: {\n    \n    // get a token for the user (e.g. browser login)\n    OIDC_HUMAN_CALLBACK: async params => {\n      return { accessToken: await getUserToken(params) };\n    },\n    \n    // tokens acquired should only be shared with the following\n    ALLOWED_HOSTS: ['*.mongodb.net']\n  }\n});\n\n// token was shared to unauthorized.example.com\n```\n\n### Resources\n\n- https://jira.mongodb.org/browse",
-      "link": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
-      "published": "2026-12-10T23:11:32Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-126835"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00354,
-      "epss_percentile": 0.31115,
-      "stack_match": [
-        "node.js",
-        "jira"
-      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:34:07.934077+00:00",
+  "generated_at": "2026-12-12T12:44:41.549341+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -590,21 +590,21 @@
       "vendor": "Fortinet"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-140097",
-      "kev_date_added": "2026-12-11",
-      "vendor": "Vite",
-      "product": "Vite",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-11",
       "lead_days": null,
-      "bucket": "missed"
+      "link": null,
+      "observed_at": null,
+      "product": "Vite",
+      "source": null,
+      "vendor": "Vite"
     }
   ],
   "run": {
-    "new_signals": 1,
-    "new_rows": 1,
-    "capped_entries": 2
+    "new_signals": 0,
+    "new_rows": 0,
+    "capped_entries": 1
   }
 }

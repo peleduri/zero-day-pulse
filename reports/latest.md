@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-11 22:34 UTC &nbsp;|&nbsp; **Total:** 37 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 28 &nbsp;|&nbsp; 🎯 My Stack: 12 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-12 12:44 UTC &nbsp;|&nbsp; **Total:** 25 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 18 &nbsp;|&nbsp; 🎯 My Stack: 7 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -20,29 +20,21 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (6)
+## ⚡ Changed since last run (3)
 
-- 📈 CVE-2026-136858 EPSS 2% → 11% (crossed 10%)
-- 📈 CVE-2026-145693 EPSS 3% → 24% (crossed 10%)
-- 📈 CVE-2026-145717 EPSS 4% → 12% (crossed 10%)
-- 🎯 New My Stack hit: CVE-2026-85997 [docker, linux] — sdns: Ghost-domain attack with prefetch after parent delegation withdrawal <https://github.com/advisories/GHSA-mqfw-f48p-2vc8>
-- 🎯 New My Stack hit: CVE-2026-85998 [docker] — sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients <https://github.com/advisories/GHSA-g5mh-6738-qgh9>
-- 🎯 New My Stack hit: CVE-2026-87007 [docker, chrome] — fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect <https://github.com/advisories/GHSA-5jp3-339h-vxqw>
+- 🎯 New My Stack hit: CVE-2026-130175 [docker] — Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess() <https://github.com/advisories/GHSA-8hq6-r8cw-gqwh>
+- 🎯 New My Stack hit: CVE-2026-135352 [windows] — Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability <https://github.com/advisories/GHSA-xgmw-vgg5-rr4v>
+- 🎯 New My Stack hit: CVE-2026-139922 [windows] — Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability <https://github.com/advisories/GHSA-g8h8-gjm6-rcx9>
 
 ---
 
 ## 🎯 My Stack Highlights
 
-- 🟡 High Severity — Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook) — `CVE-2026-81512` — EPSS 2% — `docker`
+- 🟡 High Severity — Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability — `CVE-2026-135352` — EPSS 2% — `windows`
+- 🟡 High Severity — Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability — `CVE-2026-139922` — EPSS 1% — `windows`
 - 🟡 High Severity — fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect — `CVE-2026-87007` — EPSS 1% — `docker`, `chrome`
-- 🟡 High Severity — Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints — `CVE-2026-77623` — EPSS 1% — `kubernetes`
-- 🟡 High Severity — Kargo: Privilege escalation via Generic Resource Creation API Endpoints — `CVE-2026-77624` — EPSS 1% — `kubernetes`
-- 🟡 High Severity — tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified. — `CVE-2026-85722` — EPSS 1% — `node.js`
+- 🟡 High Severity — Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess() — `CVE-2026-130175` — EPSS 1% — `docker`
 - 🟡 High Severity — sdns: Ghost-domain attack with prefetch after parent delegation withdrawal — `CVE-2026-85997` — EPSS 1% — `docker`, `linux`
-- 🟡 High Severity — Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability — `CVE-2026-133290` — EPSS <1% — `linux`
-- 🟡 High Severity — Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata — `CVE-2026-85276` — EPSS <1% — `aws`, `python`
-- 🟡 High Severity — Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata — `CVE-2026-85273` — EPSS <1% — `node.js`
-- 🟡 High Severity — MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens — `CVE-2026-126835` — EPSS <1% — `node.js`, `jira`
 - 🟡 High Severity — sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients — `CVE-2026-85998` — EPSS <1% — `docker`
 - 🟠 Zero-Day — Unpatched critical orjson Python library flaws allow code execution — _No CVE_ — EPSS n/a — `python`
 
@@ -59,14 +51,16 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — CVE-2026-140097 — Vite Improper Encoding or Escaping of Output Vulnerability
+## 2. 🔴 CISA KEV — Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data
 
-**CVE:** `CVE-2026-140097` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-11
+**CVE:** `CVE-2026-140097` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 2.3% (percentile 84%)
 **KEV:** in catalog, due 2026-12-14
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-140097>
+**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html>
 
-> Vendor: Vite | Product: Vite. Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Securit…
+> Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts.
+
+The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve
 
 ---
 
@@ -113,37 +107,22 @@ Additi…
 
 ---
 
-## 7. 🟠 Zero-Day — F5 warns of BIG-IP APM, AI security zero-days exploited in attacks
+## 7. 🟠 Zero-Day — Convex-dev/auth: Account takeover via verification-code brute force
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-11
-**Reference:** <https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-12
+**Reference:** <https://github.com/advisories/GHSA-hmvv-g278-4x95>
 
-> F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]
+> ### Summary
 
----
+**We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.**
 
-## 8. 🟠 Zero-Day — SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit
+`@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthenticated attacker can sign in as another user of the application by performing a brute-force attack.
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-11
-**Reference:** <https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html>
-
-> A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft.
-
-That&#x27;s according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting
+Applications that use email or phone verification cod…
 
 ---
 
-## 9. 🟠 Zero-Day — The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)
-
-**CVE:** `CVE-2024-12847` | `CVE-2023-41345` | `CVE-2024-12912` | `CVE-2025-2492` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 60.6% (percentile 99%)
-**Reference:** <https://isc.sans.edu/diary/rss/33604>
-
-> Back in January 2025, I wrote a diary about a 12-year-old Netgear router vulnerability being actively exploited in the wild to install a Monero cryptocurrency miner [1]. The vulnerability was first disclosed in May 2013, but its CVE entry (CVE-2024-12847, CVSS 3.1 score 9.8) was formally assigned only on 10 January 2025. I wrapped up that diary by reminding everyone to take a moment to ensure thei…
-
----
-
-## 10. 🟡 High Severity — CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)
+## 8. 🟡 High Severity — CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)
 
 **CVE:** `CVE-2026-0343` &nbsp;|&nbsp; **Source:** Palo Alto Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.6% (percentile 50%)
@@ -151,7 +130,74 @@ That&#x27;s according to new findings from Google Threat Intelligence Group (GTI
 
 ---
 
-## 11. 🟡 High Severity — DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete
+## 9. 🟡 High Severity — Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()
+
+**CVE:** `CVE-2026-130175` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-12
+**EPSS:** 0.9% (percentile 61%)
+**My Stack:** `docker`
+**Reference:** <https://github.com/advisories/GHSA-8hq6-r8cw-gqwh>
+
+> ### Summary
+An authorization regression introduced in v8.7.0 allows any active user with **no company
+membership** (empty `company_user` pivot) to pass the canonical FMCS instance-authorization
+gate `Company::isCurrentUserHasAccess()` for targets belonging to **any other company**,
+while identically-permissioned company-scoped users are correctly denied. This functionally
+resurrects GHSA-jqgw-vpjc…
+
+---
+
+## 10. 🟡 High Severity — Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability
+
+**CVE:** `CVE-2026-139922` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-12
+**EPSS:** 1.4% (percentile 74%)
+**My Stack:** `windows`
+**Reference:** <https://github.com/advisories/GHSA-g8h8-gjm6-rcx9>
+
+> ## Executive summary
+
+Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.
+
+A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.
+
+## Announcement
+
+Announcement for this issue can be found at https://github.co…
+
+---
+
+## 11. 🟡 High Severity — d9: Directus GraphQL Field Duplication Denial of Service
+
+**CVE:** `CVE-2024-39895` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
+**EPSS:** 0.7% (percentile 54%)
+**Reference:** <https://github.com/advisories/GHSA-xgcf-vwwf-555c>
+
+> &gt; Port of upstream [GHSA-7hmh-pfrp-vcx4](https://github.com/advisories/GHSA-7hmh-pfrp-vcx4) (CVE-2024-39895). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #528, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.
+
+### Summary
+A denial of service (DoS) attack by field duplication in GraphQL is a type of attack where an attacker exploits the flexibility of GraphQL …
+
+---
+
+## 12. 🟡 High Severity — Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability
+
+**CVE:** `CVE-2026-135352` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
+**EPSS:** 2.5% (percentile 85%)
+**My Stack:** `windows`
+**Reference:** <https://github.com/advisories/GHSA-xgmw-vgg5-rr4v>
+
+> ## Executive summary
+
+Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.
+
+A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows.
+
+## Announcement
+
+Announcement for this issue can be found at https://github.co…
+
+---
+
+## 13. 🟡 High Severity — DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete
 
 **CVE:** `CVE-2026-77566` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.6% (percentile 52%)
@@ -167,7 +213,7 @@ given knowledge of the target webho…
 
 ---
 
-## 12. 🟡 High Severity — DevGuard: Remote Code Execution via config files (checkov)
+## 14. 🟡 High Severity — DevGuard: Remote Code Execution via config files (checkov)
 
 **CVE:** `CVE-2026-77563` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.9% (percentile 62%)
@@ -179,7 +225,7 @@ DevGuard allows repository administrators to supply scanner configuration files 
 
 ---
 
-## 13. 🟡 High Severity — CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)
+## 15. 🟡 High Severity — CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)
 
 **CVE:** `CVE-2026-95858` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.3% (percentile 29%)
@@ -190,7 +236,7 @@ DevGuard allows repository administrators to supply scanner configuration files 
 
 ---
 
-## 14. 🟡 High Severity — fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect
+## 16. 🟡 High Severity — fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect
 
 **CVE:** `CVE-2026-87007` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 1.3% (percentile 72%)
@@ -203,7 +249,7 @@ In `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced o
 
 ---
 
-## 15. 🟡 High Severity — Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text
+## 17. 🟡 High Severity — Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text
 
 **CVE:** `CVE-2026-87003` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.3% (percentile 27%)
@@ -214,7 +260,7 @@ An improper link resolution flaw in gortex&#x27;s repository indexer allows a sy
 
 ---
 
-## 16. 🟡 High Severity — OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field
+## 18. 🟡 High Severity — OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field
 
 **CVE:** `CVE-2026-87001` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.2% (percentile 14%)
@@ -224,7 +270,7 @@ An improper link resolution flaw in gortex&#x27;s repository indexer allows a sy
 
 ---
 
-## 17. 🟡 High Severity — async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation
+## 19. 🟡 High Severity — async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation
 
 **CVE:** `CVE-2026-75515` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.4% (percentile 33%)
@@ -244,7 +290,7 @@ Two weaknesses contribute:
 
 ---
 
-## 18. 🟡 High Severity — btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext
+## 20. 🟡 High Severity — btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext
 
 **CVE:** `CVE-2026-86057` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.1% (percentile 2%)
@@ -258,7 +304,7 @@ A…
 
 ---
 
-## 19. 🟡 High Severity — middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass
+## 21. 🟡 High Severity — middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass
 
 **CVE:** `CVE-2026-85710` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.7% (percentile 55%)
@@ -270,7 +316,7 @@ The `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:2
 
 ---
 
-## 20. 🟡 High Severity — sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients
+## 22. 🟡 High Severity — sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients
 
 **CVE:** `CVE-2026-85998` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.3% (percentile 27%)
@@ -285,7 +331,7 @@ The effect is a DNSSEC down…
 
 ---
 
-## 21. 🟡 High Severity — sdns: Ghost-domain attack with prefetch after parent delegation withdrawal
+## 23. 🟡 High Severity — sdns: Ghost-domain attack with prefetch after parent delegation withdrawal
 
 **CVE:** `CVE-2026-85997` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.8% (percentile 57%)
@@ -300,7 +346,7 @@ In a local Docker lab, after the parent zone had already withdrawn the delegatio
 
 ---
 
-## 22. 🟡 High Severity — FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`
+## 24. 🟡 High Severity — FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`
 
 **CVE:** `CVE-2026-67532` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.4% (percentile 38%)
@@ -312,7 +358,7 @@ In a local Docker lab, after the parent zone had already withdrawn the delegatio
 
 ---
 
-## 23. 🟡 High Severity — deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands
+## 25. 🟡 High Severity — deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands
 
 **CVE:** `CVE-2026-85991` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
 **EPSS:** 0.3% (percentile 30%)
@@ -323,211 +369,5 @@ In a local Docker lab, after the parent zone had already withdrawn the delegatio
 Two security weaknesses were found while reviewing deja-vu&#x27;s trust boundaries around agent-config installation and session resume. Both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc075e4663` (2026-07-18).
 
 1. `deja install` creates long-lived `.bak` copies of agent configuration files with mode `0644`, and creates new agent config fi…
-
----
-
-## 24. 🟡 High Severity — tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.
-
-**CVE:** `CVE-2026-85722` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.8% (percentile 58%)
-**My Stack:** `node.js`
-**Reference:** <https://github.com/advisories/GHSA-6j45-w2wp-gg6g>
-
-> ### Summary
-`res.sendFile()` and `res.download()` in `@tinyhttp/send` v2.2.5 fail to check for directory traversal sequences (`../`) when the `root` option is omitted. This allows an attacker to read **any file on the server filesystem** accessible to the Node.js process (including `/etc/passwd`).
-
-### Details
-Vulnerable part of the code:
-file: `@tinyhttp/send/dist/sendFile.js` (lines 30–37)
-```js…
-
----
-
-## 25. 🟡 High Severity — Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata
-
-**CVE:** `CVE-2026-85276` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.4% (percentile 36%)
-**My Stack:** `aws`, `python`
-**Reference:** <https://github.com/advisories/GHSA-xwg7-7579-vg67>
-
-> ### Impact
-
-An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata.
-
-This could include provider credentials and cloud secrets such as:
-
-- `api_key`
-- authorization and API-key headers
-- Azure authentication tokens
-- AWS access keys, secret keys, and session tokens…
-
----
-
-## 26. 🟡 High Severity — Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata
-
-**CVE:** `CVE-2026-85273` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.4% (percentile 35%)
-**My Stack:** `node.js`
-**Reference:** <https://github.com/advisories/GHSA-h8xp-g5cq-35xw>
-
-> ### Impact
-
-An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through `query({ options: { apiKey } })` to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process.
-
-The affected API keys were transmitted to Braintrust and stored in customer…
-
----
-
-## 27. 🟡 High Severity — Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy
-
-**CVE:** `CVE-2026-63631` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.8% (percentile 59%)
-**Reference:** <https://github.com/advisories/GHSA-r7g8-78wq-m666>
-
-> ## Summary
-
-The Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to be enforced by deploying one Model Registry per profile namespace and by the Istio AuthorizationPolicy shipped in options/istio. That policy contains a ru…
-
----
-
-## 28. 🟡 High Severity — Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)
-
-**CVE:** `CVE-2026-81512` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 1.6% (percentile 77%)
-**My Stack:** `docker`
-**Reference:** <https://github.com/advisories/GHSA-82ww-mx23-fmq6>
-
-> ## Impact
-
-The webhook listener passes the push event&#x27;s repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git&#x27;s ext:: transport — e.g. ext::sh -c &quot;id&quot; — causes git to execute an arbitrary command on the host. In affected versions the Docker im…
-
----
-
-## 29. 🟡 High Severity — Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)
-
-**CVE:** `CVE-2026-81513` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 1.6% (percentile 78%)
-**Reference:** <https://github.com/advisories/GHSA-wwxm-35r5-c6vw>
-
-> ## Impact
-repository.name is used as a filesystem path component (os.path.join(storage, f&quot;{name}.git&quot;) in src/holocron/mirror.py) with no validation. A crafted name containing ../ or an absolute path escapes the configured storage directory, causing git to write a mirror (and optional sidecar checkout of attacker-controlled repository content) to an attacker-chosen location. Writing cont…
-
----
-
-## 30. 🟡 High Severity — Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write
-
-**CVE:** `CVE-2026-77402` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 1.2% (percentile 68%)
-**Reference:** <https://github.com/advisories/GHSA-c84m-p8px-4wpx>
-
-> ## Impact
-
-The HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and…
-
----
-
-## 31. 🟡 High Severity — Kargo: Privilege escalation via Generic Resource Creation API Endpoints
-
-**CVE:** `CVE-2026-77624` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.9% (percentile 61%)
-**My Stack:** `kubernetes`
-**Reference:** <https://github.com/advisories/GHSA-xx8h-gw9m-m95p>
-
-> ## Summary
-
-GHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo&#x27;s project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they confer. That check lives in Kargo&#x27;s dedicated Role-management layer. It is **not** reached by Kargo&#x27;s generic resource endpoints -- `POST`/`PUT /v1beta1/resources` (backing `kargo create -f` a…
-
----
-
-## 32. 🟡 High Severity — Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints
-
-**CVE:** `CVE-2026-77623` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.9% (percentile 62%)
-**My Stack:** `kubernetes`
-**Reference:** <https://github.com/advisories/GHSA-f72x-6fm6-94rq>
-
-> ## Summary
-
-Kargo&#x27;s authorization model includes a `promote` verb -- a non-standard Kubernetes [&quot;dolphin verb&quot;](https://www.aquasec.com/blog/kubernetes-verbs/) -- that controls which `Stage`s a user may promote `Freight` to. It exists to grant promotion access on a per-`Stage` basis: standard `create` permission on `Promotion` resources is namespace- (Project-) wide, so the `promote…
-
----
-
-## 33. 🟡 High Severity — Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding
-
-**CVE:** `CVE-2026-62678` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.4% (percentile 31%)
-**Reference:** <https://github.com/advisories/GHSA-33x2-jv8j-4cxv>
-
-> ### Summary
-The `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoint. Requires tricking the user into visiting a URL. The root cause for this issue is the server exposes a shell execution endpoint on local…
-
----
-
-## 34. 🟡 High Severity — DevGuard: Cross-tenant write to vulnerability events: missing object-level authorization on dependency-vuln event creation
-
-**CVE:** `CVE-2026-77562` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.6% (percentile 50%)
-**Reference:** <https://github.com/advisories/GHSA-2r59-v6hw-47v8>
-
-> ### Impact
-
-The endpoint that creates vulnerability events (status changes and comments) does not
-verify that the targeted vulnerability belongs to the asset in the request path, and the
-route is missing the object-level role check that all comparable mutating routes enforce.
-
-```
-POST /organizations/{org}/projects/{project}/assets/{asset}/refs/{ref}/dependency-vulns/{dependencyVulnID}
-```
-
-
-Root …
-
----
-
-## 35. 🟡 High Severity — DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server
-
-**CVE:** `CVE-2026-63480` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 1.0% (percentile 65%)
-**Reference:** <https://github.com/advisories/GHSA-55x7-cxhh-m8j3>
-
-> ### Summary
- 
-The in-toto supply-chain attestation endpoint accepts a free-form `filename` field that is stored verbatim and later used to write files to disk without sanitization, enabling any authenticated project member to write attacker-controlled bytes to an arbitrary path writable by the DevGuard process.
- 
-**Endpoint:**
-````
-POST /api/v1/organizations/{org}/projects/{project}/assets/{asset}…
-
----
-
-## 36. 🟡 High Severity — Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability
-
-**CVE:** `CVE-2026-133290` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-11
-**EPSS:** 0.4% (percentile 40%)
-**My Stack:** `linux`
-**Reference:** <https://github.com/advisories/GHSA-h75v-rcgg-854x>
-
-> ## Executive summary
-
-Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.
-
-On Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges.
-
-## Announ…
-
----
-
-## 37. 🟡 High Severity — MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens
-
-**CVE:** `CVE-2026-126835` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-10
-**EPSS:** 0.4% (percentile 31%)
-**My Stack:** `node.js`, `jira`
-**Reference:** <https://github.com/advisories/GHSA-c5cf-gf4q-92vj>
-
-> ### Impact
-
-Node.js applications that accept connection strings from less trusted sources (e.g., the user) may share bearer tokens with the domain specified in the connection string, even if that domain is not allowed to receive these tokens.
-
-When constructing a `MongoClient`, a Node.js application may provide both an `OIDC_CALLBACK` (or `OIDC_HUMAN_CALLBACK`) and an `ENVIRONMENT`. In the situati…
 
 ---
