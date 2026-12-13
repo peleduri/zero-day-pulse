@@ -1,33 +1,15 @@
 {
-  "run_id": "48975685837",
-  "generated_at": "2026-12-12T12:44:54.199740+00:00",
+  "run_id": "49080189834",
+  "generated_at": "2026-12-13T07:08:46.481876+00:00",
   "changes": [
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-130175",
-      "title": "Snipe-IT: FMCS tenant isolation bypass for company-less users \u2014 regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()",
-      "link": "https://github.com/advisories/GHSA-8hq6-r8cw-gqwh",
-      "stack_match": [
-        "docker"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-135352",
-      "title": "Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability",
-      "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-139922",
-      "title": "Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability",
-      "link": "https://github.com/advisories/GHSA-g8h8-gjm6-rcx9",
-      "stack_match": [
-        "windows"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-105519",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.09476,
+      "new_epss": 0.55467
     }
   ]
 }
