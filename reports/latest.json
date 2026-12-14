@@ -1,22 +1,417 @@
 {
-  "generated": "2026-12-14T02:47:43.690504+00:00",
-  "total": 0,
-  "kev": 0,
-  "zero_day": 0,
+  "generated": "2026-12-14T23:44:21.813019+00:00",
+  "total": 14,
+  "kev": 5,
+  "zero_day": 7,
   "enriched": 0,
-  "high_epss": 0,
-  "my_stack": 0,
-  "run_id": "49200747427",
+  "high_epss": 3,
+  "my_stack": 3,
+  "run_id": "49422140095",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145705",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.12928,
-      "new_epss": 0.73983
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-123158",
+      "title": "SSHole password authentication bypass (CVE-2026-123158)",
+      "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+      "stack_match": [
+        "linux",
+        "fortinet"
+      ]
     }
   ],
-  "findings": []
+  "findings": [
+    {
+      "id": "https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/",
+      "title": "14th December\u2013 Threat Intelligence Report",
+      "summary": "For the latest discoveries in cyber research for the week of 14th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Attackers targeted Greek state IT infrastructure supporting online tax services and hundreds of government applications, prompting security measures across public systems. The government was forced to shut down its online services for [\u2026] The post 14th December\u2013 Threat Intelligence Report appeared first on Check Point Research .",
+      "link": "https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/",
+      "published": "2026-12-14T15:52:09+00:00",
+      "source": "Check Point Research",
+      "tags": [
+        "network",
+        "checkpoint",
+        "research",
+        "threat-intel"
+      ],
+      "cve_ids": [
+        "CVE-2026-131530",
+        "CVE-2026-130196",
+        "CVE-2026-136562",
+        "CVE-2026-142748",
+        "CVE-2026-147577"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_vendor": "Cisco",
+      "kev_product": "Secure Email Gateway",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.9999,
+      "epss_percentile": 0.99987,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "summary": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.\n\n\"In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+      "link": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "published": "2026-12-14T10:03:00+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_vendor": "Microsoft",
+      "kev_product": ".NET Framework",
+      "kev_ransomware": true,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.9999,
+      "epss_percentile": 0.99987,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "summary": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.\n\nThe activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability",
+      "link": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "published": "2026-12-14T07:57:25+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-140097"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-11",
+      "kev_due_date": "2026-12-14",
+      "kev_vendor": "Vite",
+      "kev_product": "Vite",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.04264,
+      "epss_percentile": 0.91569,
+      "stack_match": []
+    },
+    {
+      "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+      "title": "SSHole password authentication bypass (CVE-2026-123158)",
+      "summary": "CVSSv3 Score: 8.1 CVE-2026-123158sshd in OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass (related to misinterpretation of whether a string is intended to be a password hash). For some configurations of accounts, any password between 256 and 1024 characters succeeds. An example of a platform using musl libc without PAM is Alpine Linux. Revised on 2026-12-14 00:00:00",
+      "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+      "published": "2026-12-14T07:00:00+00:00",
+      "source": "Fortinet PSIRT Advisories",
+      "tags": [
+        "network",
+        "fortinet",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-123158"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-11-09",
+      "kev_due_date": "2026-11-12",
+      "kev_vendor": "OpenBSD",
+      "kev_product": "OpenSSH",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.89631,
+      "epss_percentile": 0.99807,
+      "stack_match": [
+        "linux",
+        "fortinet"
+      ]
+    },
+    {
+      "id": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)",
+      "summary": "",
+      "link": "https://security.paloaltonetworks.com/CVE-2026-0342",
+      "published": "2026-12-14T04:45:00+00:00",
+      "source": "Palo Alto Security Advisories",
+      "tags": [
+        "network",
+        "paloalto",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-0342"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-10",
+      "kev_due_date": "2026-12-24",
+      "kev_vendor": "Palo Alto Networks",
+      "kev_product": "PAN-OS",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": true,
+      "epss": 0.01611,
+      "epss_percentile": 0.772,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.tenable.com/blog/nspm-19-federal-cybersecurity-requirements-deadlines-tenable-one-exposure-management",
+      "title": "White House memo NSPM-19 urges fed agencies to use SI to inventory assets: Learn about the requirements, deadlines, and how Tenable can help",
+      "summary": "The White House has given federal civilian agencies until Jan. 10 to inventory internet-facing IT and OT systems. Find out how Tenable One can help federal civilian agencies comply with NSPM-19\u2019s deadlines. Key takeaways NSPM-19 directs federal civilian agencies to use super intelligence (SI), the federal government\u2019s term for AI, to inventory, assess, and reduce exposure across internet-facing IT and operational technology (OT) systems. Agencies must name an Action Officer by Dec. 26 and build a dynamically maintained inventory of internet-facing systems by Jan. 10. The inventory drives all other NSPM-19 requirements, including risk assessments, remediation, removal of unnecessary internet exposure, and the retirement of end-of-life systems. Tenable One is designed to give agencies the continuous visibility and risk-based prioritization the memo calls for across IT, OT, cloud, and classified or air-gapped environments. On Dec. 11, 2026, President Trump signed National Security Presidential Memorandum 19 (NSPM-19), \u201cStrengthening American Cybersecurity in the Era of Super Intelligence.\u201d The memorandum builds on Executive Order 14409 , which was published in June 2026 and directed the Cybersecurity and Infrastructure Security Agency (CISA) to expand SI-enabled cyber defense and stand up an SI cybersecurity clearinghouse. EO 14409 set the direction, and NSPM-19 adds dates for some of the federal actions behind it, from a 30-day inventory of internet-facing systems to retiring end-of-life systems within 12 months. The core message is that aging federal systems are increasingly vulnerable, and agencies need to know which ones are exposed to the internet to comprehensively reduce risk. That makes asset visibility the first requirement, and the one on which all subsequent ones depend. At a high level, NSPM-19 asks federal civilian agencies to do three things: find every internet-facing IT and OT system, assess the risk of each one, and reduce exposure by fixing what they ",
+      "link": "https://www.tenable.com/blog/nspm-19-federal-cybersecurity-requirements-deadlines-tenable-one-exposure-management",
+      "published": "2026-12-14T23:40:00+00:00",
+      "source": "Tenable Security Research",
+      "tags": [
+        "cloud",
+        "research",
+        "vuln"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "published": "2026-12-14T19:32:22+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "id": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+      "title": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
+      "summary": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure",
+      "link": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+      "published": "2026-12-14T18:17:37+00:00",
+      "source": "Wiz Research",
+      "tags": [
+        "cloud",
+        "research",
+        "misconfig"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+      "summary": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited.\n\n\"Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should",
+      "link": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "published": "2026-12-14T07:48:35+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "GHSA-8294-qrgq-r2pw",
+      "title": "Convex Auth v1: Password brute force bypassing the sign-in rate limit",
+      "summary": "### Summary\n\n**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.**\n\n`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user.\n\nThis affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk.\n\n### Impact\nAccount takeover of users of the application, through password guessing. The attacker can read and change everything that the user can.\n\nThis happens when:\n- The application uses `@convex-dev/auth` < 0.0.99.\n- AND it uses a password-based provider: the built-in `Password` provider, or a custom provider (built on `ConvexCredentials`) that checks passwords.\n- AND the attacker knows the email (or account ID) of the target account.\n\nNot affected:\n- Convex Auth v2 (`@convex-dev/auth` 2.0.0 and later)\n- Applications that only use OAuth, OIDC, `Anonymous`, or email/phone OTP sign-in.\n\nThe vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way.\n\n### Remediation and mitigation\nUpgrade to `@convex-dev/auth@0.0.99` or later and redeploy. This update has no breaking changes.\n\nConvex is not aware of any exploitation of this issue in the wild. Exploiting it requires a large number of calls to the `auth:signIn` action. If your deployment's function call volume shows no unusual spike of `auth:signIn` calls, it is unlikely that it was exploited.",
+      "link": "https://github.com/advisories/GHSA-8294-qrgq-r2pw",
+      "published": "2026-12-14T16:20:54Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "title": "\u26a1 Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+      "summary": "A lot of security advice boils down to checking who sent you something. This week, that wouldn't have helped much.\n\nAttackers used a plugin\u2019s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user\u2019s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company\u2019s own bots to",
+      "link": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+      "published": "2026-12-14T15:37:39+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "title": "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+      "summary": "Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa's Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International's Security Lab and the investigative newsroom Lighthouse Reports reported today.\n\nThe company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of",
+      "link": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html",
+      "published": "2026-12-14T13:16:33+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://security.paloaltonetworks.com/CVE-2026-0343",
+      "title": "CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)",
+      "summary": "",
+      "link": "https://security.paloaltonetworks.com/CVE-2026-0343",
+      "published": "2026-12-14T04:45:00+00:00",
+      "source": "Palo Alto Security Advisories",
+      "tags": [
+        "network",
+        "paloalto",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-0343"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "epss": 0.00597,
+      "epss_percentile": 0.50191,
+      "stack_match": []
+    },
+    {
+      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "published": "2026-12-14T18:58:44+00:00",
+      "source": "Cisco Security Advisories (PSIRT)",
+      "tags": [
+        "network",
+        "cisco",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-113425",
+        "CVE-2026-121810",
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-123634"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.31089,
+      "epss_percentile": 0.98363,
+      "stack_match": [
+        "nginx"
+      ]
+    }
+  ]
 }

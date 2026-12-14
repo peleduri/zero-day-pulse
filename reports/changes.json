@@ -1,15 +1,16 @@
 {
-  "run_id": "49200747427",
-  "generated_at": "2026-12-14T02:47:43.690504+00:00",
+  "run_id": "49422140095",
+  "generated_at": "2026-12-14T23:44:21.813019+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-145705",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.12928,
-      "new_epss": 0.73983
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-123158",
+      "title": "SSHole password authentication bypass (CVE-2026-123158)",
+      "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+      "stack_match": [
+        "linux",
+        "fortinet"
+      ]
     }
   ]
 }

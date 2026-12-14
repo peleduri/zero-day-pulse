@@ -154,19 +154,321 @@
               <h1>Zero Day Pulse</h1>
             </div>
             <div class="stats">
-              <div class="stat"><span class="stat-value kev">0</span><span class="stat-label">In KEV</span></div>
-              <div class="stat"><span class="stat-value epss">0</span><span class="stat-label">High EPSS</span></div>
-              <div class="stat"><span class="stat-value zeroday">0</span><span class="stat-label">Zero-Days</span></div>
-              <div class="stat"><span class="stat-value stack">0</span><span class="stat-label">My Stack</span></div>
-              <div class="stat"><span class="stat-value">0</span><span class="stat-label">Total</span></div>
+              <div class="stat"><span class="stat-value kev">5</span><span class="stat-label">In KEV</span></div>
+              <div class="stat"><span class="stat-value epss">3</span><span class="stat-label">High EPSS</span></div>
+              <div class="stat"><span class="stat-value zeroday">7</span><span class="stat-label">Zero-Days</span></div>
+              <div class="stat"><span class="stat-value stack">3</span><span class="stat-label">My Stack</span></div>
+              <div class="stat"><span class="stat-value">14</span><span class="stat-label">Total</span></div>
               <div class="stat"><span class="stat-value enriched">0</span><span class="stat-label">Enriched</span></div>
             </div>
-            <div class="generated">Updated 2026-12-14 02:47 UTC</div>
+            <div class="generated">Updated 2026-12-14 23:44 UTC</div>
           </header>
           <main>
             <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 16 · Earlier 0 (0%) · Median lead — · Max lead — · Same day/late 1 · Missed 15</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 5 · Earlier 0 · Same day/late 0 · Missed 5</div><div class="sb-muted">Excluded: 28 warm-up, 0 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 16 · Earlier 0 (0%) · Median lead — · Max lead — · Same day/late 1 · Missed 15</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 5 · Earlier 0 · Same day/late 0 · Missed 5</div><div class="sb-muted">Excluded: 28 warm-up, 0 old CVEs</div></div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
-<section class="section changes-section"><h2 class="section-head changes-head">⚡ Changed since last run <span class="section-count">1</span></h2><ul class="changes"><li class="change change-epss_crossed"><span class="change-icon">📈</span> CVE-2026-145705 EPSS 13% → 74% (crossed 50%)</li></ul></section>
-<div class="empty">No actionable findings in this period.</div>
+<section class="section changes-section"><h2 class="section-head changes-head">⚡ Changed since last run <span class="section-count">1</span></h2><ul class="changes"><li class="change change-new_stack_hit"><span class="change-icon">🎯</span> New My Stack hit: CVE-2026-123158 [linux, fortinet] — <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-297" target="_blank" rel="noopener noreferrer">SSHole password authentication bypass (CVE-2026-123158)</a></li></ul></section>
+<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">3</span></h2><article class="card card-kev">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 90%</span><span class="badge badge-kevdue">KEV due 2026-11-12</span><span class="badge badge-stack">linux</span><span class="badge badge-stack">fortinet</span></div>
+    <h2 class="card-title"><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-297" target="_blank" rel="noopener noreferrer">SSHole password authentication bypass (CVE-2026-123158)</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-123158</code>
+    <span class="meta-sep">·</span>
+    <span>Fortinet PSIRT Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>CVSSv3 Score: 8.1 CVE-2026-123158sshd in OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass (related to misinterpretation of whether a string is intended to be a password hash). For some configurations of accounts, any password between 256 and 1024 characters succeeds. An example of a platform using musl libc without PAM is A…</p>
+
+
+</article>
+
+<article class="card card-high">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-yellow">EPSS 31%</span><span class="badge badge-stack">nginx</span></div>
+    <h2 class="card-title"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" target="_blank" rel="noopener noreferrer">Vulnerabilities in nginx Affecting Cisco Products: November 2026</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-113425</code> <code class="cve">CVE-2026-121810</code> <code class="cve">CVE-2026-123007</code> <code class="cve">CVE-2026-123633</code> <code class="cve">CVE-2026-123634</code>
+    <span class="meta-sep">·</span>
+    <span>Cisco Security Advisories (PSIRT)</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…</p>
+
+
+</article>
+
+<article class="card card-zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">python</span></div>
+    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/" target="_blank" rel="noopener noreferrer">Critical Python fastcore flaw unpatched 5 months after disclosure</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Bleeping Computer</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]</p>
+
+
+</article>
+</section>
+<section class="section"><h2 class="section-head">All Findings <span class="section-count">14</span></h2><article class="card card-kev">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 100%</span><span class="badge badge-kevdue">KEV due 2026-12-12</span></div>
+    <h2 class="card-title"><a href="https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/" target="_blank" rel="noopener noreferrer">14th December– Threat Intelligence Report</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-131530</code> <code class="cve">CVE-2026-130196</code> <code class="cve">CVE-2026-136562</code> <code class="cve">CVE-2026-142748</code> <code class="cve">CVE-2026-147577</code>
+    <span class="meta-sep">·</span>
+    <span>Check Point Research</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>For the latest discoveries in cyber research for the week of 14th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Attackers targeted Greek state IT infrastructure supporting online tax services and hundreds of government applications, prompting security measures across public systems. The government was forced to shut down its online services for […] The post 1…</p>
+
+
+</article>
+
+        <article class="card card-kev">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 100%</span><span class="badge badge-kevdue">KEV due 2026-12-12</span><span class="badge badge-ransom">☠ Ransomware</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers</a></h2>
+          </div>
+          <div class="card-meta">
+            <code class="cve">CVE-2026-142748</code> <code class="cve">CVE-2026-145705</code>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.
+
+&quot;In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)</p>
+
+
+        </article>
+
+        <article class="card card-kev">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 4%</span><span class="badge badge-kevdue">KEV due 2026-12-14</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html" target="_blank" rel="noopener noreferrer">Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex</a></h2>
+          </div>
+          <div class="card-meta">
+            <code class="cve">CVE-2026-140097</code>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence (AI) coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.
+
+The activity has been found to weaponize CVE-2026-140097 (CVSS score: 9.1), a critical improper escaping vulnerability</p>
+
+
+        </article>
+
+<article class="card card-kev">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 90%</span><span class="badge badge-kevdue">KEV due 2026-11-12</span><span class="badge badge-stack">linux</span><span class="badge badge-stack">fortinet</span></div>
+    <h2 class="card-title"><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-297" target="_blank" rel="noopener noreferrer">SSHole password authentication bypass (CVE-2026-123158)</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-123158</code>
+    <span class="meta-sep">·</span>
+    <span>Fortinet PSIRT Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>CVSSv3 Score: 8.1 CVE-2026-123158sshd in OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass (related to misinterpretation of whether a string is intended to be a password hash). For some configurations of accounts, any password between 256 and 1024 characters succeeds. An example of a platform using musl libc without PAM is A…</p>
+
+
+</article>
+
+<article class="card card-kev">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 2%</span><span class="badge badge-kevdue">KEV due 2026-12-24</span></div>
+    <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener noreferrer">CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-0342</code>
+    <span class="meta-sep">·</span>
+    <span>Palo Alto Security Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+
+
+
+</article>
+
+<article class="card card-zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.tenable.com/blog/nspm-19-federal-cybersecurity-requirements-deadlines-tenable-one-exposure-management" target="_blank" rel="noopener noreferrer">White House memo NSPM-19 urges fed agencies to use SI to inventory assets: Learn about the requirements, deadlines, and how Tenable can help</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Tenable Security Research</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>The White House has given federal civilian agencies until Jan. 10 to inventory internet-facing IT and OT systems. Find out how Tenable One can help federal civilian agencies comply with NSPM-19’s deadlines. Key takeaways NSPM-19 directs federal civilian agencies to use super intelligence (SI), the federal government’s term for AI, to inventory, assess, and reduce exposure across internet-facing IT…</p>
+
+
+</article>
+
+<article class="card card-zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">python</span></div>
+    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/" target="_blank" rel="noopener noreferrer">Critical Python fastcore flaw unpatched 5 months after disclosure</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Bleeping Computer</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]</p>
+
+
+</article>
+
+<article class="card card-zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results" target="_blank" rel="noopener noreferrer">ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Wiz Research</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure</p>
+
+
+</article>
+
+        <article class="card card-zeroday">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener noreferrer">Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches</a></h2>
+          </div>
+          <div class="card-meta">
+            <span class="no-cve">No CVE</span>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) that it said are being actively exploited.
+
+&quot;Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should</p>
+
+
+        </article>
+
+        <article class="card card-zeroday">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+            <h2 class="card-title"><a href="https://github.com/advisories/GHSA-8294-qrgq-r2pw" target="_blank" rel="noopener noreferrer">Convex Auth v1: Password brute force bypassing the sign-in rate limit</a></h2>
+          </div>
+          <div class="card-meta">
+            <span class="no-cve">No CVE</span>
+            <span class="meta-sep">·</span>
+            <span>GitHub Security Advisories</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>### Summary
+
+**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.**
+
+`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct gu…</p>
+
+
+        </article>
+
+        <article class="card card-zeroday">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html" target="_blank" rel="noopener noreferrer">⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More</a></h2>
+          </div>
+          <div class="card-meta">
+            <span class="no-cve">No CVE</span>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>A lot of security advice boils down to checking who sent you something. This week, that wouldn&#x27;t have helped much.
+
+Attackers used a plugin’s own notice board to spread malicious code. A cloud service asked an AI assistant to send over private data from a user’s computer. Some hardware wallets had been tampered with before buyers even opened the box. And attackers used a company’s own bots to</p>
+
+
+        </article>
+
+        <article class="card card-zeroday">
+          <div class="card-top">
+            <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+            <h2 class="card-title"><a href="https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html" target="_blank" rel="noopener noreferrer">Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks</a></h2>
+          </div>
+          <div class="card-meta">
+            <span class="no-cve">No CVE</span>
+            <span class="meta-sep">·</span>
+            <span>The Hacker News Security</span>
+            <span class="meta-sep">·</span>
+            <span>2026-12-14</span>
+          </div>
+          <p class='summary'>Kryptos Logic, a U.S. security company, supplied the zero-day exploits that Intellexa&#x27;s Predator spyware used to break into phones from at least 2021 to 2024, Amnesty International&#x27;s Security Lab and the investigative newsroom Lighthouse Reports reported today.
+
+The company confirms it worked with Intellexa and says it stopped after learning of U.S. Treasury sanctions on Intellexa, the first of</p>
+
+
+        </article>
+
+<article class="card card-high">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
+    <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-0343" target="_blank" rel="noopener noreferrer">CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-0343</code>
+    <span class="meta-sep">·</span>
+    <span>Palo Alto Security Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+
+
+
+</article>
+
+<article class="card card-high">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-yellow">EPSS 31%</span><span class="badge badge-stack">nginx</span></div>
+    <h2 class="card-title"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1" target="_blank" rel="noopener noreferrer">Vulnerabilities in nginx Affecting Cisco Products: November 2026</a></h2>
+  </div>
+  <div class="card-meta">
+    <code class="cve">CVE-2026-113425</code> <code class="cve">CVE-2026-121810</code> <code class="cve">CVE-2026-123007</code> <code class="cve">CVE-2026-123633</code> <code class="cve">CVE-2026-123634</code>
+    <span class="meta-sep">·</span>
+    <span>Cisco Security Advisories (PSIRT)</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-14</span>
+  </div>
+  <p class='summary'>On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…</p>
+
+
+</article>
+</section>
           </main>
           <footer>
             Powered by <a href="https://github.com/peleduri/zero-day-pulse" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://parallel.ai" target="_blank" rel="noopener noreferrer">Parallel AI</a>
