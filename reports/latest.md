@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-13 07:08 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-14 02:47 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -22,7 +22,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ## ⚡ Changed since last run (1)
 
-- 📈 CVE-2026-105519 EPSS 9% → 55% (crossed 50%)
+- 📈 CVE-2026-145705 EPSS 13% → 74% (crossed 50%)
 
 ---
 
