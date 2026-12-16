@@ -1,33 +1,41 @@
 {
-  "generated": "2026-12-15T17:20:48.041515+00:00",
+  "generated": "2026-12-16T08:12:56.695911+00:00",
   "total": 9,
-  "kev": 1,
-  "zero_day": 4,
+  "kev": 2,
+  "zero_day": 1,
   "enriched": 0,
   "high_epss": 1,
-  "my_stack": 2,
-  "run_id": "49600884151",
-  "changes": [
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-136858",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.10789,
-      "new_epss": 0.685
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-139934",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.09728,
-      "new_epss": 0.11676
-    }
-  ],
+  "my_stack": 0,
+  "run_id": "49750840000",
+  "changes": [],
   "findings": [
+    {
+      "id": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's",
+      "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "published": "2026-12-16T05:46:48+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-123903"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-15",
+      "kev_due_date": "2026-12-18",
+      "kev_vendor": "Broadcom",
+      "kev_product": "VMware vCenter Server",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.20709,
+      "epss_percentile": 0.97637,
+      "stack_match": []
+    },
     {
       "id": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
       "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
@@ -53,85 +61,6 @@
       "is_priority_product": false,
       "epss": 0.99992,
       "epss_percentile": 0.99985,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.tenable.com/blog/nspm-19-federal-cybersecurity-requirements-deadlines-tenable-one-exposure-management",
-      "title": "White House memo NSPM-19 urges fed agencies to use SI to inventory assets: Learn about the requirements, deadlines, and how Tenable can help",
-      "summary": "The White House has given federal civilian agencies until Jan. 10 to inventory internet-facing IT and OT systems. Find out how Tenable One can help federal civilian agencies comply with NSPM-19\u2019s deadlines. Key takeaways NSPM-19 directs federal civilian agencies to use super intelligence (SI), the federal government\u2019s term for AI, to inventory, assess, and reduce exposure across internet-facing IT and operational technology (OT) systems. Agencies must name an Action Officer by Dec. 26 and build a dynamically maintained inventory of internet-facing systems by Jan. 10. The inventory drives all other NSPM-19 requirements, including risk assessments, remediation, removal of unnecessary internet exposure, and the retirement of end-of-life systems. Tenable One is designed to give agencies the continuous visibility and risk-based prioritization the memo calls for across IT, OT, cloud, and classified or air-gapped environments. On Dec. 11, 2026, President Trump signed National Security Presidential Memorandum 19 (NSPM-19), \u201cStrengthening American Cybersecurity in the Era of Super Intelligence.\u201d The memorandum builds on Executive Order 14409 , which was published in June 2026 and directed the Cybersecurity and Infrastructure Security Agency (CISA) to expand SI-enabled cyber defense and stand up an SI cybersecurity clearinghouse. EO 14409 set the direction, and NSPM-19 adds dates for some of the federal actions behind it, from a 30-day inventory of internet-facing systems to retiring end-of-life systems within 12 months. The core message is that aging federal systems are increasingly vulnerable, and agencies need to know which ones are exposed to the internet to comprehensively reduce risk. That makes asset visibility the first requirement, and the one on which all subsequent ones depend. At a high level, NSPM-19 asks federal civilian agencies to do three things: find every internet-facing IT and OT system, assess the risk of each one, and reduce exposure by fixing what they ",
-      "link": "https://www.tenable.com/blog/nspm-19-federal-cybersecurity-requirements-deadlines-tenable-one-exposure-management",
-      "published": "2026-12-14T23:40:00+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-      "summary": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-      "published": "2026-12-14T19:32:22+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "id": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
-      "title": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
-      "summary": "At the competition hosted by Wiz Research at Black Hat Europe, researchers from around the globe exploited open-source software that underpins cloud and AI infrastructure",
-      "link": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
-      "published": "2026-12-14T18:17:37+00:00",
-      "source": "Wiz Research",
-      "tags": [
-        "cloud",
-        "research",
-        "misconfig"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -184,6 +113,89 @@
       "is_priority_product": true,
       "epss": 0.00781,
       "epss_percentile": 0.57643,
+      "stack_match": []
+    },
+    {
+      "id": "GHSA-6jjj-57g2-ph6c",
+      "title": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction",
+      "summary": "### Summary\n\ngo.qbee.io/transport contains an incomplete fix for the symlink-chain path traversal issue previously tracked as GHSA-f9m7-vc86-p6jj / CVE-2026-55828.\n\nWhile the patch in v1.26.25 successfully blocked the final-symlink overwrite variant, it remained possible to bypass this validation by utilizing an intermediate symlink path component during directory and file extraction. This allowed deterministic file creation and writing outside the intended extraction destination.\n\n**This issue has been fully resolved in version v1.26.27.**\n\n### Technical Details\n\nThe root cause stems from a mismatch between lexical path validation and kernel symlink resolution during archive extraction.\n\nIn v1.26.25, extractFile removed the final target path before opening the regular file with O_EXCL, effectively blocking final-symlink exploitation. However, if an intermediate directory component is a symlink, the extraction logic failed to safely evaluate the fully resolved path.\n\n#### The Intermediate Symlink Bypass\n\nAn attacker could structure a malicious TAR archive containing an intermediate directory symlink that resolves to a parent or system directory.\n\nFor example, consider an archive layout structured like this:\n\n```\n1.\td -> . (A symlink pointing to the current directory)\n2.\tevil -> d/.. (A symlink pointing to d/.., which lexically collapses to the extraction root)\n3.\tevil/outside-dir/ (A directory entry)\n4.\tevil/outside-dir/payload.txt (A regular file entry)\n```\n\nWhen validateSymlink evaluated dest/evil, lexical cleaning collapsed `dest/d/..` back into dest, falsely determining it to be safe.\n\nHowever, during actual filesystem resolution by the kernel:\n```dest/evil/outside-dir \n  => dest/d/../outside-dir \n  => dest/./../outside-dir \n  => [parent-of-dest]/outside-dir\n```\n\nConsequently, operations like `os.MkdirAll` and `os.OpenFile` followed the intermediate evil symlink, allowing directories and payloads to be created completely outside the designated extraction folder.",
+      "link": "https://github.com/advisories/GHSA-6jjj-57g2-ph6c",
+      "published": "2026-12-15T22:28:04Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-55828"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00369,
+      "epss_percentile": 0.32685,
+      "stack_match": []
+    },
+    {
+      "id": "https://seclists.org/fulldisclosure/2026/Dec/20",
+      "title": "[NotCVE-2026-0021] Freshermeat Release Tracking Worker SSRF Allows Authenticated Users to Reach Internal Hosts and Capture GitHub Credentials",
+      "summary": "Posted by advisories on Dec 15 ---------------------------------------------------------------------------- NotCVE Advisory \u2014 NotCVE-2026-0021 ---------------------------------------------------------------------------- [-] Summary: Server-side request forgery in the release-tracking worker of Freshermeat, an open-source software directory and release tracker by C\u00e9dric Bonhomme, allows an authenticated user to make the server send HTTP GET requests to destinations they...",
+      "link": "https://seclists.org/fulldisclosure/2026/Dec/20",
+      "published": "2026-12-15T19:47:08+00:00",
+      "source": "Full Disclosure",
+      "tags": [
+        "disclosure",
+        "exploit"
+      ],
+      "cve_ids": [
+        "CVE-2026-0021"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00099,
+      "epss_percentile": 0.00808,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-56810",
+      "title": "Mint HTTP/1 chunked response decoder allows unbounded memory consumption",
+      "summary": "### Summary\n\nMint (`Mint.HTTP1`) contains an unbounded-memory denial of service in its chunked transfer-encoding decoder. When decoding a `chunked` response body, Mint buffers every partial fragment of the current chunk in memory and does not release it to the caller until the full declared chunk length has arrived. The chunk size is read straight from the server and parsed with no upper bound, so a malicious or compromised server can announce one enormous chunk and then dribble bytes without ever completing it, forcing the client to accumulate the whole (never-finished) chunk in memory. Any unauthenticated remote server that a Mint client can be steered to reach (via a redirect, SSRF, or webhook fetch) can trigger it.\n\n### Details\n\nThe bug lives in `Mint.HTTP1`'s chunked-body decoder in `lib/mint/http1.ex`, primarily `decode_body/5` and its helper `add_body_to_buffer/2`.\n\n**1. Unbounded chunk-size parsing.** The chunk size line is parsed with `Integer.parse(data, 16)` with no maximum. A server can declare a chunk of arbitrary size, e.g. a size line of `7FFFFFFF` (~2 GiB).\n\n**2. Buffer-until-complete decoding.** For a chunk of declared `size`, the decoder computes `new_size = size - byte_size(data)` and, while the chunk is not yet complete (`new_size > 0`), appends every received fragment to `request.data_buffer` via `add_body_to_buffer/2` (an unbounded iolist). Data is only emitted to the caller once the full declared length has been received, when `add_body/3` collapses and flushes the accumulated buffer. Because the chunk never completes, the buffer grows without bound and no `{:data, ...}` responses are ever produced.\n\n**3. Streaming contract bypass.** This is worse than a plain large-body issue. The `content-length` path emits each received packet immediately via `add_body/3`, so a caller that safely streams large `content-length` bodies still gets forced to buffer the entire chunk in the `chunked` case. The caller cannot observe or bound the growth because no ",
+      "link": "https://github.com/advisories/GHSA-c59h-fq4p-r36r",
+      "published": "2026-12-15T19:43:57Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-56810"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00429,
+      "epss_percentile": 0.38998,
       "stack_match": []
     },
     {
@@ -249,41 +261,6 @@
       "epss": 0.00416,
       "epss_percentile": 0.37822,
       "stack_match": []
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "published": "2026-12-14T18:58:44+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-113425",
-        "CVE-2026-121810",
-        "CVE-2026-123007",
-        "CVE-2026-123633",
-        "CVE-2026-123634"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.4884,
-      "epss_percentile": 0.98926,
-      "stack_match": [
-        "nginx"
-      ]
     }
   ]
 }

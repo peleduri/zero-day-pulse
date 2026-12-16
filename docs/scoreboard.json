@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:20:32.771062+00:00",
+  "generated_at": "2026-12-16T08:12:46.206084+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 16,
-        "earlier": 0,
-        "earlier_pct": 0.0,
-        "median_lead": null,
-        "max_lead": null,
+        "counted": 18,
+        "earlier": 1,
+        "earlier_pct": 5.6,
+        "median_lead": 21,
+        "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 15,
+        "missed": 16,
         "collecting": false
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 16,
-        "earlier": 0,
-        "earlier_pct": 0.0,
-        "median_lead": null,
-        "max_lead": null,
+        "counted": 18,
+        "earlier": 1,
+        "earlier_pct": 5.6,
+        "median_lead": 21,
+        "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 15,
+        "missed": 16,
         "collecting": false
       },
       "edge": {
@@ -70,8 +70,18 @@
     }
   },
   "top_leads_window": 90,
-  "top_leads": [],
-  "total_rows": 44,
+  "top_leads": [
+    {
+      "cve": "CVE-2026-123903",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "kev_date_added": "2026-12-15",
+      "lead_days": 21,
+      "source": "The Hacker News Security",
+      "link": "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html"
+    }
+  ],
+  "total_rows": 46,
   "rows": [
     {
       "bucket": "missed",
@@ -600,11 +610,35 @@
       "product": "Vite",
       "source": null,
       "vendor": "Vite"
+    },
+    {
+      "cve": "CVE-2026-123903",
+      "kev_date_added": "2026-12-15",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "cve_year": 2026,
+      "observed_at": "2026-11-24T16:37:56.230316+00:00",
+      "source": "The Hacker News Security",
+      "link": "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html",
+      "lead_days": 21,
+      "bucket": "earlier"
+    },
+    {
+      "cve": "CVE-2026-142119",
+      "kev_date_added": "2026-12-15",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
     }
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 0,
+    "new_rows": 2,
     "capped_entries": 0
   }
 }
