@@ -1,23 +1,14 @@
 {
-  "run_id": "49969954640",
-  "generated_at": "2026-12-17T03:44:33.587017+00:00",
+  "run_id": "50047620840",
+  "generated_at": "2026-12-17T12:00:32.727357+00:00",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-145705",
-      "title": null,
-      "link": null,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_ransomware": false
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-133968",
-      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
+      "cve": "CVE-2026-145705",
+      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
       "stack_match": [
-        "aws"
+        "windows"
       ]
     }
   ]

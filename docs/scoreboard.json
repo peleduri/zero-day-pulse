@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:44:23.881807+00:00",
+  "generated_at": "2026-12-17T12:00:20.944923+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -897,21 +897,21 @@
       "vendor": "Claris"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-145705",
-      "kev_date_added": "2026-12-16",
-      "vendor": "Microsoft",
-      "product": "Windows",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-16",
       "lead_days": null,
-      "bucket": "missed"
+      "link": null,
+      "observed_at": null,
+      "product": "Windows",
+      "source": null,
+      "vendor": "Microsoft"
     }
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 1,
-    "capped_entries": 1
+    "new_rows": 0,
+    "capped_entries": 0
   }
 }

@@ -1,33 +1,53 @@
 {
-  "generated": "2026-12-17T03:44:33.587017+00:00",
-  "total": 15,
-  "kev": 6,
-  "zero_day": 6,
+  "generated": "2026-12-17T12:00:32.727357+00:00",
+  "total": 12,
+  "kev": 5,
+  "zero_day": 5,
   "enriched": 0,
   "high_epss": 4,
-  "my_stack": 3,
-  "run_id": "49969954640",
+  "my_stack": 4,
+  "run_id": "50047620840",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-145705",
-      "title": null,
-      "link": null,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_ransomware": false
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-133968",
-      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
+      "cve": "CVE-2026-145705",
+      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
       "stack_match": [
-        "aws"
+        "windows"
       ]
     }
   ],
   "findings": [
+    {
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.\n\nThe vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator.\n\nPatches for the vulnerability",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "published": "2026-12-17T05:16:22+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-142383"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-16",
+      "kev_due_date": "2026-12-19",
+      "kev_vendor": "Fortinet",
+      "kev_product": "FortiWeb",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "epss": 0.02469,
+      "epss_percentile": 0.85287,
+      "stack_match": [
+        "fortinet"
+      ]
+    },
     {
       "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
       "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
@@ -120,86 +140,57 @@
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server's",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-      "published": "2026-12-16T05:46:48+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-123903"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-15",
-      "kev_due_date": "2026-12-18",
-      "kev_vendor": "Broadcom",
-      "kev_product": "VMware vCenter Server",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.8524,
-      "epss_percentile": 0.9972,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
-      "title": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
-      "summary": "Hackers are exploiting CVE-2026-142383 to plant FortiWeb admin accounts, steal TLS keys and stored credentials, and pivot internally. The post Recently Patched FortiWeb Vulnerability Comes Under Attack appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
-      "published": "2026-12-16T14:22:28+00:00",
+      "id": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
+      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+      "summary": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
+      "published": "2026-12-17T11:53:15+00:00",
       "source": "SecurityWeek",
       "tags": [
         "news",
         "research"
       ],
       "cve_ids": [
-        "CVE-2026-142383"
+        "CVE-2026-145705"
       ],
       "in_kev": true,
       "kev_date_added": "2026-12-16",
       "kev_due_date": "2026-12-19",
-      "kev_vendor": "Fortinet",
-      "kev_product": "FortiWeb",
+      "kev_vendor": "Microsoft",
+      "kev_product": "Windows",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": false,
-      "is_priority_product": true,
-      "epss": 0.02469,
-      "epss_percentile": 0.85287,
+      "is_priority_product": false,
+      "epss": 0.76908,
+      "epss_percentile": 0.99562,
       "stack_match": [
-        "fortinet"
+        "windows"
       ]
     },
     {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
-      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
-      "summary": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.\n\nThe vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.\n\n\"SAP NetWeaver AS ABAP and ABAP",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
-      "published": "2026-12-16T10:24:02+00:00",
+      "id": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.\n\nThe module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached",
+      "link": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "published": "2026-12-17T07:14:15+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
         "zeroday"
       ],
-      "cve_ids": [
-        "CVE-2026-120017"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "SAP",
-      "kev_product": "NetWeaver AS ABAP and ABAP Platform",
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": false,
+      "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.0044,
-      "epss_percentile": 0.39881,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -304,61 +295,6 @@
       "stack_match": []
     },
     {
-      "id": "https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution",
-      "title": "Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database",
-      "summary": "Researchers at Xint demonstrated that a remote attacker could run operating system commands on a default installation of Oracle Database Free without signing in to the database. Oracle says supported releases of Oracle Database Server are affected and fixed the flaw in its December 2026 Critical Security Patch Update . Key Takeaways Oracle assigned CVE-2026-127507 a CVSSv3.1 score of 9.8. The flaw is in Oracle XML DB (XDB), a component of Oracle Database Server, and an attacker needs no credentials to reach it. Xint traced the flaw to Oracle Database 9.2.0.1, released in 2002, about 24 years ago. A review limited to public web servers could miss affected databases. Database administrators should check which networks can reach XDB through the Oracle Net listener. Background Tenable\u2019s Research Special Operations (RSO) team compiled this FAQ to answer questions about Oracle24Shell, the name Xint gave CVE-2026-127507. Current status Question Answer As of Has Oracle24Shell been exploited in the wild? Xint says it does not know whether the flaw has been used in real-world attacks. Its public demonstration used a test server. It is not in CISA\u2019s Known Exploited Vulnerabilities catalog. December 16, 2026 Is exploit code available? A third-party GitHub repository that claims to provide exploit code appeared after Oracle released its patch. Tenable has not verified it. Xint has published a technical writeup and a demo, and says the addresses used in its demonstration are specific to the build it tested. December 16, 2026 Is a patch available? Yes. Oracle\u2019s December Critical Security Patch Update addresses CVE-2026-127507. December 16, 2026 Which systems should I prioritize? Start with affected databases that untrusted clients can reach through the Oracle Net listener, including those on internal networks. December 16, 2026 How has Tenable Research classified Oracle24Shell in Vulnerability Watch? Vulnerability of Interest (VOI) . December 16, 2026 FAQ What is Oracle24Shell? Or",
-      "link": "https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution",
-      "published": "2026-12-16T10:10:14+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-127507",
-        "CVE-2026-127506",
-        "CVE-2026-127508"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00923,
-      "epss_percentile": 0.62031,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/",
-      "title": "CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day",
-      "summary": "The critical vulnerability allows remote, unauthenticated attackers to execute arbitrary commands. The post CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/",
-      "published": "2026-12-16T09:30:43+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
       "id": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
       "summary": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions.\n\nThe flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to",
@@ -415,33 +351,6 @@
       "is_priority_product": false,
       "epss": 0.71965,
       "epss_percentile": 0.99447,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
-      "summary": "GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code.\n\nThe vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl.\n\n\"This release addresses the security issue CVE-2026-151084, a vulnerability",
-      "link": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
-      "published": "2026-12-16T11:24:34+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-151084"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.0051,
-      "epss_percentile": 0.45089,
       "stack_match": []
     }
   ]

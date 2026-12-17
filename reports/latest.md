@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-17 03:44 UTC &nbsp;|&nbsp; **Total:** 15 &nbsp;|&nbsp; 🔴 KEV: 6 &nbsp;|&nbsp; 📈 High EPSS: 4 &nbsp;|&nbsp; 🟠 Zero-Day: 6 &nbsp;|&nbsp; 🟡 High: 3 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-17 12:00 UTC &nbsp;|&nbsp; **Total:** 12 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 4 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 4 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,22 +25,38 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (2)
+## ⚡ Changed since last run (1)
 
-- 🔴 CVE-2026-145705 entered KEV (due 2026-12-19)
-- 🎯 New My Stack hit: CVE-2026-133968 [aws] — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write <https://github.com/advisories/GHSA-qc22-rmgc-vg94>
+- 🎯 New My Stack hit: CVE-2026-145705 [windows] — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability <https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/>
 
 ---
 
 ## 🎯 My Stack Highlights
 
 - 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write — `CVE-2026-133968` — EPSS 78% — `aws`
-- 🔴 CISA KEV — Recently Patched FortiWeb Vulnerability Comes Under Attack — `CVE-2026-142383` — EPSS 2% — `fortinet`
+- 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability — `CVE-2026-145705` — EPSS 77% — `windows`
+- 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching — `CVE-2026-142383` — EPSS 2% — `fortinet`
 - 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions — `CVE-2026-145930` — EPSS n/a — `docker`, `linux`
 
 ---
 
-## 1. 🔴 CISA KEV — Cisco Advance Notification for Publication of December 16, 2026, Security Advisories
+## 1. 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching
+
+**CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
+**EPSS:** 2.5% (percentile 85%)
+**KEV:** in catalog, due 2026-12-19
+**My Stack:** `fortinet`
+**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html>
+
+> A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.
+
+The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator.
+
+Patches for the vulnerability
+
+---
+
+## 2. 🔴 CISA KEV — Cisco Advance Notification for Publication of December 16, 2026, Security Advisories
 
 **CVE:** `CVE-2026-131524` | `CVE-2026-131525` | `CVE-2026-131526` | `CVE-2026-131527` | `CVE-2026-131529` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-16
 **KEV:** in catalog, due 2026-12-19
@@ -50,7 +66,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write
+## 3. 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write
 
 **CVE:** `CVE-2026-133968` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 78.2% (percentile 100%)
@@ -67,7 +83,7 @@ The `PUT /datastore/image` endpoint accepts a caller-controlled `image` query pa
 
 ---
 
-## 3. 🔴 CISA KEV — Vite: Network-exposed development server permits remote code execution
+## 4. 🔴 CISA KEV — Vite: Network-exposed development server permits remote code execution
 
 **CVE:** `CVE-2026-140097` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 56.4% (percentile 99%)
@@ -90,46 +106,26 @@ Vite&#x27;s resolver plugin has `__vite-browser-…
 
 ---
 
-## 4. 🔴 CISA KEV — CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks
+## 5. 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability
 
-**CVE:** `CVE-2026-123903` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 85.2% (percentile 100%)
-**KEV:** in catalog, due 2026-12-18
-**Reference:** <https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html>
+**CVE:** `CVE-2026-145705` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-17
+**EPSS:** 76.9% (percentile 100%)
+**KEV:** in catalog, due 2026-12-19
+**My Stack:** `windows`
+**Reference:** <https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/>
 
-> The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.
-
-The vulnerabilities are listed below -
-
-
-  CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server&#x27;s
+> Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek .
 
 ---
 
-## 5. 🔴 CISA KEV — Recently Patched FortiWeb Vulnerability Comes Under Attack
+## 6. 🟠 Zero-Day — Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data
 
-**CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 2.5% (percentile 85%)
-**KEV:** in catalog, due 2026-12-19
-**My Stack:** `fortinet`
-**Reference:** <https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
+**Reference:** <https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html>
 
-> Hackers are exploiting CVE-2026-142383 to plant FortiWeb admin accounts, steal TLS keys and stored credentials, and pivot internally. The post Recently Patched FortiWeb Vulnerability Comes Under Attack appeared first on SecurityWeek .
+> Attackers are exploiting a critical vulnerability in Drupal&#x27;s core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.
 
----
-
-## 6. 🔴 CISA KEV — Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts
-
-**CVE:** `CVE-2026-120017` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.4% (percentile 40%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html>
-
-> Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.
-
-The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.
-
-&quot;SAP NetWeaver AS ABAP and ABAP
+The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached
 
 ---
 
@@ -169,26 +165,7 @@ The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relat
 
 ---
 
-## 11. 🟠 Zero-Day — Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
-
-**CVE:** `CVE-2026-127507` | `CVE-2026-127506` | `CVE-2026-127508` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.9% (percentile 62%)
-**Reference:** <https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution>
-
-> Researchers at Xint demonstrated that a remote attacker could run operating system commands on a default installation of Oracle Database Free without signing in to the database. Oracle says supported releases of Oracle Database Server are affected and fixed the flaw in its December 2026 Critical Security Patch Update . Key Takeaways Oracle assigned CVE-2026-127507 a CVSSv3.1 score of 9.8. The flaw…
-
----
-
-## 12. 🟠 Zero-Day — CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-16
-**Reference:** <https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/>
-
-> The critical vulnerability allows remote, unauthenticated attackers to execute arbitrary commands. The post CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day appeared first on SecurityWeek .
-
----
-
-## 13. 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions
+## 11. 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions
 
 **CVE:** `CVE-2026-145930` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
 **My Stack:** `docker`, `linux`
@@ -200,26 +177,12 @@ The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel 
 
 ---
 
-## 14. 🟡 High Severity — Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026
+## 12. 🟡 High Severity — Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026
 
 **CVE:** `CVE-2026-114938` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 72.0% (percentile 99%)
 **Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
 
 > On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle Critical Security Patch Update Advisory - November 2026 and the OpenJDK Vulnera…
-
----
-
-## 15. 🟡 High Severity — GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images
-
-**CVE:** `CVE-2026-151084` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.5% (percentile 45%)
-**Reference:** <https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html>
-
-> GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code.
-
-The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl.
-
-&quot;This release addresses the security issue CVE-2026-151084, a vulnerabili…
 
 ---
