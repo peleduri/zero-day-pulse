@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-17 12:00 UTC &nbsp;|&nbsp; **Total:** 12 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 4 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 4 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-17 17:42 UTC &nbsp;|&nbsp; **Total:** 11 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 5 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,25 +25,30 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (1)
+## ⚡ Changed since last run (5)
 
-- 🎯 New My Stack hit: CVE-2026-145705 [windows] — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability <https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/>
+- 📈 CVE-2023-45648 EPSS 6% → 25% (crossed 10%)
+- 📈 CVE-2024-37152 EPSS 2% → 19% (crossed 10%)
+- 📈 CVE-2025-4388 EPSS 4% → 17% (crossed 10%)
+- 📈 CVE-2025-54249 EPSS 2% → 25% (crossed 10%)
+- 📈 CVE-2026-131530 EPSS 10% → 10% (crossed 10%)
 
 ---
 
 ## 🎯 My Stack Highlights
 
 - 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write — `CVE-2026-133968` — EPSS 78% — `aws`
-- 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability — `CVE-2026-145705` — EPSS 77% — `windows`
-- 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching — `CVE-2026-142383` — EPSS 2% — `fortinet`
-- 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions — `CVE-2026-145930` — EPSS n/a — `docker`, `linux`
+- 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability — `CVE-2026-145705` — EPSS 75% — `windows`
+- 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching — `CVE-2026-142383` — EPSS 5% — `fortinet`
+- 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions — `CVE-2026-145930` — EPSS 1% — `docker`, `linux`
+- 🟠 Zero-Day — Your 2027 Security Priorities: A Plan for the First 90 Days — _No CVE_ — EPSS n/a — `outlook`
 
 ---
 
 ## 1. 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching
 
 **CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
-**EPSS:** 2.5% (percentile 85%)
+**EPSS:** 4.8% (percentile 92%)
 **KEV:** in catalog, due 2026-12-19
 **My Stack:** `fortinet`
 **Reference:** <https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html>
@@ -56,13 +61,14 @@ Patches for the vulnerability
 
 ---
 
-## 2. 🔴 CISA KEV — Cisco Advance Notification for Publication of December 16, 2026, Security Advisories
+## 2. 🔴 CISA KEV — Outpacing a Zero-Day Outbreak: How Continuous Red Teaming Contained the NemesIIS Threat
 
-**CVE:** `CVE-2026-131524` | `CVE-2026-131525` | `CVE-2026-131526` | `CVE-2026-131527` | `CVE-2026-131529` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-16
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1>
+**CVE:** `CVE-2026-142748` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-17
+**EPSS:** 99.8% (percentile 100%)
+**KEV:** in catalog, due 2026-12-12 · ☠️ known ransomware use
+**Reference:** <https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat>
 
-> On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) published the following advisories: Cisco Security Advisory CVE ID Security Impact Rating CVSS Base Score Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability CVE-2026-131524 Critical 10.0 Cisco Secure Firewall Adaptive Security…
+> Trevor O&#x27;Donnal is Vector Command Pod 2 Lead at Rapid7. When the NemesIIS vulnerability was disclosed overnight on December 9, security leaders worldwide woke up to a worst-case scenario. A single, specially crafted request to a public-facing Microsoft IIS web server gave attackers trivial remote code execution. Within hours, threat actors were using AI to weaponize exploits at scale. For CIS…
 
 ---
 
@@ -83,33 +89,25 @@ The `PUT /datastore/image` endpoint accepts a caller-controlled `image` query pa
 
 ---
 
-## 4. 🔴 CISA KEV — Vite: Network-exposed development server permits remote code execution
+## 4. 🔴 CISA KEV — Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls
 
-**CVE:** `CVE-2026-140097` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 56.4% (percentile 99%)
-**KEV:** in catalog, due 2026-12-14
-**Reference:** <https://github.com/advisories/GHSA-p4f5-76q4-ffq7>
+**CVE:** `CVE-2026-131524` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
+**EPSS:** 9.4% (percentile 96%)
+**KEV:** in catalog, due 2026-12-19
+**Reference:** <https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html>
 
-> ### Summary
+> A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday.
 
-By sending an HTTP request to the dev server, a arbitrary code execution was possible.
+Tracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on.
 
-### Impact
-
-Only apps that match the following condition are affected:
-
-- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))
-
-### Details
-
-Vite&#x27;s resolver plugin has `__vite-browser-…
+The company said it learned of the attacks in
 
 ---
 
 ## 5. 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability
 
 **CVE:** `CVE-2026-145705` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-17
-**EPSS:** 76.9% (percentile 100%)
+**EPSS:** 74.6% (percentile 100%)
 **KEV:** in catalog, due 2026-12-19
 **My Stack:** `windows`
 **Reference:** <https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/>
@@ -118,7 +116,17 @@ Vite&#x27;s resolver plugin has `__vite-browser-…
 
 ---
 
-## 6. 🟠 Zero-Day — Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data
+## 6. 🟠 Zero-Day — Your 2027 Security Priorities: A Plan for the First 90 Days
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-17
+**My Stack:** `outlook`
+**Reference:** <https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days>
+
+> Your team may be responsible for controlling AI access, investigating suspicious activity, and fixing exposures, while the authority to approve changes sits elsewhere in the business. Making progress in the first quarter means getting the right people involved, agreeing what they can deliver, and deciding how you’ll test whether it works. In Rapid7’s 2027 Security Predictions webinar , now viewabl…
+
+---
+
+## 7. 🟠 Zero-Day — Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
 **Reference:** <https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html>
@@ -129,7 +137,7 @@ The module gives applications a web interface to site content, and only sites wi
 
 ---
 
-## 7. 🟠 Zero-Day — The Future of OAuth Threats
+## 8. 🟠 Zero-Day — The Future of OAuth Threats
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Unit 42 (Palo Alto) &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://unit42.paloaltonetworks.com/future-of-oauth-threats/>
@@ -138,7 +146,7 @@ The module gives applications a web interface to site content, and only sites wi
 
 ---
 
-## 8. 🟠 Zero-Day — Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks
+## 9. 🟠 Zero-Day — Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/>
@@ -147,42 +155,25 @@ The module gives applications a web interface to site content, and only sites wi
 
 ---
 
-## 9. 🟠 Zero-Day — CISA warns of critical VMware vCenter Server flaw exploited in attacks
+## 10. 🟡 High Severity — Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-16
-**Reference:** <https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/>
+**CVE:** `CVE-2026-50057` | `CVE-2026-50056` | `CVE-2026-93645` | `CVE-2026-93640` | `CVE-2026-93647` | `CVE-2026-93643` | `CVE-2026-73571` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-17
+**EPSS:** 1.0% (percentile 63%)
+**Reference:** <https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4>
 
-> The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands. [...]
-
----
-
-## 10. 🟠 Zero-Day — Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-16
-**Reference:** <https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak>
-
-> If you already test networks with Metasploit , you can now test the AI services running on them from the same console. A new Metasploit plugin connects the framework to NVIDIA garak , the open-source LLM vulnerability scanner. You discover an AI endpoint, run garak probes against it, and keep the results in the Metasploit database next to the rest of your findings. Since 2003, Metasploit has been …
+> Overview Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Part 1 covered account compromise, email impersonation and unauthorized mailbox access, while Part 2 followed malicious email into the signed-in web client. Part 3 examined Zimbra&#x27;s document services and reached command execution as the Unix account zimbra . This final post continu…
 
 ---
 
 ## 11. 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions
 
 **CVE:** `CVE-2026-145930` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
+**EPSS:** 0.9% (percentile 61%)
 **My Stack:** `docker`, `linux`
 **Reference:** <https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html>
 
 > A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions.
 
 The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to
-
----
-
-## 12. 🟡 High Severity — Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026
-
-**CVE:** `CVE-2026-114938` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 72.0% (percentile 99%)
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
-
-> On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle Critical Security Patch Update Advisory - November 2026 and the OpenJDK Vulnera…
 
 ---

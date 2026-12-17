@@ -1,21 +1,57 @@
 {
-  "generated": "2026-12-17T12:00:32.727357+00:00",
-  "total": 12,
+  "generated": "2026-12-17T17:42:41.658571+00:00",
+  "total": 11,
   "kev": 5,
-  "zero_day": 5,
+  "zero_day": 4,
   "enriched": 0,
-  "high_epss": 4,
-  "my_stack": 4,
-  "run_id": "50047620840",
+  "high_epss": 3,
+  "my_stack": 5,
+  "run_id": "50116828478",
   "changes": [
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145705",
-      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
-      "stack_match": [
-        "windows"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2023-45648",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.05883,
+      "new_epss": 0.25193
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2024-37152",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.02348,
+      "new_epss": 0.18624
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2025-4388",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.03895,
+      "new_epss": 0.16557
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2025-54249",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.02248,
+      "new_epss": 0.24631
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-131530",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.09974,
+      "new_epss": 0.10178
     }
   ],
   "findings": [
@@ -42,43 +78,37 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": true,
-      "epss": 0.02469,
-      "epss_percentile": 0.85287,
+      "epss": 0.04795,
+      "epss_percentile": 0.92347,
       "stack_match": [
         "fortinet"
       ]
     },
     {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
-      "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
-      "summary": "On December 16, 2026, the Cisco Product Security Incident Response Team (PSIRT) published the following advisories: Cisco Security Advisory CVE ID Security Impact Rating CVSS Base Score Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability CVE-2026-131524 Critical 10.0 Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities CVE-2026-131525 CVE-2026-131526 CVE-2026-131527 CVE-2026-131529 High 7.4 To remediate the vulnerabilities that were disclosed on December 16, 2026, Cisco strongly recommends that customers upgrade to the fixed software that is indicated in the advisories. For more information about changes in Cisco PSIRT vulnerability disclosure, see Strengthening the Foundation: A Predictable, Customer-Focused Response to AI-Accelerated Vulnerability Discovery . Security Impact Rating: Informational",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
-      "published": "2026-12-16T16:00:53+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
+      "id": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
+      "title": "Outpacing a Zero-Day Outbreak: How Continuous Red Teaming Contained the NemesIIS Threat",
+      "summary": "Trevor O'Donnal is Vector Command Pod 2 Lead at Rapid7. When the NemesIIS vulnerability was disclosed overnight on December 9, security leaders worldwide woke up to a worst-case scenario. A single, specially crafted request to a public-facing Microsoft IIS web server gave attackers trivial remote code execution. Within hours, threat actors were using AI to weaponize exploits at scale. For CISOs and security executives, the immediate challenge was resource paralysis. Most organizations know they need to find vulnerable servers, patch them, and investigate breaches. However, when a widespread zero-day hits, internal teams often lack the bandwidth to determine which exposed assets are actually exploitable before attackers strike. As a pod lead for Rapid7\u2019s Vector Command , I watched firsthand how continuous offensive security turns a chaotic emergency into a targeted, measurable defense. The hidden value of continuous offensive security Most executives evaluate red teaming as a periodic compliance exercise or a preventative checkup. Its true operational value often stays hidden until a large-scale crisis hits. Vector Command pairs organizations with a dedicated pod of five offensive security specialists who run daily adversarial operations against their external infrastructure. Guided by human expertise, our AI agents uncover complex attack chains that automated scanners miss. Because our pods inventory and analyze a customer\u2019s external attack surface every single month, we know their environment inside and out. Organizations get the capability of an elite, in-house red team at a fraction of the hiring cost. From zero-day disclosure to actionable proof in hours When NemesIIS broke, our pods did not have to waste time mapping customer networks from scratch. We already knew where their public-facing assets lived. Within hours of the disclosure, our teams combined frontier AI models with human engineering to build a stable proof-of-concept exploit capable of establishing ",
+      "link": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
+      "published": "2026-12-17T15:16:35+00:00",
+      "source": "Rapid7 Blog",
       "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
+        "research",
+        "metasploit"
       ],
       "cve_ids": [
-        "CVE-2026-131524",
-        "CVE-2026-131525",
-        "CVE-2026-131526",
-        "CVE-2026-131527",
-        "CVE-2026-131529"
+        "CVE-2026-142748"
       ],
       "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-      "kev_ransomware": false,
+      "kev_date_added": "2026-12-09",
+      "kev_due_date": "2026-12-12",
+      "kev_vendor": "Microsoft",
+      "kev_product": ".NET Framework",
+      "kev_ransomware": true,
       "is_zero_day": true,
       "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": null,
-      "epss_percentile": null,
+      "is_priority_product": false,
+      "epss": 0.99797,
+      "epss_percentile": 0.99957,
       "stack_match": []
     },
     {
@@ -106,37 +136,36 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.78206,
-      "epss_percentile": 0.99591,
+      "epss_percentile": 0.99592,
       "stack_match": [
         "aws"
       ]
     },
     {
-      "id": "CVE-2026-140097",
-      "title": "Vite: Network-exposed development server permits remote code execution",
-      "summary": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   Thi",
-      "link": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-      "published": "2026-12-16T17:26:37Z",
-      "source": "GitHub Security Advisories",
+      "id": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "summary": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday.\n\nTracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on.\n\nThe company said it learned of the attacks in",
+      "link": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "published": "2026-12-16T18:49:03+00:00",
+      "source": "The Hacker News Security",
       "tags": [
-        "github",
-        "advisories",
-        "oss"
+        "news",
+        "zeroday"
       ],
       "cve_ids": [
-        "CVE-2026-140097"
+        "CVE-2026-131524"
       ],
       "in_kev": true,
-      "kev_date_added": "2026-12-11",
-      "kev_due_date": "2026-12-14",
-      "kev_vendor": "Vite",
-      "kev_product": "Vite",
+      "kev_date_added": "2026-12-16",
+      "kev_due_date": "2026-12-19",
+      "kev_vendor": "Cisco",
+      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.56382,
-      "epss_percentile": 0.99093,
+      "epss": 0.09441,
+      "epss_percentile": 0.95638,
       "stack_match": []
     },
     {
@@ -162,10 +191,37 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.76908,
-      "epss_percentile": 0.99562,
+      "epss": 0.74583,
+      "epss_percentile": 0.99513,
       "stack_match": [
         "windows"
+      ]
+    },
+    {
+      "id": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
+      "title": "Your 2027 Security Priorities: A Plan for the First 90 Days",
+      "summary": "Your team may be responsible for controlling AI access, investigating suspicious activity, and fixing exposures, while the authority to approve changes sits elsewhere in the business. Making progress in the first quarter means getting the right people involved, agreeing what they can deliver, and deciding how you\u2019ll test whether it works. In Rapid7\u2019s 2027 Security Predictions webinar , now viewable on-demand, our experts explore how AI autonomy, attacker behavior, and faster vulnerability discovery are putting those responsibilities under greater pressure. Watch the discussion for the outlook behind our 2027 Security Leader Action Plan , which gives you a practical way to bring these questions into planning with your team. The plan starts with one AI workflow, one attack scenario, and one critical service. For each, you\u2019ll find a 90-day sequence of actions, suggested owners, and readiness checks, alongside a template to show leadership what changed and where you need support. Focus the first 90 days on business risk A broad instruction to strengthen AI governance or improve exposure management leaves plenty of room for different interpretations. Agreeing where to start requires a shared view of what could affect the business most, alongside what your team can realistically deliver. The Action Plan helps you choose one AI workflow, one attack scenario, and one critical service by considering business impact, exposure, and existing controls. Business owners contribute the context around customers, revenue, and essential operations, helping you document why one area needs attention before another. Bringing them into the conversation early also helps establish who controls access, who can approve a disruptive change, and where action relies on a supplier. Test whether AI oversight works in practice As AI agents gain access to business systems and take on more consequential work, security leaders need to understand the authority being delegated. An agent\u2019s documented pur",
+      "link": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
+      "published": "2026-12-17T14:32:53+00:00",
+      "source": "Rapid7 Blog",
+      "tags": [
+        "research",
+        "metasploit"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": [
+        "outlook"
       ]
     },
     {
@@ -245,53 +301,36 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-      "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-      "published": "2026-12-16T15:28:51+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak",
-      "title": "Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak",
-      "summary": "If you already test networks with Metasploit , you can now test the AI services running on them from the same console. A new Metasploit plugin connects the framework to NVIDIA garak , the open-source LLM vulnerability scanner. You discover an AI endpoint, run garak probes against it, and keep the results in the Metasploit database next to the rest of your findings. Since 2003, Metasploit has been a go-to framework for penetration testers, with a large open-source community behind it. Recently, the framework added modules for AI serving and orchestration software, including a vLLM scanner and exploits for Langflow and the LiteLLM proxy. Those modules target the software that hosts AI applications. With this integration, garak adds more than 190 probes, from jailbreaks to prompt injection, to token smuggling, toxic inputs, to data leakage, and sends them to the AI endpoint, whether that\u2019s a bare model or a full application with guardrails and tools around it. Metasploit users can now run them directly from msfconsole and keep the results in Metasploit. What Metasploit brings to NVIDIA garak It finds the target, then tests it. The Langflow scanner identifies the service, lists the flows it exposes, and prepares a garak configuration and probe suggestions from your local garak installation. You go from \u201csomething is listening\u201d to \u201chere is how it behaves under attack\u201d without leaving msfconsole. It pairs model testing with infrastructure testing. Metasploit already includes modules for AI serving software such as Ollama, Flowise, and Langflow, with a vLLM scanner and a LiteLLM proxy exploit among the latest additions. One engagement can cover the server and the model behind it. It keeps the evidence in one place. Each garak run and its evaluations are saved to the Metasploit database next to the rest of the engagement\u2019s findings. The saved configuration references your API key through an environment variable instead of embedding it. What garak brings to Metasploit users ",
-      "link": "https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak",
-      "published": "2026-12-16T14:00:00+00:00",
+      "id": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
+      "title": "Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
+      "summary": "Overview Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Part 1 covered account compromise, email impersonation and unauthorized mailbox access, while Part 2 followed malicious email into the signed-in web client. Part 3 examined Zimbra's document services and reached command execution as the Unix account zimbra . This final post continues from that account to root through four local privilege-escalation flaws. Zimbra runs its mail application and supporting services as zimbra , reserving root for selected maintenance tasks. That separation should limit the damage caused by an application compromise. Instead, the Postfix, mailbox-startup and statistics-log findings each provide arbitrary root command execution. The fourth flaw uses Zimbra's DNS-cache wrapper to read protected files and create or append to files as root. It does not directly provide a root shell, but it exposes secrets and can change host security controls, including denying new non-root SSH logins. Cross-site scripting (XSS) in a signed-in Classic or Modern session, including the findings covered in Part 2 , can be combined with either document-service remote code execution (RCE) flaw from Part 3 and an applicable local escalation. In one demonstration, an unauthenticated external attacker sends a single malicious calendar email. When the recipient selects it in Classic, its embedded browser payload crosses the document-service boundary and causes the mail server to execute an attacker-chosen command as root. The attacker does not have to connect directly to Zimbra after delivering the message. The victim's signed-in browser and Zimbra's own services can complete the chain and relay the root command's output, so the exploit's web requests reach Zimbra from the victim's network. We presented that chain at BruCON in Signed, Sealed, Compromised: Weaponizing Enterprise Mail Infrastructure . The live technical tracker contains the complete analyses,",
+      "link": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
+      "published": "2026-12-17T10:28:42+00:00",
       "source": "Rapid7 Blog",
       "tags": [
         "research",
         "metasploit"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-50057",
+        "CVE-2026-50056",
+        "CVE-2026-93645",
+        "CVE-2026-93640",
+        "CVE-2026-93647",
+        "CVE-2026-93643",
+        "CVE-2026-73571"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
       "kev_vendor": null,
       "kev_product": null,
       "kev_ransomware": false,
-      "is_zero_day": true,
+      "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0096,
+      "epss_percentile": 0.63258,
       "stack_match": []
     },
     {
@@ -317,41 +356,12 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00887,
+      "epss_percentile": 0.61052,
       "stack_match": [
         "docker",
         "linux"
       ]
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
-      "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content. For more information, see the Oracle Critical Security Patch Update Advisory - November 2026 and the OpenJDK Vulnerability Advisory: 2026/11/17 . For additional information, see the Talos blog post: Talos Threat Advisory CVE-2026-114938: Critical vulnerability in OpenJDK JAVA Important : If a product is not listed within this advisory, Cisco's review indicates that the product is not affected by this vulnerability. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z Security Impact Rating: High CVE: CVE-2026-114938",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "published": "2026-12-16T16:44:54+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-114938"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.71965,
-      "epss_percentile": 0.99447,
-      "stack_match": []
     }
   ]
 }
