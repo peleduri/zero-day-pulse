@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:42:26.591779+00:00",
+  "generated_at": "2026-12-17T21:35:17.915370+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 32,
+        "counted": 35,
         "earlier": 2,
-        "earlier_pct": 6.2,
+        "earlier_pct": 5.7,
         "median_lead": 16,
         "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 29,
+        "missed": 32,
         "collecting": false
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 32,
+        "counted": 35,
         "earlier": 2,
-        "earlier_pct": 6.2,
+        "earlier_pct": 5.7,
         "median_lead": 16,
         "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 29,
+        "missed": 32,
         "collecting": false
       },
       "edge": {
@@ -90,7 +90,7 @@
       "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
     }
   ],
-  "total_rows": 68,
+  "total_rows": 71,
   "rows": [
     {
       "bucket": "missed",
@@ -907,11 +907,47 @@
       "product": "Windows",
       "source": null,
       "vendor": "Microsoft"
+    },
+    {
+      "cve": "CVE-2026-133146",
+      "kev_date_added": "2026-12-17",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-151754",
+      "kev_date_added": "2026-12-17",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-154269",
+      "kev_date_added": "2026-12-17",
+      "vendor": "Drupal",
+      "product": "Core",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
     }
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 0,
-    "capped_entries": 0
+    "new_rows": 3,
+    "capped_entries": 1
   }
 }

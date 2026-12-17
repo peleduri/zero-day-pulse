@@ -1,60 +1,50 @@
 {
-  "generated": "2026-12-17T17:42:41.658571+00:00",
-  "total": 11,
-  "kev": 5,
-  "zero_day": 4,
+  "generated": "2026-12-17T21:35:30.477602+00:00",
+  "total": 14,
+  "kev": 8,
+  "zero_day": 3,
   "enriched": 0,
-  "high_epss": 3,
+  "high_epss": 4,
   "my_stack": 5,
-  "run_id": "50116828478",
-  "changes": [
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2023-45648",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.05883,
-      "new_epss": 0.25193
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2024-37152",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.02348,
-      "new_epss": 0.18624
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2025-4388",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.03895,
-      "new_epss": 0.16557
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2025-54249",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.02248,
-      "new_epss": 0.24631
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-131530",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.09974,
-      "new_epss": 0.10178
-    }
-  ],
+  "run_id": "50163054900",
+  "changes": [],
   "findings": [
+    {
+      "id": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
+      "title": "CVE-2026-131524: Frequently asked questions about the Cisco Secure Firewall ASA and FTD VPN web server RCE vulnerability",
+      "summary": "CVE-2026-131524, a maximum severity heap-based buffer overflow in the VPN web server of Cisco Secure Firewall ASA and FTD Software, could allow an unauthenticated attacker to execute code as root, and Cisco says it has been exploited in the wild. Key takeaways CVE-2026-131524 is a CVSS 10.0 heap-based buffer overflow in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software that an unauthenticated, remote attacker could use to execute arbitrary code as root. Cisco says it learned of attacks exploiting the flaw in November 2026, and CISA added the vulnerability to its Known Exploited Vulnerabilities (KEV) catalog on December 16. Cisco says the fix shipped in its September 2026 hardening release, no workarounds exist, and those builds do not address four related SSL VPN vulnerabilities disclosed the same day. Background Tenable\u2019s Research Special Operations (RSO) team has compiled this blog to answer Frequently Asked Questions (FAQ) regarding CVE-2026-131524, a remote code execution vulnerability in Cisco Secure Firewall ASA and FTD Software. FAQ When was CVE-2026-131524 first disclosed? On December 16, 2026, Cisco published a security advisory for CVE-2026-131524. Cisco says the vulnerability was found while resolving a Cisco Technical Assistance Center (TAC) support case. The advisory was published alongside a separate advisory covering four SSL VPN vulnerabilities in the same products. What is CVE-2026-131524? CVE-2026-131524 is a heap-based buffer overflow (CWE-122) in the VPN web server of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software. An unauthenticated, remote attacker could exploit it by sending crafted HTTP requests to an affected device. CVE Description CVSSv3 CVE-2026-131524 VPN web server remote code execution vulnerability 10.0 Which Cisco products and configurations are affected? Devices running a vulnerable release of Cisco Secure Firewall ASA Soft",
+      "link": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
+      "published": "2026-12-17T19:59:23+00:00",
+      "source": "Tenable Security Research",
+      "tags": [
+        "cloud",
+        "research",
+        "vuln"
+      ],
+      "cve_ids": [
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529",
+        "CVE-2026-20349",
+        "CVE-2026-76418",
+        "CVE-2025-20333",
+        "CVE-2025-20362"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2025-09-25",
+      "kev_due_date": "2025-09-26",
+      "kev_vendor": "Cisco",
+      "kev_product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "epss": 0.86863,
+      "epss_percentile": 0.99749,
+      "stack_match": []
+    },
     {
       "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
       "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
@@ -112,6 +102,35 @@
       "stack_match": []
     },
     {
+      "id": "CVE-2026-151754",
+      "title": "CVE-2026-151754 \u2014 Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "summary": "Vendor: Barracuda Networks | Product: Email Security Gateway (ESG). Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
+      "published": "2026-12-17",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-151754"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Barracuda Networks",
+      "kev_product": "Email Security Gateway (ESG)",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.01145,
+      "epss_percentile": 0.68357,
+      "stack_match": []
+    },
+    {
       "id": "CVE-2026-133968",
       "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
       "summary": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `LocalDatastore.add_image()` appends the file extension to this ID, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. Because the resolved path is never checked to be inside the datastore, a value such as `../../../tmp/x` writes the uploaded content to any location the MONAI Label process can write to. `LocalDatastore.save_label()` (`PUT /datastore/label`) builds its destination from the image ID and label tag in the same way.\n\nAn arbitrary file write can lead to remote code execution (for example by overwriting application code or adding entries to `.ssh/authorized_keys` or cron), or to denial of service by overwriting configuration files.\n\nAuthentication is disabled by default (`MONAI_LABEL_AUTH_ENABLE=False`), so in the default configuration any network client that can reach the server can exploit this. With authentication enabled, the `ANNOTATOR` role is sufficient.\n\nThis issue was originally reported privately against the MONAI repository (GHSA-cxx7-378q-5622) and is tracked here because the affected code is in MONAI Label.\n\n### Patches\n\nFixed in https://github.com/Project-MONAI/MONAILabel/pull/1915. Both `add_image()` and `save_label()` now resolve the destination (including the label tag directory) and reject any path outside the datastore image/labels directories. The `/datastore/image` endpoint also reduces the image ID to its basename and rejects empty or dot-prefixed IDs with HTTP 400. The fix will be included in the next MONAI Label release.\n\n### Workarounds\n\nUntil you can upgrade:\n\n- Enable authent",
@@ -142,33 +161,6 @@
       ]
     },
     {
-      "id": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
-      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-      "summary": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday.\n\nTracked as CVE-2026-131524 (CVSS score: 10.0), the bug could allow a remote attacker with no login access to run code as root or crash the device. It sits in the VPN web server, which runs when remote-access VPN is turned on.\n\nThe company said it learned of the attacks in",
-      "link": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
-      "published": "2026-12-16T18:49:03+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-131524"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.09441,
-      "epss_percentile": 0.95638,
-      "stack_match": []
-    },
-    {
       "id": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
       "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
       "summary": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek .",
@@ -196,6 +188,64 @@
       "stack_match": [
         "windows"
       ]
+    },
+    {
+      "id": "CVE-2026-154269",
+      "title": "CVE-2026-154269 \u2014 Drupal Core Missing Authorization Vulnerability",
+      "summary": "Vendor: Drupal | Product: Core. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
+      "published": "2026-12-17",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-154269"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Drupal",
+      "kev_product": "Core",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-133146",
+      "title": "CVE-2026-133146 \u2014 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "summary": "Vendor: Ping Identity | Product: PingAM. Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
+      "published": "2026-12-17",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-133146"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Ping Identity",
+      "kev_product": "PingAM",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
     },
     {
       "id": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
@@ -276,28 +326,67 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-      "summary": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "published": "2026-12-16T19:04:36+00:00",
-      "source": "Bleeping Computer",
+      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "published": "2026-12-17T20:53:21+00:00",
+      "source": "Cisco Security Advisories (PSIRT)",
       "tags": [
-        "news",
-        "malware"
+        "network",
+        "cisco",
+        "psirt",
+        "advisory"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-113425",
+        "CVE-2026-121810",
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-123634"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
       "kev_vendor": null,
       "kev_product": null,
       "kev_ransomware": false,
-      "is_zero_day": true,
+      "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.4884,
+      "epss_percentile": 0.9893,
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "GHSA-fr98-mjq9-7jmj",
+      "title": "AVideo: SSRF in encoder URL fetch after incomplete fix",
+      "summary": "## Summary\nAVideo's encoder download-by-URL flow was hardened for SSRF (CVE-2026-27732 -> CVE-2026-39370) by adding an\nunconditional `isSSRFSafeURL()` check and a DNS-pinned, per-redirect-validated fetch (`ssrfPinnedFetchToFile`).\nHowever, a fallback added in the same hardening retries the fetch **without the DNS pin** when the pinned attempt\nfails. The unpinned call routes into `ssrfPinnedFetchToFile`'s \"same-origin/loopback\" fast path, which sets\n`CURLOPT_FOLLOWLOCATION = true` and performs **no SSRF re-validation and no IP pinning**. An authenticated\nattacker can therefore force an SSRF: supply `downloadURL=http://attacker/x.mp4`, have the attacker server return\na `302` to an internal address (failing the pinned attempt), and the unpinned retry follows the redirect to the\ninternal target. Present in the latest master.\n\n## Affected\n- From commit `0dbadbca` (which introduced the unpinned retry) through the latest master.\n- Requires an authenticated account able to trigger the encoder download-by-URL (same precondition as the original CVE).\n\n## Root cause\n`objects/aVideoEncoder.json.php` (`downloadVideoFromDownloadURL`, ~500-510):\n```php\n$bytesSaved = ssrfPinnedFetchToFile($downloadURL, $temp, $resolvedIP_download, 7200);  // safe (pinned)\nif (!$bytesSaved && !empty($resolvedIP_download)) {\n    $bytesSaved = ssrfPinnedFetchToFile($downloadURL, $temp, null, 7200);              // UNPINNED retry\n}\n```\n`objects/functions.php` (`ssrfPinnedFetchToFile`, ~4623-4659):\n```php\nif (empty($resolvedIP)) {                       // \"same-origin/loopback\" fast path\n    $ch = curl_init($url);\n    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);   // follows redirects\n    // no isSSRFSafeURL re-check, no CURLOPT_RESOLVE pin\n    curl_exec($ch);\n}\n```\nThe fix's commit comment claims the response **MIME check** is \"the primary defence against DNS rebinding\". But\nSSRF impact is the *request reaching the internal target* (blind SSRF, internal port scan, GET side effects,\ncloud metadata) -",
+      "link": "https://github.com/advisories/GHSA-fr98-mjq9-7jmj",
+      "published": "2026-12-17T19:45:26Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-27732",
+        "CVE-2026-39370"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00276,
+      "epss_percentile": 0.21052,
       "stack_match": []
     },
     {
@@ -332,36 +421,6 @@
       "epss": 0.0096,
       "epss_percentile": 0.63258,
       "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-      "summary": "A newly disclosed flaw in the Linux kernel, called Dirty Wrap, lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions.\n\nThe flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to",
-      "link": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "published": "2026-12-16T19:26:51+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-145930"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00887,
-      "epss_percentile": 0.61052,
-      "stack_match": [
-        "docker",
-        "linux"
-      ]
     }
   ]
 }
