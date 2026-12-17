@@ -1,103 +1,29 @@
 {
-  "generated": "2026-12-16T20:30:57.815929+00:00",
-  "total": 34,
-  "kev": 24,
-  "zero_day": 5,
+  "generated": "2026-12-17T03:44:33.587017+00:00",
+  "total": 15,
+  "kev": 6,
+  "zero_day": 6,
   "enriched": 0,
-  "high_epss": 7,
-  "my_stack": 5,
-  "run_id": "49897538380",
+  "high_epss": 4,
+  "my_stack": 3,
+  "run_id": "49969954640",
   "changes": [
     {
       "kind": "entered_kev",
-      "cve": "CVE-2026-58072",
-      "title": "CVE-2026-58072 \u2014 Veeam Service Provider Console Path Traversal Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+      "cve": "CVE-2026-145705",
+      "title": null,
+      "link": null,
       "kev_date_added": "2026-12-16",
       "kev_due_date": "2026-12-19",
       "kev_ransomware": false
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2024-49040",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.08467,
-      "new_epss": 0.1071
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-123903",
-      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-      "threshold": 0.5,
-      "old_epss": 0.20709,
-      "new_epss": 0.8524
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-140097",
-      "title": "Vite: Network-exposed development server permits remote code execution",
-      "link": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-      "threshold": 0.5,
-      "old_epss": 0.04779,
-      "new_epss": 0.56382
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2021-29923",
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "link": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+      "cve": "CVE-2026-133968",
+      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
       "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-3157",
-      "title": "CVE-2024-3157 \u2014 Google Chromium Out-of-Bounds Write Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "stack_match": [
-        "chrome",
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2025-1974",
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "link": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2025-46337",
-      "title": "CVE-2025-46337 \u2014 ADOdb SQL Injection Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
-      "stack_match": [
-        "postgresql"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-142383",
-      "title": "CVE-2026-142383 \u2014 Fortinet FortiWeb Path Traversal Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-      "stack_match": [
-        "fortinet"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145930",
-      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-      "link": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "stack_match": [
-        "docker",
-        "linux"
+        "aws"
       ]
     }
   ],
@@ -136,64 +62,34 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-142383",
-      "title": "CVE-2026-142383 \u2014 Fortinet FortiWeb Path Traversal Vulnerability",
-      "summary": "Vendor: Fortinet | Product: FortiWeb. Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
+      "id": "CVE-2026-133968",
+      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "summary": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `LocalDatastore.add_image()` appends the file extension to this ID, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. Because the resolved path is never checked to be inside the datastore, a value such as `../../../tmp/x` writes the uploaded content to any location the MONAI Label process can write to. `LocalDatastore.save_label()` (`PUT /datastore/label`) builds its destination from the image ID and label tag in the same way.\n\nAn arbitrary file write can lead to remote code execution (for example by overwriting application code or adding entries to `.ssh/authorized_keys` or cron), or to denial of service by overwriting configuration files.\n\nAuthentication is disabled by default (`MONAI_LABEL_AUTH_ENABLE=False`), so in the default configuration any network client that can reach the server can exploit this. With authentication enabled, the `ANNOTATOR` role is sufficient.\n\nThis issue was originally reported privately against the MONAI repository (GHSA-cxx7-378q-5622) and is tracked here because the affected code is in MONAI Label.\n\n### Patches\n\nFixed in https://github.com/Project-MONAI/MONAILabel/pull/1915. Both `add_image()` and `save_label()` now resolve the destination (including the label tag directory) and reject any path outside the datastore image/labels directories. The `/datastore/image` endpoint also reduces the image ID to its basename and rejects empty or dot-prefixed IDs with HTTP 400. The fix will be included in the next MONAI Label release.\n\n### Workarounds\n\nUntil you can upgrade:\n\n- Enable authent",
+      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
+      "published": "2026-12-16T21:47:55Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "github",
+        "advisories",
+        "oss"
       ],
       "cve_ids": [
-        "CVE-2026-142383"
+        "CVE-2026-133968"
       ],
-      "is_kev": true,
       "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Fortinet",
-      "kev_product": "FortiWeb",
+      "kev_date_added": "2026-11-23",
+      "kev_due_date": "2026-11-26",
+      "kev_vendor": "Project MONAI",
+      "kev_product": "MONAI Label",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": 0.02469,
-      "epss_percentile": 0.85287,
+      "is_priority_product": false,
+      "epss": 0.78206,
+      "epss_percentile": 0.99591,
       "stack_match": [
-        "fortinet"
+        "aws"
       ]
-    },
-    {
-      "id": "CVE-2026-131524",
-      "title": "CVE-2026-131524 \u2014 Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
-      "summary": "Vendor: Cisco | Product: Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software. Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-131524"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
     },
     {
       "id": "CVE-2026-140097",
@@ -251,227 +147,48 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2022-26771",
-      "title": "CVE-2022-26771 \u2014 Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "summary": "Vendor: Apple | Product: Multiple Products. Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
+      "id": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+      "title": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
+      "summary": "Hackers are exploiting CVE-2026-142383 to plant FortiWeb admin accounts, steal TLS keys and stored credentials, and pivot internally. The post Recently Patched FortiWeb Vulnerability Comes Under Attack appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+      "published": "2026-12-16T14:22:28+00:00",
+      "source": "SecurityWeek",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "news",
+        "research"
       ],
       "cve_ids": [
-        "CVE-2022-26771"
+        "CVE-2026-142383"
       ],
-      "is_kev": true,
       "in_kev": true,
       "kev_date_added": "2026-12-16",
       "kev_due_date": "2026-12-19",
-      "kev_vendor": "Apple",
-      "kev_product": "Multiple Products",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01104,
-      "epss_percentile": 0.6736,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-58072",
-      "title": "CVE-2026-58072 \u2014 Veeam Service Provider Console Path Traversal Vulnerability",
-      "summary": "Vendor: Veeam | Product: Service Provider Console. Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-58072"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Veeam",
-      "kev_product": "Service Provider Console",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00474,
-      "epss_percentile": 0.42537,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-58073",
-      "title": "CVE-2026-58073 \u2014 Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "summary": "Vendor: Veeam | Product: Service Provider Console. Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent\u2019s credentials. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-58073"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Veeam",
-      "kev_product": "Service Provider Console",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00317,
-      "epss_percentile": 0.26279,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2025-4123",
-      "title": "CVE-2025-4123 \u2014 Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-      "summary": "Vendor: Grafana | Product: Grafana. Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user\u2019s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-30)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2025-4123"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-30",
-      "kev_vendor": "Grafana",
-      "kev_product": "Grafana",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.97396,
-      "epss_percentile": 0.99898,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-41225",
-      "title": "CVE-2026-41225 \u2014 F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-      "summary": "Vendor: F5 | Product: BIG-IP. F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-41225"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "F5",
-      "kev_product": "BIG-IP",
+      "kev_vendor": "Fortinet",
+      "kev_product": "FortiWeb",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": true,
-      "epss": 0.00367,
-      "epss_percentile": 0.32401,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2022-32793",
-      "title": "CVE-2022-32793 \u2014 Apple Multiple Products Out-of-Bounds Write Vulnerability",
-      "summary": "Vendor: Apple | Product: Multiple Products. Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2022-32793"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Apple",
-      "kev_product": "Multiple Products",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.0119,
-      "epss_percentile": 0.69458,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2024-3157",
-      "title": "CVE-2024-3157 \u2014 Google Chromium Out-of-Bounds Write Vulnerability",
-      "summary": "Vendor: Google | Product: Chromium. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-30)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2024-3157"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-30",
-      "kev_vendor": "Google",
-      "kev_product": "Chromium",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00857,
-      "epss_percentile": 0.60125,
+      "epss": 0.02469,
+      "epss_percentile": 0.85287,
       "stack_match": [
-        "chrome",
-        "chromium"
+        "fortinet"
       ]
     },
     {
-      "id": "CVE-2026-120017",
-      "title": "CVE-2026-120017 \u2014 SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
-      "summary": "Vendor: SAP | Product: NetWeaver AS ABAP and ABAP Platform. SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "summary": "Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.\n\nThe vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.\n\n\"SAP NetWeaver AS ABAP and ABAP",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "published": "2026-12-16T10:24:02+00:00",
+      "source": "The Hacker News Security",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "news",
+        "zeroday"
       ],
       "cve_ids": [
         "CVE-2026-120017"
       ],
-      "is_kev": true,
       "in_kev": true,
       "kev_date_added": "2026-12-16",
       "kev_due_date": "2026-12-19",
@@ -486,324 +203,29 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2025-29927",
-      "title": "CVE-2025-29927 \u2014 Vercel Next.js Improper Authorization Vulnerability",
-      "summary": "Vendor: Vercel | Product: Next.js. \"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources. Required action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
+      "id": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/",
+      "title": "The Future of OAuth Threats",
+      "summary": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42\u2019s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42 .",
+      "link": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/",
+      "published": "2026-12-16T23:00:45+00:00",
+      "source": "Unit 42 (Palo Alto)",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "cloud",
+        "research",
+        "threat-intel"
       ],
-      "cve_ids": [
-        "CVE-2025-29927"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Vercel",
-      "kev_product": "Next.js",
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": false,
+      "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.99225,
-      "epss_percentile": 0.99937,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-86934",
-      "title": "CVE-2026-86934 \u2014 Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-      "summary": "Vendor: Claris | Product: FileMaker Server. Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-86934"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Claris",
-      "kev_product": "FileMaker Server",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00315,
-      "epss_percentile": 0.261,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2025-54249",
-      "title": "CVE-2025-54249 \u2014 Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-      "summary": "Vendor: Adobe | Product: Experience Manager. Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-30)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2025-54249"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-30",
-      "kev_vendor": "Adobe",
-      "kev_product": "Experience Manager",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.02248,
-      "epss_percentile": 0.83772,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2025-4576",
-      "title": "CVE-2025-4576 \u2014 Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "summary": "Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry\u2019s cover image caption. The script could execute in a user\u2019s browser. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2025-4576"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Liferay",
-      "kev_product": "Portal and DXP",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00648,
-      "epss_percentile": 0.52672,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2025-4388",
-      "title": "CVE-2025-4388 \u2014 Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-      "summary": "Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user\u2019s browser. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2025-4388"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Liferay",
-      "kev_product": "Portal and DXP",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.03895,
-      "epss_percentile": 0.90748,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2025-46337",
-      "title": "CVE-2025-46337 \u2014 ADOdb SQL Injection Vulnerability",
-      "summary": "Vendor: ADOdb | Product: ADOdb. ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2025-46337"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "ADOdb",
-      "kev_product": "ADOdb",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00771,
-      "epss_percentile": 0.57396,
-      "stack_match": [
-        "postgresql"
-      ]
-    },
-    {
-      "id": "CVE-2024-38474",
-      "title": "CVE-2024-38474 \u2014 Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
-      "summary": "Vendor: Apache | Product: HTTP Server. Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server\u2019s rewrite rules and configuration. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2024-38474"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Apache",
-      "kev_product": "HTTP Server",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.02456,
-      "epss_percentile": 0.85204,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2024-25608",
-      "title": "CVE-2024-25608 \u2014 Liferay Portal and DXP Open Redirect Vulnerability",
-      "summary": "Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-30)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2024-25608"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-30",
-      "kev_vendor": "Liferay",
-      "kev_product": "Portal and DXP",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.00968,
-      "epss_percentile": 0.635,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2024-37152",
-      "title": "CVE-2024-37152 \u2014 Argo Project Argo CD Improper Authentication Vulnerability",
-      "summary": "Vendor: Argo Project | Product: Argo CD. Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2024-37152"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Argo Project",
-      "kev_product": "Argo CD",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.02348,
-      "epss_percentile": 0.84501,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2023-45648",
-      "title": "CVE-2023-45648 \u2014 Apache Tomcat Improper Input Validation Vulnerability",
-      "summary": "Vendor: Apache | Product: Tomcat. Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2023-45648"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Apache",
-      "kev_product": "Tomcat",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.05883,
-      "epss_percentile": 0.93535,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2022-0342",
-      "title": "CVE-2022-0342 \u2014 Zyxel Multiple Firewalls Improper Authentication Vulnerability",
-      "summary": "Vendor: Zyxel | Product: Multiple Firewalls. Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-19)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-0342",
-      "published": "2026-12-16",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2022-0342"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Zyxel",
-      "kev_product": "Multiple Firewalls",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.94874,
-      "epss_percentile": 0.99861,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -1020,66 +442,6 @@
       "is_priority_product": false,
       "epss": 0.0051,
       "epss_percentile": 0.45089,
-      "stack_match": []
-    },
-    {
-      "id": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "summary": "Editors: Aaron Braundmeier, Arsh Sharma, Kirti Goyal, Omar Nasser, Sayan Chowdhury, Urvashi Choubey Similar to previous releases, the release of Kubernetes v1.38 introduces new Stable, Beta, and Alpha features. The consistent delivery of high-quality releases underscores the strength of our development cycle and the vibrant support from our community. This release consists of 69 enhancements. Of those enhancements, 12 have graduated to Stable, 28 have graduated to Beta, and 29 are entering Alpha. Release theme and logo 2026 dawned under the clear spring skies of \u30cf\u30eb (Haru) (v1.36) and wound its way up the Himalayan trails of Garhwal (v1.37). Now, as the year comes to a close, we come down from the peaks to still water, where the Hridaya Kamalam, the Lotus of the Heart, blooms. Inspired by the South Indian tradition of Kolam 1 , the geometric art drawn at the doorsteps of homes, the Lotus of the Heart reimagines the Kubernetes logo we all know and love. The Hridaya Kamalam kolam is drawn in a single unbroken line that loops around every dot and closes back where it began, much like our community, which carries each release straight into the next without ever breaking the streak. Kubernetes v1.38 also arrives on the first day of Margazhi (\u0bae\u0bbe\u0bb0\u0bcd\u0b95\u0bb4\u0bbf), the winter month of the Tamil calendar 2 . For the next thirty days, people across South India will wake before dawn to draw their biggest, most elaborate kolams of the year, with each house greeting the sunrise with a pattern at its door. We think that's a fitting season for a release to bloom. Kubernetes v1.38 is our Margazhi kolam. One unbroken line drawn by thousands of hands that keep the community going. Thank you to everyone who helped draw it! 1. Kolam (\u0b95\u0bcb\u0bb2\u0bae\u0bcd) in Tamil is also called Kolam (\u0d15\u0d4b\u0d32\u0d02) in Malayalam, Muggu (\u0c2e\u0c41\u0c17\u0c4d\u0c17\u0c41) in Telugu, and Rangoli (\u0cb0\u0c82\u0c97\u0ccb\u0cb2\u0cbf) in Kannada. 2. Also called Dhanu (\u0d27\u0d28\u0d41) in Malayalam, Dhanurmasam (\u0c27\u0c28\u0c41\u0c30\u0c4d\u0c2e\u0c3e\u0c38\u0c02) in Telugu, and Dhanurmasa (\u0ca7\u0ca8\u0cc1\u0cb0\u0ccd\u0cae\u0cbe\u0cb8) in Kannada. Spotlight on key updates Kubernetes v",
-      "link": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-      "published": "2026-12-16T00:00:00+00:00",
-      "source": "Kubernetes Security Announcements",
-      "tags": [
-        "cloud",
-        "kubernetes",
-        "k8s",
-        "container"
-      ],
-      "cve_ids": [
-        "CVE-2025-1974",
-        "CVE-2021-29923"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.99221,
-      "epss_percentile": 0.99936,
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "id": "GHSA-6jjj-57g2-ph6c",
-      "title": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction",
-      "summary": "### Summary\n\ngo.qbee.io/transport contains an incomplete fix for the symlink-chain path traversal issue previously tracked as GHSA-f9m7-vc86-p6jj / CVE-2026-55828.\n\nWhile the patch in v1.26.25 successfully blocked the final-symlink overwrite variant, it remained possible to bypass this validation by utilizing an intermediate symlink path component during directory and file extraction. This allowed deterministic file creation and writing outside the intended extraction destination.\n\n**This issue has been fully resolved in version v1.26.27.**\n\n### Technical Details\n\nThe root cause stems from a mismatch between lexical path validation and kernel symlink resolution during archive extraction.\n\nIn v1.26.25, extractFile removed the final target path before opening the regular file with O_EXCL, effectively blocking final-symlink exploitation. However, if an intermediate directory component is a symlink, the extraction logic failed to safely evaluate the fully resolved path.\n\n#### The Intermediate Symlink Bypass\n\nAn attacker could structure a malicious TAR archive containing an intermediate directory symlink that resolves to a parent or system directory.\n\nFor example, consider an archive layout structured like this:\n\n```\n1.\td -> . (A symlink pointing to the current directory)\n2.\tevil -> d/.. (A symlink pointing to d/.., which lexically collapses to the extraction root)\n3.\tevil/outside-dir/ (A directory entry)\n4.\tevil/outside-dir/payload.txt (A regular file entry)\n```\n\nWhen validateSymlink evaluated dest/evil, lexical cleaning collapsed `dest/d/..` back into dest, falsely determining it to be safe.\n\nHowever, during actual filesystem resolution by the kernel:\n```dest/evil/outside-dir \n  => dest/d/../outside-dir \n  => dest/./../outside-dir \n  => [parent-of-dest]/outside-dir\n```\n\nConsequently, operations like `os.MkdirAll` and `os.OpenFile` followed the intermediate evil symlink, allowing directories and payloads to be created completely outside the designated extraction folder.",
-      "link": "https://github.com/advisories/GHSA-6jjj-57g2-ph6c",
-      "published": "2026-12-15T22:28:04Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-55828"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00422,
-      "epss_percentile": 0.38335,
       "stack_match": []
     }
   ]

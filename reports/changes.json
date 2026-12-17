@@ -1,97 +1,23 @@
 {
-  "run_id": "49897538380",
-  "generated_at": "2026-12-16T20:30:57.815929+00:00",
+  "run_id": "49969954640",
+  "generated_at": "2026-12-17T03:44:33.587017+00:00",
   "changes": [
     {
       "kind": "entered_kev",
-      "cve": "CVE-2026-58072",
-      "title": "CVE-2026-58072 \u2014 Veeam Service Provider Console Path Traversal Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+      "cve": "CVE-2026-145705",
+      "title": null,
+      "link": null,
       "kev_date_added": "2026-12-16",
       "kev_due_date": "2026-12-19",
       "kev_ransomware": false
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2024-49040",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.08467,
-      "new_epss": 0.1071
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-123903",
-      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
-      "threshold": 0.5,
-      "old_epss": 0.20709,
-      "new_epss": 0.8524
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-140097",
-      "title": "Vite: Network-exposed development server permits remote code execution",
-      "link": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
-      "threshold": 0.5,
-      "old_epss": 0.04779,
-      "new_epss": 0.56382
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2021-29923",
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "link": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+      "cve": "CVE-2026-133968",
+      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
       "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-3157",
-      "title": "CVE-2024-3157 \u2014 Google Chromium Out-of-Bounds Write Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-      "stack_match": [
-        "chrome",
-        "chromium"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2025-1974",
-      "title": "Kubernetes v1.38: The Lotus of the Heart",
-      "link": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-      "stack_match": [
-        "kubernetes"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2025-46337",
-      "title": "CVE-2025-46337 \u2014 ADOdb SQL Injection Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
-      "stack_match": [
-        "postgresql"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-142383",
-      "title": "CVE-2026-142383 \u2014 Fortinet FortiWeb Path Traversal Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-      "stack_match": [
-        "fortinet"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-145930",
-      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-      "link": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
-      "stack_match": [
-        "docker",
-        "linux"
+        "aws"
       ]
     }
   ]

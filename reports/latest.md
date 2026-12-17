@@ -1,18 +1,18 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-16 20:30 UTC &nbsp;|&nbsp; **Total:** 34 &nbsp;|&nbsp; 🔴 KEV: 24 &nbsp;|&nbsp; 📈 High EPSS: 7 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 5 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-17 03:44 UTC &nbsp;|&nbsp; **Total:** 15 &nbsp;|&nbsp; 🔴 KEV: 6 &nbsp;|&nbsp; 📈 High EPSS: 4 &nbsp;|&nbsp; 🟠 Zero-Day: 6 &nbsp;|&nbsp; 🟡 High: 3 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 31 · Earlier 2 (6%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 28
+- All: Counted 32 · Earlier 2 (6%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 29
 - Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
 - Excluded: 28 warm-up, 8 old CVEs
 
 **Last 90 days**  
-- All: Counted 31 · Earlier 2 (6%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 28
+- All: Counted 32 · Earlier 2 (6%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 29
 - Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
 - Excluded: 28 warm-up, 8 old CVEs
 
@@ -25,27 +25,17 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (10)
+## ⚡ Changed since last run (2)
 
-- 🔴 CVE-2026-58072 entered KEV (due 2026-12-19) — CVE-2026-58072 — Veeam Service Provider Console Path Traversal Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-58072>
-- 📈 CVE-2024-49040 EPSS 8% → 11% (crossed 10%)
-- 📈 CVE-2026-123903 EPSS 21% → 85% (crossed 50%) — CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks <https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html>
-- 📈 CVE-2026-140097 EPSS 5% → 56% (crossed 50%) — Vite: Network-exposed development server permits remote code execution <https://github.com/advisories/GHSA-p4f5-76q4-ffq7>
-- 🎯 New My Stack hit: CVE-2021-29923 [kubernetes] — Kubernetes v1.38: The Lotus of the Heart <https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/>
-- 🎯 New My Stack hit: CVE-2024-3157 [chrome, chromium] — CVE-2024-3157 — Google Chromium Out-of-Bounds Write Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2024-3157>
-- 🎯 New My Stack hit: CVE-2025-1974 [kubernetes] — Kubernetes v1.38: The Lotus of the Heart <https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/>
-- 🎯 New My Stack hit: CVE-2025-46337 [postgresql] — CVE-2025-46337 — ADOdb SQL Injection Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2025-46337>
-- 🎯 New My Stack hit: CVE-2026-142383 [fortinet] — CVE-2026-142383 — Fortinet FortiWeb Path Traversal Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-142383>
-- 🎯 New My Stack hit: CVE-2026-145930 [docker, linux] — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions <https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html>
+- 🔴 CVE-2026-145705 entered KEV (due 2026-12-19)
+- 🎯 New My Stack hit: CVE-2026-133968 [aws] — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write <https://github.com/advisories/GHSA-qc22-rmgc-vg94>
 
 ---
 
 ## 🎯 My Stack Highlights
 
-- 🔴 CISA KEV — CVE-2026-142383 — Fortinet FortiWeb Path Traversal Vulnerability — `CVE-2026-142383` — EPSS 2% — `fortinet`
-- 🔴 CISA KEV — CVE-2024-3157 — Google Chromium Out-of-Bounds Write Vulnerability — `CVE-2024-3157` — EPSS 1% — `chrome`, `chromium`
-- 🔴 CISA KEV — CVE-2025-46337 — ADOdb SQL Injection Vulnerability — `CVE-2025-46337` — EPSS 1% — `postgresql`
-- 🟡 High Severity — Kubernetes v1.38: The Lotus of the Heart — `CVE-2025-1974`, `CVE-2021-29923` — EPSS 99% — `kubernetes`
+- 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write — `CVE-2026-133968` — EPSS 78% — `aws`
+- 🔴 CISA KEV — Recently Patched FortiWeb Vulnerability Comes Under Attack — `CVE-2026-142383` — EPSS 2% — `fortinet`
 - 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions — `CVE-2026-145930` — EPSS n/a — `docker`, `linux`
 
 ---
@@ -60,29 +50,24 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — CVE-2026-142383 — Fortinet FortiWeb Path Traversal Vulnerability
+## 2. 🔴 CISA KEV — MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write
 
-**CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 2.5% (percentile 85%)
-**KEV:** in catalog, due 2026-12-19
-**My Stack:** `fortinet`
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-142383>
+**CVE:** `CVE-2026-133968` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-16
+**EPSS:** 78.2% (percentile 100%)
+**KEV:** in catalog, due 2026-11-26
+**My Stack:** `aws`
+**Reference:** <https://github.com/advisories/GHSA-qc22-rmgc-vg94>
 
-> Vendor: Fortinet | Product: FortiWeb. Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Not…
+> Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622
 
----
+Solved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. 
+### Impact
 
-## 3. 🔴 CISA KEV — CVE-2026-131524 — Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability
-
-**CVE:** `CVE-2026-131524` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-131524>
-
-> Vendor: Cisco | Product: Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software. Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. Required action: Apply mitigations in accord…
+The `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `Loc…
 
 ---
 
-## 4. 🔴 CISA KEV — Vite: Network-exposed development server permits remote code execution
+## 3. 🔴 CISA KEV — Vite: Network-exposed development server permits remote code execution
 
 **CVE:** `CVE-2026-140097` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 56.4% (percentile 99%)
@@ -105,7 +90,7 @@ Vite&#x27;s resolver plugin has `__vite-browser-…
 
 ---
 
-## 5. 🔴 CISA KEV — CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks
+## 4. 🔴 CISA KEV — CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks
 
 **CVE:** `CVE-2026-123903` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 85.2% (percentile 100%)
@@ -121,218 +106,43 @@ The vulnerabilities are listed below -
 
 ---
 
-## 6. 🔴 CISA KEV — CVE-2022-26771 — Apple Multiple Products Out-of-Bounds Write Vulnerability
+## 5. 🔴 CISA KEV — Recently Patched FortiWeb Vulnerability Comes Under Attack
 
-**CVE:** `CVE-2022-26771` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 1.1% (percentile 67%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2022-26771>
-
-> Vendor: Apple | Product: Multiple Products. Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prio…
-
----
-
-## 7. 🔴 CISA KEV — CVE-2026-58072 — Veeam Service Provider Console Path Traversal Vulnerability
-
-**CVE:** `CVE-2026-58072` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.5% (percentile 43%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-58072>
-
-> Vendor: Veeam | Product: Service Provider Console. Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Bas…
-
----
-
-## 8. 🔴 CISA KEV — CVE-2026-58073 — Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
-
-**CVE:** `CVE-2026-58073` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.3% (percentile 26%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-58073>
-
-> Vendor: Veeam | Product: Service Provider Console. Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prior…
-
----
-
-## 9. 🔴 CISA KEV — CVE-2025-4123 — Grafana Cross-Site Scripting and Open Redirect Vulnerability
-
-**CVE:** `CVE-2025-4123` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 97.4% (percentile 100%)
-**KEV:** in catalog, due 2026-12-30
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-4123>
-
-> Vendor: Grafana | Product: Grafana. Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side…
-
----
-
-## 10. 🔴 CISA KEV — CVE-2026-41225 — F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability
-
-**CVE:** `CVE-2026-41225` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.4% (percentile 32%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-41225>
-
-> Vendor: F5 | Product: BIG-IP. F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing S…
-
----
-
-## 11. 🔴 CISA KEV — CVE-2022-32793 — Apple Multiple Products Out-of-Bounds Write Vulnerability
-
-**CVE:** `CVE-2022-32793` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 1.2% (percentile 69%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2022-32793>
-
-> Vendor: Apple | Product: Multiple Products. Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) g…
-
----
-
-## 12. 🔴 CISA KEV — CVE-2024-3157 — Google Chromium Out-of-Bounds Write Vulnerability
-
-**CVE:** `CVE-2024-3157` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.9% (percentile 60%)
-**KEV:** in catalog, due 2026-12-30
-**My Stack:** `chrome`, `chromium`
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2024-3157>
-
-> Vendor: Google | Product: Chromium. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge,…
-
----
-
-## 13. 🔴 CISA KEV — CVE-2026-120017 — SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability
-
-**CVE:** `CVE-2026-120017` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.4% (percentile 40%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-120017>
-
-> Vendor: SAP | Product: NetWeaver AS ABAP and ABAP Platform. SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potenti…
-
----
-
-## 14. 🔴 CISA KEV — CVE-2025-29927 — Vercel Next.js Improper Authorization Vulnerability
-
-**CVE:** `CVE-2025-29927` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 99.2% (percentile 100%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-29927>
-
-> Vendor: Vercel | Product: Next.js. &quot;Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources. Required action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance…
-
----
-
-## 15. 🔴 CISA KEV — CVE-2026-86934 — Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability
-
-**CVE:** `CVE-2026-86934` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.3% (percentile 26%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-86934>
-
-> Vendor: Claris | Product: FileMaker Server. Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD …
-
----
-
-## 16. 🔴 CISA KEV — CVE-2025-54249 — Adobe Experience Manager Server-Side Request Forgery Vulnerability
-
-**CVE:** `CVE-2025-54249` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 2.2% (percentile 84%)
-**KEV:** in catalog, due 2026-12-30
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-54249>
-
-> Vendor: Adobe | Product: Experience Manager. Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Securi…
-
----
-
-## 17. 🔴 CISA KEV — CVE-2025-4576 — Liferay Portal and DXP Cross-Site Scripting Vulnerability
-
-**CVE:** `CVE-2025-4576` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.6% (percentile 53%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-4576>
-
-> Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser. Required action: Apply mitigations in accordance with vendor instructions, ensuring comp…
-
----
-
-## 18. 🔴 CISA KEV — CVE-2025-4388 — Liferay Portal and DXP Cross-Site Scripting Vulnerability
-
-**CVE:** `CVE-2025-4388` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 3.9% (percentile 91%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-4388>
-
-> Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user’s browser. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prior…
-
----
-
-## 19. 🔴 CISA KEV — CVE-2025-46337 — ADOdb SQL Injection Vulnerability
-
-**CVE:** `CVE-2025-46337` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 0.8% (percentile 57%)
-**KEV:** in catalog, due 2026-12-19
-**My Stack:** `postgresql`
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2025-46337>
-
-> Vendor: ADOdb | Product: ADOdb. ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Secu…
-
----
-
-## 20. 🔴 CISA KEV — CVE-2024-38474 — Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability
-
-**CVE:** `CVE-2024-38474` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
+**CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 2.5% (percentile 85%)
 **KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2024-38474>
+**My Stack:** `fortinet`
+**Reference:** <https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/>
 
-> Vendor: Apache | Product: HTTP Server. Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and conf…
-
----
-
-## 21. 🔴 CISA KEV — CVE-2024-25608 — Liferay Portal and DXP Open Redirect Vulnerability
-
-**CVE:** `CVE-2024-25608` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 1.0% (percentile 64%)
-**KEV:** in catalog, due 2026-12-30
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2024-25608>
-
-> Vendor: Liferay | Product: Portal and DXP. Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Note…
+> Hackers are exploiting CVE-2026-142383 to plant FortiWeb admin accounts, steal TLS keys and stored credentials, and pivot internally. The post Recently Patched FortiWeb Vulnerability Comes Under Attack appeared first on SecurityWeek .
 
 ---
 
-## 22. 🔴 CISA KEV — CVE-2024-37152 — Argo Project Argo CD Improper Authentication Vulnerability
+## 6. 🔴 CISA KEV — Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts
 
-**CVE:** `CVE-2024-37152` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 2.3% (percentile 85%)
+**CVE:** `CVE-2026-120017` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
+**EPSS:** 0.4% (percentile 40%)
 **KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2024-37152>
+**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html>
 
-> Vendor: Argo Project | Product: Argo CD. Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA…
+> Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.
 
----
+The vulnerability in question is CVE-2026-120017 (CVSS score: 10.0), which relates to a case of missing authentication in SAP NetWeaver AS ABAP and ABAP Platform. It was patched by SAP last month.
 
-## 23. 🔴 CISA KEV — CVE-2023-45648 — Apache Tomcat Improper Input Validation Vulnerability
-
-**CVE:** `CVE-2023-45648` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 5.9% (percentile 94%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2023-45648>
-
-> Vendor: Apache | Product: Tomcat. Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy. Required …
+&quot;SAP NetWeaver AS ABAP and ABAP
 
 ---
 
-## 24. 🔴 CISA KEV — CVE-2022-0342 — Zyxel Multiple Firewalls Improper Authentication Vulnerability
+## 7. 🟠 Zero-Day — The Future of OAuth Threats
 
-**CVE:** `CVE-2022-0342` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 94.9% (percentile 100%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2022-0342>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Unit 42 (Palo Alto) &nbsp;|&nbsp; **Published:** 2026-12-16
+**Reference:** <https://unit42.paloaltonetworks.com/future-of-oauth-threats/>
 
-> Vendor: Zyxel | Product: Multiple Firewalls. Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device. Required action: Ap…
+> Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42’s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42 .
 
 ---
 
-## 25. 🟠 Zero-Day — Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks
+## 8. 🟠 Zero-Day — Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/>
@@ -341,7 +151,7 @@ The vulnerabilities are listed below -
 
 ---
 
-## 26. 🟠 Zero-Day — CISA warns of critical VMware vCenter Server flaw exploited in attacks
+## 9. 🟠 Zero-Day — CISA warns of critical VMware vCenter Server flaw exploited in attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/>
@@ -350,7 +160,7 @@ The vulnerabilities are listed below -
 
 ---
 
-## 27. 🟠 Zero-Day — Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak
+## 10. 🟠 Zero-Day — Test AI Systems from msfconsole: Metasploit Meets NVIDIA garak
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://www.rapid7.com/blog/post/ai-test-systems-from-metasploit-msfconsole-nvidia-garak>
@@ -359,7 +169,7 @@ The vulnerabilities are listed below -
 
 ---
 
-## 28. 🟠 Zero-Day — Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
+## 11. 🟠 Zero-Day — Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database
 
 **CVE:** `CVE-2026-127507` | `CVE-2026-127506` | `CVE-2026-127508` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 0.9% (percentile 62%)
@@ -369,7 +179,7 @@ The vulnerabilities are listed below -
 
 ---
 
-## 29. 🟠 Zero-Day — CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day
+## 12. 🟠 Zero-Day — CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-16
 **Reference:** <https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/>
@@ -378,7 +188,7 @@ The vulnerabilities are listed below -
 
 ---
 
-## 30. 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions
+## 13. 🟡 High Severity — New Linux &#x27;Dirty Wrap&#x27; Exploit Lets Unprivileged Users Gain Root Across Major Distributions
 
 **CVE:** `CVE-2026-145930` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
 **My Stack:** `docker`, `linux`
@@ -390,7 +200,7 @@ The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel 
 
 ---
 
-## 31. 🟡 High Severity — Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026
+## 14. 🟡 High Severity — Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026
 
 **CVE:** `CVE-2026-114938` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 72.0% (percentile 99%)
@@ -400,7 +210,7 @@ The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel 
 
 ---
 
-## 32. 🟡 High Severity — GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images
+## 15. 🟡 High Severity — GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images
 
 **CVE:** `CVE-2026-151084` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-16
 **EPSS:** 0.5% (percentile 45%)
@@ -411,30 +221,5 @@ The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel 
 The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool versions from 13.20 before 13.68 for Perl.
 
 &quot;This release addresses the security issue CVE-2026-151084, a vulnerabili…
-
----
-
-## 33. 🟡 High Severity — Kubernetes v1.38: The Lotus of the Heart
-
-**CVE:** `CVE-2025-1974` | `CVE-2021-29923` &nbsp;|&nbsp; **Source:** Kubernetes Security Announcements &nbsp;|&nbsp; **Published:** 2026-12-16
-**EPSS:** 99.2% (percentile 100%)
-**My Stack:** `kubernetes`
-**Reference:** <https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/>
-
-> Editors: Aaron Braundmeier, Arsh Sharma, Kirti Goyal, Omar Nasser, Sayan Chowdhury, Urvashi Choubey Similar to previous releases, the release of Kubernetes v1.38 introduces new Stable, Beta, and Alpha features. The consistent delivery of high-quality releases underscores the strength of our development cycle and the vibrant support from our community. This release consists of 69 enhancements. Of t…
-
----
-
-## 34. 🟡 High Severity — go.qbee.io/transport: Symlink-chain path traversal in TAR extraction
-
-**CVE:** `CVE-2026-55828` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-15
-**EPSS:** 0.4% (percentile 38%)
-**Reference:** <https://github.com/advisories/GHSA-6jjj-57g2-ph6c>
-
-> ### Summary
-
-go.qbee.io/transport contains an incomplete fix for the symlink-chain path traversal issue previously tracked as GHSA-f9m7-vc86-p6jj / CVE-2026-55828.
-
-While the patch in v1.26.25 successfully blocked the final-symlink overwrite variant, it remained possible to bypass this validation by utilizing an intermediate symlink path component during directory and file extraction. This allowed…
 
 ---
