@@ -1,24 +1,24 @@
 {
-  "run_id": "50344212098",
-  "generated_at": "2026-12-18T17:00:56.555599+00:00",
+  "run_id": "50391100232",
+  "generated_at": "2026-12-18T21:23:38.201435+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-142383",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.04795,
-      "new_epss": 0.58129
+      "kind": "new_stack_hit",
+      "cve": "CVE-2019-8717",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "link": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "stack_match": [
+        "linux"
+      ]
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-86934",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.0081,
-      "new_epss": 0.10476
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-98432",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "link": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "stack_match": [
+        "linux"
+      ]
     }
   ]
 }

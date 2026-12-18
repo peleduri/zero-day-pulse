@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:00:40.477647+00:00",
+  "generated_at": "2026-12-18T21:23:25.162020+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 35,
+        "counted": 45,
         "earlier": 2,
-        "earlier_pct": 5.7,
+        "earlier_pct": 4.4,
         "median_lead": 16,
         "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 32,
+        "missed": 42,
         "collecting": false
       },
       "edge": {
@@ -44,13 +44,13 @@
     },
     "90": {
       "all": {
-        "counted": 35,
+        "counted": 45,
         "earlier": 2,
-        "earlier_pct": 5.7,
+        "earlier_pct": 4.4,
         "median_lead": 16,
         "max_lead": 21,
         "same_day_or_late": 1,
-        "missed": 32,
+        "missed": 42,
         "collecting": false
       },
       "edge": {
@@ -90,7 +90,7 @@
       "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
     }
   ],
-  "total_rows": 71,
+  "total_rows": 81,
   "rows": [
     {
       "bucket": "missed",
@@ -943,11 +943,131 @@
       "product": "Core",
       "source": null,
       "vendor": "Drupal"
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-146859",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-146868",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-146888",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-152070",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-152079",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-155111",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-155112",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
+    },
+    {
+      "cve": "CVE-2026-155117",
+      "kev_date_added": "2026-12-18",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed"
     }
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 0,
-    "capped_entries": 1
+    "new_rows": 10,
+    "capped_entries": 0
   }
 }

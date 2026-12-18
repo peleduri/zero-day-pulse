@@ -1,69 +1,33 @@
 {
-  "generated": "2026-12-18T17:00:56.555599+00:00",
-  "total": 11,
-  "kev": 5,
+  "generated": "2026-12-18T21:23:38.201435+00:00",
+  "total": 20,
+  "kev": 14,
   "zero_day": 3,
   "enriched": 0,
   "high_epss": 2,
   "my_stack": 1,
-  "run_id": "50344212098",
+  "run_id": "50391100232",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-142383",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.04795,
-      "new_epss": 0.58129
+      "kind": "new_stack_hit",
+      "cve": "CVE-2019-8717",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "link": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "stack_match": [
+        "linux"
+      ]
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-86934",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.0081,
-      "new_epss": 0.10476
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-98432",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "link": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "stack_match": [
+        "linux"
+      ]
     }
   ],
   "findings": [
-    {
-      "id": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
-      "title": "CVE-2026-131524: Frequently asked questions about the Cisco Secure Firewall ASA and FTD VPN web server RCE vulnerability",
-      "summary": "CVE-2026-131524, a maximum severity heap-based buffer overflow in the VPN web server of Cisco Secure Firewall ASA and FTD Software, could allow an unauthenticated attacker to execute code as root, and Cisco says it has been exploited in the wild. Key takeaways CVE-2026-131524 is a CVSS 10.0 heap-based buffer overflow in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software that an unauthenticated, remote attacker could use to execute arbitrary code as root. Cisco says it learned of attacks exploiting the flaw in November 2026, and CISA added the vulnerability to its Known Exploited Vulnerabilities (KEV) catalog on December 16. Cisco says the fix shipped in its September 2026 hardening release, no workarounds exist, and those builds do not address four related SSL VPN vulnerabilities disclosed the same day. Background Tenable\u2019s Research Special Operations (RSO) team has compiled this blog to answer Frequently Asked Questions (FAQ) regarding CVE-2026-131524, a remote code execution vulnerability in Cisco Secure Firewall ASA and FTD Software. FAQ When was CVE-2026-131524 first disclosed? On December 16, 2026, Cisco published a security advisory for CVE-2026-131524. Cisco says the vulnerability was found while resolving a Cisco Technical Assistance Center (TAC) support case. The advisory was published alongside a separate advisory covering four SSL VPN vulnerabilities in the same products. What is CVE-2026-131524? CVE-2026-131524 is a heap-based buffer overflow (CWE-122) in the VPN web server of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software. An unauthenticated, remote attacker could exploit it by sending crafted HTTP requests to an affected device. CVE Description CVSSv3 CVE-2026-131524 VPN web server remote code execution vulnerability 10.0 Which Cisco products and configurations are affected? Devices running a vulnerable release of Cisco Secure Firewall ASA Soft",
-      "link": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
-      "published": "2026-12-17T19:59:23+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-131524",
-        "CVE-2026-131525",
-        "CVE-2026-131526",
-        "CVE-2026-131527",
-        "CVE-2026-131529",
-        "CVE-2026-20349",
-        "CVE-2026-76418",
-        "CVE-2025-20333",
-        "CVE-2025-20362"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2025-09-25",
-      "kev_due_date": "2025-09-26",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": 0.86863,
-      "epss_percentile": 0.99749,
-      "stack_match": []
-    },
     {
       "id": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
       "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
@@ -89,6 +53,209 @@
       "is_priority_product": false,
       "epss": 0.0085,
       "epss_percentile": 0.60004,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-152070",
+      "title": "CVE-2026-152070 \u2014 Acronis Backup Improper Authorization Vulnerability",
+      "summary": "Vendor: Acronis | Product: Acronis Backup. Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-152070"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2027-01-01",
+      "kev_vendor": "Acronis",
+      "kev_product": "Acronis Backup",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.0014,
+      "epss_percentile": 0.03416,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-152079",
+      "title": "CVE-2026-152079 \u2014 Acronis Backup OS Command Injection Vulnerability",
+      "summary": "Vendor: Acronis | Product: Acronis Backup. Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-152079"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2027-01-01",
+      "kev_vendor": "Acronis",
+      "kev_product": "Acronis Backup",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00818,
+      "epss_percentile": 0.59009,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-146888",
+      "title": "CVE-2026-146888 \u2014 Mitel MiCollab OS Command Injection Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-146888"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-146868",
+      "title": "CVE-2026-146868 \u2014 Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab and MiVoice. Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-146868"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab and MiVoice",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-146859",
+      "title": "CVE-2026-146859 \u2014 Mitel MiCollab OS Command Injection Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-146859"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-155111",
+      "title": "CVE-2026-155111 \u2014 Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-155111"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-155112",
+      "title": "CVE-2026-155112 \u2014 Mitel MiCollab OS Command Injection Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-155112"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -173,6 +340,93 @@
       "stack_match": []
     },
     {
+      "id": "CVE-2026-146879",
+      "title": "CVE-2026-146879 \u2014 Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-146879"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-146857",
+      "title": "CVE-2026-146857 \u2014 Mitel MiCollab SQL Injection Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-146857"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-155117",
+      "title": "CVE-2026-155117 \u2014 Mitel MiCollab Untrusted Search Path Vulnerability",
+      "summary": "Vendor: Mitel | Product: MiCollab. Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-21)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+      "published": "2026-12-18",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-155117"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-18",
+      "kev_due_date": "2026-12-21",
+      "kev_vendor": "Mitel",
+      "kev_product": "MiCollab",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
       "id": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
       "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
       "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.\n\nThe vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.\n\n\"The management console REST API of SonicWall SMA 1000 Series appliances",
@@ -250,6 +504,36 @@
       "stack_match": []
     },
     {
+      "id": "https://projectzero.google/2026/12/linux-ip-concurrency",
+      "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+      "summary": "The recent Linux kernel TCP race condition CVE-2026-98432 can be triggered through concurrent processing of incoming packets associated with a single TCP connection. The main publicly-discussed approach to trigger such concurrent processing is Multipath TCP. This post describes an alternate way to cause such concurrent processing through the interaction of Receive-Side Scaling and IP fragmentation. My goal here is not to explore how feasible it is to exploit this bug in practice, since that likely depends on environmental factors and the process model used by the targeted userspace TCP server. Instead, I want to show the mechanism of how this type of concurrency can occur to encourage comprehensive remediation of the issue. Thanks to Willem de Bruijn for discussing the idea and pointing me to relevant documentation. Background: Receive-Side Scaling (RSS) If you\u2019re not familiar with Receive-Side Scaling (RSS), you may want to read the Linux kernel documentation or Microsoft documentation . Here is a summary: For performance reasons, modern network interface controllers (NIC) distribute incoming packets across multiple hardware queues, each of which has its own interrupt number that the operating system can route to a specific CPU core. This allows the operating system to distribute incoming network traffic across multiple CPU cores, which each read packets from their assigned hardware queue. For efficiency, packets associated with a single logical connection should be routed to the same queue, so that they stay ordered and don\u2019t cause lock contention or cache contention between CPU cores. This is normally done by having the network card hash source/destination information from the packet, and selecting a hardware queue based on the hash. Typically, the hashed information is the 4-tuple (meaning the source/destination IP addresses and TCP/UDP port numbers), though it can also just be the source/destination IP addresses. There are other related software mechanisms such",
+      "link": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "published": "2026-12-18T08:00:00+00:00",
+      "source": "Google Project Zero",
+      "tags": [
+        "research",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-98432",
+        "CVE-2019-8717"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.86655,
+      "epss_percentile": 0.99745,
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
       "id": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
       "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
       "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.\n\nTracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.\n\n\"",
@@ -302,41 +586,6 @@
       "epss": 0.00192,
       "epss_percentile": 0.08963,
       "stack_match": []
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "published": "2026-12-17T20:53:21+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-113425",
-        "CVE-2026-121810",
-        "CVE-2026-123007",
-        "CVE-2026-123633",
-        "CVE-2026-123634"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.4884,
-      "epss_percentile": 0.98932,
-      "stack_match": [
-        "nginx"
-      ]
     }
   ]
 }
