@@ -1,13 +1,32 @@
 {
-  "generated": "2026-12-18T11:42:57.893804+00:00",
-  "total": 13,
-  "kev": 6,
+  "generated": "2026-12-18T17:00:56.555599+00:00",
+  "total": 11,
+  "kev": 5,
   "zero_day": 3,
   "enriched": 0,
-  "high_epss": 3,
-  "my_stack": 3,
-  "run_id": "50287968685",
-  "changes": [],
+  "high_epss": 2,
+  "my_stack": 1,
+  "run_id": "50344212098",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-142383",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.04795,
+      "new_epss": 0.58129
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-86934",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.0081,
+      "new_epss": 0.10476
+    }
+  ],
   "findings": [
     {
       "id": "https://www.tenable.com/blog/cve-2026-131524-frequently-asked-questions-about-the-cisco-secure-firewall-asa-and-ftd-vpn-web",
@@ -68,35 +87,35 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0085,
+      "epss_percentile": 0.60004,
       "stack_match": []
     },
     {
-      "id": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
-      "title": "Outpacing a Zero-Day Outbreak: How Continuous Red Teaming Contained the NemesIIS Threat",
-      "summary": "Trevor O'Donnal is Vector Command Pod 2 Lead at Rapid7. When the NemesIIS vulnerability was disclosed overnight on December 9, security leaders worldwide woke up to a worst-case scenario. A single, specially crafted request to a public-facing Microsoft IIS web server gave attackers trivial remote code execution. Within hours, threat actors were using AI to weaponize exploits at scale. For CISOs and security executives, the immediate challenge was resource paralysis. Most organizations know they need to find vulnerable servers, patch them, and investigate breaches. However, when a widespread zero-day hits, internal teams often lack the bandwidth to determine which exposed assets are actually exploitable before attackers strike. As a pod lead for Rapid7\u2019s Vector Command , I watched firsthand how continuous offensive security turns a chaotic emergency into a targeted, measurable defense. The hidden value of continuous offensive security Most executives evaluate red teaming as a periodic compliance exercise or a preventative checkup. Its true operational value often stays hidden until a large-scale crisis hits. Vector Command pairs organizations with a dedicated pod of five offensive security specialists who run daily adversarial operations against their external infrastructure. Guided by human expertise, our AI agents uncover complex attack chains that automated scanners miss. Because our pods inventory and analyze a customer\u2019s external attack surface every single month, we know their environment inside and out. Organizations get the capability of an elite, in-house red team at a fraction of the hiring cost. From zero-day disclosure to actionable proof in hours When NemesIIS broke, our pods did not have to waste time mapping customer networks from scratch. We already knew where their public-facing assets lived. Within hours of the disclosure, our teams combined frontier AI models with human engineering to build a stable proof-of-concept exploit capable of establishing ",
-      "link": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
-      "published": "2026-12-17T15:16:35+00:00",
-      "source": "Rapid7 Blog",
+      "id": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+      "summary": "The Information Commission, Britain\u2019s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 \u2014 an \u201ceasily exploitable\u201d vulnerability in Oracle\u2019s WebLogic server first disclosed in 2017.",
+      "link": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "published": "2026-12-18T15:22:00+00:00",
+      "source": "The Record by Recorded Future",
       "tags": [
-        "research",
-        "metasploit"
+        "news",
+        "threat-intel"
       ],
       "cve_ids": [
-        "CVE-2026-142748"
+        "CVE-2017-10271"
       ],
       "in_kev": true,
-      "kev_date_added": "2026-12-09",
-      "kev_due_date": "2026-12-12",
-      "kev_vendor": "Microsoft",
-      "kev_product": ".NET Framework",
+      "kev_date_added": "2022-02-10",
+      "kev_due_date": "2022-08-10",
+      "kev_vendor": "Oracle",
+      "kev_product": "WebLogic Server",
       "kev_ransomware": true,
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.99797,
-      "epss_percentile": 0.99957,
+      "epss": 0.99994,
+      "epss_percentile": 0.99986,
       "stack_match": []
     },
     {
@@ -122,8 +141,8 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00604,
+      "epss_percentile": 0.50522,
       "stack_match": []
     },
     {
@@ -149,38 +168,9 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
-      "epss": 0.01145,
-      "epss_percentile": 0.68357,
+      "epss": 0.02296,
+      "epss_percentile": 0.84181,
       "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
-      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-      "summary": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
-      "published": "2026-12-17T11:53:15+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [
-        "CVE-2026-145705"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Microsoft",
-      "kev_product": "Windows",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.74583,
-      "epss_percentile": 0.99513,
-      "stack_match": [
-        "windows"
-      ]
     },
     {
       "id": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
@@ -205,8 +195,8 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": true,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00361,
+      "epss_percentile": 0.31721,
       "stack_match": []
     },
     {
@@ -235,15 +225,15 @@
       "stack_match": []
     },
     {
-      "id": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
-      "title": "Your 2027 Security Priorities: A Plan for the First 90 Days",
-      "summary": "Your team may be responsible for controlling AI access, investigating suspicious activity, and fixing exposures, while the authority to approve changes sits elsewhere in the business. Making progress in the first quarter means getting the right people involved, agreeing what they can deliver, and deciding how you\u2019ll test whether it works. In Rapid7\u2019s 2027 Security Predictions webinar , now viewable on-demand, our experts explore how AI autonomy, attacker behavior, and faster vulnerability discovery are putting those responsibilities under greater pressure. Watch the discussion for the outlook behind our 2027 Security Leader Action Plan , which gives you a practical way to bring these questions into planning with your team. The plan starts with one AI workflow, one attack scenario, and one critical service. For each, you\u2019ll find a 90-day sequence of actions, suggested owners, and readiness checks, alongside a template to show leadership what changed and where you need support. Focus the first 90 days on business risk A broad instruction to strengthen AI governance or improve exposure management leaves plenty of room for different interpretations. Agreeing where to start requires a shared view of what could affect the business most, alongside what your team can realistically deliver. The Action Plan helps you choose one AI workflow, one attack scenario, and one critical service by considering business impact, exposure, and existing controls. Business owners contribute the context around customers, revenue, and essential operations, helping you document why one area needs attention before another. Bringing them into the conversation early also helps establish who controls access, who can approve a disruptive change, and where action relies on a supplier. Test whether AI oversight works in practice As AI agents gain access to business systems and take on more consequential work, security leaders need to understand the authority being delegated. An agent\u2019s documented pur",
-      "link": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
-      "published": "2026-12-17T14:32:53+00:00",
-      "source": "Rapid7 Blog",
+      "id": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one.\n\nThe controls around AI applications haven't progressed to the same standard yet. Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak. And",
+      "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "published": "2026-12-18T11:25:19+00:00",
+      "source": "The Hacker News Security",
       "tags": [
-        "research",
-        "metasploit"
+        "news",
+        "zeroday"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -253,13 +243,11 @@
       "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,
-      "stack_match": [
-        "outlook"
-      ]
+      "stack_match": []
     },
     {
       "id": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
@@ -284,8 +272,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00624,
+      "epss_percentile": 0.51591,
       "stack_match": []
     },
     {
@@ -311,8 +299,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00192,
+      "epss_percentile": 0.08963,
       "stack_match": []
     },
     {
@@ -345,39 +333,10 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.4884,
-      "epss_percentile": 0.9893,
+      "epss_percentile": 0.98932,
       "stack_match": [
         "nginx"
       ]
-    },
-    {
-      "id": "GHSA-fr98-mjq9-7jmj",
-      "title": "AVideo: SSRF in encoder URL fetch after incomplete fix",
-      "summary": "## Summary\nAVideo's encoder download-by-URL flow was hardened for SSRF (CVE-2026-27732 -> CVE-2026-39370) by adding an\nunconditional `isSSRFSafeURL()` check and a DNS-pinned, per-redirect-validated fetch (`ssrfPinnedFetchToFile`).\nHowever, a fallback added in the same hardening retries the fetch **without the DNS pin** when the pinned attempt\nfails. The unpinned call routes into `ssrfPinnedFetchToFile`'s \"same-origin/loopback\" fast path, which sets\n`CURLOPT_FOLLOWLOCATION = true` and performs **no SSRF re-validation and no IP pinning**. An authenticated\nattacker can therefore force an SSRF: supply `downloadURL=http://attacker/x.mp4`, have the attacker server return\na `302` to an internal address (failing the pinned attempt), and the unpinned retry follows the redirect to the\ninternal target. Present in the latest master.\n\n## Affected\n- From commit `0dbadbca` (which introduced the unpinned retry) through the latest master.\n- Requires an authenticated account able to trigger the encoder download-by-URL (same precondition as the original CVE).\n\n## Root cause\n`objects/aVideoEncoder.json.php` (`downloadVideoFromDownloadURL`, ~500-510):\n```php\n$bytesSaved = ssrfPinnedFetchToFile($downloadURL, $temp, $resolvedIP_download, 7200);  // safe (pinned)\nif (!$bytesSaved && !empty($resolvedIP_download)) {\n    $bytesSaved = ssrfPinnedFetchToFile($downloadURL, $temp, null, 7200);              // UNPINNED retry\n}\n```\n`objects/functions.php` (`ssrfPinnedFetchToFile`, ~4623-4659):\n```php\nif (empty($resolvedIP)) {                       // \"same-origin/loopback\" fast path\n    $ch = curl_init($url);\n    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);   // follows redirects\n    // no isSSRFSafeURL re-check, no CURLOPT_RESOLVE pin\n    curl_exec($ch);\n}\n```\nThe fix's commit comment claims the response **MIME check** is \"the primary defence against DNS rebinding\". But\nSSRF impact is the *request reaching the internal target* (blind SSRF, internal port scan, GET side effects,\ncloud metadata) -",
-      "link": "https://github.com/advisories/GHSA-fr98-mjq9-7jmj",
-      "published": "2026-12-17T19:45:26Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-27732",
-        "CVE-2026-39370"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00276,
-      "epss_percentile": 0.21052,
-      "stack_match": []
     }
   ]
 }
