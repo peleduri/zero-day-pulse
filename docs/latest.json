@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-18T02:58:17.824082+00:00",
-  "total": 9,
-  "kev": 4,
-  "zero_day": 2,
+  "generated": "2026-12-18T11:42:57.893804+00:00",
+  "total": 13,
+  "kev": 6,
+  "zero_day": 3,
   "enriched": 0,
   "high_epss": 3,
-  "my_stack": 4,
-  "run_id": "50213352361",
+  "my_stack": 3,
+  "run_id": "50287968685",
   "changes": [],
   "findings": [
     {
@@ -46,33 +46,31 @@
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-      "summary": "A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.\n\nThe vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator.\n\nPatches for the vulnerability",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "published": "2026-12-17T05:16:22+00:00",
+      "id": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe first vulnerability is CVE-2026-133146 (CVSS score: 9.5), an incomplete list of disallowed inputs vulnerability in",
+      "link": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "published": "2026-12-18T08:56:08+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
         "zeroday"
       ],
       "cve_ids": [
-        "CVE-2026-142383"
+        "CVE-2026-133146"
       ],
       "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Fortinet",
-      "kev_product": "FortiWeb",
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Ping Identity",
+      "kev_product": "PingAM",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
-      "is_priority_product": true,
-      "epss": 0.04795,
-      "epss_percentile": 0.92347,
-      "stack_match": [
-        "fortinet"
-      ]
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
     },
     {
       "id": "https://www.rapid7.com/blog/post/so-outpacing-zero-day-outbreaks-continuous-red-teaming-contained-nemesiis-threat",
@@ -99,6 +97,60 @@
       "is_priority_product": false,
       "epss": 0.99797,
       "epss_percentile": 0.99957,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
+      "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
+      "summary": "CVE-2026-154269 lets unauthenticated attackers read restricted data through Drupal\u2019s JSON:API module and is being exploited. The post Second Anthropic-Found Drupal Flaw Comes Under Attack appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
+      "published": "2026-12-18T11:04:15+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [
+        "CVE-2026-154269"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Drupal",
+      "kev_product": "Core",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+      "summary": "Attackers exploited CVE-2026-151754 to gain root access to Barracuda ESG appliances, delete logs, and plant persistent files. The post Barracuda Warns of Third Exploited ESG Vulnerability Since November appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "published": "2026-12-18T09:12:30+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [
+        "CVE-2026-151754"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-17",
+      "kev_due_date": "2026-12-20",
+      "kev_vendor": "Barracuda Networks",
+      "kev_product": "Email Security Gateway (ESG)",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": 0.01145,
+      "epss_percentile": 0.68357,
       "stack_match": []
     },
     {
@@ -131,6 +183,58 @@
       ]
     },
     {
+      "id": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "summary": "SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation attempts in the wild.\n\nThe vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.\n\n\"The management console REST API of SonicWall SMA 1000 Series appliances",
+      "link": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "published": "2026-12-18T05:21:26+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-152654"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "published": "2026-12-18T11:24:48+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
       "id": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
       "title": "Your 2027 Security Priorities: A Plan for the First 90 Days",
       "summary": "Your team may be responsible for controlling AI access, investigating suspicious activity, and fixing exposures, while the authority to approve changes sits elsewhere in the business. Making progress in the first quarter means getting the right people involved, agreeing what they can deliver, and deciding how you\u2019ll test whether it works. In Rapid7\u2019s 2027 Security Predictions webinar , now viewable on-demand, our experts explore how AI autonomy, attacker behavior, and faster vulnerability discovery are putting those responsibilities under greater pressure. Watch the discussion for the outlook behind our 2027 Security Leader Action Plan , which gives you a practical way to bring these questions into planning with your team. The plan starts with one AI workflow, one attack scenario, and one critical service. For each, you\u2019ll find a 90-day sequence of actions, suggested owners, and readiness checks, alongside a template to show leadership what changed and where you need support. Focus the first 90 days on business risk A broad instruction to strengthen AI governance or improve exposure management leaves plenty of room for different interpretations. Agreeing where to start requires a shared view of what could affect the business most, alongside what your team can realistically deliver. The Action Plan helps you choose one AI workflow, one attack scenario, and one critical service by considering business impact, exposure, and existing controls. Business owners contribute the context around customers, revenue, and essential operations, helping you document why one area needs attention before another. Bringing them into the conversation early also helps establish who controls access, who can approve a disruptive change, and where action relies on a supplier. Test whether AI oversight works in practice As AI agents gain access to business systems and take on more consequential work, security leaders need to understand the authority being delegated. An agent\u2019s documented pur",
@@ -158,24 +262,53 @@
       ]
     },
     {
-      "id": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
-      "summary": "Attackers are exploiting a critical vulnerability in Drupal's core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.\n\nThe module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached",
-      "link": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "published": "2026-12-17T07:14:15+00:00",
+      "id": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "summary": "ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.\n\nTracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.\n\n\"",
+      "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published": "2026-12-18T05:21:43+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
         "zeroday"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-138442"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
       "kev_vendor": null,
       "kev_product": null,
       "kev_ransomware": false,
-      "is_zero_day": true,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "summary": "Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-149556 (CVSS score: 9.3) - A heap out-of-bounds memory access vulnerability in the SVGA",
+      "link": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "published": "2026-12-18T05:18:19+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-149556"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": null,
@@ -244,39 +377,6 @@
       "is_priority_product": false,
       "epss": 0.00276,
       "epss_percentile": 0.21052,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
-      "title": "Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)",
-      "summary": "Overview Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Part 1 covered account compromise, email impersonation and unauthorized mailbox access, while Part 2 followed malicious email into the signed-in web client. Part 3 examined Zimbra's document services and reached command execution as the Unix account zimbra . This final post continues from that account to root through four local privilege-escalation flaws. Zimbra runs its mail application and supporting services as zimbra , reserving root for selected maintenance tasks. That separation should limit the damage caused by an application compromise. Instead, the Postfix, mailbox-startup and statistics-log findings each provide arbitrary root command execution. The fourth flaw uses Zimbra's DNS-cache wrapper to read protected files and create or append to files as root. It does not directly provide a root shell, but it exposes secrets and can change host security controls, including denying new non-root SSH logins. Cross-site scripting (XSS) in a signed-in Classic or Modern session, including the findings covered in Part 2 , can be combined with either document-service remote code execution (RCE) flaw from Part 3 and an applicable local escalation. In one demonstration, an unauthenticated external attacker sends a single malicious calendar email. When the recipient selects it in Classic, its embedded browser payload crosses the document-service boundary and causes the mail server to execute an attacker-chosen command as root. The attacker does not have to connect directly to Zimbra after delivering the message. The victim's signed-in browser and Zimbra's own services can complete the chain and relay the root command's output, so the exploit's web requests reach Zimbra from the victim's network. We presented that chain at BruCON in Signed, Sealed, Compromised: Weaponizing Enterprise Mail Infrastructure . The live technical tracker contains the complete analyses,",
-      "link": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
-      "published": "2026-12-17T10:28:42+00:00",
-      "source": "Rapid7 Blog",
-      "tags": [
-        "research",
-        "metasploit"
-      ],
-      "cve_ids": [
-        "CVE-2026-50057",
-        "CVE-2026-50056",
-        "CVE-2026-93645",
-        "CVE-2026-93640",
-        "CVE-2026-93647",
-        "CVE-2026-93643",
-        "CVE-2026-73571"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.0096,
-      "epss_percentile": 0.63258,
       "stack_match": []
     }
   ]

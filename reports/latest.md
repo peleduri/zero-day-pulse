@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-18 02:58 UTC &nbsp;|&nbsp; **Total:** 9 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 3 &nbsp;|&nbsp; 🎯 My Stack: 4 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-18 11:42 UTC &nbsp;|&nbsp; **Total:** 13 &nbsp;|&nbsp; 🔴 KEV: 6 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 4 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -28,7 +28,6 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 ## 🎯 My Stack Highlights
 
 - 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability — `CVE-2026-145705` — EPSS 75% — `windows`
-- 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching — `CVE-2026-142383` — EPSS 5% — `fortinet`
 - 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 49% — `nginx`
 - 🟠 Zero-Day — Your 2027 Security Priorities: A Plan for the First 90 Days — _No CVE_ — EPSS n/a — `outlook`
 
@@ -45,19 +44,15 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching
+## 2. 🔴 CISA KEV — CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal
 
-**CVE:** `CVE-2026-142383` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
-**EPSS:** 4.8% (percentile 92%)
-**KEV:** in catalog, due 2026-12-19
-**My Stack:** `fortinet`
-**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html>
+**CVE:** `CVE-2026-133146` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
+**KEV:** in catalog, due 2026-12-20
+**Reference:** <https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html>
 
-> A newly patched critical security flaw impacting Fortinet FortiWeb has come under active exploitation in the wild.
+> The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.
 
-The vulnerability, tracked as CVE-2026-142383 (CVSS score: 9.8), refers to a path traversal flaw in the GUI component of FortiWeb that could allow a remote unauthenticated attacker to bypass authentication and execute any requests as an administrator.
-
-Patches for the vulnerability
+The first vulnerability is CVE-2026-133146 (CVSS score: 9.5), an incomplete list of disallowed inputs vulnerability in
 
 ---
 
@@ -72,7 +67,28 @@ Patches for the vulnerability
 
 ---
 
-## 4. 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability
+## 4. 🔴 CISA KEV — Second Anthropic-Found Drupal Flaw Comes Under Attack
+
+**CVE:** `CVE-2026-154269` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-18
+**KEV:** in catalog, due 2026-12-20
+**Reference:** <https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/>
+
+> CVE-2026-154269 lets unauthenticated attackers read restricted data through Drupal’s JSON:API module and is being exploited. The post Second Anthropic-Found Drupal Flaw Comes Under Attack appeared first on SecurityWeek .
+
+---
+
+## 5. 🔴 CISA KEV — Barracuda Warns of Third Exploited ESG Vulnerability Since November
+
+**CVE:** `CVE-2026-151754` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-18
+**EPSS:** 1.1% (percentile 68%)
+**KEV:** in catalog, due 2026-12-20
+**Reference:** <https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/>
+
+> Attackers exploited CVE-2026-151754 to gain root access to Barracuda ESG appliances, delete logs, and plant persistent files. The post Barracuda Warns of Third Exploited ESG Vulnerability Since November appeared first on SecurityWeek .
+
+---
+
+## 6. 🔴 CISA KEV — Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability
 
 **CVE:** `CVE-2026-145705` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-17
 **EPSS:** 74.6% (percentile 100%)
@@ -84,7 +100,29 @@ Patches for the vulnerability
 
 ---
 
-## 5. 🟠 Zero-Day — Your 2027 Security Priorities: A Plan for the First 90 Days
+## 7. 🟠 Zero-Day — SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability
+
+**CVE:** `CVE-2026-152654` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
+**Reference:** <https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html>
+
+> SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that&#x27;s believed to have witnessed exploitation attempts in the wild.
+
+The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of authentication bypass in the management API.
+
+&quot;The management console REST API of SonicWall SMA 1000 Series appl…
+
+---
+
+## 8. 🟠 Zero-Day — New Barracuda ESG vulnerability exploited in zero-day attacks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-18
+**Reference:** <https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/>
+
+> Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]
+
+---
+
+## 9. 🟠 Zero-Day — Your 2027 Security Priorities: A Plan for the First 90 Days
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-17
 **My Stack:** `outlook`
@@ -94,18 +132,34 @@ Patches for the vulnerability
 
 ---
 
-## 6. 🟠 Zero-Day — Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data
+## 10. 🟡 High Severity — Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-17
-**Reference:** <https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html>
+**CVE:** `CVE-2026-138442` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
+**Reference:** <https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html>
 
-> Attackers are exploiting a critical vulnerability in Drupal&#x27;s core JSON:API module that can expose restricted site data, the Drupal security team said yesterday.
+> ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.
 
-The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed versions were released yesterday for the three supported branches and, as an exception, for Drupal 10, which reached
+Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code.
+
+&quot;
 
 ---
 
-## 7. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
+## 11. 🟡 High Severity — Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts
+
+**CVE:** `CVE-2026-149556` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
+**Reference:** <https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html>
+
+> Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system.
+
+The vulnerabilities are listed below -
+
+
+  CVE-2026-149556 (CVSS score: 9.3) - A heap out-of-bounds memory access vulnerability in the SVGA
+
+---
+
+## 12. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
 
 **CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-17
 **EPSS:** 48.8% (percentile 99%)
@@ -116,7 +170,7 @@ The module gives applications a web interface to site content, and only sites wi
 
 ---
 
-## 8. 🟡 High Severity — AVideo: SSRF in encoder URL fetch after incomplete fix
+## 13. 🟡 High Severity — AVideo: SSRF in encoder URL fetch after incomplete fix
 
 **CVE:** `CVE-2026-27732` | `CVE-2026-39370` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-17
 **EPSS:** 0.3% (percentile 21%)
@@ -127,15 +181,5 @@ AVideo&#x27;s encoder download-by-URL flow was hardened for SSRF (CVE-2026-27732
 unconditional `isSSRFSafeURL()` check and a DNS-pinned, per-redirect-validated fetch (`ssrfPinnedFetchToFile`).
 However, a fallback added in the same hardening retries the fetch **without the DNS pin** when the pinned attempt
 fails. The unpinned call routes into `ssrfPinne…
-
----
-
-## 9. 🟡 High Severity — Four Roads to Root: Local Privilege Escalation in Zimbra (Part 4)
-
-**CVE:** `CVE-2026-50057` | `CVE-2026-50056` | `CVE-2026-93645` | `CVE-2026-93640` | `CVE-2026-93647` | `CVE-2026-93643` | `CVE-2026-73571` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-17
-**EPSS:** 1.0% (percentile 63%)
-**Reference:** <https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4>
-
-> Overview Rapid7 reported more than 80 vulnerabilities during its assessment of Zimbra Collaboration Suite (ZCS). Part 1 covered account compromise, email impersonation and unauthorized mailbox access, while Part 2 followed malicious email into the signed-in web client. Part 3 examined Zimbra&#x27;s document services and reached command execution as the Unix account zimbra . This final post continu…
 
 ---
