@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-17T21:35:30.477602+00:00",
-  "total": 14,
-  "kev": 8,
-  "zero_day": 3,
+  "generated": "2026-12-18T02:58:17.824082+00:00",
+  "total": 9,
+  "kev": 4,
+  "zero_day": 2,
   "enriched": 0,
-  "high_epss": 4,
-  "my_stack": 5,
-  "run_id": "50163054900",
+  "high_epss": 3,
+  "my_stack": 4,
+  "run_id": "50213352361",
   "changes": [],
   "findings": [
     {
@@ -102,65 +102,6 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-151754",
-      "title": "CVE-2026-151754 \u2014 Barracuda Email Security Gateway OS Command Injection Vulnerability",
-      "summary": "Vendor: Barracuda Networks | Product: Email Security Gateway (ESG). Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754",
-      "published": "2026-12-17",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-151754"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-17",
-      "kev_due_date": "2026-12-20",
-      "kev_vendor": "Barracuda Networks",
-      "kev_product": "Email Security Gateway (ESG)",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.01145,
-      "epss_percentile": 0.68357,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-133968",
-      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-      "summary": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `LocalDatastore.add_image()` appends the file extension to this ID, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. Because the resolved path is never checked to be inside the datastore, a value such as `../../../tmp/x` writes the uploaded content to any location the MONAI Label process can write to. `LocalDatastore.save_label()` (`PUT /datastore/label`) builds its destination from the image ID and label tag in the same way.\n\nAn arbitrary file write can lead to remote code execution (for example by overwriting application code or adding entries to `.ssh/authorized_keys` or cron), or to denial of service by overwriting configuration files.\n\nAuthentication is disabled by default (`MONAI_LABEL_AUTH_ENABLE=False`), so in the default configuration any network client that can reach the server can exploit this. With authentication enabled, the `ANNOTATOR` role is sufficient.\n\nThis issue was originally reported privately against the MONAI repository (GHSA-cxx7-378q-5622) and is tracked here because the affected code is in MONAI Label.\n\n### Patches\n\nFixed in https://github.com/Project-MONAI/MONAILabel/pull/1915. Both `add_image()` and `save_label()` now resolve the destination (including the label tag directory) and reject any path outside the datastore image/labels directories. The `/datastore/image` endpoint also reduces the image ID to its basename and rejects empty or dot-prefixed IDs with HTTP 400. The fix will be included in the next MONAI Label release.\n\n### Workarounds\n\nUntil you can upgrade:\n\n- Enable authent",
-      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
-      "published": "2026-12-16T21:47:55Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-133968"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-11-23",
-      "kev_due_date": "2026-11-26",
-      "kev_vendor": "Project MONAI",
-      "kev_product": "MONAI Label",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.78206,
-      "epss_percentile": 0.99592,
-      "stack_match": [
-        "aws"
-      ]
-    },
-    {
       "id": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
       "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
       "summary": "Tracked as CVE-2026-145705, the HTTP.sys driver flaw allows remote, unauthenticated attackers to view memory from a privileged process. The post Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability appeared first on SecurityWeek .",
@@ -188,64 +129,6 @@
       "stack_match": [
         "windows"
       ]
-    },
-    {
-      "id": "CVE-2026-154269",
-      "title": "CVE-2026-154269 \u2014 Drupal Core Missing Authorization Vulnerability",
-      "summary": "Vendor: Drupal | Product: Core. Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
-      "published": "2026-12-17",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-154269"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-17",
-      "kev_due_date": "2026-12-20",
-      "kev_vendor": "Drupal",
-      "kev_product": "Core",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-133146",
-      "title": "CVE-2026-133146 \u2014 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-      "summary": "Vendor: Ping Identity | Product: PingAM. Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-20)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
-      "published": "2026-12-17",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-133146"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-17",
-      "kev_due_date": "2026-12-20",
-      "kev_vendor": "Ping Identity",
-      "kev_product": "PingAM",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
     },
     {
       "id": "https://www.rapid7.com/blog/post/it-2027-security-priorities-first-90-days",
@@ -284,32 +167,6 @@
       "tags": [
         "news",
         "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/",
-      "title": "The Future of OAuth Threats",
-      "summary": "Static OAuth tokens leave AI agents vulnerable to prompt injection hijacks. Read Unit 42\u2019s analysis on securing workflows by verifying execution intent. The post The Future of OAuth Threats appeared first on Unit 42 .",
-      "link": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/",
-      "published": "2026-12-16T23:00:45+00:00",
-      "source": "Unit 42 (Palo Alto)",
-      "tags": [
-        "cloud",
-        "research",
-        "threat-intel"
       ],
       "cve_ids": [],
       "in_kev": false,
