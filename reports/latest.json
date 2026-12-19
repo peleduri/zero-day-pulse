@@ -1,13 +1,23 @@
 {
-  "generated": "2026-12-19T11:10:10.606668+00:00",
-  "total": 6,
-  "kev": 2,
-  "zero_day": 2,
+  "generated": "2026-12-19T16:10:25.715229+00:00",
+  "total": 3,
+  "kev": 1,
+  "zero_day": 0,
   "enriched": 0,
-  "high_epss": 1,
+  "high_epss": 0,
   "my_stack": 0,
-  "run_id": "50480021542",
-  "changes": [],
+  "run_id": "50509188047",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-147577",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.04002,
+      "new_epss": 0.10608
+    }
+  ],
   "findings": [
     {
       "id": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
@@ -32,85 +42,8 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-      "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
-      "summary": "The Information Commission, Britain\u2019s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 \u2014 an \u201ceasily exploitable\u201d vulnerability in Oracle\u2019s WebLogic server first disclosed in 2017.",
-      "link": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-      "published": "2026-12-18T15:22:00+00:00",
-      "source": "The Record by Recorded Future",
-      "tags": [
-        "news",
-        "threat-intel"
-      ],
-      "cve_ids": [
-        "CVE-2017-10271"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2022-02-10",
-      "kev_due_date": "2022-08-10",
-      "kev_vendor": "Oracle",
-      "kev_product": "WebLogic Server",
-      "kev_ransomware": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.99994,
-      "epss_percentile": 0.99986,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "published": "2026-12-18T11:24:48+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one.\n\nThe controls around AI applications haven't progressed to the same standard yet. Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak. And",
-      "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "published": "2026-12-18T11:25:19+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.03068,
+      "epss_percentile": 0.88329,
       "stack_match": []
     },
     {
@@ -139,7 +72,7 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "epss": 0.00701,
-      "epss_percentile": 0.54997,
+      "epss_percentile": 0.54935,
       "stack_match": []
     },
     {

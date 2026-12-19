@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-19 11:10 UTC &nbsp;|&nbsp; **Total:** 6 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-19 16:10 UTC &nbsp;|&nbsp; **Total:** 3 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,9 +25,16 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
+## ⚡ Changed since last run (1)
+
+- 📈 CVE-2026-147577 EPSS 4% → 11% (crossed 10%)
+
+---
+
 ## 1. 🔴 CISA KEV — Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs
 
 **CVE:** `CVE-2026-146888` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
+**EPSS:** 3.1% (percentile 88%)
 **KEV:** in catalog, due 2026-12-21
 **Reference:** <https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html>
 
@@ -40,38 +47,7 @@ The list of exploited vulnerabilities is below -
 
 ---
 
-## 2. 🔴 CISA KEV — British tax agency was hacked and never told 8.5 million people their data was stolen
-
-**CVE:** `CVE-2017-10271` &nbsp;|&nbsp; **Source:** The Record by Recorded Future &nbsp;|&nbsp; **Published:** 2026-12-18
-**EPSS:** 100.0% (percentile 100%)
-**KEV:** in catalog, due 2022-08-10 · ☠️ known ransomware use
-**Reference:** <https://therecord.media/british-tax-agency-hacked-and-never-told-victims>
-
-> The Information Commission, Britain’s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 — an “easily exploitable” vulnerability in Oracle’s WebLogic server first disclosed in 2017.
-
----
-
-## 3. 🟠 Zero-Day — New Barracuda ESG vulnerability exploited in zero-day attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-18
-**Reference:** <https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/>
-
-> Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]
-
----
-
-## 4. 🟠 Zero-Day — How to Prove Your AI Guardrails Stop Real Attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
-**Reference:** <https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html>
-
-> Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one.
-
-The controls around AI applications haven&#x27;t progressed to the same standard yet. Most went into production configured, switched on, and reported as done, without facing a real prompt injection or jailbreak. And
-
----
-
-## 5. 🟡 High Severity — CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)
+## 2. 🟡 High Severity — CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)
 
 **CVE:** `CVE-2026-0340` &nbsp;|&nbsp; **Source:** Palo Alto Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-19
 **EPSS:** 0.7% (percentile 55%)
@@ -79,7 +55,7 @@ The controls around AI applications haven&#x27;t progressed to the same standard
 
 ---
 
-## 6. 🟡 High Severity — TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering
+## 3. 🟡 High Severity — TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering
 
 **CVE:** `CVE-2026-34583` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-18
 **Reference:** <https://github.com/advisories/GHSA-r86g-382c-jjp2>
