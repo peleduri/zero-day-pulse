@@ -1,51 +1,14 @@
 {
-  "generated": "2026-12-19T16:10:25.715229+00:00",
-  "total": 3,
-  "kev": 1,
+  "generated": "2026-12-19T20:40:12.552981+00:00",
+  "total": 2,
+  "kev": 0,
   "zero_day": 0,
   "enriched": 0,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "50509188047",
-  "changes": [
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-147577",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.04002,
-      "new_epss": 0.10608
-    }
-  ],
+  "run_id": "50537019389",
+  "changes": [],
   "findings": [
-    {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.\n\nThe list of exploited vulnerabilities is below -\n\n\n  CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "published": "2026-12-18T17:44:35+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-146888"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-18",
-      "kev_due_date": "2026-12-21",
-      "kev_vendor": "Mitel",
-      "kev_product": "MiCollab",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.03068,
-      "epss_percentile": 0.88329,
-      "stack_match": []
-    },
     {
       "id": "https://security.paloaltonetworks.com/CVE-2026-0340",
       "title": "CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)",

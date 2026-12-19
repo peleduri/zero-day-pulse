@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-19 16:10 UTC &nbsp;|&nbsp; **Total:** 3 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-19 20:40 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,29 +25,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (1)
-
-- 📈 CVE-2026-147577 EPSS 4% → 11% (crossed 10%)
-
----
-
-## 1. 🔴 CISA KEV — Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs
-
-**CVE:** `CVE-2026-146888` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-18
-**EPSS:** 3.1% (percentile 88%)
-**KEV:** in catalog, due 2026-12-21
-**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html>
-
-> Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.
-
-The list of exploited vulnerabilities is below -
-
-
-  CVE-2026-146888 (CVSS score: 9.0) - A command injection vulnerability in the Audio, Web and
-
----
-
-## 2. 🟡 High Severity — CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)
+## 1. 🟡 High Severity — CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)
 
 **CVE:** `CVE-2026-0340` &nbsp;|&nbsp; **Source:** Palo Alto Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-19
 **EPSS:** 0.7% (percentile 55%)
@@ -55,7 +33,7 @@ The list of exploited vulnerabilities is below -
 
 ---
 
-## 3. 🟡 High Severity — TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering
+## 2. 🟡 High Severity — TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering
 
 **CVE:** `CVE-2026-34583` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-18
 **Reference:** <https://github.com/advisories/GHSA-r86g-382c-jjp2>
