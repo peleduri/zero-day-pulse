@@ -1,70 +1,12 @@
 {
-  "generated": "2026-12-19T20:40:12.552981+00:00",
-  "total": 2,
+  "generated": "2026-12-20T02:38:58.942833+00:00",
+  "total": 0,
   "kev": 0,
   "zero_day": 0,
   "enriched": 0,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "50537019389",
+  "run_id": "50571381915",
   "changes": [],
-  "findings": [
-    {
-      "id": "https://security.paloaltonetworks.com/CVE-2026-0340",
-      "title": "CVE-2026-0340 Idira PAM Self-Hosted: Authenticated Remote Code Execution (Severity: MEDIUM)",
-      "summary": "",
-      "link": "https://security.paloaltonetworks.com/CVE-2026-0340",
-      "published": "2026-12-19T00:20:00+00:00",
-      "source": "Palo Alto Security Advisories",
-      "tags": [
-        "network",
-        "paloalto",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-0340"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00701,
-      "epss_percentile": 0.54935,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-34583",
-      "title": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
-      "summary": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces.\n\n### Details\n\nThe current blacklist includes common private ranges but omits several important blocks.\n\n#### Missing IPv4 ranges\n\n* `0.0.0.0/8`\n* `100.64.0.0/10` (Carrier-Grade NAT)\n* `192.0.0.0/24`\n* `192.0.2.0/24` (TEST-NET-1)\n* `198.18.0.0/15`\n* `198.51.100.0/24`\n* `203.0.113.0/24`\n* `224.0.0.0/4` (multicast)\n* `240.0.0.0/4` (reserved)\n\n#### Missing IPv6 ranges\n\n* `::/128` (unspecified)\n* `fe80::/10` (link-local)\n* `ff00::/8` (multicast)\n* `2001:db8::/32` (documentation)\n* `2001:10::/28`\n* `::ffff:0:0/96` (IPv4-mapped)\n* `fec0::/10`\n\nExample bypass:\n\n```\nGET /proxy?url=http://[::ffff:127.0.0.1]/\n```\n\nIf not explicitly blocked, this may reach localhost via IPv4-mapped IPv6.\n\n### PoC\n\nExample direct access:\n\n```\nGET /proxy?url=http://100.64.1.5/\n```\n\nor\n\n```\nGET /proxy?url=http://[fe80::1]/\n```\n\nIf routable internally, the proxy may connect.\n\n### Impact\n\nAllows:\n\n* Access to non-global infrastructure\n* Access to multicast endpoints\n* Exploitation in dual-stack environments\n* Bypass via IPv4-mapped IPv6\n\n### Recommended Patch\n\nInstead of maintaining a static CIDR blacklist, use semantic IP classification.\n\nUse `ipaddr.js` and reject any IP whose range is not `unicast`.\n\nExample:\n\n```js\nconst ipaddr = require('ipaddr.js');\n\nfunction isAllowedIp(address) {\n  const ip = ipaddr.parse(address);\n  return ip.range() === 'unicast';\n}\n```\n\nReplace:\n\n```js\nrangeCheck.inRange(host, blacklistedAddresses)\n```\n\nwith:\n\n```js\nif (!isAllowedIp(resolvedIp)) {\n  return false;\n}\n```\n\nIf maintaining CIDR list manually, expand it to include all IANA special-purpose ranges for both IPv4 and IPv6. The shipped patch expands the denylist and normalizes mapped addresses.\n\nHowever, semantic range validation is the recommended approach.",
-      "link": "https://github.com/advisories/GHSA-r86g-382c-jjp2",
-      "published": "2026-12-18T23:13:21Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-34583"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    }
-  ]
+  "findings": []
 }
