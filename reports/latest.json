@@ -1,14 +1,64 @@
 {
-  "generated": "2026-12-21T13:42:17.983267+00:00",
-  "total": 2,
-  "kev": 1,
-  "zero_day": 1,
+  "generated": "2026-12-21T23:53:19.895071+00:00",
+  "total": 6,
+  "kev": 2,
+  "zero_day": 0,
   "enriched": 0,
-  "high_epss": 1,
-  "my_stack": 0,
-  "run_id": "50813552975",
-  "changes": [],
+  "high_epss": 2,
+  "my_stack": 2,
+  "run_id": "50929380996",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-123007",
+      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "threshold": 0.5,
+      "old_epss": 0.4884,
+      "new_epss": 0.9065
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-149205",
+      "title": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "link": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r",
+      "stack_match": [
+        "python"
+      ]
+    }
+  ],
   "findings": [
+    {
+      "id": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
+      "title": "21st December\u2013 Threat Intelligence Report",
+      "summary": "For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The U.S. Social Security Administration suspended digital connections to state agencies after AI-backed attacks disrupted 17 state unemployment systems, aiming to prevent incidents from spreading through systems used to verify applicants\u2019 identities. [\u2026] The post 21st December\u2013 Threat Intelligence Report appeared first on Check Point Research .",
+      "link": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
+      "published": "2026-12-21T17:23:50+00:00",
+      "source": "Check Point Research",
+      "tags": [
+        "network",
+        "checkpoint",
+        "research",
+        "threat-intel"
+      ],
+      "cve_ids": [
+        "CVE-2026-131524",
+        "CVE-2026-127507",
+        "CVE-2026-151084"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-16",
+      "kev_due_date": "2026-12-19",
+      "kev_vendor": "Cisco",
+      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": 0.09849,
+      "epss_percentile": 0.9579,
+      "stack_match": []
+    },
     {
       "id": "https://isc.sans.edu/diary/rss/33644",
       "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
@@ -38,28 +88,124 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-      "published": "2026-12-20T15:26:44+00:00",
-      "source": "Bleeping Computer",
+      "id": "CVE-2026-149205",
+      "title": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "summary": "### Summary\n\nThe `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on\nthe input buffer. Deserializing untrusted pickle data can execute arbitrary code\nduring decoding. Because the `Pickle` codec is registered by default and is\nselected from the codec id stored in array metadata, a maliciously crafted\narray can cause arbitrary code execution in the reading process the moment a\nchunk is read \u2014 the victim never has to choose the codec or call `pickle`\nthemselves.\n\n### Details\n\n`numcodecs` codecs are looked up by a string id. `get_codec({\"id\": \"pickle\"})`\nresolves to the `Pickle` class, which is registered at import time. Array\ncontainers such as Zarr v2 store the codec id and its configuration in the\narray's metadata (`.zarray` `compressor` / `filters` fields). When a chunk is\nread, the library instantiates the codec named in that metadata and calls its\n`decode` method on the chunk bytes.\n\nFor the `Pickle` codec, `decode` runs `pickle.loads` on those bytes. The Python\n`pickle` format is not a safe data format: a pickle stream can instruct the\ninterpreter to import modules and invoke callables during loading (see the\nsecurity warning in the standard library `pickle` documentation). The vulnerable\noperation is the decode path, `numcodecs.pickles.Pickle.decode` \u2192\n`pickle.loads(buf)`. `encode` is not affected.\n\nThe codec id that selects `Pickle`, and the chunk bytes fed to it, both come from\nthe array being read. Selecting the dangerous codec is therefore entirely under\nthe attacker's control via the stored metadata; no call to `pickle` or to the\n`Pickle` codec appears in the victim's own code.\n\n### Proof of concept\n\nThe following demonstrates that decoding attacker-controlled bytes invokes a\ncallable chosen by those bytes. It uses a harmless, observable side effect (a\nmodule-level flag) in place of any real payload; a `__reduce__` method can name\nany importable callable, which is the root of the issue.\n\n```python\nimport pickle\nimport numcodecs\n\nexecu",
+      "link": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r",
+      "published": "2026-12-21T22:57:01Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "news",
-        "malware"
+        "github",
+        "advisories",
+        "oss"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-149205"
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
       "kev_vendor": null,
       "kev_product": null,
       "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00703,
+      "epss_percentile": 0.55038,
+      "stack_match": [
+        "python"
+      ]
+    },
+    {
+      "id": "CVE-2026-145573",
+      "title": "ultrajson leaks objects returned by a recursive `default` handler",
+      "summary": "### Summary\n\nultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.\n\n### Details\n\nultrajson's serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable ones. This function may return a non-serialisable type which will be fed back into `default()` until either a serialisable object is returned or a maximum depth of 3 is reached, at which point a TypeError is raised. When this TypeError is raised, the latest output of the `default()` function is not deleted due to a missing cleanup step.\n\n### Exploitability\n\nTo be exploitable, a default handler must be used and the attacker must have some way to make that default function keep returning non-serialisable objects.\n\n### Remediation\n\n12492c2deb0e60ac66da40dc15f06ba967ed3e0a (v6.0.0) adds the missing dec-ref.\n\n### Workarounds\n\nIf upgrading is not an option, the vulnerability can be avoided by ensuring that the `default()` function can only return serialisable types.",
+      "link": "https://github.com/advisories/GHSA-8g3h-c45c-7pg3",
+      "published": "2026-12-21T22:56:07Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-145573"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.0065,
+      "epss_percentile": 0.52826,
+      "stack_match": []
+    },
+    {
+      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+      "published": "2026-12-21T21:31:42+00:00",
+      "source": "Cisco Security Advisories (PSIRT)",
+      "tags": [
+        "network",
+        "cisco",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-113425",
+        "CVE-2026-121810",
+        "CVE-2026-123007",
+        "CVE-2026-123633",
+        "CVE-2026-123634"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.9065,
+      "epss_percentile": 0.99807,
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "CVE-2026-139877",
+      "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+      "summary": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('\u2026 WHERE x = ?', [value])` pattern that is relied on as safe.\n\n- **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL mode.\n  Under `NO_BACKSLASH_ESCAPES` the server reads `\\` as a literal character, so the\n  `'` closes the string literal and the text after it runs as SQL.\n- **Affected path:** values sent via `connection.query()` / `connection.escape()`\n  / `SqlString.escape()` (text protocol). `connection.execute()` (prepared\n  statements) is **not** affected.\n- **Fix:** fixed in 3.25.0 by commit `ef0dfa4` (PR #4684), which tracks the\n  server's `NO_BACKSLASH_ESCAPES` status and doubles quotes (`''`) when the mode is\n  active. 3.25.0 also adds the `noBackslashEscapes` connection option (PR #4718),\n  which always escapes for that mode regardless of what the server reports.\n\n## Details\n\n**Sink.** `connection.query(sql, values)` formats the SQL on the client by\nsubstituting each placeholder with an escaped value:\n\n```\nconnection.query(sql, [value])          lib/base/connection.js  (query)\n  -> this.format(sql, values)           lib/base/connection.js  (format)\n    -> SqlString.format(...)            -> SqlString.escape(value)   (sql-escaper)\n         escapes  '  ->  \\'   (backslash-quote), unconditionally\n  -> writePacket()                       sends the formatted SQL to the server\n```\n\nThe escape routine mysql2 `<= 3.24.6` uses has no awareness of the server's SQL\nmode; it always emits `\\'`.\n\n**Breakout.** With `NO_BACKSLASH_ESCAPES` enabled on the server:\n\n- input value: `x\\' UNION SELECT secret,2,3 FROM secrets -- `\n- mysql2 formats: `SELECT id, name, email FROM users WHERE name = 'x\\' UNION SELECT secret,2,3 FROM secrets -- '`\n- the server reads `\\` as a literal character, so the string li",
+      "link": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+      "published": "2026-12-21T19:32:13Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-139877"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": 0.00781,
+      "epss_percentile": 0.57809,
       "stack_match": []
     }
   ]

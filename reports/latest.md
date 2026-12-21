@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-21 13:42 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-21 23:53 UTC &nbsp;|&nbsp; **Total:** 6 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 4 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,7 +25,32 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 1. 🔴 CISA KEV — How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)
+## ⚡ Changed since last run (2)
+
+- 📈 CVE-2026-123007 EPSS 49% → 91% (crossed 50%) — Vulnerabilities in nginx Affecting Cisco Products: November 2026 <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
+- 🎯 New My Stack hit: CVE-2026-149205 [python] — numcodecs: Arbitrary code execution when decoding data with the Pickle codec <https://github.com/advisories/GHSA-jqc8-qjfv-5m6r>
+
+---
+
+## 🎯 My Stack Highlights
+
+- 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 91% — `nginx`
+- 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec — `CVE-2026-149205` — EPSS 1% — `python`
+
+---
+
+## 1. 🔴 CISA KEV — 21st December– Threat Intelligence Report
+
+**CVE:** `CVE-2026-131524` | `CVE-2026-127507` | `CVE-2026-151084` &nbsp;|&nbsp; **Source:** Check Point Research &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 9.8% (percentile 96%)
+**KEV:** in catalog, due 2026-12-19
+**Reference:** <https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/>
+
+> For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The U.S. Social Security Administration suspended digital connections to state agencies after AI-backed attacks disrupted 17 state unemployment systems, aiming to prevent incidents from spreading through systems used to verify applicants’ identities…
+
+---
+
+## 2. 🔴 CISA KEV — How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)
 
 **CVE:** `CVE-2025-55182` | `CVE-2018-14714` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-21
 **EPSS:** 99.7% (percentile 100%)
@@ -36,11 +61,63 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🟠 Zero-Day — Hacker sentenced for Russian-backed attacks on U.S. energy sector
+## 3. 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-20
-**Reference:** <https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/>
+**CVE:** `CVE-2026-149205` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 0.7% (percentile 55%)
+**My Stack:** `python`
+**Reference:** <https://github.com/advisories/GHSA-jqc8-qjfv-5m6r>
 
-> A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities in the United States. [...]
+> ### Summary
+
+The `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on
+the input buffer. Deserializing untrusted pickle data can execute arbitrary code
+during decoding. Because the `Pickle` codec is registered by default and is
+selected from the codec id stored in array metadata, a maliciously crafted
+array can cause arbitrary code execution in the reading process the moment a…
+
+---
+
+## 4. 🟡 High Severity — ultrajson leaks objects returned by a recursive `default` handler
+
+**CVE:** `CVE-2026-145573` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 0.7% (percentile 53%)
+**Reference:** <https://github.com/advisories/GHSA-8g3h-c45c-7pg3>
+
+> ### Summary
+
+ultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson&#x27;s recursion limit kicks in.
+
+### Details
+
+ultrajson&#x27;s serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable …
+
+---
+
+## 5. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
+
+**CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 90.6% (percentile 100%)
+**My Stack:** `nginx`
+**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
+
+> On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…
+
+---
+
+## 6. 🟡 High Severity — mysql2: SQL injection under the server&#x27;s NO_BACKSLASH_ESCAPES SQL mode
+
+**CVE:** `CVE-2026-139877` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 0.8% (percentile 58%)
+**Reference:** <https://github.com/advisories/GHSA-f763-mv98-7rv9>
+
+> ## Summary
+
+When a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`&#x27;s
+client-side escaping is unsafe and values passed to `connection.query()` are
+vulnerable to SQL injection - including through the standard parameterised
+`connection.query(&#x27;… WHERE x = ?&#x27;, [value])` pattern that is relied on as safe.
+
+- **Root cause:** mysql2 escapes a single quote as `\&#x27;` r…
 
 ---
