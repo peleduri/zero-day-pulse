@@ -1,14 +1,42 @@
 {
-  "generated": "2026-12-21T02:55:31.007719+00:00",
-  "total": 1,
-  "kev": 0,
+  "generated": "2026-12-21T13:42:17.983267+00:00",
+  "total": 2,
+  "kev": 1,
   "zero_day": 1,
   "enriched": 0,
-  "high_epss": 0,
+  "high_epss": 1,
   "my_stack": 0,
-  "run_id": "50717441658",
+  "run_id": "50813552975",
   "changes": [],
   "findings": [
+    {
+      "id": "https://isc.sans.edu/diary/rss/33644",
+      "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+      "summary": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+      "link": "https://isc.sans.edu/diary/rss/33644",
+      "published": "2026-12-21T12:07:47+00:00",
+      "source": "SANS Internet Storm Center",
+      "tags": [
+        "sans",
+        "isc"
+      ],
+      "cve_ids": [
+        "CVE-2025-55182",
+        "CVE-2018-14714"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2025-12-05",
+      "kev_due_date": "2025-12-12",
+      "kev_vendor": "Meta",
+      "kev_product": "React Server Components",
+      "kev_ransomware": true,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": 0.99731,
+      "epss_percentile": 0.99952,
+      "stack_match": []
+    },
     {
       "id": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
       "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",

@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-21 02:55 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-21 13:42 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,7 +25,18 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 1. 🟠 Zero-Day — Hacker sentenced for Russian-backed attacks on U.S. energy sector
+## 1. 🔴 CISA KEV — How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)
+
+**CVE:** `CVE-2025-55182` | `CVE-2018-14714` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-21
+**EPSS:** 99.7% (percentile 100%)
+**KEV:** in catalog, due 2025-12-12 · ☠️ known ransomware use
+**Reference:** <https://isc.sans.edu/diary/rss/33644>
+
+> [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]
+
+---
+
+## 2. 🟠 Zero-Day — Hacker sentenced for Russian-backed attacks on U.S. energy sector
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-20
 **Reference:** <https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/>
