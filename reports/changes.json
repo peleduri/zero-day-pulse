@@ -1,5 +1,33 @@
 {
-  "run_id": "51064588263",
-  "generated_at": "2026-12-22T13:05:22.321244+00:00",
-  "changes": []
+  "run_id": "51187669631",
+  "generated_at": "2026-12-22T22:35:35.068281+00:00",
+  "changes": [
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-138442",
+      "title": "CVE-2026-138442 \u2014 ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-145459",
+      "title": "CVE-2026-145459 \u2014 Apple iOS and iPadOS SQL Injection Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-127507",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.07308,
+      "new_epss": 0.50645
+    }
+  ]
 }

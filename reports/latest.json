@@ -1,70 +1,98 @@
 {
-  "generated": "2026-12-22T13:05:22.321244+00:00",
-  "total": 8,
-  "kev": 1,
-  "zero_day": 2,
+  "generated": "2026-12-22T22:35:35.068281+00:00",
+  "total": 4,
+  "kev": 2,
+  "zero_day": 1,
   "enriched": 0,
-  "high_epss": 1,
-  "my_stack": 3,
-  "run_id": "51064588263",
-  "changes": [],
-  "findings": [
+  "high_epss": 0,
+  "my_stack": 0,
+  "run_id": "51187669631",
+  "changes": [
     {
-      "id": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
-      "title": "21st December\u2013 Threat Intelligence Report",
-      "summary": "For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The U.S. Social Security Administration suspended digital connections to state agencies after AI-backed attacks disrupted 17 state unemployment systems, aiming to prevent incidents from spreading through systems used to verify applicants\u2019 identities. [\u2026] The post 21st December\u2013 Threat Intelligence Report appeared first on Check Point Research .",
-      "link": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
-      "published": "2026-12-21T17:23:50+00:00",
-      "source": "Check Point Research",
-      "tags": [
-        "network",
-        "checkpoint",
-        "research",
-        "threat-intel"
-      ],
-      "cve_ids": [
-        "CVE-2026-131524",
-        "CVE-2026-127507",
-        "CVE-2026-151084"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-16",
-      "kev_due_date": "2026-12-19",
-      "kev_vendor": "Cisco",
-      "kev_product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.09849,
-      "epss_percentile": 0.9579,
-      "stack_match": []
+      "kind": "entered_kev",
+      "cve": "CVE-2026-138442",
+      "title": "CVE-2026-138442 \u2014 ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_ransomware": false
     },
     {
-      "id": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.\n\nThe vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.\n\nThe iPhone maker said the issue was addressed by restricting",
-      "link": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-      "published": "2026-12-22T02:39:40+00:00",
-      "source": "The Hacker News Security",
+      "kind": "entered_kev",
+      "cve": "CVE-2026-145459",
+      "title": "CVE-2026-145459 \u2014 Apple iOS and iPadOS SQL Injection Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-127507",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.07308,
+      "new_epss": 0.50645
+    }
+  ],
+  "findings": [
+    {
+      "id": "CVE-2026-145459",
+      "title": "CVE-2026-145459 \u2014 Apple iOS and iPadOS SQL Injection Vulnerability",
+      "summary": "Vendor: Apple | Product: iOS and iPadOS. Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-25)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "published": "2026-12-22",
+      "source": "CISA KEV",
       "tags": [
-        "news",
-        "zeroday"
+        "cisa",
+        "kev",
+        "actively-exploited"
       ],
       "cve_ids": [
         "CVE-2026-145459"
       ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_vendor": "Apple",
+      "kev_product": "iOS and iPadOS",
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00355,
+      "epss_percentile": 0.30893,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-138442",
+      "title": "CVE-2026-138442 \u2014 ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "summary": "Vendor: ServiceNow | Product: ServiceNow AI Platform. ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (\u201cunsafe reflection\u201d) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-25)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "published": "2026-12-22",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-138442"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_vendor": "ServiceNow",
+      "kev_product": "ServiceNow AI Platform",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "epss": 0.01582,
+      "epss_percentile": 0.7693,
       "stack_match": []
     },
     {
@@ -93,19 +121,20 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-137940",
-      "title": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
-      "summary": "### Summary\nImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageMath divide or modulo against a `-1` operand can be crashed.\n\n### Details\nThe macros check only `v2 != 0`:\n\n- `src/_imagingmath.c:86` for `DIV_I`\n- `src/_imagingmath.c:89` for `MOD_I`\n- `src/_imagingmath.c:125-126` instantiate them over `INT32`\n\n`INT32_MIN % -1` and `INT32_MIN / -1` overflow and trap. Mode `I` (signed 32-bit) comes from a TIFF with `SampleFormat=2` and `BitsPerSample=32`:\n\n- `src/PIL/TiffImagePlugin.py:198`\n\n### PoC\n```python\nfrom PIL import Image, ImageMath\n\n# Mode \"I\" holds signed 32-bit pixels and is producible from a crafted TIFF.\na = Image.new(\"I\", (1, 1)); a.putpixel((0, 0), -2147483648)   # INT32_MIN\nb = Image.new(\"I\", (1, 1)); b.putpixel((0, 0), -1)\nImageMath.lambda_eval(lambda args: args[\"a\"] % args[\"b\"], a=a, b=b)\n```\n\nRun it:\n```\n$ python 06_poc.py\nFloating point exception (core dumped)\n```\n\nObserved on a source build of commit `3e2ab96`.\n\nUnder AddressSanitizer:\n```\n==ERROR: AddressSanitizer: FPE on unknown address (pc ... in mod_I)\n    #0 mod_I    src/_imagingmath.c:126\n    #1 _binop   src/_imagingmath.c:247\nSUMMARY: AddressSanitizer: FPE src/_imagingmath.c:126 in mod_I\n```\nLine 126 is the `BINOP(mod_I, MOD_I, INT32)` instantiation of the `MOD_I` macro from line 89.\n\n### Impact\nCWE-190 leading to SIGFPE. Any application that performs an ImageMath divide or modulo with a `-1` operand on pixels from an untrusted mode-`I` image is crashed.",
-      "link": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
-      "published": "2026-12-22T00:26:04Z",
-      "source": "GitHub Security Advisories",
+      "id": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
+      "title": "CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs",
+      "summary": "Overview While performing continuous red-teaming exercises through Vector Command , Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and an unauthenticated directory read. Product description ScanWorkX is a barcode-driven warehouse solution to help facilitate production picking operations. Impact The main deserialization vulnerability allows for an unauthenticated attacker to submit a crafted packet to the ScanWorkX service running on port 20001 to trigger code execution in the context of the service account running the ScanWorkX service on the host. Additionally, the file write vulnerability allows an unauthenticated attacker to write any arbitrary file type to the server. The directory read also allows unauthenticated attackers to list directory contents on the server. Credit This vulnerability was discovered by Jared Carpenter, Security Consultant at Rapid7, and is being disclosed in accordance with Rapid7's vulnerability disclosure policy . Technical analysis CVE-2026-113805: Deserialization via \u2018GetLabelArchive\u2019 function leading to potential RCE Root cause: The handler deserializes attacker-controlled bytes with BinaryFormatter , an inherently unsafe serializer, with no type restriction and no authentication. The dispatcher routes to it by element name alone, so the sink is pre-authentication. Relevant decompiled code A crafted XML document structure can be submitted to the ScanWorkX service running on port 20001. A user can include a serialized payload in the XML document\u2019s body targeting the label archive loading functionality. The submitted XML document containing the serialized payload flows through three functions across two assemblies: the network dispatcher in Listener.dll , and the archive loader plus its deserialization helper in AXInterface.dll . Each is shown separately below. 1. Listener.dll \u2014 NetworkListener.Listener.GetLabelAr",
+      "link": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
+      "published": "2026-12-22T17:17:56+00:00",
+      "source": "Rapid7 Blog",
       "tags": [
-        "github",
-        "advisories",
-        "oss"
+        "research",
+        "metasploit"
       ],
       "cve_ids": [
-        "CVE-2026-137940"
+        "CVE-2026-113805",
+        "CVE-2026-113806",
+        "CVE-2026-113807"
       ],
       "in_kev": false,
       "kev_date_added": null,
@@ -116,131 +145,8 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.00235,
-      "epss_percentile": 0.14991,
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "id": "CVE-2026-149205",
-      "title": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
-      "summary": "### Summary\n\nThe `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on\nthe input buffer. Deserializing untrusted pickle data can execute arbitrary code\nduring decoding. Because the `Pickle` codec is registered by default and is\nselected from the codec id stored in array metadata, a maliciously crafted\narray can cause arbitrary code execution in the reading process the moment a\nchunk is read \u2014 the victim never has to choose the codec or call `pickle`\nthemselves.\n\n### Details\n\n`numcodecs` codecs are looked up by a string id. `get_codec({\"id\": \"pickle\"})`\nresolves to the `Pickle` class, which is registered at import time. Array\ncontainers such as Zarr v2 store the codec id and its configuration in the\narray's metadata (`.zarray` `compressor` / `filters` fields). When a chunk is\nread, the library instantiates the codec named in that metadata and calls its\n`decode` method on the chunk bytes.\n\nFor the `Pickle` codec, `decode` runs `pickle.loads` on those bytes. The Python\n`pickle` format is not a safe data format: a pickle stream can instruct the\ninterpreter to import modules and invoke callables during loading (see the\nsecurity warning in the standard library `pickle` documentation). The vulnerable\noperation is the decode path, `numcodecs.pickles.Pickle.decode` \u2192\n`pickle.loads(buf)`. `encode` is not affected.\n\nThe codec id that selects `Pickle`, and the chunk bytes fed to it, both come from\nthe array being read. Selecting the dangerous codec is therefore entirely under\nthe attacker's control via the stored metadata; no call to `pickle` or to the\n`Pickle` codec appears in the victim's own code.\n\n### Proof of concept\n\nThe following demonstrates that decoding attacker-controlled bytes invokes a\ncallable chosen by those bytes. It uses a harmless, observable side effect (a\nmodule-level flag) in place of any real payload; a `__reduce__` method can name\nany importable callable, which is the root of the issue.\n\n```python\nimport pickle\nimport numcodecs\n\nexecu",
-      "link": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r",
-      "published": "2026-12-21T22:57:01Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-149205"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00703,
-      "epss_percentile": 0.55038,
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "id": "CVE-2026-145573",
-      "title": "ultrajson leaks objects returned by a recursive `default` handler",
-      "summary": "### Summary\n\nultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.\n\n### Details\n\nultrajson's serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable ones. This function may return a non-serialisable type which will be fed back into `default()` until either a serialisable object is returned or a maximum depth of 3 is reached, at which point a TypeError is raised. When this TypeError is raised, the latest output of the `default()` function is not deleted due to a missing cleanup step.\n\n### Exploitability\n\nTo be exploitable, a default handler must be used and the attacker must have some way to make that default function keep returning non-serialisable objects.\n\n### Remediation\n\n12492c2deb0e60ac66da40dc15f06ba967ed3e0a (v6.0.0) adds the missing dec-ref.\n\n### Workarounds\n\nIf upgrading is not an option, the vulnerability can be avoided by ensuring that the `default()` function can only return serialisable types.",
-      "link": "https://github.com/advisories/GHSA-8g3h-c45c-7pg3",
-      "published": "2026-12-21T22:56:07Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-145573"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.0065,
-      "epss_percentile": 0.52826,
-      "stack_match": []
-    },
-    {
-      "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-      "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerability CVE-2026-121810: NGINX ngx_http_v3_module vulnerability CVE-2026-123007: NGINX ngx_http_v2_module vulnerability CVE-2026-123633: NGINX ngx_http_v2_module vulnerability CVE-2026-123634: NGINX resolver vulnerability For more information, see the nginx Security Advisories . This advisory will be updated as additional information becomes available. This advisory is available at the following link: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s Security Impact Rating: High CVE: CVE-2026-113425,CVE-2026-121810,CVE-2026-123007,CVE-2026-123633,CVE-2026-123634",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "published": "2026-12-21T21:31:42+00:00",
-      "source": "Cisco Security Advisories (PSIRT)",
-      "tags": [
-        "network",
-        "cisco",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-113425",
-        "CVE-2026-121810",
-        "CVE-2026-123007",
-        "CVE-2026-123633",
-        "CVE-2026-123634"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.9065,
-      "epss_percentile": 0.99807,
-      "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "id": "CVE-2026-139877",
-      "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
-      "summary": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('\u2026 WHERE x = ?', [value])` pattern that is relied on as safe.\n\n- **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL mode.\n  Under `NO_BACKSLASH_ESCAPES` the server reads `\\` as a literal character, so the\n  `'` closes the string literal and the text after it runs as SQL.\n- **Affected path:** values sent via `connection.query()` / `connection.escape()`\n  / `SqlString.escape()` (text protocol). `connection.execute()` (prepared\n  statements) is **not** affected.\n- **Fix:** fixed in 3.25.0 by commit `ef0dfa4` (PR #4684), which tracks the\n  server's `NO_BACKSLASH_ESCAPES` status and doubles quotes (`''`) when the mode is\n  active. 3.25.0 also adds the `noBackslashEscapes` connection option (PR #4718),\n  which always escapes for that mode regardless of what the server reports.\n\n## Details\n\n**Sink.** `connection.query(sql, values)` formats the SQL on the client by\nsubstituting each placeholder with an escaped value:\n\n```\nconnection.query(sql, [value])          lib/base/connection.js  (query)\n  -> this.format(sql, values)           lib/base/connection.js  (format)\n    -> SqlString.format(...)            -> SqlString.escape(value)   (sql-escaper)\n         escapes  '  ->  \\'   (backslash-quote), unconditionally\n  -> writePacket()                       sends the formatted SQL to the server\n```\n\nThe escape routine mysql2 `<= 3.24.6` uses has no awareness of the server's SQL\nmode; it always emits `\\'`.\n\n**Breakout.** With `NO_BACKSLASH_ESCAPES` enabled on the server:\n\n- input value: `x\\' UNION SELECT secret,2,3 FROM secrets -- `\n- mysql2 formats: `SELECT id, name, email FROM users WHERE name = 'x\\' UNION SELECT secret,2,3 FROM secrets -- '`\n- the server reads `\\` as a literal character, so the string li",
-      "link": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
-      "published": "2026-12-21T19:32:13Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-139877"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.00781,
-      "epss_percentile": 0.57809,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     }
   ]

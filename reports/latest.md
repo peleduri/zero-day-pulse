@@ -1,18 +1,18 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-22 13:05 UTC &nbsp;|&nbsp; **Total:** 8 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-22 22:35 UTC &nbsp;|&nbsp; **Total:** 4 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 1 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 45 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 42
+- All: Counted 47 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 2 · Missed 43
 - Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
 - Excluded: 20 warm-up, 8 old CVEs
 
 **Last 90 days**  
-- All: Counted 45 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 1 · Missed 42
+- All: Counted 47 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 2 · Missed 43
 - Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
 - Excluded: 28 warm-up, 8 old CVEs
 
@@ -25,35 +25,33 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 🎯 My Stack Highlights
+## ⚡ Changed since last run (3)
 
-- 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 91% — `nginx`
-- 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec — `CVE-2026-149205` — EPSS 1% — `python`
-- 🟡 High Severity — Pillow: ImageMath integer division and modulo can trigger a hardware exception — `CVE-2026-137940` — EPSS <1% — `python`
-
----
-
-## 1. 🔴 CISA KEV — 21st December– Threat Intelligence Report
-
-**CVE:** `CVE-2026-131524` | `CVE-2026-127507` | `CVE-2026-151084` &nbsp;|&nbsp; **Source:** Check Point Research &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 9.8% (percentile 96%)
-**KEV:** in catalog, due 2026-12-19
-**Reference:** <https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/>
-
-> For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES The U.S. Social Security Administration suspended digital connections to state agencies after AI-backed attacks disrupted 17 state unemployment systems, aiming to prevent incidents from spreading through systems used to verify applicants’ identities…
+- 🔴 CVE-2026-138442 entered KEV (due 2026-12-25) — CVE-2026-138442 — ServiceNow AI Platform Unsafe Reflection Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-138442>
+- 🔴 CVE-2026-145459 entered KEV (due 2026-12-25) — CVE-2026-145459 — Apple iOS and iPadOS SQL Injection Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-145459>
+- 📈 CVE-2026-127507 EPSS 7% → 51% (crossed 50%)
 
 ---
 
-## 2. 🟠 Zero-Day — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks
+## 1. 🔴 CISA KEV — CVE-2026-145459 — Apple iOS and iPadOS SQL Injection Vulnerability
 
-**CVE:** `CVE-2026-145459` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-22
-**Reference:** <https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html>
+**CVE:** `CVE-2026-145459` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-22
+**EPSS:** 0.4% (percentile 31%)
+**KEV:** in catalog, due 2026-12-25
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-145459>
 
-> Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.
+> Vendor: Apple | Product: iOS and iPadOS. Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N…
 
-The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.
+---
 
-The iPhone maker said the issue was addressed by restricting
+## 2. 🔴 CISA KEV — CVE-2026-138442 — ServiceNow AI Platform Unsafe Reflection Vulnerability
+
+**CVE:** `CVE-2026-138442` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-22
+**EPSS:** 1.6% (percentile 77%)
+**KEV:** in catalog, due 2026-12-25
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-138442>
+
+> Vendor: ServiceNow | Product: ServiceNow AI Platform. ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance. Required action: Apply mitigations in accordance with vendor instructions, ens…
 
 ---
 
@@ -66,78 +64,11 @@ The iPhone maker said the issue was addressed by restricting
 
 ---
 
-## 4. 🟡 High Severity — Pillow: ImageMath integer division and modulo can trigger a hardware exception
+## 4. 🟡 High Severity — CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs
 
-**CVE:** `CVE-2026-137940` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.2% (percentile 15%)
-**My Stack:** `python`
-**Reference:** <https://github.com/advisories/GHSA-rr9w-vmjp-9cg9>
+**CVE:** `CVE-2026-113805` | `CVE-2026-113806` | `CVE-2026-113807` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-22
+**Reference:** <https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx>
 
-> ### Summary
-ImageMath&#x27;s integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageMath divide or modulo against a `-1` operand can be crashed.
-
-### Details
-The macros check only …
-
----
-
-## 5. 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec
-
-**CVE:** `CVE-2026-149205` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 0.7% (percentile 55%)
-**My Stack:** `python`
-**Reference:** <https://github.com/advisories/GHSA-jqc8-qjfv-5m6r>
-
-> ### Summary
-
-The `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on
-the input buffer. Deserializing untrusted pickle data can execute arbitrary code
-during decoding. Because the `Pickle` codec is registered by default and is
-selected from the codec id stored in array metadata, a maliciously crafted
-array can cause arbitrary code execution in the reading process the moment a…
-
----
-
-## 6. 🟡 High Severity — ultrajson leaks objects returned by a recursive `default` handler
-
-**CVE:** `CVE-2026-145573` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 0.7% (percentile 53%)
-**Reference:** <https://github.com/advisories/GHSA-8g3h-c45c-7pg3>
-
-> ### Summary
-
-ultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson&#x27;s recursion limit kicks in.
-
-### Details
-
-ultrajson&#x27;s serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable …
-
----
-
-## 7. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
-
-**CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 90.6% (percentile 100%)
-**My Stack:** `nginx`
-**Reference:** <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
-
-> On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable). These vulnerabilities were identified by the following CVEs: CVE-2026-113425: NGINX ngx_mail_proxy_module vulnerabilit…
-
----
-
-## 8. 🟡 High Severity — mysql2: SQL injection under the server&#x27;s NO_BACKSLASH_ESCAPES SQL mode
-
-**CVE:** `CVE-2026-139877` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 0.8% (percentile 58%)
-**Reference:** <https://github.com/advisories/GHSA-f763-mv98-7rv9>
-
-> ## Summary
-
-When a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`&#x27;s
-client-side escaping is unsafe and values passed to `connection.query()` are
-vulnerable to SQL injection - including through the standard parameterised
-`connection.query(&#x27;… WHERE x = ?&#x27;, [value])` pattern that is relied on as safe.
-
-- **Root cause:** mysql2 escapes a single quote as `\&#x27;` r…
+> Overview While performing continuous red-teaming exercises through Vector Command , Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and an unauthenticated directory read. Product description ScanWorkX is a barcode-driven warehouse solution to help facilitate production pickin…
 
 ---
