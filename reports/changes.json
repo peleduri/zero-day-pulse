@@ -1,21 +1,12 @@
 {
-  "run_id": "50929380996",
-  "generated_at": "2026-12-21T23:53:19.895071+00:00",
+  "run_id": "50973812814",
+  "generated_at": "2026-12-22T04:39:50.571933+00:00",
   "changes": [
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-123007",
-      "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
-      "threshold": 0.5,
-      "old_epss": 0.4884,
-      "new_epss": 0.9065
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-149205",
-      "title": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
-      "link": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r",
+      "cve": "CVE-2026-137940",
+      "title": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+      "link": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
       "stack_match": [
         "python"
       ]

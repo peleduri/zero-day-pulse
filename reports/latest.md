@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-21 23:53 UTC &nbsp;|&nbsp; **Total:** 6 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 4 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-22 04:39 UTC &nbsp;|&nbsp; **Total:** 8 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,10 +25,9 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (2)
+## ⚡ Changed since last run (1)
 
-- 📈 CVE-2026-123007 EPSS 49% → 91% (crossed 50%) — Vulnerabilities in nginx Affecting Cisco Products: November 2026 <https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1>
-- 🎯 New My Stack hit: CVE-2026-149205 [python] — numcodecs: Arbitrary code execution when decoding data with the Pickle codec <https://github.com/advisories/GHSA-jqc8-qjfv-5m6r>
+- 🎯 New My Stack hit: CVE-2026-137940 [python] — Pillow: ImageMath integer division and modulo can trigger a hardware exception <https://github.com/advisories/GHSA-rr9w-vmjp-9cg9>
 
 ---
 
@@ -36,6 +35,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 - 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 91% — `nginx`
 - 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec — `CVE-2026-149205` — EPSS 1% — `python`
+- 🟡 High Severity — Pillow: ImageMath integer division and modulo can trigger a hardware exception — `CVE-2026-137940` — EPSS <1% — `python`
 
 ---
 
@@ -61,7 +61,35 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 3. 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec
+## 3. 🟠 Zero-Day — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks
+
+**CVE:** `CVE-2026-145459` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-22
+**Reference:** <https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html>
+
+> Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.
+
+The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.
+
+The iPhone maker said the issue was addressed by restricting
+
+---
+
+## 4. 🟡 High Severity — Pillow: ImageMath integer division and modulo can trigger a hardware exception
+
+**CVE:** `CVE-2026-137940` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
+**EPSS:** 0.2% (percentile 15%)
+**My Stack:** `python`
+**Reference:** <https://github.com/advisories/GHSA-rr9w-vmjp-9cg9>
+
+> ### Summary
+ImageMath&#x27;s integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageMath divide or modulo against a `-1` operand can be crashed.
+
+### Details
+The macros check only …
+
+---
+
+## 5. 🟡 High Severity — numcodecs: Arbitrary code execution when decoding data with the Pickle codec
 
 **CVE:** `CVE-2026-149205` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
 **EPSS:** 0.7% (percentile 55%)
@@ -78,7 +106,7 @@ array can cause arbitrary code execution in the reading process the moment a…
 
 ---
 
-## 4. 🟡 High Severity — ultrajson leaks objects returned by a recursive `default` handler
+## 6. 🟡 High Severity — ultrajson leaks objects returned by a recursive `default` handler
 
 **CVE:** `CVE-2026-145573` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
 **EPSS:** 0.7% (percentile 53%)
@@ -94,7 +122,7 @@ ultrajson&#x27;s serialisation functions take an optional `default()` function t
 
 ---
 
-## 5. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
+## 7. 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026
 
 **CVE:** `CVE-2026-113425` | `CVE-2026-121810` | `CVE-2026-123007` | `CVE-2026-123633` | `CVE-2026-123634` &nbsp;|&nbsp; **Source:** Cisco Security Advisories (PSIRT) &nbsp;|&nbsp; **Published:** 2026-12-21
 **EPSS:** 90.6% (percentile 100%)
@@ -105,7 +133,7 @@ ultrajson&#x27;s serialisation functions take an optional `default()` function t
 
 ---
 
-## 6. 🟡 High Severity — mysql2: SQL injection under the server&#x27;s NO_BACKSLASH_ESCAPES SQL mode
+## 8. 🟡 High Severity — mysql2: SQL injection under the server&#x27;s NO_BACKSLASH_ESCAPES SQL mode
 
 **CVE:** `CVE-2026-139877` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-21
 **EPSS:** 0.8% (percentile 58%)
