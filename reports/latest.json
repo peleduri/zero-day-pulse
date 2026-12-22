@@ -1,23 +1,13 @@
 {
-  "generated": "2026-12-22T04:39:50.571933+00:00",
+  "generated": "2026-12-22T13:05:22.321244+00:00",
   "total": 8,
-  "kev": 2,
-  "zero_day": 1,
+  "kev": 1,
+  "zero_day": 2,
   "enriched": 0,
-  "high_epss": 2,
+  "high_epss": 1,
   "my_stack": 3,
-  "run_id": "50973812814",
-  "changes": [
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-137940",
-      "title": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
-      "link": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9",
-      "stack_match": [
-        "python"
-      ]
-    }
-  ],
+  "run_id": "51064588263",
+  "changes": [],
   "findings": [
     {
       "id": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
@@ -51,34 +41,6 @@
       "stack_match": []
     },
     {
-      "id": "https://isc.sans.edu/diary/rss/33644",
-      "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
-      "summary": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
-      "link": "https://isc.sans.edu/diary/rss/33644",
-      "published": "2026-12-21T12:07:47+00:00",
-      "source": "SANS Internet Storm Center",
-      "tags": [
-        "sans",
-        "isc"
-      ],
-      "cve_ids": [
-        "CVE-2025-55182",
-        "CVE-2018-14714"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2025-12-05",
-      "kev_due_date": "2025-12-12",
-      "kev_vendor": "Meta",
-      "kev_product": "React Server Components",
-      "kev_ransomware": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "epss": 0.99731,
-      "epss_percentile": 0.99952,
-      "stack_match": []
-    },
-    {
       "id": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
       "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
       "summary": "Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.\n\nThe vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.\n\nThe iPhone maker said the issue was addressed by restricting",
@@ -100,6 +62,31 @@
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "published": "2026-12-22T10:05:05+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "epss": null,
       "epss_percentile": null,

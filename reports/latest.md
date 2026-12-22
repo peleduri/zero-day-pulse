@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-22 04:39 UTC &nbsp;|&nbsp; **Total:** 8 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-22 13:05 UTC &nbsp;|&nbsp; **Total:** 8 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -25,12 +25,6 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## ⚡ Changed since last run (1)
-
-- 🎯 New My Stack hit: CVE-2026-137940 [python] — Pillow: ImageMath integer division and modulo can trigger a hardware exception <https://github.com/advisories/GHSA-rr9w-vmjp-9cg9>
-
----
-
 ## 🎯 My Stack Highlights
 
 - 🟡 High Severity — Vulnerabilities in nginx Affecting Cisco Products: November 2026 — `CVE-2026-113425`, `CVE-2026-121810`, `CVE-2026-123007`, `CVE-2026-123633`, `CVE-2026-123634` — EPSS 91% — `nginx`
@@ -50,18 +44,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 2. 🔴 CISA KEV — How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)
-
-**CVE:** `CVE-2025-55182` | `CVE-2018-14714` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-21
-**EPSS:** 99.7% (percentile 100%)
-**KEV:** in catalog, due 2025-12-12 · ☠️ known ransomware use
-**Reference:** <https://isc.sans.edu/diary/rss/33644>
-
-> [This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]
-
----
-
-## 3. 🟠 Zero-Day — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks
+## 2. 🟠 Zero-Day — Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks
 
 **CVE:** `CVE-2026-145459` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-22
 **Reference:** <https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html>
@@ -71,6 +54,15 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database.
 
 The iPhone maker said the issue was addressed by restricting
+
+---
+
+## 3. 🟠 Zero-Day — Apple patches MobileBackup zero-day flaw exploited in attacks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-22
+**Reference:** <https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/>
+
+> Apple has released security updates to fix a high-severity zero-day flaw exploited in &quot;extremely sophisticated&quot; targeted attacks against iOS devices. [...]
 
 ---
 
