@@ -3,6 +3,14 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.8.0.0] - 2026-12-23
+
+For AI agents and scripts: the same results without any text from a feed.
+
+### Added
+- **Agent file** (`pulse/agent_file.py`): `agent/v1/` on Pages holds findings, changes, KEV lead times and breaches as JSON with schemas. Only ids, dates, numbers, flags and values from fixed lists. Names and versions are the one exception: they must fit a strict pattern and are marked `x-external`.
+- **Plugin** (`plugin/`, experimental) with three read-only skills: `standup`, `cve-status` and `triage-repo`. This repo is its marketplace. No hooks, no MCP server, no API key.
+
 ## [0.7.0.0] - 2026-12-23
 
 What to patch first: what is exploited now, and which versions are affected.
