@@ -2,6 +2,7 @@
 import argparse
 import logging
 import sys
+from datetime import datetime, timezone
 
 logging.basicConfig(
     level=logging.INFO,
@@ -16,8 +17,9 @@ def main(argv=None) -> int:
         description="Zero Day Pulse — public security vulnerability monitor"
     )
     parser.add_argument(
-        "--lookback-hours", type=int, default=24,
-        help="Collect entries published within this many hours (default: 24)",
+        "--lookback-hours", type=int, default=None,
+        help="Collect entries published within this many hours "
+             "(default: automatic, back to the last covering run; 24 to 168)",
     )
     parser.add_argument(
         "--output-dir", default="reports",
@@ -52,8 +54,7 @@ def main(argv=None) -> int:
                               load_my_stack, annotate_stack)
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
-
-    logger.info(f"Starting Zero Day Pulse  lookback={args.lookback_hours}h")
+    from pulse.state  import auto_lookback_hours, advance_coverage
 
     # One KEV catalog download per run: feeds "new KEV additions" + the CVE lookup.
     kev_catalog = load_kev_catalog()
@@ -63,8 +64,13 @@ def main(argv=None) -> int:
     state = load_state(args.state_file)
     watchlist = watched_cves(state)
 
+    started = datetime.now(timezone.utc)
+    automatic = args.lookback_hours is None
+    lookback = auto_lookback_hours(state, started) if automatic else args.lookback_hours
+    logger.info(f"Starting Zero Day Pulse  lookback={lookback}h ({'automatic' if automatic else 'explicit'})")
+
     feed_results = {}
-    entries = collect_all_feeds(lookback_hours=args.lookback_hours, kev_records=kev_records,
+    entries = collect_all_feeds(lookback_hours=lookback, kev_records=kev_records,
                                 results=feed_results)
 
     # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
@@ -74,10 +80,10 @@ def main(argv=None) -> int:
         failing_feeds = record_health(feed_results, args.output_dir, args.health_file)
     except Exception as e:
         logger.warning(f"[health] skipped: {e}")
-
     if not entries:
         logger.error("No entries collected — check network connectivity")
         return 1
+    covered = advance_coverage(state, started, datetime.now(timezone.utc), lookback, entries)
 
     # Pre-gate: CVE ids for every entry, then KEV lookup so old KEV CVEs pass the gate.
     attach_cve_ids(entries)
@@ -123,7 +129,8 @@ def main(argv=None) -> int:
     annotate_stack(findings, my_stack)
 
     run_id = current_run_id()
-    new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id)
+    new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id,
+                                    covered=covered)
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,

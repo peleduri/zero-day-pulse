@@ -276,7 +276,10 @@ def fetch_cisa_kev(lookback_hours: int, raw_records: List[Dict] | None) -> List[
     if raw_records is None:
         logger.warning("[CISA KEV] catalog unavailable — no new-KEV entries this run")
         return []
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
+    # dateAdded has no time of day (it parses as 00:00), so compare whole days: an
+    # entry added late in the day would otherwise fall just outside the window.
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=lookback_hours)).replace(
+        hour=0, minute=0, second=0, microsecond=0)
     entries = []
     for v in raw_records:
         date_added = v.get("dateAdded", "")

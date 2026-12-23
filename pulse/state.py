@@ -3,7 +3,7 @@
 ``state/last_run.json`` is a rolling 14-day watchlist of every CVE seen recently,
 tracked individually::
 
-    {stack_terms_hash, generated_at, run_id,
+    {stack_terms_hash, generated_at, run_id, covered_until,
      cves: {CVE: {first_seen, last_seen, in_kev, epss, stack_match, stack_terms_hash}}}
 
 Each run re-checks the whole watchlist against the fresh KEV catalog and EPSS
@@ -16,12 +16,14 @@ scores and emits only changes:
                       same ``my_stack`` terms; a first-seen CVE that matches emits.
 
 Fetch failures (``kev_lookup``/``epss`` is ``None``) keep the stored values and
-emit nothing for that source. No state file means the whole run is a baseline.
+emit nothing for that source. ``covered_until`` is the time up to which feeds have
+been read without a gap (see :func:`auto_lookback_hours`). No state file means the whole run is a baseline.
 Nothing here is fatal: a corrupt state file is logged and treated as missing.
 """
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -37,6 +39,10 @@ STATE_PATH_ENV = "PULSE_STATE_PATH"
 WATCH_DAYS = 14
 WATCH_CAP = 1000
 EPSS_THRESHOLDS = (0.1, 0.5)
+# Automatic lookback: time since ``covered_until`` + margin, clamped to floor..cap.
+LOOKBACK_FLOOR_HOURS = 24
+LOOKBACK_CAP_HOURS = 168
+LOOKBACK_MARGIN_HOURS = 6     # late-published and backdated entries
 KIND_ORDER = {"entered_kev": 0, "epss_crossed": 1, "new_stack_hit": 2}
 
 _CVE_ID_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
@@ -101,6 +107,7 @@ def load_state(path: Optional[str] = None) -> Optional[Dict]:
         "stack_terms_hash": data.get("stack_terms_hash") if isinstance(data.get("stack_terms_hash"), str) else None,
         "generated_at":     data.get("generated_at"),
         "run_id":           data.get("run_id"),
+        "covered_until":    data.get("covered_until"),
         "cves":             cves,
     }
 
@@ -114,6 +121,56 @@ def save_state(state: Dict, path: Optional[str] = None) -> str:
     os.replace(tmp, p)
     logger.info(f"[state] saved {len(state.get('cves', {}))} watched CVEs → {p}")
     return str(p)
+
+
+# ── lookback ──────────────────────────────────────────────────────────────────
+
+def covered_until(state: Optional[Dict], now: datetime) -> Optional[datetime]:
+    """How far feeds were read without a gap, or ``None`` if unknown. A missing,
+    corrupt or future value falls back to ``generated_at`` (older state files)."""
+    for key in ("covered_until", "generated_at"):
+        dt = _parse_ts((state or {}).get(key))
+        if dt is not None and dt <= now:
+            return dt
+    return None
+
+
+def auto_lookback_hours(state: Optional[Dict], now: datetime) -> int:
+    """Hours to look back so nothing since the last covering run is skipped."""
+    since = covered_until(state, now)
+    if since is None:
+        return LOOKBACK_FLOOR_HOURS
+    hours = math.ceil((now - since) / timedelta(hours=1)) + LOOKBACK_MARGIN_HOURS
+    if hours > LOOKBACK_CAP_HOURS:
+        logger.warning(f"[state] last covered {since.isoformat()}: older than the "
+                       f"{LOOKBACK_CAP_HOURS}h cap, some entries were never read")
+    return max(LOOKBACK_FLOOR_HOURS, min(LOOKBACK_CAP_HOURS, hours))
+
+
+def advance_coverage(state: Optional[Dict], started: datetime, finished: datetime,
+                     lookback_hours: float, entries: List[Dict]) -> Optional[str]:
+    """The ``covered_until`` to store after collecting ``entries``.
+
+    Moves to ``started`` only when the window reaches back to the previous value,
+    so a short manual run cannot hide a gap. A window at the cap also moves it:
+    no automatic run could reach further. Entries built from the KEV catalog alone
+    mean every feed failed, so they do not count.
+
+    Limit: coverage is tracked per run, not per feed. A single feed that fails
+    while others work is not retried with a longer window; the floor and margin
+    mean the next runs still cover the usual one or two failures.
+    """
+    prev = covered_until(state, started)
+    if not any(not e.get("is_kev") for e in entries):
+        reached = False
+    else:
+        reached = (prev is None or lookback_hours >= LOOKBACK_CAP_HOURS
+                   or finished - timedelta(hours=lookback_hours) <= prev)
+    if reached:
+        return started.isoformat()
+    logger.warning("[state] this run does not close the gap since the last covering run; "
+                   "covered_until not advanced")
+    return prev.isoformat() if prev else None
 
 
 def watched_cves(state: Optional[Dict]) -> List[str]:
@@ -177,11 +234,13 @@ def prune(cves: Dict[str, Dict], now: datetime,
 def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional[Dict],
                epss: Optional[Dict], stack_terms: Optional[List[str]],
                now: Optional[datetime] = None,
-               run_id: Optional[str] = None) -> Tuple[Dict, List[Dict]]:
+               run_id: Optional[str] = None,
+               covered: Optional[str] = None) -> Tuple[Dict, List[Dict]]:
     """Compare this run against ``state``. Returns ``(new_state, changes)``.
 
     ``kev_lookup`` / ``epss`` of ``None`` mean that fetch failed: stored values
-    are kept and no change of that kind is emitted.
+    are kept and no change of that kind is emitted. ``covered`` is stored as
+    ``covered_until`` (see :func:`advance_coverage`).
     """
     now = now or datetime.now(timezone.utc)
     now_s = now.isoformat()
@@ -248,6 +307,7 @@ def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional
         "stack_terms_hash": cur_hash,
         "generated_at":     now_s,
         "run_id":           run_id or current_run_id(),
+        "covered_until":    covered,
         "cves":             prune(new_cves, now),
     }
     if baseline:
