@@ -1,5 +1,6 @@
 import html
 import logging
+import os
 import re
 import time
 from datetime import datetime, timezone, timedelta
@@ -318,6 +319,12 @@ def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) ->
     try:
         params = {"per_page": 100, "sort": "published", "direction": "desc"}
         headers = {**REQUEST_HEADERS, "Accept": "application/vnd.github+json"}
+        # Without a token GitHub counts requests per IP address, and Actions runners
+        # share theirs, so the limit can be used up before we ask. fetch.get never
+        # sends this header to another host.
+        token = os.environ.get("GITHUB_TOKEN", "").strip()
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         resp = fetch.get(url, headers=headers, params=params)
         advisories = resp.json()
         for adv in advisories:

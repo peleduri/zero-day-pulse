@@ -119,6 +119,8 @@ jobs:
         # C1: inputs passed via env vars, never interpolated into the shell command
         env:
           LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours }}
+          # Read-only here (contents: read). Raises the limit for GitHub's advisories API
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           args=(--output-dir reports)
           if [[ -n "$LOOKBACK_HOURS" ]]; then
