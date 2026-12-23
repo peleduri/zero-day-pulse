@@ -19,7 +19,7 @@ from typing import Dict, List, Optional
 from urllib.parse import quote
 
 from pulse import fetch
-from pulse.feeds import REQUEST_HEADERS, _parse_date, load_config
+from pulse.feeds import REQUEST_HEADERS, _parse_date, load_config, strip_html
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +30,7 @@ SEC_PAGE_SIZE = 100     # fixed by EDGAR; hits are per document, not per filing
 SEC_MAX_PAGES = 5
 SEC_ATTEMPTS = 2        # EDGAR search returns sporadic 5xx
 SEC_RETRY_DELAY = 3
+REPLY_EXCERPT_LEN = 200
 HIBP_URL = "https://haveibeenpwned.com/api/v3/breaches"
 
 DEFAULT_WINDOW_DAYS = 7
@@ -70,12 +71,28 @@ def _positive_int(value, default: int) -> int:
 
 # ── SEC 8-K Item 1.05 ─────────────────────────────────────────────────────────
 
+def _status(error: Exception) -> Optional[int]:
+    return getattr(getattr(error, "response", None), "status_code", None)
+
+
+def _reply_excerpt(error: Exception) -> str:
+    """Start of the error page as one short line of plain printable text, for the log."""
+    try:
+        page = error.response.text[:10_000]
+        page = strip_html(re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", " ", page))
+    except Exception:
+        return ""
+    page = "".join(c if c.isprintable() else " " for c in page)
+    return _one_line(page)[:REPLY_EXCERPT_LEN]
+
+
 def _sec_get(params: Dict, headers: Dict) -> Dict:
     for attempt in range(1, SEC_ATTEMPTS + 1):
         try:
             return fetch.get(SEC_SEARCH_URL, params=params, headers=headers).json()
-        except Exception:
-            if attempt == SEC_ATTEMPTS:
+        except Exception as e:
+            # 403 is a refusal, not a glitch: asking again only adds load
+            if attempt == SEC_ATTEMPTS or _status(e) == 403:
                 raise
             time.sleep(SEC_RETRY_DELAY)
     return {}
@@ -131,7 +148,8 @@ def fetch_sec_incidents(window_days: int, user_agent: str, now: datetime) -> Lis
         logger.info(f"[SEC 8-K] {len(out)} Item 1.05 filing(s) in {window_days}d")
     except Exception as e:
         # keep whatever earlier pages returned
-        logger.warning(f"[SEC 8-K] failed: {e}")
+        excerpt = _reply_excerpt(e)
+        logger.warning(f"[SEC 8-K] failed: {e}" + (f" | reply: {excerpt!r}" if excerpt else ""))
     return list(out.values())
 
 
@@ -223,7 +241,11 @@ def collect_breaches(entries: List[Dict], now: Optional[datetime] = None) -> Lis
     days = _positive_int(cfg.get("window_days"), DEFAULT_WINDOW_DAYS)
     ua = str(cfg.get("sec_user_agent") or "").strip() or REQUEST_HEADERS["User-Agent"]
 
-    found = fetch_sec_incidents(days, ua, now)
+    if cfg.get("sec_enabled", True) is False:
+        logger.info("[SEC 8-K] turned off in config (sec_enabled)")
+        found = []
+    else:
+        found = fetch_sec_incidents(days, ua, now)
     found += fetch_hibp_breaches(days, _positive_int(cfg.get("hibp_min_accounts"), DEFAULT_MIN_ACCOUNTS), now)
     found += match_news(entries, cfg)
     found.sort(key=_recency, reverse=True)

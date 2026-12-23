@@ -357,8 +357,10 @@ breach_disclosures:
   window_days: 7
   # Smallest HIBP breach worth listing, in accounts
   hibp_min_accounts: 1000000
-  # SEC blocks clients without a contact in the User-Agent. Forks: use your own.
-  sec_user_agent: "zero-day-pulse peleduri@users.noreply.github.com"
+  # Set to false if EDGAR keeps answering 403 (see "[SEC 8-K] failed" in the log)
+  sec_enabled: true
+  # SEC asks clients to identify themselves. Forks: use your own project URL.
+  sec_user_agent: "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
   # A headline needs one incident term AND one disclosure term, and no exclude
   # term. Whole-word match, so list each form ("breach", "breaches", ...).
   incident_terms:

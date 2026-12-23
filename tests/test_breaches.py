@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 import pytest
+import requests
 
 from pulse import breaches as br
 from pulse.feeds import load_config
@@ -99,13 +100,13 @@ def test_sec_keeps_item_105_once_per_filing(monkeypatch):
         _hit(adsh="../../evil"),
     ]}}
     monkeypatch.setattr(br.fetch, "get", lambda url, **kw: calls.append(kw) or _Resp(payload))
-    got = br.fetch_sec_incidents(7, "me me@example.com", NOW)
+    got = br.fetch_sec_incidents(7, "some-agent", NOW)
     assert len(got) == 2
     assert got[0]["company"] == "ACME INC (ACME)"
     assert got[0]["link"] == ("https://www.sec.gov/Archives/edgar/data/723603/"
                               "000123456726000001/0001234567-26-000001-index.htm")
     assert "update" in got[1]["title"]
-    assert calls[0]["headers"]["User-Agent"] == "me me@example.com"
+    assert calls[0]["headers"]["User-Agent"] == "some-agent"
     assert (calls[0]["params"]["startdt"], calls[0]["params"]["enddt"]) == ("2026-12-16", "2026-12-23")
 
 
@@ -206,3 +207,37 @@ def test_out_of_range_news_date_sorts_last(odd):
     got = br.match_news([_news("Old confirms data breach", published=odd),
                          _news("New confirms data breach")], CFG)
     assert [b["title"] for b in got] == ["New confirms data breach", "Old confirms data breach"]
+
+
+def test_sec_403_is_not_retried_and_reply_is_logged_on_one_line(monkeypatch, caplog):
+    page = ("<html><style>.x{}</style><title>SEC.gov</title><p>Undeclared\n::error::Automated\x1b[31m "
+            "\u202eTool</p>" + "z" * 5000)
+    resp = requests.Response()
+    resp.status_code, resp._content, resp.encoding = 403, page.encode(), "utf-8"
+    calls = []
+
+    def get(url, **kw):
+        calls.append(url)
+        raise requests.HTTPError("403 Client Error", response=resp)
+    monkeypatch.setattr(br.fetch, "get", get)
+    assert br.fetch_sec_incidents(7, "ua", NOW) == []
+    assert len(calls) == 1
+    message = caplog.records[-1].getMessage()
+    assert "SEC.gov Undeclared ::error::Automated" in message
+    assert message.isprintable() and "<" not in message and ".x{}" not in message
+    assert len(message) < br.REPLY_EXCERPT_LEN + 80
+
+
+def test_sec_can_be_turned_off(monkeypatch):
+    urls = []
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: urls.append(url) or _Resp([]))
+    for enabled, expected in ((False, [br.HIBP_URL]), (True, [br.SEC_SEARCH_URL, br.HIBP_URL])):
+        urls.clear()
+        monkeypatch.setattr(br, "load_config", lambda: {"breach_disclosures": {**CFG, "sec_enabled": enabled}})
+        br.collect_breaches([], now=NOW)
+        assert urls == expected
+
+
+def test_configured_sec_agent_names_the_project_without_an_email():
+    assert CFG["sec_user_agent"] == "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
+    assert CFG["sec_enabled"] is True
