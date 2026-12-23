@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 import main as main_mod
+from pulse import cve_record
 from pulse import scoreboard as sb
 from scripts import validate_artifact as va
 
@@ -21,7 +22,7 @@ def _get(records):
     def get(url, **kw):
         if "known_exploited" in url:
             data = {"vulnerabilities": records}
-        elif url.startswith(sb.CVE_RECORD_URL):
+        elif url.startswith(cve_record.CVE_RECORD_URL):
             data = {"cveMetadata": {"datePublished": "2026-12-01T00:00:00Z"}}
         elif "bleepingcomputer" in url:
             data = NEWS.format(datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000"))

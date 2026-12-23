@@ -129,6 +129,26 @@ def _stack_sorted(findings: List[Dict]) -> List[Dict]:
     return hits
 
 
+PACKAGES_LABEL = "Affected / Fixed (check your version)"
+PACKAGES_SHOWN = 3
+
+
+def _packages(f: Dict) -> List[str]:
+    """One plain-text line per affected package. NOT escaped."""
+    pkgs = f.get("packages")
+    pkgs = [p for p in pkgs if isinstance(p, dict)] if isinstance(pkgs, list) else []
+    out = []
+    for p in pkgs[:PACKAGES_SHOWN]:
+        name = " ".join(t for t in (_clip(p.get("ecosystem")), _clip(p.get("name"))) if t)
+        fixed = _clip(p.get("fixed"))
+        out.append(f"{name}: {_clip(p.get('affected')) or 'versions not listed'} → "
+                   + (f"fixed in {fixed}" if fixed else "no fixed version listed"))
+    left_out = f.get("packages_left_out") if type(f.get("packages_left_out")) is int else 0
+    if pkgs and (more := max(0, len(pkgs) - PACKAGES_SHOWN) + left_out):
+        out.append(f"{more} more in the advisory")
+    return out
+
+
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
     """KEV due, stack terms and threat-context mentions as Markdown lines."""
     out: List[str] = []
@@ -142,6 +162,8 @@ def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
     terms = _stack_terms(f, stack_on)
     if terms:
         out.append("**My Stack:** " + ", ".join(_md_code(t) for t in terms))
+    if _packages(f):
+        out.append(f"**{PACKAGES_LABEL}:** " + " · ".join(_md_text(p) for p in _packages(f)))
     if _mentions(f):
         out.append("**Mentions:** " + ", ".join(_md_text(n) for n in _mentions(f)))
     return out
@@ -620,6 +642,13 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
             '<div class="scoreboard">' + "".join(parts) + '</div></section>\n')
 
 
+def _facts_html(f: Dict) -> str:
+    """Label and value lines between the card's meta line and its summary."""
+    facts = [(PACKAGES_LABEL, p) for p in _packages(f)]
+    return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {_esc(v)}</div>'
+                   for k, v in facts)
+
+
 def _finding_card(f: Dict, stack_on: bool = False) -> str:
     bkey = _badge_key(f)
     badge_html, card_cls = _HTML_BADGE[bkey]
@@ -648,6 +677,7 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
             <span class="meta-sep">·</span>
             <span>{pub}</span>
           </div>
+          {_facts_html(f)}
           {"<p class='summary'>" + summary + "</p>" if summary else ""}
         </article>
     """)
@@ -783,6 +813,8 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
         padding: .05rem .35rem; }
 .no-cve { color: var(--muted); font-style: italic; font-size: .78rem; }
 .meta-sep { color: var(--border); }
+.fact { font-size: .8rem; margin-bottom: .3rem; }
+.fact-label { color: var(--muted); }
 .summary { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
 
 /* ── misc ── */

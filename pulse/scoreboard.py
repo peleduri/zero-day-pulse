@@ -46,7 +46,6 @@ against the CVE record, because real leads often come before it is published.
 
 Nothing here may crash the pipeline: every public entry point logs and returns.
 """
-import importlib
 import json
 import logging
 import os
@@ -61,6 +60,7 @@ import yaml
 
 from pulse.claims import claims_exploitation
 from pulse.cve import norm_cve
+from pulse.cve_record import CveRecords, Unavailable
 from pulse.limits import MAX_NEW_SIGNALS_PER_SOURCE, MAX_SIGNALS_PER_SOURCE_30D, fair_keep
 from pulse.urls import safe_url
 
@@ -96,11 +96,8 @@ FAIR_DEFINITIONS = {
     "unknown_date":     "CVE publication date not known yet, so the row may still turn out not beatable",
 }
 ANNOTATIONS_NAME = "kev_annotations.json"     # next to the scoreboard file
-CVE_RECORD_URL = "https://cveawg.mitre.org/api/cve/"
-CVE_LOOKUPS_PER_RUN = 20
-CVE_LOOKUP_TIMEOUT = 10
+CVE_LOOKUPS_PER_RUN = 20        # this module's share of cve_record.LOOKUPS_PER_RUN
 CVE_LOOKUP_MAX_TRIES = 10       # then the date stays unknown
-CVE_LOOKUP_STOP_AFTER = 3       # failures in a row: the service is down, try next run
 
 # Edge population: KEV ``vendorProject`` is matched case-insensitively, ignoring
 # spaces and punctuation, as a PREFIX of these names -- so "Juniper Networks",
@@ -496,21 +493,21 @@ def load_annotations(path: str) -> Dict[str, Dict]:
     return out
 
 
-def _fetch_cve_published(cve: str) -> date:
+def _fetch_cve_published(cve: str, records: CveRecords) -> date:
     """UTC publication date from the CVE record. Raises on any failure, including a
     record that is reserved or has no date."""
-    get = importlib.import_module("pulse.fetch").get
-    data = get(CVE_RECORD_URL + cve, max_bytes=5_000_000, total_timeout=CVE_LOOKUP_TIMEOUT).json()
-    published = _parse_ts(data["cveMetadata"]["datePublished"])
+    published = _parse_ts(records.get(cve)["cveMetadata"]["datePublished"])
     if published is None:
         raise ValueError("record has no usable datePublished")
     return published.astimezone(timezone.utc).date()
 
 
-def update_annotations(rows: List[Dict], go_live: date, annotations: Dict[str, Dict]) -> Dict[str, Dict]:
+def update_annotations(rows: List[Dict], go_live: date, annotations: Dict[str, Dict],
+                       records: Optional[CveRecords] = None) -> Dict[str, Dict]:
     """Look up missing publication dates, a few per run. Only rows whose fair bucket
     could change are looked up: counted, and not already ``earlier``. Least-tried
     first, then newest. A failure just leaves the date unknown."""
+    records = records or CveRecords()
     out = dict(annotations)
     todo = []
     for r in rows:
@@ -520,22 +517,18 @@ def update_annotations(rows: List[Dict], go_live: date, annotations: Dict[str, D
             todo.append(r)
     todo.sort(key=lambda r: r["kev_date_added"], reverse=True)
     todo.sort(key=lambda r: (out.get(r["cve"]) or {}).get("tries", 0))
-    failed_in_a_row = found = 0
+    found = 0
     for r in todo[:CVE_LOOKUPS_PER_RUN]:
         cve = r["cve"]
         try:
-            day = _fetch_cve_published(cve)
-        except ImportError:
-            logger.info("[scoreboard] pulse.fetch not available -- CVE dates not looked up")
+            day = _fetch_cve_published(cve, records)
+        except Unavailable as e:
+            logger.info(f"[scoreboard] {e}")
             break
         except Exception as e:
             logger.warning(f"[scoreboard] no publication date for {cve}: {e}")
             out[cve] = {"cve_published": None, "tries": (out.get(cve) or {}).get("tries", 0) + 1}
-            failed_in_a_row += 1
-            if failed_in_a_row >= CVE_LOOKUP_STOP_AFTER:
-                break
             continue
-        failed_in_a_row = 0
         found += 1
         out[cve] = {"cve_published": day.isoformat(), "tries": 0}
     if todo:
@@ -665,7 +658,8 @@ def compute_scoreboard(rows: List[Dict], go_live: date, today: date,
 def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
                    kev_lookup: Optional[Dict], now: Optional[datetime] = None,
                    signals_file: Optional[str] = None,
-                   scoreboard_file: Optional[str] = None) -> Optional[Dict]:
+                   scoreboard_file: Optional[str] = None,
+                   records: Optional[CveRecords] = None) -> Optional[Dict]:
     """Update signals, then scoreboard rows, then compute the numbers.
 
     Call with every collected entry after ``attach_cve_ids``/``annotate_kev``
@@ -703,7 +697,7 @@ def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
         annotations = {}
         try:
             old = load_annotations(annotations_path(scoreboard_file))
-            annotations = update_annotations(corrected_rows(rows + new_rows, corrections), go_live, old)
+            annotations = update_annotations(corrected_rows(rows + new_rows, corrections), go_live, old, records)
             for r in new_rows:     # not written yet, so the date can go in the row
                 r["cve_published"] = (annotations.get(r["cve"]) or {}).get("cve_published")
             if annotations != old:

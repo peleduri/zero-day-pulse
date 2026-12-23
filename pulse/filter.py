@@ -120,6 +120,11 @@ MAX_CLAIM_CVES = 2
 
 def _add_source(finding: Dict, entry: Dict, cves: List[str]) -> None:
     """Record ``entry``'s source on ``finding["sources"]``, once per source name."""
+    # Version data is the one thing a merged copy can add (news copy + GitHub advisory)
+    if entry.get("packages") and not finding.get("packages"):
+        finding["packages"] = entry["packages"]
+        if entry.get("packages_left_out"):
+            finding["packages_left_out"] = entry["packages_left_out"]
     name = str(entry.get("source") or "")
     for s in finding["sources"]:
         if s["source"] == name:

@@ -9,6 +9,7 @@ from unittest import mock
 
 import pytest
 
+from pulse import cve_record
 from pulse import scoreboard as sb
 from pulse.report import generate_html_report, generate_markdown_report
 
@@ -147,7 +148,7 @@ def test_lookups_are_limited_skip_rows_that_cannot_change_and_stop_when_down(fet
     fetch.records = {}
     fetch.calls.clear()
     notes2 = sb.update_annotations(rows, GO_LIVE, notes)
-    assert len(fetch.calls) == sb.CVE_LOOKUP_STOP_AFTER
+    assert len(fetch.calls) == cve_record.STOP_AFTER
     # failed ones go to the back of the queue, so they cannot block the others
     first = list(fetch.calls)
     fetch.calls.clear()

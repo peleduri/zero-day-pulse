@@ -52,6 +52,7 @@ def main(argv=None) -> int:
     from pulse.intel  import load_kev_catalog, fetch_epss, annotate_kev, annotate_epss
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
+    from pulse.cve_record import CveRecords, annotate_records
     from pulse.limits import cap_entries
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
@@ -92,6 +93,9 @@ def main(argv=None) -> int:
     attach_cve_ids(entries)
     annotate_kev(entries, kev_lookup)
 
+    # Shared by Beat KEV and the findings: one limit on CVE record lookups per run.
+    records = CveRecords()
+
     # Beat KEV: signals come from EVERY entry, before dedup drops repeat copies.
     # Never fatal — a scoreboard failure only loses the panel for this run.
     scoreboard = None
@@ -99,7 +103,8 @@ def main(argv=None) -> int:
         from pulse.scoreboard import run_scoreboard
         scoreboard = run_scoreboard(entries, kev_records, kev_lookup,
                                     signals_file=args.signals_file,
-                                    scoreboard_file=args.scoreboard_file)
+                                    scoreboard_file=args.scoreboard_file,
+                                    records=records)
     except Exception as e:
         logger.warning(f"[scoreboard] skipped: {e}")
 
@@ -127,6 +132,10 @@ def main(argv=None) -> int:
     epss = fetch_epss([c for f in findings for c in f.get("cve_ids") or []] + watchlist)
     annotate_epss(findings, epss)
     findings = sort_findings(findings)
+    try:
+        annotate_records(findings, records)
+    except Exception as e:
+        logger.warning(f"[cve record] skipped: {e}")
 
     my_stack = load_my_stack()
     annotate_stack(findings, my_stack)
