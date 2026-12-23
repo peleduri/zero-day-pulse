@@ -135,12 +135,8 @@ Survival gate (`filter_zero_days`): an entry is kept if it is zero-day (`is_kev`
 | `docs/latest.json` | JSON copy served by Pages (committed) |
 | `docs/scoreboard.json` | Beat KEV numbers + rows, served at `https://peleduri.github.io/zero-day-pulse/scoreboard.json` (committed) |
 | `docs/health.json` | Feed health and the `failing` list (committed) |
-<<<<<<< HEAD
 | `docs/malware.json` | Malicious package reports and counts (served by Pages, not committed) |
-||||||| merged common ancestors
-=======
 | `docs/sitemap.xml` | Dashboard and lasting CVE pages (committed) |
->>>>>>> w4fix
 | `docs/history.json` | 30-day change history, newest first (committed) |
 | `docs/feeds/*.xml` | Atom feeds (committed, because the next run reads them back) |
 | `docs/agent/v1/*.json` | Agent file and its schemas (committed) |
