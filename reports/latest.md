@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-23 12:48 UTC &nbsp;|&nbsp; **Total:** 32 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 27 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-23 15:47 UTC &nbsp;|&nbsp; **Total:** 32 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 27 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; 🏴 Breaches: 10 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -22,6 +22,33 @@
 - CVE-2026-58072 Veeam +11d ← The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html>
 
 _Zero-days reported before a CVE ID exists can't be matched and count as missed._
+
+---
+
+## 🏴 Breach disclosures (10)
+
+- **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
+- **📰 News** — Game marketplace itch.io discloses data breach affecting early users — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/>
+- **📰 News** — Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach — The Hacker News Security, 2026-12-23 <https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html>
+- **📰 News** — Financial services giant Voya discloses data breach affecting advisors — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/>
+- **📰 News** — Voya Financial Discloses Data Breach Impacting Thousands — SecurityWeek, 2026-12-23 <https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/>
+- **📰 News** — Insurance giant Sompo warns of breach exposing 27.6 million records — Bleeping Computer, 2026-12-22 <https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/>
+- **📰 News** — Guitar Center says 4.3 million had payment card info stolen during Black Friday breach — The Record by Recorded Future, 2026-12-22 <https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach>
+- **📰 News** — Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes — The Hacker News Security, 2026-12-22 <https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html>
+- **📰 News** — UK Labour Party confirms member data ‘accessed’ in cyber incident — The Record by Recorded Future, 2026-12-22 <https://therecord.media/uk-labor-party-data-breach>
+- **📰 News** — Hackers Accessed Data of 26.5 Million Yazio Users — SecurityWeek, 2026-12-22 <https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/>
+
+---
+
+## 🧭 Threat context
+
+### ARTEX
+
+ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day. _(as of 2026-12-23)_
+
+- Source: Microsoft defender guidance <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
+- Source: FBI FLASH \(PDF\) <https://www.ic3.gov/CSA/2026/261113.pdf>
+- Source: CrowdStrike explainer <https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/>
 
 ---
 
@@ -210,7 +237,7 @@ This is a real pr…
 ## 15. 🟡 High Severity — AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer
 
 **CVE:** `CVE-2026-97385` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.9% (percentile 61%)
+**EPSS:** 0.9% (percentile 62%)
 **Reference:** <https://github.com/advisories/GHSA-38q3-4r84-crr8>
 
 > - Vulnerabilities and Impacts
@@ -228,7 +255,7 @@ the condition short-circuits to False → return True…
 ## 16. 🟡 High Severity — mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)
 
 **CVE:** `CVE-2026-85735` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 1.2% (percentile 69%)
+**EPSS:** 1.2% (percentile 70%)
 **Reference:** <https://github.com/advisories/GHSA-56qh-7rgp-wfgr>
 
 > ### Summary
@@ -239,7 +266,7 @@ mcp-shell-server runs shell commands for MCP clients and relies on a command all
 ## 17. 🟡 High Severity — OpenAM: Pre-authentication LDAP injection (certificate authentication)
 
 **CVE:** `CVE-2026-63488` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.5% (percentile 44%)
+**EPSS:** 0.5% (percentile 45%)
 **Reference:** <https://github.com/advisories/GHSA-q49f-qmq2-hgc9>
 
 > ## Summary
@@ -286,7 +313,7 @@ The XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary clas
 ## 21. 🟡 High Severity — OpenAM has SSRF in OIDC dynamic client registration
 
 **CVE:** `CVE-2026-63467` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.5% (percentile 42%)
+**EPSS:** 0.5% (percentile 43%)
 **Reference:** <https://github.com/advisories/GHSA-7c7p-4mff-c9vg>
 
 > ## Summary
@@ -393,7 +420,7 @@ Each of these paths does work proportional to accumulated state for every elemen
 ## 29. 🟡 High Severity — axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup
 
 **CVE:** `CVE-2026-139876` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.5% (percentile 46%)
+**EPSS:** 0.5% (percentile 47%)
 **My Stack:** `node.js`
 **Reference:** <https://github.com/advisories/GHSA-6746-99mh-37fc>
 
@@ -440,6 +467,7 @@ If the host exposes an ordinary function into the sandbox and sandboxed code cal
 ## 32. 🟡 High Severity — CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs
 
 **CVE:** `CVE-2026-113805` | `CVE-2026-113806` | `CVE-2026-113807` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-22
+**EPSS:** 0.8% (percentile 57%)
 **Reference:** <https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx>
 
 > Overview While performing continuous red-teaming exercises through Vector Command , Rapid7 Intelligence discovered three vulnerabilities in the ScanWorkX software: an unauthenticated deserialization leading to RCE, an unauthenticated arbitrary file write, and an unauthenticated directory read. Product description ScanWorkX is a barcode-driven warehouse solution to help facilitate production pickin…

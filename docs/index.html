@@ -109,6 +109,19 @@
                         background: var(--surface); border: 1px solid var(--border);
                         border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem; }
             .change-icon { display: inline-block; width: 1.4em; }
+            .breaches-head { color: var(--red); border-bottom-color: var(--red); }
+            .breaches { list-style: none; display: flex; flex-direction: column; gap: .7rem;
+                         background: var(--surface); border: 1px solid var(--border);
+                         border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+                         overflow-wrap: anywhere; }
+            .context-head { color: var(--blue); border-bottom-color: var(--blue); }
+            .context { display: flex; flex-direction: column; gap: .5rem;
+                        background: var(--surface); border: 1px solid var(--border);
+                        border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+                        overflow-wrap: anywhere; }
+            .context-news { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+            .badge-context { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+            .badge-breach { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
             .scoreboard-head { color: var(--green); border-bottom-color: var(--green); }
             .scoreboard { display: flex; flex-direction: column; gap: .6rem;
                            background: var(--surface); border: 1px solid var(--border);
@@ -158,13 +171,16 @@
               <div class="stat"><span class="stat-value epss">2</span><span class="stat-label">High EPSS</span></div>
               <div class="stat"><span class="stat-value zeroday">3</span><span class="stat-label">Zero-Days</span></div>
               <div class="stat"><span class="stat-value stack">6</span><span class="stat-label">My Stack</span></div>
+              <div class="stat"><span class="stat-value kev">10</span><span class="stat-label">Breaches</span></div>
               <div class="stat"><span class="stat-value">32</span><span class="stat-label">Total</span></div>
               <div class="stat"><span class="stat-value enriched">0</span><span class="stat-label">Enriched</span></div>
             </div>
-            <div class="generated">Updated 2026-12-23 12:48 UTC</div>
+            <div class="generated">Updated 2026-12-23 15:47 UTC</div>
           </header>
           <main>
             <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 47 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 2 · Missed 43</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-muted">Excluded: 18 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 47 · Earlier 2 (4%) · Median lead 16d · Max lead 21d · Same day/late 2 · Missed 43</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-muted">Excluded: 28 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener noreferrer">CVE-2026-123903 Broadcom +21d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li></ul></div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
+<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">10</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener noreferrer">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a><div class="sb-muted">The Hacker News Security · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener noreferrer">Financial services giant Voya discloses data breach affecting advisors</a><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener noreferrer">Voya Financial Discloses Data Breach Impacting Thousands</a><div class="sb-muted">SecurityWeek · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener noreferrer">Insurance giant Sompo warns of breach exposing 27.6 million records</a><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener noreferrer">Guitar Center says 4.3 million had payment card info stolen during Black Friday breach</a><div class="sb-muted">The Record by Recorded Future · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" target="_blank" rel="noopener noreferrer">Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes</a><div class="sb-muted">The Hacker News Security · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/uk-labor-party-data-breach" target="_blank" rel="noopener noreferrer">UK Labour Party confirms member data ‘accessed’ in cyber incident</a><div class="sb-muted">The Record by Recorded Future · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/" target="_blank" rel="noopener noreferrer">Hackers Accessed Data of 26.5 Million Yazio Users</a><div class="sb-muted">SecurityWeek · 2026-12-22</div></li></ul></section>
+<section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div></div></section>
 <section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">6</span></h2>        <article class="card card-high">
           <div class="card-top">
             <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
@@ -916,7 +932,7 @@ If the host exposes an ordinary function into the sandbox and sandboxed code cal
 
 <article class="card card-high">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx" target="_blank" rel="noopener noreferrer">CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs</a></h2>
   </div>
   <div class="card-meta">
@@ -933,7 +949,7 @@ If the host exposes an ordinary function into the sandbox and sandboxed code cal
 </section>
           </main>
           <footer>
-            Powered by <a href="https://github.com/peleduri/zero-day-pulse" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://parallel.ai" target="_blank" rel="noopener noreferrer">Parallel AI</a>
+            Powered by <a href="https://github.com/peleduri/zero-day-pulse" target="_blank" rel="noopener noreferrer">GitHub</a>
             · refreshes every 30 min
           </footer>
         </body>
