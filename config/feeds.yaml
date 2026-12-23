@@ -472,4 +472,10 @@ campaigns:
       - title: CrowdStrike explainer
         url: https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/
 
+# Exploited-vulnerabilities list of ENISA and the EU CSIRTs network, read through CIRCL
+# (one request per run, no key). Listed CVEs are shown as "exploited per ENISA" and
+# counted apart from Beat KEV, never as one of its signals. false or no section = off.
+eu_exploited_list:
+  enabled: true
+
 cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

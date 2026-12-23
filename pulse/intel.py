@@ -36,8 +36,8 @@ def load_kev_catalog() -> Optional[Tuple[List[Dict], KevLookup]]:
     """Download the full CISA KEV catalog once.
 
     Returns ``(raw_records, lookup)`` where ``lookup`` maps CVE id ->
-    ``{date_added, due_date, vendor, product, ransomware}``, or ``None`` on any
-    failure (network, HTTP status, or unexpected shape).
+    ``{date_added, due_date, vendor, product, ransomware, forensic_triage}``, or
+    ``None`` on any failure (network, HTTP status, or unexpected shape).
     """
     try:
         resp = fetch.get(kev_url(), headers=REQUEST_HEADERS)
@@ -61,6 +61,8 @@ def load_kev_catalog() -> Optional[Tuple[List[Dict], KevLookup]]:
             "vendor":     r.get("vendorProject", ""),
             "product":    r.get("product", ""),
             "ransomware": str(r.get("knownRansomwareCampaignUse", "")).strip().lower() == "known",
+            # "Yes" / "No" in the catalog since June 2026
+            "forensic_triage": str(r.get("forensicTriage", "")).strip().lower() == "yes",
         }
     logger.info(f"[CISA KEV] catalog loaded: {len(lookup)} CVEs")
     return raw_records, lookup
@@ -121,7 +123,8 @@ def annotate_kev(entries: List[Dict], kev_lookup: Optional[KevLookup]) -> List[D
 
     ``in_kev`` is true if ANY of the entry's ``cve_ids`` is in the catalog. KEV
     dates, vendor/product and ransomware flag come from the KEV CVE with the
-    earliest due date. With ``kev_lookup=None`` (catalog failed) ``in_kev`` is False.
+    earliest due date; ``kev_forensic_triage`` is set if any of them asks for it.
+    With ``kev_lookup=None`` (catalog failed) ``in_kev`` is False.
     """
     for e in entries:
         hits = [kev_lookup[c] for c in (e.get("cve_ids") or []) if kev_lookup and c in kev_lookup]
@@ -134,6 +137,7 @@ def annotate_kev(entries: List[Dict], kev_lookup: Optional[KevLookup]) -> List[D
                 "kev_vendor":     first.get("vendor") or None,
                 "kev_product":    first.get("product") or None,
                 "kev_ransomware": bool(first.get("ransomware")),
+                "kev_forensic_triage": any(h.get("forensic_triage") for h in hits),
             })
         else:
             e.update({
@@ -143,6 +147,7 @@ def annotate_kev(entries: List[Dict], kev_lookup: Optional[KevLookup]) -> List[D
                 "kev_vendor":     None,
                 "kev_product":    None,
                 "kev_ransomware": False,
+                "kev_forensic_triage": False,
             })
     return entries
 

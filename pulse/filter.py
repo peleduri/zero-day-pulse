@@ -6,6 +6,8 @@ from typing import Dict, List
 
 from pulse.claims import claims_exploitation
 from pulse.cve import CVE_RE, valid_cves
+from pulse.cve_record import add_packages
+from pulse.exploited import is_exploited_now, says_exploited
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
@@ -106,7 +108,7 @@ def _score_entry(
     text = f"{entry.get('title', '')} {entry.get('summary', '')}"
     # in_kev (any cited CVE is anywhere in the KEV catalog) counts as a zero-day signal,
     # and so does a plain "exploited in attacks" the keyword list has no entry for
-    is_zd = bool(entry.get("is_kev") or entry.get("in_kev") or _matches_any(text, zd_keywords)
+    is_zd = bool(entry.get("is_kev") or entry.get("in_kev") or entry.get("kev_last_known") or _matches_any(text, zd_keywords)
                  or claims_exploitation(entry.get("title", ""), entry.get("summary", "")))
     is_hs = _matches_any(text, hs_keywords)
     is_pp = _matches_any(text, pp_keywords)
@@ -120,6 +122,10 @@ MAX_CLAIM_CVES = 2
 
 def _add_source(finding: Dict, entry: Dict, cves: List[str]) -> None:
     """Record ``entry``'s source on ``finding["sources"]``, once per source name."""
+    # What a merged copy can add: a report of exploitation, and version data
+    # (not from a round-up: which of its CVEs is exploited is unknown)
+    if len(entry.get("cve_ids") or []) <= MAX_CLAIM_CVES and says_exploited(entry):
+        finding["exploited_now"] = True
     name = str(entry.get("source") or "")
     for s in finding["sources"]:
         if s["source"] == name:
@@ -127,6 +133,12 @@ def _add_source(finding: Dict, entry: Dict, cves: List[str]) -> None:
             return
     finding["sources"].append({"source": name, "link": safe_url(entry.get("link")) or None,
                                "cve_ids": list(cves)})
+
+
+def _merge_versions(finding: Dict, entry: Dict) -> None:
+    """Two advisories about one CVE can name different packages: keep them all."""
+    if entry.get("packages"):
+        add_packages(finding, entry["packages"], entry.get("packages_left_out") or 0)
 
 
 def _is_kev(entry: Dict) -> bool:
@@ -161,12 +173,14 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
 
         # Survival gate:
         #   is_kev / in_kev / zero-day keyword ─────────────► KEEP (zero-day)
+        #   else a CVE on a known exploited list, or a
+        #   headline that reports exploitation ─────────────► KEEP (label unchanged)
         #   else no CVE id ─────────────────────────────────► DROP
         #   else severity keyword (is_hs) ──────────────────► KEEP (high-severity)
         #   else priority-product keyword (is_pp) ──────────► KEEP (product watch,
         #                                                      NOT high-severity)
         #   else ───────────────────────────────────────────► DROP
-        if not is_zd and not ((is_hs or is_pp) and cve_ids):
+        if not is_zd and not entry.get("exploited_claims") and not says_exploited(entry) and not ((is_hs or is_pp) and cve_ids):
             continue
 
         # Deduplicate by CVE. KEV-feed entries are never dropped and win ties
@@ -183,6 +197,8 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
             if not entry.get("is_kev") and all(c in claimed and claimed[c][0] <= width for c in cve_ids):
                 for c in cve_ids:
                     _add_source(claimed[c][1], entry, [c])
+                for finding in {id(claimed[c][1]): claimed[c][1] for c in cve_ids}.values():
+                    _merge_versions(finding, entry)
                 continue
             for claims in (seen_cves, seen_zd_cves) if is_zd else (seen_cves,):
                 for c in cve_ids:
@@ -191,6 +207,7 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
         else:
             if primary_key in seen_ids:
                 _add_source(seen_ids[primary_key], entry, [])
+                _merge_versions(seen_ids[primary_key], entry)
                 continue
             seen_ids[primary_key] = entry
 
@@ -203,13 +220,14 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
 
 
 def sort_findings(findings: List[Dict]) -> List[Dict]:
-    """Sort: KEV (catalog or feed) → zero-day → high-severity → priority-product,
-    then recency descending. ``is_priority_product`` is ordering only — it never
-    claims severity."""
+    """Sort: exploited now (see pulse.exploited) → KEV (catalog or feed) → zero-day →
+    high-severity → priority-product, then recency descending. ``is_priority_product``
+    is ordering only — it never claims severity."""
     return sorted(
         findings,
         key=lambda e: (
-            _is_kev(e),
+            is_exploited_now(e),
+            _is_kev(e) or bool(e.get("kev_last_known")),
             e.get("is_zero_day", False),
             e.get("is_high_severity", False),
             e.get("is_priority_product", False),

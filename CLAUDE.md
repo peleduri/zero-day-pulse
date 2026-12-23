@@ -4,25 +4,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project does
 
-Zero Day Pulse is an automated vulnerability monitor that runs every 6 hours via GitHub Actions. It fetches 34 RSS/Atom feeds (including network-edge vendor PSIRTs), GitHub Security Advisories and the CISA KEV catalog, filters for zero-day signals, lists companies that disclosed a breach, and publishes a Markdown report, JSON output, and an HTML dashboard to GitHub Pages.
+Zero Day Pulse is an automated vulnerability monitor that runs about every 6 hours via GitHub Actions (tried every 3, see below). It is for defenders: it reads public reports, and never scans, tests or attacks anything. It fetches 33 RSS/Atom feeds (including network-edge vendor PSIRTs), GitHub Security Advisories and the CISA KEV catalog, filters for zero-day signals, lists companies that disclosed a breach, and publishes a Markdown report, JSON output, and an HTML dashboard to GitHub Pages. Generated files go to the `data` branch, never to `main`.
 
 ## Running locally
 
 ```bash
 pip install -r requirements.txt
 
-# No API key needed
-python main.py --lookback-hours 48
+# No API key needed. Temp paths for everything: --output-dir also moves docs/ (written next to it)
+OUT=$(mktemp -d)
+python main.py --lookback-hours 48 --output-dir "$OUT/reports" \
+  --state-file "$OUT/state/last_run.json" --signals-file "$OUT/state/first_signal.json" \
+  --scoreboard-file "$OUT/state/kev_scoreboard.jsonl" --health-file "$OUT/state/feed_health.json"
 ```
 
-All CLI flags: `--lookback-hours` (default 24), `--output-dir` (default `reports`), `--state-file` (default `$PULSE_STATE_PATH` or `state/last_run.json`; point it at a temp path for local experiments so you don't touch the committed watchlist), `--signals-file` (default `$PULSE_SIGNALS_PATH` or `state/first_signal.json`), `--scoreboard-file` (default `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl`) — point both at temp paths locally too.
+All CLI flags:
+
+| Flag | Default |
+|------|---------|
+| `--lookback-hours` | automatic: time since `covered_until` + 6h, floor 24, cap 168. A number is used as is |
+| `--output-dir` | `reports` |
+| `--state-file` | `$PULSE_STATE_PATH` or `state/last_run.json` |
+| `--signals-file` | `$PULSE_SIGNALS_PATH` or `state/first_signal.json` |
+| `--scoreboard-file` | `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl`. `kev_annotations.json` is written next to it |
+| `--health-file` | `$PULSE_HEALTH_PATH` or `state/feed_health.json` |
+
+Never run `main.py` against the repo's own `state/`, `reports/` or `docs/`, and never commit files it generates.
 
 ## Testing
 
-Tests are offline (HTTP is mocked, no network or API key needed). `tests/test_feeds.py`, `tests/test_filter.py`, `tests/test_breaches.py` and `tests/test_campaigns.py` are pytest-style; the rest are stdlib `unittest`. pytest runs both, and CI runs it before the pipeline, so a failing test blocks report publishing:
+Tests are offline (HTTP is mocked, no network or API key needed). `test_cards`, `test_intel`, `test_report`, `test_scoreboard`, `test_stack`, `test_state` and `test_workflow` are stdlib `unittest`; the rest are pytest-style. pytest runs both. `ci.yml` runs it on pull requests and `main`, and the report workflow runs it first, so a failing test blocks publishing:
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest tests/        # everything
 python -m unittest -v          # unittest-style tests only
 ```
@@ -33,70 +47,121 @@ Expectations when changing the pipeline:
 - New date format? Add a `_parse_date` test with a real sample from that feed. Unparseable dates bypass the lookback cutoff, so this class of bug is silent — the warning in `_parse_date_logged` exists to surface it.
 - New keyword class or gate change? Cover both the survive and drop paths, and assert severity flags aren't inflated.
 - Fixing a bug? Add the regression test in the same commit.
+- Stub the network at one place: `monkeypatch.setattr("pulse.fetch.get", stub)`.
+- New state file with its own env var? Point it at a temp path in `conftest.py`, so no test writes into `state/`.
+- A fork must be able to change or delete `breach_disclosures` and `campaigns` without a failing test, so tests use their own config. `tests/fixtures/breach_disclosures.yaml` is a copy of the shipped section: change both. The check that they match runs only in this repository's CI.
 
 There is no Makefile or build step.
 
+### Lock files
+
+`requirements*.in` hold the direct dependencies, `requirements*.txt` are the locks with hashes. Never edit a lock by hand. Edit the `.in` file, then rebuild with Python 3.11 on Linux and `pip-tools`, runtime first because the dev lock is constrained by it:
+
+```bash
+pip-compile --generate-hashes --no-emit-index-url --strip-extras requirements.in
+pip-compile --generate-hashes --no-emit-index-url --strip-extras requirements-dev.in
+pip-compile --generate-hashes --no-emit-index-url --strip-extras requirements-zizmor.in  # workflow linter only
+```
+
+CI installs with `--require-hashes --only-binary :all:`, so every package needs a wheel.
+
 ## Architecture
 
-The pipeline is linear: **KEV catalog + state load → collect → CVE ids + KEV lookup → Beat KEV scoreboard (all entries, pre-dedup) → breach disclosures → threat context → filter → EPSS (findings + watchlist, one call) → sort → stack match → state diff → report → state save**.
+The pipeline is linear: **KEV catalog + state load → automatic lookback → collect → EU exploited list → feed health → cap per source → CVE ids + KEV lookup → Beat KEV scoreboard (all entries, pre-dedup) → EU list count → breach disclosures → threat context → filter → EPSS (findings + watchlist, one call) → sort → CVE records (versions, SSVC) → exploited now, sort again → possible KEV for headlines → stack match → state diff → report → state save**.
 
 | Module | Role |
 |--------|------|
-| `pulse/feeds.py` | Fetches RSS/Atom/JSON feeds and builds new-KEV entries from the catalog records; uses `defusedxml` to prevent XXE; strips HTML from descriptions; RSS/Atom `cve_ids` come from the serialized raw element (hrefs, text past the `SUMMARY_MAX_LEN` cut), capped at `MAX_CVE_IDS_PER_ENTRY` (10); unparseable dates log a warning (`_parse_date_logged`) |
+| `pulse/fetch.py` | `get()`, the only place that talks to the network. https only (redirects too), public addresses only, 5 redirects, 10 MB decompressed, 60 s in total. Per-feed headers are dropped when a redirect changes host. Raises `requests.RequestException` on any failure, 4xx/5xx included. Call it as `fetch.get(...)` through the module so tests can stub it |
+| `pulse/cve.py` | The one CVE id pattern (4 to 19 digits, a longer number is rejected, not cut): `CVE_RE`, `norm_cve`, `valid_cves` |
+| `pulse/limits.py` | Limits per source: 300 entries per run, 200 new watched CVEs per run, 20 Beat KEV signals per run and 100 per 30 days. KEV entries are never capped. `fair_keep` prunes the watchlist and signals by taking each source's newest in turn |
+| `pulse/health.py` | Last success, last item date and failures in a row per source, in `state/feed_health.json`, published as `docs/health.json`. 4 failures in a row put the source under `failing` and log a warning. Never fatal |
+| `pulse/feeds.py` | Fetches RSS/Atom/JSON feeds and builds new-KEV entries from the catalog records; uses `defusedxml` to prevent XXE; strips HTML from descriptions; RSS/Atom `cve_ids` come from the serialized raw element (hrefs, text past the `SUMMARY_MAX_LEN` cut), capped at `MAX_CVE_IDS_PER_ENTRY` (10); unparseable dates log a warning (`_parse_date_logged`). KEV entries are kept by whole day, since `dateAdded` has no time |
 | `pulse/intel.py` | Downloads the CISA KEV catalog once per run from `cisa_kev_url` (fallback `KEV_URL`) (lookup for every CVE, `in_kev`) and FIRST EPSS scores (batches of 100); failures return `None`, never fatal |
-| `pulse/filter.py` | CVE-ID extraction for every entry (pre-gate; keeps ids a parser/structured source already set), keyword matching against `config/feeds.yaml`, `in_kev` counts as a zero-day signal, gate + deduplication (see below), separate sort by KEV (`in_kev or is_kev`) → zero-day → severity → priority product → recency; `stack_match` (whole-word, case-insensitive match of `my_stack` terms) |
-| `pulse/breaches.py` | "Who got hacked", kept separate from findings (no CVE; never touches the watchlist, scoreboard or filter). SEC EDGAR full-text search, kept only if the filing header lists Item 1.05 (one retry, EDGAR returns sporadic 5xx); HIBP verified breaches ≥ `hibp_min_accounts` by `AddedDate`; titles from `news`-tagged feeds matching an incident term AND a disclosure term and no exclude term (whole-word). Each source fails independently, never fatal |
+| `pulse/filter.py` | CVE-ID extraction for every entry (pre-gate; keeps ids a parser/structured source already set), keyword matching against `config/feeds.yaml`, `in_kev` and `claims_exploitation` count as zero-day signals, gate + deduplication (see below), separate sort by exploited now → KEV (`in_kev or is_kev`) → zero-day → severity → priority product → recency; `stack_match` (whole-word, case-insensitive match of `my_stack` terms) |
+| `pulse/breaches.py` | "Who got hacked", kept separate from findings (no CVE; never touches the watchlist, scoreboard or filter). SEC EDGAR full-text search, kept only if the filing header lists Item 1.05 (one retry, EDGAR returns sporadic 5xx; a 403 is final for the run and a short excerpt of the reply is logged); HIBP verified breaches ≥ `hibp_min_accounts` by `AddedDate`; titles from `news`-tagged feeds matching an incident term AND a disclosure term and no exclude term (whole-word). `merge_duplicates` folds reports about one company within 3 days into the strongest source (SEC, HIBP, news) and lists the rest under `also`; a headline takes part only when its wording makes the victim clear, because a wrong merge hides an incident. Each source fails independently, never fatal |
 | `pulse/campaigns.py` | "Threat context" for tools/actors in `campaigns` config: whole-word alias match on title + summary of raw entries (pre-gate), sets `entry["campaigns"]` for the "Mentions X" badge. Must never influence the gate, zero-day label, watchlist or scoreboard. Blurb hidden after `review_by` (or if it is missing) |
-| `pulse/state.py` | Rolling 14-day CVE watchlist in `state/last_run.json` (cap 1000, oldest `first_seen` pruned after the diff). Per-CVE diff emits `entered_kev`, `epss_crossed` (0.1 / 0.5) and `new_stack_hit`; first-seen CVEs only emit stack hits; KEV/EPSS fetch failure keeps stored values and emits nothing; a `my_stack` edit (per-CVE `stack_terms_hash`) re-baselines silently; missing/corrupt state = baseline run |
-| `pulse/scoreboard.py` | "Beat KEV" lead-time scoreboard (`design/beat-kev-scoreboard.md`). Signal = non-`is_kev` entry whose title+summary passes `claims.claims_exploitation` (never the zero-day keywords, `in_kev` or `is_zero_day`), citing ≤ 2 CVEs, CVE not in this run's KEV lookup (recorded anyway if the catalog failed); earliest `published` wins per CVE. First signal per CVE in `state/first_signal.json` (180 days / 5000 cap, oldest `observed_at` pruned; a pruned signal later counts as missed). Rows: whole-catalog walk for `dateAdded ≥ go_live` into write-once `state/kev_scoreboard.jsonl` (line 1 `{"go_live": ...}` header, no `cve` key; bad/duplicate lines skipped and the file rewritten atomically; lost header rebuilt from the earliest `kev_date_added`). Buckets `earlier` (lead ≥ 1) / `same_day_or_late` / `missed`; lead = `dateAdded` − UTC date of `observed_at`. Excludes warm-up (first 14 days) and old CVEs (year < `dateAdded` year − 1). All/Edge (case-insensitive vendorProject prefix match, `EDGE_VENDORS`) × 30/90 days. Any error is logged, never fatal |
-| `pulse/claims.py` | `claims_exploitation(title, summary)`: does the text say a bug IS being exploited. Sentence-level; hedged, negated and "after ... exploitation" wording does not count. Used by the Beat KEV signal and as an extra zero-day trigger in the filter. Add real headlines to `tests/test_claims.py` when tuning. Hand corrections live in `config/scoreboard_corrections.yaml` (`void` / `credit`); never edit scoreboard rows |
-| `pulse/urls.py` | `safe_url` (http/https only), used for every external link the report renders |
-| `pulse/report.py` | Writes timestamped + `latest.*` Markdown/JSON; generates `docs/index.html` dark-mode dashboard (Beat KEV panel first, EPSS/KEV badges, My Stack section) and `docs/scoreboard.json` |
+| `pulse/state.py` | Rolling 14-day CVE watchlist in `state/last_run.json` (cap 1000, pruned after the diff, oldest `first_seen` first and shared fairly between sources). Per-CVE diff emits `entered_kev`, `epss_crossed` (0.1 / 0.5) and `new_stack_hit`; first-seen CVEs only emit stack hits; KEV/EPSS fetch failure keeps stored values and emits nothing; a `my_stack` edit (per-CVE `stack_terms_hash`) re-baselines silently; missing/corrupt state = baseline run. `covered_until` is how far feeds were read without a gap: `auto_lookback_hours` starts from it, and `advance_coverage` moves it only when the run's window reaches back to the old value, so a short manual run can't hide a gap. Coverage is per run, not per feed |
+| `pulse/scoreboard.py` | "Beat KEV" lead-time scoreboard (`design/beat-kev-scoreboard.md`). Signal = non-`is_kev` entry whose title+summary passes `claims.claims_exploitation` (never the zero-day keywords, `in_kev` or `is_zero_day`), citing ≤ 2 CVEs, CVE not in this run's KEV lookup (recorded anyway if the catalog failed); earliest `published` wins per CVE. First signal per CVE in `state/first_signal.json` (180 days / 5000 cap, oldest `observed_at` pruned, shared fairly between sources; a pruned signal later counts as missed). Rows: whole-catalog walk for `dateAdded ≥ go_live` into write-once `state/kev_scoreboard.jsonl` (line 1 `{"go_live": ...}` header, no `cve` key; bad/duplicate lines skipped and the file rewritten atomically; lost header rebuilt from the earliest `kev_date_added`). Buckets `earlier` (lead ≥ 1) / `same_day_or_late` / `missed`; lead = `dateAdded` − UTC date of `observed_at`. Excludes warm-up (first 14 days) and old CVEs (year < `dateAdded` year − 1). All/Edge (case-insensitive vendorProject prefix match, `EDGE_VENDORS`) × 30/90 days. **Fairer count** (`RULE_VERSION` 2, `fair_bucket`): adds `not_beatable` (CVE published on or after the KEV date) and `same_run` (first signal in the run that first saw the KEV entry). CVE dates come through `cve_record.CveRecords`, at most 20 lookups per run, cached in `state/kev_annotations.json`. Never rewrite old rows or change the main buckets: the design's go/no-go check uses them. Hand corrections live in `config/scoreboard_corrections.yaml` (`void` / `credit`, each with a reason) and are applied to copies (`corrected_rows`) when the numbers are computed. Any error is logged, never fatal |
+| `pulse/cve_record.py` | `CveRecords`: the only reader of CVE records (`cveawg.mitre.org`). One instance per run is shared by Beat KEV and the report: 120 lookups, 120 s in total, stops after 3 failures in a row, each record read once. `packages_from_record` (affected and fixed versions; GitHub advisories fill the same field in `feeds.py`) and `ssvc_from_record` (CISA's container, by `orgId`). **A wrong "fixed" is the worst error here:** `fixed` is only ever the end of an affected range, never a hotfix from `changes` (those set `branch_fixes`), never a version another range lists as affected (`fixes_only`), and never cut short. `defaultStatus: affected` means the gaps between the unaffected ranges (`_all_but`); what can't be stated is left out. Real records are in `tests/fixtures/cve_affected.json`. Each package has the `cve` it belongs to. Lookups go first to findings not known as exploited; the rest get `ssvc_unchecked`. `set_packages` keeps 50 per finding and counts the rest in `packages_left_out`. Do not derive a BOD tier or deadline from SSVC |
+| `pulse/exploited.py` | `is_exploited_now`: KEV, `kev_last_known` (catalog down, CVE in KEV in the state file), a report of exploitation (`says_exploited`), SSVC `active`, or a listed CVE. `says_exploited` adds headline wording to `claims.py`; keep it here, or the Beat KEV numbers move. Never a zero-day keyword alone. `link_headlines` sets `possible_kev` on exploitation headlines without a CVE: a guess, always labelled, never added to `cve_ids`, the watchlist or Beat KEV |
+| `pulse/exploited_lists.py` | EU exploited list through CIRCL, one request per run. Only catalogues in `CATALOGUES` are used. Never add CIRCL's copy of CISA KEV (KEV would be its own early warning) or a list whose terms restrict reuse. Sets `exploited_claims`, which keeps an entry through the gate without changing its labels. First sightings go to `state/catalogue_claims.json` and a separate count. Never a Beat KEV signal. Never fatal |
+| `pulse/claims.py` | `claims_exploitation(title, summary)`: does the text say a bug IS being exploited. Sentence-level; hedged, negated and "after ... exploitation" wording does not count. Used by the Beat KEV signal and as an extra zero-day trigger in the filter. Add real headlines to `tests/test_claims.py` when tuning |
+| `pulse/urls.py` | `safe_url` (plain http/https links with a clear host, else `""`), `link_host`, `clean_text` (drops hidden and text-direction characters), `replace_surrogates` |
+| `pulse/report.py` | Writes timestamped + `latest.*` Markdown/JSON; generates `docs/index.html` dark-mode dashboard (Beat KEV panel first, EPSS/KEV badges, My Stack section) and `docs/scoreboard.json`. The page's only script shows the stale banner when data is over 13 hours old |
+| `scripts/validate_artifact.py` | Gate between the collect and publish jobs. `pack` copies the allowed files, `apply` checks the zip in memory and writes it. Standard library only. Checks the allow-list, sizes, counts, content type, run id and that old scoreboard rows are unchanged |
+| `scripts/data_branch.sh` | `restore`, `prepare` and `push` for the `data` branch. Never force-pushes |
+| `scripts/schedule_guard.py` | Skips a scheduled run when the last report is under 4 hours old. Any doubt means run |
 | `main.py` | CLI entry point; lazy imports for clear error surfacing |
 
 ## Configuration
 
 All feed URLs and keywords live in `config/feeds.yaml` — no code changes needed to add feeds or tune signal detection. Sections:
 - `feeds`: list of URLs with tags
-- `zero_day_keywords`: high-confidence signals (28 terms)
+- `zero_day_keywords`: high-confidence signals (28 terms). Beat KEV does not use them. New ways to say "exploited" belong in `pulse/claims.py`
 - `high_severity_keywords`: broader triage keywords (72 terms)
 - `priority_product_keywords`: watched products (37 terms — PAN-OS, Junos, FortiOS, NetScaler, BIG-IP, ...). An entry naming one of these AND carrying a CVE survives the filter and ranks above generic matches, but is NOT marked high-severity. Use product names only; broad substrings (`vpn`, `firewall`, bare vendor names) would flood the report. A missing section means none
 - `my_stack`: products/vendors/languages you run (ships with a fictional example stack — replace it); when non-empty, matching findings get a My Stack section, badges and stat. Empty means no stack-related output
-- `breach_disclosures`: `window_days` (SEC + HIBP), `hibp_min_accounts`, `sec_user_agent` (SEC requires a contact), `incident_terms` / `disclosure_terms` / `exclude_terms`. Missing section = feature off. When tuning terms, add the real headline to `tests/test_breaches.py`
-- `campaigns`: list of `name`, `aliases`, `exclude_terms`, `blurb`, `as_of`, `review_by` (required to show the blurb), `max_headlines`, `links`. Attribute every claim in a blurb and link a primary source. Never put a tool or actor name in `zero_day_keywords`: it mislabels stories and feeds Beat KEV
+- `breach_disclosures`: `window_days` (SEC + HIBP), `hibp_min_accounts`, `sec_enabled` (`false` turns off only the SEC source), `sec_user_agent` (the project URL; never put an email address in it), `incident_terms` / `disclosure_terms` / `exclude_terms`. Missing section = feature off. When tuning terms, change `tests/fixtures/breach_disclosures.yaml` too and add the real headline to `tests/test_breaches.py`
+- `campaigns`: list of `name`, `aliases`, `exclude_terms`, `blurb`, `as_of`, `review_by` (required to show the blurb), `max_headlines`, `links`. Attribute every claim in a blurb and link a primary source. Never put a tool or actor name in `zero_day_keywords`: it mislabels stories
+- `eu_exploited_list`: `enabled`. `false` or a missing section means off
 - `cisa_kev_url`: CISA Known Exploited Vulnerabilities JSON endpoint (read by `intel.load_kev_catalog`; falls back to `KEV_URL`)
 
-Survival gate (`filter_zero_days`): an entry is kept if it is zero-day (`is_kev` KEV-feed entry, OR `in_kev`, OR a zero-day keyword, OR `claims_exploitation`), OR it has a CVE id AND matches a severity or a priority-product keyword. Dedup by CVE: KEV-feed entries are processed first and never dropped; a non-zero-day entry is dropped when all its CVEs were already claimed; a zero-day entry is dropped only when all its CVEs were already claimed by a zero-day/KEV entry (a non-zero-day roll-up can't swallow it). Note: a capped round-up citing one KEV CVE becomes `in_kev`/zero-day. Sort (`sort_findings`, after EPSS): KEV → zero-day → high-severity → priority-product → recency.
+Survival gate (`filter_zero_days`): an entry is kept if it is zero-day (`is_kev` KEV-feed entry, OR `in_kev`, OR a zero-day keyword, OR `claims_exploitation`), OR the EU list names one of its CVEs, OR it has a CVE id AND matches a severity or a priority-product keyword. Dedup by CVE: KEV-feed entries are processed first and never dropped; a non-zero-day entry is dropped when all its CVEs were already claimed; a zero-day entry is dropped only when all its CVEs were already claimed by a zero-day/KEV entry (a non-zero-day roll-up can't swallow it). An entry citing more than 2 CVEs (`MAX_CLAIM_CVES`) can't make a narrower one a duplicate. The dropped copy's source is kept in the finding's `sources`. Note: a capped round-up citing one KEV CVE becomes `in_kev`/zero-day. Sort (`sort_findings`, after EPSS and again after the CVE records): exploited now → KEV → zero-day → high-severity → priority-product → recency.
 
 ## Output artifacts
+
+"Committed" means to the `data` branch, by the publish job. No workflow job writes to `main`. The copies of `state/`, `reports/` and `docs/` on `main` only seed the first run; don't update them.
 
 | Path | Description |
 |------|-------------|
 | `reports/latest.md` | Latest Markdown report (committed) |
 | `reports/latest.json` | Latest findings JSON (committed) |
-| `reports/pulse_<timestamp>.*` | Timestamped archives (gitignored) |
-| `docs/index.html` | GitHub Pages dashboard (auto-generated, committed) |
-| `docs/latest.json` | JSON copy served by Pages |
+| `reports/pulse_<timestamp>.*` | Timestamped archives (gitignored, not published) |
 | `reports/changes.json` | `{run_id, generated_at, changes}` for this run (committed; `run_id` = `$GITHUB_RUN_ID` or `local`) |
-| `reports/changes.md` | Change list rendered for the tracker comment (gitignored) |
-| `docs/scoreboard.json` | Beat KEV numbers + rows, served at `https://peleduri.github.io/zero-day-pulse/scoreboard.json` |
-| `state/last_run.json` | Watchlist state (committed by the workflow; never commit a locally generated one) |
-| `state/first_signal.json`, `state/kev_scoreboard.jsonl` | Beat KEV state (committed by the workflow; never commit locally generated ones) |
+| `reports/changes.md` | Change list rendered for the tracker comment (in the artifact, not committed) |
+| `docs/index.html` | GitHub Pages dashboard (committed) |
+| `docs/latest.json` | JSON copy served by Pages (committed) |
+| `docs/scoreboard.json` | Beat KEV numbers + rows, served at `https://peleduri.github.io/zero-day-pulse/scoreboard.json` (committed) |
+| `docs/health.json` | Feed health and the `failing` list (committed) |
+| `state/last_run.json` | Watchlist and `covered_until` (committed) |
+| `state/first_signal.json` | Beat KEV signals (committed) |
+| `state/kev_scoreboard.jsonl` | Beat KEV rows, write-once (committed) |
+| `state/kev_annotations.json` | CVE publication dates (committed) |
+| `state/catalogue_claims.json` | When we first saw each CVE on the EU list (committed) |
+| `state/feed_health.json` | Feed health counters (committed) |
+
+**A new output or state file needs a line in `FILES` or `DIRS` in `scripts/validate_artifact.py`, and a test.** Without it the file never leaves the collect job. A new state file then starts from zero on every run. The collect log names files that were left out.
 
 ## GitHub Actions
 
-Workflow: `.github/workflows/zero-day-pulse.yml`  
-Schedule: `0 */6 * * *`  
-Secrets: none  
-Permissions: `contents: write`, `issues: write`, `pages: write`, `id-token: write`  
-Concurrency: group `zero-day-pulse`, `cancel-in-progress: false` (runs never race on `state/`)  
-Tracker issue: the open `zero-day-pulse`-labelled issue titled exactly `🚨 Zero Day Pulse — Active Vulnerability Tracker` gets its **body** replaced with `latest.md`; a **comment** (change list only, no mentions) is posted only when the run and commit/push steps succeeded, `changes.json`'s `run_id` equals this run, and `changes` is non-empty  
-All action refs are pinned to immutable commit SHAs — keep them pinned when updating.
+`.github/workflows/zero-day-pulse.yml` runs on cron `17 */3 * * *` and by hand. GitHub starts scheduled runs late or drops them, so it tries every 3 hours and the guard skips a run when the last report is under 4 hours old. The result is a report about every 6 hours. Manual runs always go. The `lookback_hours` input is empty by default (automatic).
+
+| Job | Permissions | What it does |
+|-----|-------------|--------------|
+| `guard` | `contents: read` | Decides whether a scheduled run goes ahead |
+| `test` | `contents: read` | Runs the test suite |
+| `collect` | `contents: read` | Restores state from `data`, runs `main.py`, packs the allowed files |
+| `publish` | `contents: write`, `actions: read` | Checks the artifact, commits to `data`, uploads the Pages artifact. Installs nothing |
+| `tracker` | `issues: write`, `actions: read` | Updates the tracker issue |
+| `deploy-pages` | `pages: write`, `id-token: write` | Deploys to GitHub Pages |
+
+- **Trust boundary:** `collect` reads untrusted feeds and runs third-party packages, so it never gets a write token. `publish` treats the artifact as hostile. Don't add an install step or a checkout of other code to it.
+- **`data` branch:** the first run creates it from the files on the default branch. A run is refused if `data` moved since it read it. Start a new run instead of re-running an old one. If the branch is deleted, restore it.
+- **Manual runs on another branch** stop after `collect`: a dry run.
+- **Secrets:** none. **Concurrency:** group `zero-day-pulse`, `cancel-in-progress: false` (runs never race on `state/`).
+- **Tracker issue:** the open `zero-day-pulse`-labelled issue titled exactly `🚨 Zero Day Pulse — Active Vulnerability Tracker` gets its **body** replaced with `latest.md`. A **comment** (change list only, no mentions) is posted only when the commit and push succeeded, `changes.json`'s `run_id` equals this run, and `changes` is non-empty.
+
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main` with `contents: read`. Its job names `tests` and `zizmor` are meant to be the required status checks, so keep them stable. Dependabot opens grouped pip and actions updates monthly, seven days after release.
 
 ## Security invariants to maintain
 
-- Use `defusedxml` (never `xml.etree`) for any XML parsing.
-- HTML-escape all external content before rendering; block `javascript:` and `data:` URL schemes.
-- Pass secrets via environment variables only — never interpolate into shell strings.
-- Pin all new Python dependencies with `==` versions.
-- Pin any new GitHub Actions refs to immutable commit SHAs.
+- Use `defusedxml` (never `xml.etree`) for parsing any XML.
+- Every request goes through `pulse.fetch.get`. Never call `requests` directly.
+- Every CVE id goes through `pulse.cve`, above all before it reaches a URL, a file name or a state file.
+- External text in Markdown goes through `_md_text` (or `_md_code` for a code span), once, on raw text. In HTML it goes through `_esc`. Dates go through `_day`, links through `safe_url`.
+- The dashboard has a strict CSP. No `style=` or `on*` attributes, no external assets. CSS lives in `_CSS` and the script in `_STALE_JS` in `report.py`; their hashes are computed from the text.
+- The job that reads feeds never gets write permissions, and the publish job installs nothing.
+- Pass workflow inputs through environment variables only, never interpolate them into shell strings. The pipeline has no secrets; keep it that way.
+- Python dependencies: `==` in the `.in` file, then rebuild the locks.
+- Pin GitHub Actions refs to full commit SHAs.
+- Commit messages and docs say what was fixed, not how it could be exploited. Reports follow `SECURITY.md`.

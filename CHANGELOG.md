@@ -3,6 +3,57 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.7.0.0] - 2026-12-23
+
+What to patch first: what is exploited now, and which versions are affected.
+
+### Added
+- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough. New advisories says how many CVEs were not checked against CISA's SSVC data. When the KEV catalog can't be read, the last known status stays and the page says so.
+- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON, each with its CVE). "Fixed in" is only ever the end of an affected range. Check your own version: distributions backport fixes.
+- **CISA decision data:** the KEV forensic-triage flag, a countdown to the due date, and CISA's SSVC values.
+- **EU exploited list** (ENISA and the EU CSIRTs network, read through CIRCL). Listed CVEs stay in the report with their source named. A separate count shows what the list named before CISA. It never changes the Beat KEV numbers. Turn it off with `eu_exploited_list.enabled`.
+- **Possible CVE** for an exploitation headline without one, when its vendor and product fit exactly one recent KEV entry. Labelled "possibly", and kept out of the watchlist and Beat KEV.
+- Cards list the other sources that reported the same thing.
+
+## [0.6.0.0] - 2026-12-23
+
+Security and reliability. Generated files move off `main`, and a missed run no longer means missed entries.
+
+### Added
+- **`SECURITY.md`** with private vulnerability reporting.
+- **Dashboard:** a strict Content Security Policy, and a warning when the data is over 13 hours old.
+- **Feed health** (`pulse/health.py`): `docs/health.json` lists each source's last success, last item date and failures in a row. Four in a row put it under `failing`. New flag `--health-file`.
+- **Fairer Beat KEV count** under the original lines. It leaves out CVEs published on or after their KEV date and shows signals from the same run as the KEV entry on their own. The main numbers are unchanged. CVE dates are cached in `state/kev_annotations.json`.
+- **`sec_enabled`** under `breach_disclosures` turns only the SEC source on or off. It is off by default.
+- README, dashboard and report say who the project is for: defenders.
+- **CI** on pull requests (`ci.yml`: tests and zizmor) and monthly Dependabot updates.
+
+### Changed
+- **`data` branch:** `state/`, `reports/` and `docs/` are committed there. No job pushes to `main`. The first run seeds the branch from the files on the default branch. Links to `reports/latest.*` on `main` go stale; use `blob/data/reports/latest.md`.
+- **Workflow** split into guard, test, collect, publish, tracker and deploy jobs, each with only the permissions it needs. The job that reads feeds can't write. The publish job checks its files first (`scripts/validate_artifact.py`).
+- **Schedule:** tried every 3 hours, skipped when the last report is under 4 hours old. GitHub starts scheduled runs late or drops them, so the old 6-hour cron often left longer gaps.
+- **`--lookback-hours`** defaults to automatic: the time since the last run that left no gap, plus 6 hours, never under 24 or over 168.
+- **Limits per source** on entries, new watched CVEs and Beat KEV signals, so one feed can't crowd out the rest. When the watchlist or the signals are full, pruning is shared between sources.
+- **Breach reports about the same company** within three days become one item, with the others listed under it (`also` in the JSON).
+- **Findings** list every source that reported them (`sources` in the JSON).
+- **SEC requests**, when turned on, are not retried after a 403.
+- **Requests** all go through `pulse/fetch.py`, with limits on size, time, redirects and addresses.
+- **Dependencies** are locked with hashes and installed as wheels only. `requests` 2.34.2, `pytest` 9.2.0.
+- Rapid7 moves to its new feed address.
+
+### Fixed
+- External text in the Markdown report and the tracker issue is printed as plain text. Links without a clear destination are dropped, and headlines show the host they link to.
+- Exploitation claims (`pulse/claims.py`) handle more wording seen in past reports, such as "none have been exploited", "to exploit this" and "use-after-free".
+- KEV entries added late in the day no longer fall outside the lookback window.
+- A round-up no longer hides a narrower article about one of its CVEs.
+- One bad date no longer drops a whole feed or the breach section.
+- CVE ids are parsed by one shared rule (`pulse/cve.py`), and invalid ones already stored are dropped.
+- Forks can change `sec_user_agent` or delete `breach_disclosures` or `campaigns` without failing their own tests.
+- Two breach headline forms that were missed ("Hackers breach ...", "... hack began").
+
+### Removed
+- Protect AI feed: its newest post is from August 2025. 33 feeds remain.
+
 ## [0.5.1.1] - 2026-12-23
 
 ### Fixed

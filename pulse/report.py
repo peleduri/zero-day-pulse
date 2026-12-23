@@ -9,6 +9,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from pulse.exploited import is_exploited_now
 from pulse.urls import clean_text, link_host, replace_surrogates, safe_url
 
 logger = logging.getLogger(__name__)
@@ -129,19 +130,162 @@ def _stack_sorted(findings: List[Dict]) -> List[Dict]:
     return hits
 
 
+# (heading, what it means, whether a finding belongs there)
+SECTIONS = (
+    ("🔥 Exploited now",
+     "In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.",
+     is_exploited_now),
+    ("📋 New advisories", "We did not recognise a report of exploitation in our sources. There may still be one.",
+     lambda f: not is_exploited_now(f)),
+)
+
+
+def _by_section(findings: List[Dict]) -> List[tuple]:
+    """[(heading, note, findings)], order kept, empty sections left out."""
+    groups = []
+    for head, note, belongs in SECTIONS:
+        group = [f for f in findings if belongs(f)]
+        unchecked = _unchecked(group)
+        if unchecked:
+            note += (f" CISA's exploitation data (SSVC) could not be checked for {unchecked} of "
+                     f"{sum(1 for f in group if f.get('cve_ids'))} with a CVE in this run.")
+        if group:
+            groups.append((head, note, group))
+    return groups
+
+
+def _unchecked(findings: List[Dict]) -> int:
+    return sum(1 for f in findings if f.get("ssvc_unchecked") and not is_exploited_now(f))
+
+
+KEV_UNREAD = ("The CISA KEV catalog could not be read in this run. KEV status is from the last run that "
+              "could, and new KEV additions are missing.")
+KEV_LAST_KNOWN = "In KEV when last checked"
+
+
+POSSIBLE_NOTE = "matched by vendor and product name, not confirmed"
+
+
+def _possible_kev(f: Dict) -> str:
+    """"CVE-... (KEV date)" for a headline without a CVE; "" if there is no guess."""
+    p = f.get("possible_kev")
+    if not isinstance(p, dict) or not p.get("cve") or f.get("cve_ids"):
+        return ""
+    day = _day(p.get("date_added"))
+    return f"Possibly {_clip(p['cve'])}" + (f", in KEV since {day}" if day else "")
+
+
+SOURCES_SHOWN = 8
+
+
+def _other_sources(f: Dict) -> tuple[List[Dict], int]:
+    """(the other sources merged into this finding, how many more are not listed)."""
+    others = f.get("sources")
+    others = [s for s in others if isinstance(s, dict) and s.get("source") and s["source"] != f.get("source")] \
+        if isinstance(others, list) else []
+    return others[:SOURCES_SHOWN], max(0, len(others) - SOURCES_SHOWN)
+
+
+def _claims(f: Dict) -> List[str]:
+    """"ENISA / EU CSIRTs network (2026-11-23)" per exploited list naming this CVE."""
+    claims = f.get("exploited_claims")
+    return [_clip(c["by"]) + (f" ({_day(c.get('date'))})" if _day(c.get("date")) else "")
+            for c in claims if isinstance(c, dict) and c.get("by")] if isinstance(claims, list) else []
+
+
+def _uses_list(findings: List[Dict], scoreboard: Optional[Dict]) -> bool:
+    """Whether the page shows anything from the EU list, so its source must be named."""
+    return any(map(_claims, findings)) or bool(_sb_list_lines(scoreboard or {}))
+
+
+LISTS_NOTE = "Exploited-vulnerabilities list: ENISA and the EU CSIRTs network, via CIRCL Vulnerability-Lookup"
+LISTS_URL = "https://vulnerability.circl.lu/kev-catalogs"
+PACKAGES_LABEL = "Affected / Fixed (check your version)"
+PACKAGES_SHOWN = 3
+BRANCH_FIXES = "some branches have earlier fixes, see the advisory"
+
+
+def _packages(f: Dict) -> List[str]:
+    """One plain-text line per affected package. NOT escaped."""
+    pkgs = f.get("packages")
+    pkgs = [p for p in pkgs if isinstance(p, dict)] if isinstance(pkgs, list) else []
+    out = []
+    for p in pkgs[:PACKAGES_SHOWN]:
+        name = " ".join(t for t in (_clip(p.get("ecosystem")), _clip(p.get("name"))) if t)
+        if p.get("cve") and len(f.get("cve_ids") or []) > 1:
+            name = f"{_clip(p['cve'])}, {name}"     # the versions belong to this CVE only
+        fixed = _clip(p.get("fixed"))
+        out.append(f"{name}: {_clip(p.get('affected')) or 'versions not listed'} → "
+                   + (f"fixed in {fixed}" + (" (by branch)" if ";" in fixed else "") if fixed else "no fixed version listed")
+                   + (f" ({BRANCH_FIXES})" if p.get("branch_fixes") else ""))
+    left_out = f.get("packages_left_out") if type(f.get("packages_left_out")) is int else 0
+    if pkgs and (more := max(0, len(pkgs) - PACKAGES_SHOWN) + left_out):
+        out.append(f"{more} more in the advisory")
+    return out
+
+
+def _today() -> date:
+    """The day the countdown is measured from; a function so tests can move the clock."""
+    return datetime.now(timezone.utc).date()
+
+
+def _due(f: Dict) -> tuple[str, str, bool]:
+    """(KEV due date, countdown text, overdue). The countdown is true on the day the
+    report is built, so it is always shown together with the date."""
+    day = _day(f.get("kev_due_date"))
+    if not day:
+        return "", "", False
+    left = (date.fromisoformat(day) - _today()).days
+    if left == 0:
+        return day, "due today", False
+    days = f"{abs(left)} day{'' if abs(left) == 1 else 's'}"
+    return day, f"{days} left" if left > 0 else f"overdue by {days}", left < 0
+
+
+FORENSIC_TRIAGE = "CISA asks to check for compromise"
+SSVC_LABEL = "CISA SSVC"
+
+
+def _ssvc(f: Dict) -> str:
+    s = f.get("ssvc")
+    if not isinstance(s, dict):
+        return ""
+    return " · ".join(f"{label} {_clip(s[key])}" for key, label in (
+        ("exploitation", "exploitation"), ("automatable", "automatable"),
+        ("technical_impact", "technical impact")) if s.get(key))
+
+
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
-    """KEV due, stack terms and threat-context mentions as Markdown lines."""
+    """Other sources, KEV, SSVC, versions, stack terms and mentions as Markdown lines."""
     out: List[str] = []
+    others, more = _other_sources(f)
+    if others:
+        names = [_md_text(s["source"]) + (f" <{_safe_url(s.get('link'))}>" if _safe_url(s.get("link")) else "")
+                 for s in others]
+        out.append("**Also reported by:** " + ", ".join(names + ([f"{more} more"] if more else [])))
+    if _possible_kev(f):
+        out.append(f"**{_md_text(_possible_kev(f))}** ({POSSIBLE_NOTE})")
+    if f.get("kev_last_known"):
+        out.append(f"**KEV:** {KEV_LAST_KNOWN[0].lower()}{KEV_LAST_KNOWN[1:]}")
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
-        if _day(f.get("kev_due_date")):
-            kev += f", due {_day(f['kev_due_date'])}"
+        due, countdown, overdue = _due(f)
+        if due:
+            kev += f", due {due} ({'⏰ ' if overdue else ''}{countdown})"
         if f.get("kev_ransomware"):
             kev += " · ☠️ known ransomware use"
+        if f.get("kev_forensic_triage"):
+            kev += f" · 🔎 {FORENSIC_TRIAGE}"
         out.append(kev)
+    if _claims(f):
+        out.append("**Exploited according to:** " + _md_text(", ".join(_claims(f))))
+    if _ssvc(f):
+        out.append(f"**{SSVC_LABEL}:** {_md_text(_ssvc(f))}")
     terms = _stack_terms(f, stack_on)
     if terms:
         out.append("**My Stack:** " + ", ".join(_md_code(t) for t in terms))
+    if _packages(f):
+        out.append(f"**{PACKAGES_LABEL}:** " + " · ".join(_md_text(p) for p in _packages(f)))
     if _mentions(f):
         out.append("**Mentions:** " + ", ".join(_md_text(n) for n in _mentions(f)))
     return out
@@ -362,7 +506,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
                              changes: Optional[List[Dict]] = None,
                              scoreboard: Optional[Dict] = None,
                              breaches: Optional[List[Dict]] = None,
-                             campaigns: Optional[List[Dict]] = None) -> str:
+                             campaigns: Optional[List[Dict]] = None,
+                             kev_read: bool = True) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -374,6 +519,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
 
     lines = [
         "# Zero Day Pulse",
+        "",
+        "_For defenders: what's being exploited, so you know what to patch first._",
         "",
         f"> **Generated:** {timestamp} &nbsp;|&nbsp; "
         f"**Total:** {len(findings)} &nbsp;|&nbsp; "
@@ -387,6 +534,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         "---",
         "",
     ]
+    if not kev_read:
+        lines += [f"> ⚠️ {KEV_UNREAD}", ""]
     lines += _scoreboard_md(scoreboard)
     lines += _changes_md(changes)
     lines += _breaches_md(breaches)
@@ -399,29 +548,38 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     if stack_on:
         lines += _stack_highlights_md(findings)
 
-    for i, f in enumerate(findings, 1):
-        badge   = _severity_badge(f)
-        title   = _md_text(_title(f))
-        cves    = f.get("cve_ids", [])
-        cve_str = " | ".join(_md_code(c) for c in cves) if cves else "_No CVE_"
-        source  = _md_text(f.get("source") or "Unknown")
-        pub     = _date_or_unknown(f)
-        link    = _safe_url(f.get("link", ""))
-        summary = _summary(f)
-
-        lines += [f"## {i}. {badge} — {title}", ""]
-        lines += [f"**CVE:** {cve_str} &nbsp;|&nbsp; **Source:** {source} &nbsp;|&nbsp; **Published:** {pub}"]
-        if isinstance(f.get("epss"), (int, float)):
-            lines += [f"**EPSS:** {f['epss']:.1%} (percentile {f.get('epss_percentile') or 0:.0%})"]
-        for extra in _card_lines_md(f, stack_on):
-            lines += [extra]
-        if link:
-            lines += [f"**Reference:** <{link}>"]
-        if summary:
-            lines += ["", f"> {_md_text(summary)}"]
-        lines += ["", "---", ""]
-
+    i = 0
+    for head, note, group in _by_section(findings):
+        lines += [f"## {head} ({len(group)})", "", f"_{note}_", ""]
+        for f in group:
+            i += 1
+            lines += _finding_md(i, f, stack_on)
+    if _uses_list(findings, scoreboard):
+        lines += [f"_{LISTS_NOTE}_ <{LISTS_URL}>", ""]
     return "\n".join(lines)
+
+
+def _finding_md(i: int, f: Dict, stack_on: bool) -> List[str]:
+    badge   = _severity_badge(f)
+    title   = _md_text(_title(f))
+    cves    = f.get("cve_ids", [])
+    cve_str = " | ".join(_md_code(c) for c in cves) if cves else "_No CVE_"
+    source  = _md_text(f.get("source") or "Unknown")
+    pub     = _date_or_unknown(f)
+    link    = _safe_url(f.get("link", ""))
+    summary = _summary(f)
+
+    lines = [f"### {i}. {badge} — {title}", ""]
+    lines += [f"**CVE:** {cve_str} &nbsp;|&nbsp; **Source:** {source} &nbsp;|&nbsp; **Published:** {pub}"]
+    if isinstance(f.get("epss"), (int, float)):
+        lines += [f"**EPSS:** {f['epss']:.1%} (percentile {f.get('epss_percentile') or 0:.0%})"]
+    for extra in _card_lines_md(f, stack_on):
+        lines += [extra]
+    if link:
+        lines += [f"**Reference:** <{link}>"]
+    if summary:
+        lines += ["", f"> {_md_text(summary)}"]
+    return lines + ["", "---", ""]
 
 
 # ── HTML report ───────────────────────────────────────────────────────────────
@@ -469,11 +627,19 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
     parts = [badge_html,
              f'<span class="badge badge-epss epss-{level}">{_esc(_epss_label(f))}</span>']
     if f.get("in_kev"):
-        due = _day(f.get("kev_due_date"))
-        kev = f"KEV due {due}" if due else "In KEV"
-        parts.append(f'<span class="badge badge-kevdue">{_esc(kev)}</span>')
+        due, countdown, overdue = _due(f)
+        kev = f"KEV due {due} · {countdown}" if due else "In KEV"
+        parts.append(f'<span class="badge {"badge-overdue" if overdue else "badge-kevdue"}">{_esc(kev)}</span>')
         if f.get("kev_ransomware"):
             parts.append('<span class="badge badge-ransom">☠ Ransomware</span>')
+        if f.get("kev_forensic_triage"):
+            parts.append(f'<span class="badge badge-kevdue">🔎 {_esc(FORENSIC_TRIAGE)}</span>')
+    if f.get("kev_last_known"):
+        parts.append(f'<span class="badge badge-kevdue">{KEV_LAST_KNOWN}</span>')
+    for c in _claims(f):
+        parts.append(f'<span class="badge badge-kevdue">Exploited per {_esc(c)}</span>')
+    if _possible_kev(f):
+        parts.append(f'<span class="badge badge-possible" title="{_esc(POSSIBLE_NOTE)}">{_esc(_possible_kev(f))}</span>')
     for term in _stack_terms(f, stack_on):
         parts.append(f'<span class="badge badge-stack">{_esc(term)}</span>')
     for name in _mentions(f):
@@ -539,6 +705,21 @@ SB_FAIR_NOTE = ("Fairer count: leaves out CVEs published on or after their KEV d
                 "have beaten. The first lines count them.")
 
 
+def _sb_list_lines(sb: Dict) -> List[str]:
+    """What the EU list had before CISA, one line per window. NOT escaped (numbers and
+    one date). Always apart from our own count."""
+    c = sb.get("catalogue_claims")
+    if not isinstance(c, dict) or not c.get("since"):
+        return []
+    lines = []
+    for days in sorted(c.get("windows") or {}, key=int):
+        w = c["windows"][days]
+        lines.append(f"EU exploited list, last {days} days: named {w['listed_earlier']} of {w['counted']} KEV additions "
+                     f"before CISA, {w['only_list']} of them not in our own Earlier count")
+    return lines + [f"Counted from {_day(c['since'])}, when we first read the list. "
+                    "These are the list's claims, not our wins."]
+
+
 def _sb_windows(sb: Dict):
     """[(days, window)] for each window present, in order."""
     wins = sb.get("windows") or {}
@@ -577,6 +758,8 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
                 line += f" <{link}>"
             lines.append(line)
         lines.append("")
+    if _sb_list_lines(sb):
+        lines += [f"- {line}" for line in _sb_list_lines(sb)] + [""]
     if sb.get("fair_buckets"):
         lines += [f"_{SB_FAIR_NOTE}_", ""]
     lines += [f"_{_md_text(sb.get('caveat'))}_", "", "---", ""]
@@ -610,12 +793,28 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
         parts.append(f'<div class="sb-window"><div class="sb-title">Biggest leads '
                      f'({_esc(sb.get("top_leads_window", ""))} days)</div>'
                      f'<ul class="sb-leads">{"".join(items)}</ul></div>')
+    if _sb_list_lines(sb):
+        parts.append('<div class="sb-window">' + "".join(
+            f'<div class="sb-muted">{_esc(line)}</div>' for line in _sb_list_lines(sb)) + "</div>")
     if sb.get("fair_buckets"):
         parts.append(f'<div class="sb-muted">{_esc(SB_FAIR_NOTE)}</div>')
     parts.append(f'<div class="sb-muted">{_esc(sb.get("caveat") or "")}</div>')
     return ('<section class="section scoreboard-section">'
             '<h2 class="section-head scoreboard-head">🏁 Beat KEV</h2>'
             '<div class="scoreboard">' + "".join(parts) + '</div></section>\n')
+
+
+def _facts_html(f: Dict) -> str:
+    """Label and value lines between the card's meta line and its summary."""
+    facts = [(SSVC_LABEL, _ssvc(f))] if _ssvc(f) else []
+    facts += [(PACKAGES_LABEL, p) for p in _packages(f)]
+    rows = [(k, _esc(v)) for k, v in facts]
+    others, more = _other_sources(f)
+    if others:
+        links = [f'<a href="{_esc(_safe_url(s.get("link")))}" target="_blank" rel="noopener noreferrer">'
+                 f'{_esc(s["source"])}</a>' if _safe_url(s.get("link")) else _esc(s["source"]) for s in others]
+        rows.insert(0, ("Also reported by", ", ".join(links + ([f"{more} more"] if more else []))))
+    return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {v}</div>' for k, v in rows)
 
 
 def _finding_card(f: Dict, stack_on: bool = False) -> str:
@@ -646,6 +845,7 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
             <span class="meta-sep">·</span>
             <span>{pub}</span>
           </div>
+          {_facts_html(f)}
           {"<p class='summary'>" + summary + "</p>" if summary else ""}
         </article>
     """)
@@ -681,7 +881,7 @@ header {
 }
 .brand { display: flex; align-items: center; gap: .6rem; }
 .pulse-dot {
-  width: 12px; height: 12px; border-radius: 50%;
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
   background: var(--red);
   box-shadow: 0 0 0 0 var(--red);
   animation: pulse 2s infinite;
@@ -691,6 +891,7 @@ header {
   70%  { box-shadow: 0 0 0 8px rgba(248,81,73,0); }
   100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); }
 }
+.tagline { font-size: .8rem; color: var(--muted); }
 .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.5px; }
 .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .stat { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
@@ -732,6 +933,10 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
 .epss-yellow   { background: var(--yellow); color: #fff; }
 .epss-grey     { background: var(--grey);   color: #fff; }
 .badge-kevdue  { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+.badge-possible { background: var(--surface2); color: var(--muted); border: 1px dashed var(--grey); }
+.section-note { color: var(--muted); font-size: .8rem; }
+.section-head.exploited-head { color: var(--red); border-bottom-color: var(--red); }
+.badge-overdue { background: var(--red); color: #fff; }
 .badge-ransom  { background: #8e1519; color: #fff; }
 .badge-stack   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
 
@@ -780,6 +985,8 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
         padding: .05rem .35rem; }
 .no-cve { color: var(--muted); font-style: italic; font-size: .78rem; }
 .meta-sep { color: var(--border); }
+.fact { font-size: .8rem; margin-bottom: .3rem; }
+.fact-label { color: var(--muted); }
 .summary { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
 
 /* ── misc ── */
@@ -815,6 +1022,7 @@ _HTML_HEAD = f"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
+  <meta name="description" content="For defenders: vulnerabilities being exploited now, what changed since the last run, and who disclosed a breach.">
   <style>{_CSS}</style>
 </head>
 """
@@ -831,19 +1039,28 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
+def _sections_html(findings: List[Dict], stack_on: bool) -> str:
+    return "\n".join(
+        f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
+        f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
+        + "\n".join(_finding_card(f, stack_on) for f in group) + "</section>"
+        for head, note, group in _by_section(findings))
+
+
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
                          my_stack: Optional[List[str]] = None,
                          changes: Optional[List[Dict]] = None,
                          scoreboard: Optional[Dict] = None,
                          breaches: Optional[List[Dict]] = None,
-                         campaigns: Optional[List[Dict]] = None) -> str:
+                         campaigns: Optional[List[Dict]] = None,
+                         kev_read: bool = True) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = "\n".join(_finding_card(f, stack_on) for f in findings) if findings else (
+    cards_html = _sections_html(findings, stack_on) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
@@ -865,6 +1082,9 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     cards_html = (_scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
                   + _campaigns_html(campaigns) + cards_html)
 
+    credit = (f'<br><a href="{LISTS_URL}" target="_blank" rel="noopener noreferrer">{LISTS_NOTE}</a>'
+              if _uses_list(findings, scoreboard) else "")
+    kev_warning = "" if kev_read else f'<div class="stale" role="status">⚠️ {_esc(KEV_UNREAD)}</div>'
     safe_repo = _safe_url(repo_url)
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
@@ -874,7 +1094,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           <header>
             <div class="brand">
               <span class="pulse-dot"></span>
-              <h1>Zero Day Pulse</h1>
+              <div><h1>Zero Day Pulse</h1><p class="tagline">For defenders: what's being exploited, so you know what to patch first</p></div>
             </div>
             <div class="stats">
               <div class="stat"><span class="stat-value kev">{kev_n}</span><span class="stat-label">In KEV</span></div>
@@ -888,11 +1108,12 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
+            {kev_warning}
             {cards_html}
           </main>
           <footer>
             Powered by {source_link}
-            · refreshes every 30 min
+            · refreshes every 30 min{credit}
           </footer>
     """) + _HTML_TAIL
 
@@ -930,7 +1151,8 @@ def save_reports(findings: List[Dict], output_dir: str,
                  run_id: Optional[str] = None,
                  scoreboard: Optional[Dict] = None,
                  breaches: Optional[List[Dict]] = None,
-                 campaigns: Optional[List[Dict]] = None) -> Dict[str, str]:
+                 campaigns: Optional[List[Dict]] = None,
+                 kev_read: bool = True) -> Dict[str, str]:
     from pulse.state import current_run_id
 
     changes = list(changes or [])
@@ -945,7 +1167,10 @@ def save_reports(findings: List[Dict], output_dir: str,
     payload = {
         "generated": ts.isoformat(),
         "total":     len(findings),
+        "exploited_now": sum(1 for f in findings if is_exploited_now(f)),
         "kev":       sum(1 for f in findings if _is_kev(f)),
+        "kev_catalog_read": kev_read,
+        "ssvc_unchecked": _unchecked(findings),
         "zero_day":  sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f)),
         "high_epss": sum(1 for f in findings if _is_high_epss(f)),
     }
@@ -959,7 +1184,8 @@ def save_reports(findings: List[Dict], output_dir: str,
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
-    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns)
+    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns,
+                                  kev_read)
     for path in (json_path, out / "latest.json"):
         _write_json(path, payload)
     for path in (md_path, out / "latest.md"):
@@ -974,7 +1200,7 @@ def save_reports(findings: List[Dict], output_dir: str,
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
     _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
-                                                     scoreboard, breaches, campaigns))
+                                                     scoreboard, breaches, campaigns, kev_read))
     _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:

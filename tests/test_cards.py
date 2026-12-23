@@ -109,7 +109,9 @@ class MyStackSectionTests(unittest.TestCase):
         stack_part = stack_part.split("🎯 My Stack", 1)[1]
         self.assertNotIn("no-match", stack_part)
         self.assertEqual(self._order(stack_part, self.EXPECTED), self.EXPECTED)
-        all_titles = [f["title"] for f in self.FINDINGS]
+        # grouped into exploited now / new advisories, input order kept inside each
+        all_titles = [f["title"] for f in self.FINDINGS if f.get("in_kev")]
+        all_titles += [f["title"] for f in self.FINDINGS if not f.get("in_kev")]
         self.assertEqual(self._order(all_part, all_titles), all_titles)
         self.assertIn('<span class="badge badge-stack">b</span>', html)
         self.assertIn("stack-head", html)

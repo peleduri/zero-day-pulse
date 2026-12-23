@@ -3,6 +3,7 @@ import argparse
 import logging
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 logging.basicConfig(
     level=logging.INFO,
@@ -48,10 +49,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     # Lazy imports so errors surface clearly
-    from pulse.feeds  import collect_all_feeds
+    from pulse.feeds  import collect_all_feeds, load_config
+    from pulse.exploited_lists import CLAIMS_NAME, annotate_claims, count_claims, load_claims, update_seen
     from pulse.intel  import load_kev_catalog, fetch_epss, annotate_kev, annotate_epss
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
+    from pulse.cve_record import CveRecords, annotate_records
+    from pulse.exploited import annotate_exploited_now, annotate_last_known_kev, link_headlines
     from pulse.limits import cap_entries
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
@@ -74,6 +78,13 @@ def main(argv=None) -> int:
     entries = collect_all_feeds(lookback_hours=lookback, kev_records=kev_records,
                                 results=feed_results)
 
+    # EU exploited list: one request, {} when switched off or down.
+    claims = {}
+    try:
+        claims = load_claims(load_config(), feed_results)
+    except Exception as e:
+        logger.warning(f"[EU exploited list] skipped: {e}")
+
     # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
     failing_feeds = []
     try:
@@ -91,6 +102,12 @@ def main(argv=None) -> int:
     # Pre-gate: CVE ids for every entry, then KEV lookup so old KEV CVEs pass the gate.
     attach_cve_ids(entries)
     annotate_kev(entries, kev_lookup)
+    if kev_lookup is None:
+        annotate_last_known_kev(entries, (state or {}).get("cves") or {})
+    annotate_claims(entries, claims)
+
+    # Shared by Beat KEV and the findings: one limit on CVE record lookups per run.
+    records = CveRecords()
 
     # Beat KEV: signals come from EVERY entry, before dedup drops repeat copies.
     # Never fatal — a scoreboard failure only loses the panel for this run.
@@ -99,9 +116,20 @@ def main(argv=None) -> int:
         from pulse.scoreboard import run_scoreboard
         scoreboard = run_scoreboard(entries, kev_records, kev_lookup,
                                     signals_file=args.signals_file,
-                                    scoreboard_file=args.scoreboard_file)
+                                    scoreboard_file=args.scoreboard_file,
+                                    records=records)
     except Exception as e:
         logger.warning(f"[scoreboard] skipped: {e}")
+
+    # What the EU list had before CISA: its own state file and its own count. Never fatal.
+    try:
+        from pulse.scoreboard import signals_path
+        seen = update_seen(str(Path(signals_path(args.signals_file)).with_name(CLAIMS_NAME)),
+                           claims, kev_lookup, started)
+        if scoreboard:
+            scoreboard["catalogue_claims"] = count_claims(seen, scoreboard, started)
+    except Exception as e:
+        logger.warning(f"[EU exploited list] not counted: {e}")
 
     # Who got hacked: separate from findings (no CVEs). Never fatal.
     breaches = []
@@ -127,6 +155,16 @@ def main(argv=None) -> int:
     epss = fetch_epss([c for f in findings for c in f.get("cve_ids") or []] + watchlist)
     annotate_epss(findings, epss)
     findings = sort_findings(findings)
+    try:
+        annotate_records(findings, records)
+    except Exception as e:
+        logger.warning(f"[cve record] skipped: {e}")
+    # Sort again: CISA's SSVC can move a finding into "exploited now".
+    findings = sort_findings(annotate_exploited_now(findings))
+    try:
+        link_headlines(findings, kev_records)
+    except Exception as e:
+        logger.warning(f"[possible KEV] skipped: {e}")
 
     my_stack = load_my_stack()
     annotate_stack(findings, my_stack)
@@ -137,15 +175,17 @@ def main(argv=None) -> int:
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,
-                         campaigns=campaigns)
+                         campaigns=campaigns, kev_read=kev_lookup is not None)
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 
     kev = sum(1 for f in findings if f.get("in_kev") or f.get("is_kev"))
+    exploited = sum(1 for f in findings if f.get("exploited_now"))
     zd  = sum(1 for f in findings if f.get("is_zero_day") and not (f.get("in_kev") or f.get("is_kev")))
 
     print(f"\nZero Day Pulse complete")
     print(f"  Total findings : {len(findings)}")
+    print(f"  Exploited now  : {exploited}")
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
     print(f"  Breaches       : {len(breaches)}")

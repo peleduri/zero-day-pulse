@@ -36,8 +36,10 @@ def _patch_namespaces(raw: bytes) -> bytes:
 import yaml
 from pathlib import Path
 
-# fetch.py, cve.py and filter.py only import leaf modules of pulse: no import cycle.
+# fetch.py, cve.py, cve_record.py and filter.py only import leaf modules of pulse: no import cycle.
 from pulse import fetch
+from pulse.cve import norm_cve
+from pulse.cve_record import fixes_only, package, set_packages
 from pulse.filter import extract_cve_ids
 
 
@@ -309,6 +311,24 @@ def fetch_cisa_kev(lookback_hours: int, raw_records: List[Dict] | None) -> List[
     return entries
 
 
+def _ghsa_packages(adv: Dict) -> List[Dict]:
+    """``packages`` from an advisory's ``vulnerabilities``. Fields as documented at
+    https://docs.github.com/en/rest/security-advisories/global-advisories"""
+    found: Dict[tuple, List] = {}
+    vulns = adv.get("vulnerabilities")
+    for v in vulns if isinstance(vulns, list) else []:
+        pkg = v.get("package") if isinstance(v, dict) else None
+        if not isinstance(pkg, dict) or not pkg.get("name"):
+            continue
+        p = package(pkg.get("ecosystem"), pkg["name"], v.get("vulnerable_version_range"),
+                    v.get("first_patched_version"))
+        if p["name"]:
+            found.setdefault((p["ecosystem"], p["name"]), []).append((p["affected"], p["fixed"], False))
+    cve = norm_cve(adv.get("cve_id")) or ""
+    return [package(eco, name, affected, fixed, cve) for (eco, name), parts in found.items()
+            for affected, fixed, _ in fixes_only(parts)]
+
+
 def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) -> List[Dict]:
     """Fetch GitHub Security Advisories via the REST API (Atom endpoint returns 406)."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
@@ -344,6 +364,7 @@ def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) ->
                 "tags":      ["github", "advisories", "oss"],
                 "cve_ids":   [cve_id] if cve_id else [],
             })
+            set_packages(entries[-1], _ghsa_packages(adv))
         results["GitHub Security Advisories"] = {
             "ok": True, "last_item": _newest(a.get("published_at") for a in advisories)}
         logger.info(f"[GitHub Advisories] {len(entries)} entries (cutoff {lookback_hours}h)")

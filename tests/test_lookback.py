@@ -90,6 +90,7 @@ def _main(tmp_path, args, entries):
 
     with mock.patch("pulse.feeds.collect_all_feeds", side_effect=collect), \
             mock.patch("pulse.intel.load_kev_catalog", return_value=None), \
+            mock.patch("pulse.fetch.get", side_effect=RuntimeError("offline")), \
             mock.patch("pulse.intel.fetch_epss", return_value=None), \
             mock.patch("pulse.breaches.collect_breaches", return_value=[]):
         rc = main_mod.main(args + ["--output-dir", str(tmp_path / "reports"),

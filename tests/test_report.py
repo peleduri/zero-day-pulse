@@ -172,5 +172,11 @@ class SaveReportsSafetyTests(unittest.TestCase):
                           (root / name).read_text(encoding="utf-8"))
 
 
+class DefenderTaglineTests(unittest.TestCase):
+    def test_both_reports_say_who_they_are_for(self):
+        self.assertIn("For defenders", generate_html_report([], "now").split("<body>", 1)[1])
+        self.assertIn("For defenders", generate_markdown_report([], "now"))
+
+
 if __name__ == "__main__":
     unittest.main()

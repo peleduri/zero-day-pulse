@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 import main as main_mod
+from pulse import cve_record, exploited_lists
 from pulse import scoreboard as sb
 from scripts import validate_artifact as va
 
@@ -21,8 +22,14 @@ def _get(records):
     def get(url, **kw):
         if "known_exploited" in url:
             data = {"vulnerabilities": records}
-        elif url.startswith(sb.CVE_RECORD_URL):
-            data = {"cveMetadata": {"datePublished": "2026-12-01T00:00:00Z"}}
+        elif url.startswith(cve_record.CVE_RECORD_URL):
+            data = {"cveMetadata": {"datePublished": "2026-12-01T00:00:00Z"}, "containers": {"cna": {"affected": [
+                {"vendor": "Acme", "product": "Gateway", "versions": [{"version": "9.0", "lessThan": "9.3", "status": "affected"}]}]}}}
+        elif url == exploited_lists.API_URL:
+            data = {"data": [{"vulnerability": {"vulnId": "CVE-2026-55502"},
+                              "gcve": {"origin_uuid": next(iter(exploited_lists.CATALOGUES))},
+                              "status": {"exploited": True, "status_reason": "confirmed"},
+                              "timestamps": {"asserted_at": "2026-12-20T00:00:00Z"}}]}
         elif "bleepingcomputer" in url:
             data = NEWS.format(datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000"))
         else:
@@ -34,6 +41,7 @@ def _get(records):
 
 def _run(d, run_id, now, records, monkeypatch):
     monkeypatch.setattr("pulse.fetch.get", _get(records))
+    monkeypatch.setattr(exploited_lists, "enabled", lambda config: True)
     monkeypatch.setattr("pulse.feeds.time.sleep", lambda s: None)
     monkeypatch.setattr("pulse.breaches.time.sleep", lambda s: None)
     monkeypatch.setattr(sb, "_utcnow", lambda: now)
@@ -73,6 +81,9 @@ def test_two_runs_keep_the_numbers_and_every_file_passes_the_gate(tmp_path, monk
     # Whatever a run writes must be on the gate's list, or the next run starts without it
     wrote = {f for f in _files(d, "docs", "reports", "state") if not f.startswith("reports/pulse_")}
     assert _files(tmp_path / "out2", "docs", "reports", "state") == wrote
-    assert {"state/kev_annotations.json", "state/feed_health.json"} <= wrote
+    assert {"state/kev_annotations.json", "state/feed_health.json", "state/catalogue_claims.json"} <= wrote
     va.check(va.read_tree(d), "2", previous=before)      # the stored rows survived
     assert "CVE-2026-55501" in json.loads((d / "state" / "first_signal.json").read_text())
+    (finding,) = [f for f in json.loads((d / "docs" / "latest.json").read_text())["findings"]
+                  if f["cve_ids"] == ["CVE-2026-55501"]]
+    assert finding["exploited_now"] and finding["packages"][0]["fixed"] == "9.3"
