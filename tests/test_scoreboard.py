@@ -506,7 +506,8 @@ class EndToEndTests(unittest.TestCase):
         args = ["--lookback-hours", "48", "--output-dir", str(d / "reports"),
                 "--state-file", str(d / "state" / "last_run.json"),
                 "--signals-file", str(d / "state" / "first_signal.json"),
-                "--scoreboard-file", str(d / "state" / "kev_scoreboard.jsonl")]
+                "--scoreboard-file", str(d / "state" / "kev_scoreboard.jsonl"),
+                "--health-file", str(d / "state" / "feed_health.json")]
         with mock.patch("pulse.fetch.get", side_effect=fake_get), \
                 mock.patch.object(pfeeds, "load_config", return_value=cfg), \
                 mock.patch("pulse.intel.load_config", return_value=cfg), \

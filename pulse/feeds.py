@@ -226,7 +226,26 @@ def _parse_atom(root: ET.Element, name: str, tags: List[str], cutoff: datetime) 
     return entries
 
 
-def fetch_feed(name: str, url: str, tags: List[str], lookback_hours: int, extra_headers: Dict | None = None) -> List[Dict]:
+def _newest(dates) -> str | None:
+    """Latest date as ISO, ignoring unparseable and future ones; None if there is none."""
+    now = datetime.now(timezone.utc)
+    known = [d for d in map(_parse_date, dates) if d and d <= now]
+    return max(known).isoformat() if known else None
+
+
+def _item_dates(root: ET.Element) -> List[str]:
+    """One raw date per item, including items older than the lookback."""
+    a = "{http://www.w3.org/2005/Atom}"
+    return ([_text(i, "pubDate", "dc:date", ns=NS) for i in root.findall(".//item")]
+            + [_text(e, f"{a}published") or _text(e, f"{a}updated") for e in root.findall(f"{a}entry")])
+
+
+def fetch_feed(name: str, url: str, tags: List[str], lookback_hours: int, extra_headers: Dict | None = None,
+               results: Dict | None = None) -> List[Dict]:
+    """Entries of one feed inside the lookback; [] on failure. ``results``, if given,
+    gets ``results[name] = {"ok", "last_item"}`` for pulse.health."""
+    results = {} if results is None else results
+    results[name] = {"ok": False, "last_item": None}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
     try:
         headers = {**REQUEST_HEADERS, **(extra_headers or {})}
@@ -240,6 +259,7 @@ def fetch_feed(name: str, url: str, tags: List[str], lookback_hours: int, extra_
         else:
             entries = _parse_rss(root, name, tags, cutoff)
 
+        results[name] = {"ok": True, "last_item": _newest(_item_dates(root))}
         logger.info(f"[{name}] {len(entries)} entries (cutoff {lookback_hours}h)")
         return entries
     except Exception as e:
@@ -285,16 +305,19 @@ def fetch_cisa_kev(lookback_hours: int, raw_records: List[Dict] | None) -> List[
     return entries
 
 
-def fetch_github_advisories(lookback_hours: int) -> List[Dict]:
+def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) -> List[Dict]:
     """Fetch GitHub Security Advisories via the REST API (Atom endpoint returns 406)."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
     url = "https://api.github.com/advisories"
     entries = []
+    results = {} if results is None else results
+    results["GitHub Security Advisories"] = {"ok": False, "last_item": None}
     try:
         params = {"per_page": 100, "sort": "published", "direction": "desc"}
         headers = {**REQUEST_HEADERS, "Accept": "application/vnd.github+json"}
         resp = fetch.get(url, headers=headers, params=params)
-        for adv in resp.json():
+        advisories = resp.json()
+        for adv in advisories:
             published_raw = adv.get("published_at", "")
             published = _parse_date(published_raw)
             if published and published < cutoff:
@@ -311,6 +334,8 @@ def fetch_github_advisories(lookback_hours: int) -> List[Dict]:
                 "tags":      ["github", "advisories", "oss"],
                 "cve_ids":   [cve_id] if cve_id else [],
             })
+        results["GitHub Security Advisories"] = {
+            "ok": True, "last_item": _newest(a.get("published_at") for a in advisories)}
         logger.info(f"[GitHub Advisories] {len(entries)} entries (cutoff {lookback_hours}h)")
     except Exception as e:
         logger.warning(f"[GitHub Advisories] failed: {e}")
@@ -322,11 +347,13 @@ def load_config() -> Dict:
         return yaml.safe_load(f)
 
 
-def collect_all_feeds(lookback_hours: int = 24, kev_records: List[Dict] | None = None) -> List[Dict]:
+def collect_all_feeds(lookback_hours: int = 24, kev_records: List[Dict] | None = None,
+                      results: Dict | None = None) -> List[Dict]:
     """Fetch every configured feed plus GitHub advisories.
 
     ``kev_records`` is the raw KEV catalog already downloaded by the caller
     (``pulse.intel.load_kev_catalog``), or None if that download failed.
+    ``results``, if given, is filled with one ``{"ok", "last_item"}`` per source.
     """
     config = load_config()
     all_entries: List[Dict] = []
@@ -338,11 +365,15 @@ def collect_all_feeds(lookback_hours: int = 24, kev_records: List[Dict] | None =
             feed_cfg.get("tags", []),
             lookback_hours,
             extra_headers=feed_cfg.get("headers"),
+            results=results,
         )
         all_entries.extend(entries)
         time.sleep(0.3)
 
     all_entries.extend(fetch_cisa_kev(lookback_hours, kev_records))
-    all_entries.extend(fetch_github_advisories(lookback_hours))
+    if results is not None:
+        results["CISA KEV"] = {"ok": kev_records is not None,
+                               "last_item": _newest(r.get("dateAdded") for r in kev_records or [])}
+    all_entries.extend(fetch_github_advisories(lookback_hours, results))
     logger.info(f"Total raw entries: {len(all_entries)}")
     return all_entries

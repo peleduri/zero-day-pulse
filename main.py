@@ -38,6 +38,11 @@ def main(argv=None) -> int:
         help="Beat KEV scoreboard rows "
              "(default: $PULSE_SCOREBOARD_PATH or state/kev_scoreboard.jsonl)",
     )
+    parser.add_argument(
+        "--health-file", default=None,
+        help="Feed health state "
+             "(default: $PULSE_HEALTH_PATH or state/feed_health.json)",
+    )
     args = parser.parse_args(argv)
 
     # Lazy imports so errors surface clearly
@@ -58,7 +63,18 @@ def main(argv=None) -> int:
     state = load_state(args.state_file)
     watchlist = watched_cves(state)
 
-    entries = collect_all_feeds(lookback_hours=args.lookback_hours, kev_records=kev_records)
+    feed_results = {}
+    entries = collect_all_feeds(lookback_hours=args.lookback_hours, kev_records=kev_records,
+                                results=feed_results)
+
+    # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
+    failing_feeds = []
+    try:
+        from pulse.health import record_health
+        failing_feeds = record_health(feed_results, args.output_dir, args.health_file)
+    except Exception as e:
+        logger.warning(f"[health] skipped: {e}")
+
     if not entries:
         logger.error("No entries collected — check network connectivity")
         return 1
@@ -123,6 +139,7 @@ def main(argv=None) -> int:
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
     print(f"  Breaches       : {len(breaches)}")
+    print(f"  Failing feeds  : {len(failing_feeds)}")
     if my_stack:
         print(f"  My Stack       : {sum(1 for f in findings if f.get('stack_match'))}")
     print(f"  Changes        : {len(changes)}{' (baseline run)' if state is None else ''}")
