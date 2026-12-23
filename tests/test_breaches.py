@@ -240,7 +240,7 @@ def test_sec_can_be_turned_off(monkeypatch):
 
 def test_configured_sec_agent_names_the_project_without_an_email():
     assert CFG["sec_user_agent"] == "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
-    assert CFG["sec_enabled"] is True
+    assert CFG["sec_enabled"] is False   # until a contact email is set
 
 
 # ── merging duplicates ───────────────────────────────────────────────────────
@@ -318,6 +318,7 @@ def test_strongest_source_leads(monkeypatch):
             return _Resp({"hits": {"hits": [sec]}})
         return _Resp([_pwn(Title="Voya Financial")])
     monkeypatch.setattr(br.fetch, "get", get)
+    monkeypatch.setattr(br, "load_config", lambda: {"breach_disclosures": {**CFG, "sec_enabled": True}})
     got = br.collect_breaches([_news(t) for t in VOYA] + [_news("Acme confirms data breach")], now=NOW)
     assert [b["kind"] for b in got] == ["sec", "news"]
     assert [a["source"] for a in got[0]["also"]] == ["Have I Been Pwned", "S", "S"]
