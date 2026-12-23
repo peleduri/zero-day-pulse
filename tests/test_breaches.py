@@ -201,8 +201,3 @@ def test_markdown_in_titles_is_inert():
     md = generate_markdown_report([], "now", breaches=[{"kind": "news", "title": title, "source": "S"}])
     for live in ("](", "![", "https://evil", "#1", "GH-2", "www.evil"):
         assert live not in md
-
-
-def test_footer_credits_parallel_only_when_used():
-    assert "parallel.ai" not in generate_html_report([], "now")
-    assert "parallel.ai" in generate_html_report([{"title": "t", "enrichment": {"cvss_score": 9}}], "now")

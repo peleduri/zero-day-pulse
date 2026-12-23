@@ -17,10 +17,6 @@ on:
         description: 'Hours to look back for new vulnerabilities'
         default: '24'
         required: false
-      max_enrich:
-        description: 'Max findings to enrich with Parallel AI'
-        default: '10'
-        required: false
 
 jobs:
   pulse:
@@ -53,13 +49,10 @@ jobs:
         id: pulse
         # C1: inputs passed via env vars, never interpolated into the shell command
         env:
-          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours || '24' }}
-          MAX_ENRICH: ${{ github.event.inputs.max_enrich || '10' }}
         run: |
           python main.py \
             --lookback-hours "$LOOKBACK_HOURS" \
-            --max-enrich "$MAX_ENRICH" \
             --output-dir reports
 
       - name: Commit reports, state and HTML dashboard

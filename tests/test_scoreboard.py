@@ -467,7 +467,7 @@ class EndToEndTests(unittest.TestCase):
                 return _Resp(data=[])
             return _Resp(status=404)
 
-        args = ["--skip-enrichment", "--lookback-hours", "48", "--output-dir", str(d / "reports"),
+        args = ["--lookback-hours", "48", "--output-dir", str(d / "reports"),
                 "--state-file", str(d / "state" / "last_run.json"),
                 "--signals-file", str(d / "state" / "first_signal.json"),
                 "--scoreboard-file", str(d / "state" / "kev_scoreboard.jsonl")]

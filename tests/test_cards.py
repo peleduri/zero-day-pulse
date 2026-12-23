@@ -1,8 +1,7 @@
 import re
 import unittest
 
-from pulse.report import (_advisory_url, _epss_label, _epss_level, _poc_url,
-                          generate_html_report, generate_markdown_report)
+from pulse.report import _epss_label, _epss_level, generate_html_report, generate_markdown_report
 
 
 def _body(html):
@@ -49,65 +48,6 @@ class KevBadgeTests(unittest.TestCase):
         html = _body(generate_html_report([_f()], "now"))
         self.assertNotIn("badge-kevdue", html)
         self.assertNotIn("badge-ransom", html)
-
-
-class ButtonTests(unittest.TestCase):
-    def test_poc_requires_true_and_safe_url(self):
-        ok = _f(enrichment={"exploit_available": True, "exploit_url": "https://github.com/x/poc"})
-        self.assertEqual(_poc_url(ok), "https://github.com/x/poc")
-        for e in ({"exploit_available": True, "exploit_url": "javascript:alert(1)"},
-                  {"exploit_available": True, "exploit_url": ""},
-                  {"exploit_available": None, "exploit_url": "https://github.com/x/poc"},
-                  {"exploit_available": False, "exploit_url": "https://github.com/x/poc"},
-                  {"exploit_available": "true", "exploit_url": "https://github.com/x/poc"}):
-            self.assertEqual(_poc_url(_f(enrichment=e)), "", e)
-        self.assertEqual(_poc_url(_f(enrichment=None)), "")
-
-    def test_poc_button_html(self):
-        html = generate_html_report([_f(enrichment={"exploit_available": True,
-                                                    "exploit_url": "https://github.com/x/poc"})], "now")
-        self.assertIn('<a class="btn btn-poc" href="https://github.com/x/poc" target="_blank" '
-                      'rel="noopener noreferrer">PoC Available</a>', html)
-        html = _body(generate_html_report([_f(enrichment={"exploit_available": True,
-                                                          "exploit_url": "javascript:alert(1)"})], "now"))
-        self.assertNotIn("btn-poc", html)
-        self.assertNotIn("javascript:", html)
-
-    def test_advisory_hidden_for_nvd_and_unsafe(self):
-        adv = lambda u: _advisory_url(_f(enrichment={"vendor_advisory": u}))
-        self.assertEqual(adv("https://www.fortiguard.com/psirt/FG-IR-1"), "https://www.fortiguard.com/psirt/FG-IR-1")
-        self.assertEqual(adv("https://nvd.nist.gov/vuln/detail/CVE-2026-0001"), "")
-        self.assertEqual(adv("https://NVD.NIST.GOV/vuln/detail/CVE-2026-0001"), "")
-        self.assertEqual(adv("https://sub.nvd.nist.gov/x"), "")
-        self.assertEqual(adv("https://nvd.nist.gov.evil.example/x"), "https://nvd.nist.gov.evil.example/x")
-        self.assertEqual(adv("javascript:alert(1)"), "")
-        self.assertEqual(adv("data:text/html,x"), "")
-        self.assertEqual(adv("http://[::1"), "")
-
-    def test_advisory_button_html(self):
-        html = generate_html_report([_f(enrichment={"vendor_advisory": "https://vendor.example/adv?a=1&b=2"})], "now")
-        self.assertIn('class="btn btn-advisory" href="https://vendor.example/adv?a=1&amp;b=2"', html)
-        html = _body(generate_html_report([_f(enrichment={"vendor_advisory": "https://nvd.nist.gov/x"})], "now"))
-        self.assertNotIn("btn-advisory", html)
-
-
-class VersionsLineTests(unittest.TestCase):
-    def test_presence(self):
-        both = generate_html_report([_f(enrichment={"affected_versions": "< 1.27.3",
-                                                     "fixed_version": "1.27.3"})], "now")
-        self.assertIn('Affected: <code>&lt; 1.27.3</code> → Fixed: <code>1.27.3</code>', both)
-        only_fixed = generate_html_report([_f(enrichment={"affected_versions": "Unknown",
-                                                          "fixed_version": "2.0"})], "now")
-        self.assertIn('<div class="versions">Fixed: <code>2.0</code></div>', only_fixed)
-        self.assertNotIn("Affected:", only_fixed)
-        none = _body(generate_html_report([_f(enrichment={"affected_versions": "", "fixed_version": "N/A"}),
-                                           _f()], "now"))
-        self.assertNotIn('class="versions"', none)
-
-    def test_markdown(self):
-        md = generate_markdown_report([_f(enrichment={"affected_versions": "< 1.27.3",
-                                                      "fixed_version": "1.27.3"})], "now")
-        self.assertIn("**Affected:** &lt; 1.27.3 → **Fixed:** 1.27.3", md)
 
 
 class StatsTests(unittest.TestCase):
@@ -193,9 +133,7 @@ class MyStackSectionTests(unittest.TestCase):
 class SafetyTests(unittest.TestCase):
     EVIL = _f(title='<script>alert("x")</script>', summary="<img src=x onerror=alert(1)>",
               source="<b>src</b>", in_kev=True, kev_due_date="<i>soon</i>", stack_match=["<x>"],
-              enrichment={"affected_versions": "<svg/onload=1>", "fixed_version": "\"'><a>",
-                          "exploit_available": True, "exploit_url": 'https://e.example/"><script>',
-                          "vendor_advisory": "https://v.example/'onmouseover='x"})
+              link="https://v.example/'onmouseover='x\"'><a><svg/onload=1>")
 
     def test_html_escapes_everything(self):
         html = generate_html_report([self.EVIL], "now", my_stack=["<x>"])

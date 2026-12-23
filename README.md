@@ -178,7 +178,7 @@ git clone https://github.com/peleduri/zero-day-pulse
 cd zero-day-pulse
 pip install -r requirements.txt
 
-python main.py --skip-enrichment --lookback-hours 48
+python main.py --lookback-hours 48
 ```
 
 Reports are written to `reports/latest.md` and `reports/latest.json`.
@@ -195,16 +195,10 @@ python -m pytest tests/
 | Flag | Default | Description |
 |---|---|---|
 | `--lookback-hours` | `24` | How far back to collect entries |
-| `--max-enrich` | `10` | Max findings to enrich (optional, see below) |
 | `--output-dir` | `reports` | Output directory for reports |
-| `--skip-enrichment` | off | Skip the optional enrichment step |
 | `--state-file` | `$PULSE_STATE_PATH` or `state/last_run.json` | Watchlist state for "what changed" (no file = baseline run, no changes) |
 | `--signals-file` | `$PULSE_SIGNALS_PATH` or `state/first_signal.json` | Beat KEV first signal per CVE |
 | `--scoreboard-file` | `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl` | Beat KEV rows (no file = go-live today) |
-
-### Optional: AI enrichment
-
-The live instance doesn't use this. The code can still add CVSS, PoC and patch details to the top findings through [Parallel AI](https://parallel.ai): set a `PARALLEL_API_KEY` Actions secret, or export it locally. Without the key the step is skipped.
 
 ---
 
@@ -222,7 +216,6 @@ zero-day-pulse/
 │   ├── filter.py            # Zero-day signal detection, dedup & sort
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
-│   ├── enrich.py            # Optional Parallel AI enrichment (off without a key)
 │   ├── report.py            # HTML dashboard + MD/JSON generation
 │   ├── state.py             # Watchlist state + "what changed" diff
 │   ├── scoreboard.py        # Beat KEV lead-time scoreboard
@@ -252,7 +245,7 @@ This tool fetches content from external sources and renders it publicly. The fol
 - **XML bomb / XXE**: Feed parsing uses [`defusedxml`](https://github.com/tiran/defusedxml)
 - **Supply chain**: All GitHub Actions are pinned to immutable commit SHAs; Python dependencies are pinned with `==`
 - **Shell injection**: `workflow_dispatch` inputs are passed via environment variables, never interpolated into shell commands
-- **Secrets**: none required. The optional `PARALLEL_API_KEY` is handled exclusively via GitHub Actions secrets — never logged or committed
+- **Secrets**: none. The pipeline uses no API keys
 
 ---
 
