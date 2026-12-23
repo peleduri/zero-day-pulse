@@ -362,7 +362,7 @@ def generate_changes_markdown(changes: Optional[List[Dict]]) -> str:
 
 # ── "Breach disclosures" (Markdown + HTML; data from pulse.breaches) ──────────
 
-_BREACH_LABEL = {"sec": "🏛 SEC filing", "hibp": "🔓 Leak", "news": "📰 News"}
+_BREACH_LABEL = {"sec": "🏛 SEC filing", "hibp": "🔓 Leak", "wa": "📋 State notice", "news": "📰 News"}
 
 
 _MD_SPECIAL_RE = re.compile(r"([\\`*_\[\]()!~|])")

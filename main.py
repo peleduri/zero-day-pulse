@@ -90,6 +90,14 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[EU exploited list] skipped: {e}")
 
+    # Washington State breach notices: one request, [] when switched off or down.
+    wa_notices = []
+    try:
+        from pulse.breaches import load_wa_notices
+        wa_notices = load_wa_notices(load_config(), feed_results)
+    except Exception as e:
+        logger.warning(f"[Washington notices] skipped: {e}")
+
     # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
     failing_feeds = []
     try:
@@ -140,7 +148,7 @@ def main(argv=None) -> int:
     breaches = []
     try:
         from pulse.breaches import collect_breaches
-        breaches = collect_breaches(entries)
+        breaches = collect_breaches(entries, wa_notices=wa_notices)
     except Exception as e:
         logger.warning(f"[breaches] skipped: {e}")
 

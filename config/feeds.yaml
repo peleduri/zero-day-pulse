@@ -360,6 +360,11 @@ breach_disclosures:
   # name plus a contact email. Set one in sec_user_agent (it is public), then turn this on.
   sec_enabled: false
   sec_user_agent: "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
+  # Off: notices filed with Washington State's Attorney General. The dataset states no licence, so
+  # this project's owner has to decide first. Set to true to turn it on; items credit the office.
+  # They count residents of Washington only, and run weeks late: hence a window of their own (max 30).
+  wa_enabled: false
+  wa_window_days: 30
   # A headline needs one incident term AND one disclosure term, and no exclude
   # term. Whole-word match, so list each form ("breach", "breaches", ...).
   incident_terms:

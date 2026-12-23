@@ -61,6 +61,7 @@ _SEC_RE = re.compile(r"https://www\.sec\.gov/Archives/edgar/data/([0-9]{1,10})/(
 KINDS = ("entered_kev", "epss_crossed", "ransomware_flag")
 BUCKETS = ("earlier", "same_day_or_late", "missed")
 FAIR_BUCKETS = ("earlier", "not_beatable", "same_run", "same_day_or_late", "missed")
+BREACH_SOURCES = {"sec": "SEC EDGAR", "hibp": "Have I Been Pwned", "wa": "Washington State Attorney General's Office"}
 SSVC = {"exploitation": ("none", "poc", "active"), "automatable": ("yes", "no"),
         "technical_impact": ("partial", "total")}
 AVAILABLE = ("kev_catalog", "epss", "change_history", "kev_lead_times")
@@ -418,15 +419,17 @@ def kev_lead_time(cve=None):
 
 
 def breach_row(b):
-    kind = one_of(b.get("kind"), ("sec", "hibp"))
+    kind = one_of(b.get("kind"), tuple(BREACH_SOURCES))
     if not kind:
         return None
     sec = fits(_SEC_RE, b.get("link"))
     if sec:
         cik, folder, filing = _SEC_RE.fullmatch(sec).groups()
         sec = "https://www.sec.gov/Archives/edgar/data/%s/%s/%s-index.htm" % (cik, folder, filing)
-    return {"source": {"sec": "SEC EDGAR", "hibp": "Have I Been Pwned"}[kind], "published": day(b.get("published")),
-            **known(accounts=count(b.get("accounts")), other_reports=count(b.get("other_reports")), link=sec)}
+    return {"source": BREACH_SOURCES[kind], "published": day(b.get("published")),
+            **known(accounts=None if kind == "wa" else count(b.get("accounts")),
+                    washington_residents=count(b.get("washington_residents")) if kind == "wa" else None,
+                    other_reports=count(b.get("other_reports")), link=sec)}
 
 
 def recent_breaches(days=7):
@@ -445,6 +448,9 @@ def recent_breaches(days=7):
                      "headlines_not_listed: breach headlines that only the dashboard shows.",
                      "published is the date filed or added, not the date of the breach. "
                      "The feed holds only its latest report, about a week."]}
+    if any("washington_residents" in b for b in dated):
+        out["about"].append("washington_residents: people in Washington State only, never the total. "
+                            "Do not compare it with accounts.")
     if not dated:
         out["answer"] = "No breach records seen by this feed in this period. That does not mean there were none."
     return out

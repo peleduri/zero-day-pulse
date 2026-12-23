@@ -12,8 +12,9 @@ Kinds and their extra fields:
 * ``epss_crossed``    -- ``threshold``, ``old_epss``, ``new_epss``
 * ``ransomware_flag`` -- ``kev_ransomware`` (the new value)
 * ``new_stack_hit``   -- none; the matching My Stack terms are never stored
-* ``breach_listed``   -- ``source`` (sec/hibp/news), ``id`` (hash), ``accounts``, ``also`` (ids
-  of the reports merged into it); no ``cve``
+* ``breach_listed``   -- ``source`` (sec/hibp/wa/news), ``id`` (hash), ``accounts``, ``also`` (ids
+  of the reports merged into it); no ``cve``. ``wa`` has ``washington_residents`` instead of
+  ``accounts``: residents of that state only, null if not known
 
 Only ids, dates, numbers and flags: no titles, names or links from feeds.
 """
@@ -57,16 +58,21 @@ def utc_stamp(dt: datetime) -> str:
 
 
 def breach_id(b: Dict) -> str:
-    """Stable id of a breach or of one of its ``also`` reports: the link of a filing
-    or leak, the title of a headline."""
+    """Stable id of a breach or of one of its ``also`` reports: our record number if it
+    has one, the link of a filing or leak, the title of a headline."""
+    if b.get("record"):
+        return hashlib.sha256(str(b["record"]).encode("utf-8", "replace")).hexdigest()[:16]
     link = safe_url(b.get("link"))
     key = link if link_host(link) in _RECORD_HOSTS else " ".join(str(b.get("title") or "").lower().split())
     return hashlib.sha256(key.encode("utf-8", "replace")).hexdigest()[:16]
 
 
 def breach_event(b: Dict) -> Dict:
-    return {"kind": "breach_listed", "source": b.get("kind"), "id": breach_id(b),
-            "accounts": b.get("accounts"), "also": [breach_id(a) for a in b.get("also") or []]}
+    event = {"kind": "breach_listed", "source": b.get("kind"), "id": breach_id(b),
+             "accounts": b.get("accounts"), "also": [breach_id(a) for a in b.get("also") or []]}
+    if event["source"] == "wa":
+        event["washington_residents"] = b.get("washington_residents")
+    return event
 
 
 def find_breach(events: List[Dict], new: Dict) -> Optional[Dict]:
@@ -94,10 +100,13 @@ def _clean(raw) -> Optional[Dict]:
         return None
     out = {"date": utc_stamp(when), "run_id": run_id if _RUN_ID_RE.fullmatch(run_id) else "", "kind": kind}
     if kind == "breach_listed":
-        if raw.get("source") not in ("sec", "hibp", "news") or not _BREACH_ID_RE.fullmatch(str(raw.get("id"))):
+        if raw.get("source") not in ("sec", "hibp", "wa", "news") or not _BREACH_ID_RE.fullmatch(str(raw.get("id"))):
             return None
         out.update(source=raw["source"], id=raw["id"])
-        if type(raw.get("accounts")) is int:
+        if raw["source"] == "wa":
+            residents = raw.get("washington_residents")
+            out["washington_residents"] = residents if type(residents) is int and residents >= 0 else None
+        elif type(raw.get("accounts")) is int:
             out["accounts"] = raw["accounts"]
         also = raw.get("also") if isinstance(raw.get("also"), list) else []
         also = sorted({a for a in also if isinstance(a, str) and _BREACH_ID_RE.fullmatch(a)} - {raw["id"]})

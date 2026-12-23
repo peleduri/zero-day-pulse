@@ -163,11 +163,13 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 |---|---|
 | [SEC EDGAR](https://www.sec.gov/edgar/search/) | Every 8-K or 8-K/A with Item 1.05 (Material Cybersecurity Incidents) from the last 7 days. Written by the company itself. **Off by default:** needs a contact email, see below |
 | [Have I Been Pwned](https://haveibeenpwned.com) | Verified breaches of 1M+ accounts added in the last 7 days. The hack itself can be older |
+| [Washington State Attorney General](https://www.atg.wa.gov/data-breach-notifications) | **Off by default.** Breach notices filed in the last 30 days. See below |
 | Feeds tagged `news` | Headlines like "Acme confirms data breach" within the lookback window |
 
 - Reports about the same company within three days become one item, led by the strongest source (SEC, then HIBP, then news). The rest are listed under it as "Also", and under `also` in the JSON.
 - Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it off.
 - **SEC filings are off.** The SEC refuses automated clients that don't give a name and a contact email. To turn them on, set `sec_user_agent` to yours and `sec_enabled` to `true`. The config file is public, so use an address you don't mind sharing.
+- **Washington notices:** the [dataset](https://data.wa.gov/d/sb4j-ca4h) states no licence, so whoever runs the project decides. To turn it on, set `wa_enabled: true`; items credit the Washington State Attorney General's Office. The numbers count residents of Washington only, not everyone affected, and are labelled that way. Notices can appear weeks after filing, so each shows its filing date.
 - **Limits:** headline matching has no company-size filter. Headlines are merged only when the wording makes the victim clear, so some breaches still show up twice. Two incidents at one company within three days become one item. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
 
 ---

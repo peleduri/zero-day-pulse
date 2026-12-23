@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from pulse.breaches import WA_NAME, wa_enabled
 from pulse.cve import norm_cve, valid_cves
 
 logger = logging.getLogger(__name__)
@@ -53,6 +54,9 @@ _ECOSYSTEM_ALIASES = {"pypi": "pip", "packagist": "composer", "crates.io": "rust
                       "github actions": "actions", "golang": "go"}
 # Who may be named as saying "exploited". Anything else is dropped.
 CLAIM_SOURCES = ("ENISA / EU CSIRTs network",)
+# The Washington notices are off by default. Their kind, fields and texts are in the files
+# and schemas only while they are on, which is when config_sources names them.
+BREACH_SOURCES = {"sec": "SEC EDGAR", "hibp": "Have I Been Pwned"}
 SSVC = {"exploitation": ("none", "poc", "active"), "automatable": ("yes", "no"),
         "technical_impact": ("partial", "total")}
 BUCKETS = ("earlier", "same_day_or_late", "missed")
@@ -77,6 +81,7 @@ EXTERNAL = {
 _GHSA = r"GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}"
 _GHSA_URL_RE = re.compile(rf"https://github\.com/advisories/({_GHSA})")
 _SEC_URL = r"https://www\.sec\.gov/Archives/edgar/data/[0-9]{1,10}/[0-9]{18}/[0-9]{10}-[0-9]{2}-[0-9]{6}-index\.htm"
+_WA_URL = r"https://www\.atg\.wa\.gov/data-breach-notifications"
 _CVE = r"CVE-[0-9]{4}-[0-9]{4,19}"
 _LINK = rf"(?:https://nvd\.nist\.gov/vuln/detail/{_CVE}|https://github\.com/advisories/{_GHSA})"
 _STAMP = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"
@@ -153,7 +158,10 @@ def _dict(value) -> Dict:
 def config_sources() -> List[str]:
     """Feed names from our own config, plus the built-in sources."""
     from pulse.feeds import load_config
-    names = [str(f["name"]) for f in _dicts(_dict(load_config()).get("feeds")) if f.get("name")]
+    config = _dict(load_config())
+    names = [str(f["name"]) for f in _dicts(config.get("feeds")) if f.get("name")]
+    if wa_enabled(config):
+        names.append(WA_NAME)
     return sorted({*names, *BUILT_IN_SOURCES})
 
 
@@ -258,13 +266,22 @@ def _changes(changes, history, run_id, now: datetime, kev_lookup) -> List[Dict]:
                   key=lambda c: (c["date"], c["kind"], c["cve"]), reverse=True)
 
 
-def _breach(b: Dict) -> Optional[Dict]:
-    """SEC and HIBP records only: a headline has no company field, only its title."""
-    kind = _one_of(b.get("kind"), ("sec", "hibp"))
+def _breach_sources(sources) -> Dict[str, str]:
+    return {**BREACH_SOURCES, "wa": WA_NAME} if WA_NAME in sources else BREACH_SOURCES
+
+
+def _breach(b: Dict, known: Dict[str, str]) -> Optional[Dict]:
+    """Records only: a headline has no company field, only its title."""
+    kind = _one_of(b.get("kind"), tuple(known))
     if not kind:
         return None
+    if kind == "wa":        # never as "accounts": it is one state's residents, not a total
+        return {"kind": kind, "published": _day(b.get("published")), "source": known[kind],
+                "other_reports": len(_dicts(b.get("also"))),
+                "washington_residents": _int(b.get("washington_residents")),
+                **_known(company=_external("company", b.get("company")), link=_match(_WA_URL, b.get("link")))}
     return {"kind": kind, "published": _day(b.get("published")),
-            "source": {"sec": "SEC EDGAR", "hibp": "Have I Been Pwned"}[kind],
+            "source": known[kind],
             "other_reports": len(_dicts(b.get("also"))),
             **_known(company=_external("company", b.get("company")), accounts=_int(b.get("accounts")),
                      link=_match(_SEC_URL, b.get("link")))}
@@ -322,7 +339,7 @@ def build(findings, *, state=None, changes=None, history=None, scoreboard=None, 
     items = _that_fit(items)
     change_items = _changes(changes, history, run_id, now, kev_lookup)
     all_breaches = _dicts(breaches)
-    breach_items = [x for x in map(_breach, all_breaches) if x]
+    breach_items = [x for x in (_breach(b, _breach_sources(sources)) for b in all_breaches) if x]
     sb = _dict(scoreboard)
     oldest = (now - timedelta(days=LEAD_TIME_DAYS)).date().isoformat()
     rows = [x for x in (_lead_time(r, _dict(sb.get("fair_buckets")), kev_lookup, sources, oldest)
@@ -360,7 +377,7 @@ def build(findings, *, state=None, changes=None, history=None, scoreboard=None, 
                           "breaches": breach_items},
     }
     files["index.json"] = {**head, "base_url": base_url, "files": [
-        {"file": name, "schema": _schema_name(name), "about": ABOUT[name]} for name in files]}
+        {"file": name, "schema": _schema_name(name), "about": _about(sources)[name]} for name in files]}
     files.update({_schema_name(name): schema for name, schema in schemas(sources, base_url).items()})
     return files
 
@@ -375,6 +392,13 @@ ABOUT = {
     "breaches.json":       "Companies that filed a breach with the SEC or were added to Have I Been Pwned.",
     "index.json":          "This list.",
 }
+
+
+def _about(sources) -> Dict[str, str]:
+    if WA_NAME not in sources:
+        return ABOUT
+    return {**ABOUT, "breaches.json": "Companies that filed a breach with the SEC, were added to Have I Been Pwned, "
+                                      "or sent a breach notice to Washington State."}
 
 
 def _schema_name(name: str) -> str:
@@ -475,13 +499,18 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
         "first_signal_source": source,
         "corrected": _t("boolean", "Corrected by hand; the reason is in config/scoreboard_corrections.yaml."),
     }, ("kev_due_date", "kev_ransomware", "vendor", "product", "fair_bucket", "first_signal_source", "corrected"))
+    known = _breach_sources(sources)
+    residents = {"washington_residents": _t(
+        "integer", "Kind wa only: residents of Washington State affected. Not the total number of people, "
+                   "so never compare it with accounts. null: not known.", True, minimum=0)} if "wa" in known else {}
     breach = _obj({
-        "kind": _enum(("sec", "hibp")), "published": _text(_DAY, "Date filed or added, not the date of the breach.", True),
-        "source": _enum(("SEC EDGAR", "Have I Been Pwned")),
+        "kind": _enum(known), "published": _text(_DAY, "Date filed or added, not the date of the breach.", True),
+        "source": _enum(known.values()),
         "other_reports": _t("integer", "Further reports merged into this one.", minimum=0),
         "company": _ext("company", "the filing or Have I Been Pwned"), "accounts": count,
-        "link": _text(_SEC_URL, "The SEC filing."),
-    }, ("company", "accounts", "link"))
+        "link": _text(f"{_SEC_URL}|{_WA_URL}", "The SEC filing, or Washington's list of notices.") if residents
+                else _text(_SEC_URL, "The SEC filing."), **residents,
+    }, ("company", "accounts", "link", *residents))
     counts = ("findings", "findings_listed", "kev", "zero_day", "findings_with_packages", "changes",
               "breaches_listed", "breach_headlines_not_listed")
     names = [n for n in ABOUT if n != "index.json"]
@@ -516,7 +545,7 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
         "index.json": {
             "base_url": _t("string", const=base_url),
             "files": _list(_obj({"file": _enum(names), "schema": _enum(map(_schema_name, names)),
-                                 "about": _enum(ABOUT[n] for n in names)})),
+                                 "about": _enum(_about(sources)[n] for n in names)})),
         },
     }
     head = {"schema_version": _t("integer", const=SCHEMA_VERSION),
@@ -524,7 +553,7 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
             "note": _t("string", const=NOT_LISTED)}
     return {name: {"$schema": "https://json-schema.org/draft/2020-12/schema",
                    "$id": base_url + _schema_name(name), "title": f"Zero Day Pulse {name}",
-                   **_obj({**head, **body}, about=ABOUT[name])}
+                   **_obj({**head, **body}, about=_about(sources)[name])}
             for name, body in bodies.items()}
 
 

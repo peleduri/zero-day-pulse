@@ -315,6 +315,19 @@ def test_recent_breaches_says_that_names_are_missing(feed):
     assert empty["breaches"] == [] and "does not mean there were none" in empty["answer"]
 
 
+def test_a_washington_count_is_never_an_account_total(feed):
+    """That source is off by default. When it is on, its rows must not be dropped or mixed up."""
+    assert not any("washington" in a for a in ok("recent_breaches")["about"])
+    feed.files["breaches.json"]["breaches"].append(
+        {"kind": "wa", "published": day(2), "company": "Acme", "accounts": 5, "washington_residents": 1234,
+         "other_reports": 0, "link": "https://www.atg.wa.gov/data-breach-notifications"})
+    ms._cache.clear()
+    out = ok("recent_breaches")
+    row = next(b for b in out["breaches"] if b["source"].startswith("Washington"))
+    assert row["washington_residents"] == 1234 and "accounts" not in row and "Acme" not in json.dumps(out)
+    assert not any("did not fit" in w for w in out["warnings"]) and "never the total" in out["about"][-1]
+
+
 # ── the feed: age, failures, hostile content ──────────────────────────────────
 
 ALL = [("changes_since", {"since": day(5)}), ("cve_status", {"cve": "CVE-2026-1000"}),
