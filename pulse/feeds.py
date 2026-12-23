@@ -329,23 +329,31 @@ def _ghsa_packages(adv: Dict) -> List[Dict]:
             for affected, fixed, _ in fixes_only(parts)]
 
 
+ADVISORIES_URL = "https://api.github.com/advisories"
+
+
+def github_headers() -> Dict:
+    """Headers for ADVISORIES_URL only: they can hold the workflow's read-only token."""
+    headers = {**REQUEST_HEADERS, "Accept": "application/vnd.github+json"}
+    # Without a token GitHub counts requests per IP address, and Actions runners
+    # share theirs, so the limit can be used up before we ask. fetch.get never
+    # sends this header to another host.
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) -> List[Dict]:
     """Fetch GitHub Security Advisories via the REST API (Atom endpoint returns 406)."""
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
-    url = "https://api.github.com/advisories"
+    url = ADVISORIES_URL
     entries = []
     results = {} if results is None else results
     results["GitHub Security Advisories"] = {"ok": False, "last_item": None}
     try:
         params = {"per_page": 100, "sort": "published", "direction": "desc"}
-        headers = {**REQUEST_HEADERS, "Accept": "application/vnd.github+json"}
-        # Without a token GitHub counts requests per IP address, and Actions runners
-        # share theirs, so the limit can be used up before we ask. fetch.get never
-        # sends this header to another host.
-        token = os.environ.get("GITHUB_TOKEN", "").strip()
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
-        resp = fetch.get(url, headers=headers, params=params)
+        resp = fetch.get(url, headers=github_headers(), params=params)
         advisories = resp.json()
         for adv in advisories:
             published_raw = adv.get("published_at", "")

@@ -174,6 +174,20 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 
 ---
 
+## Malicious packages
+
+Packages that [GitHub's advisory database](https://github.com/advisories?query=type%3Amalware) lists as malware. They rarely have a CVE, so they get their own section at the end of the report and dashboard: counts per day and ecosystem for the last 7 days, and a short list.
+
+- **If you installed a listed version**, treat that machine as compromised and rotate, from a clean machine, every password, key and token it could reach. Updating or removing the package is not enough.
+- **Name matches** come first. A package matches when its whole name or npm scope is in `my_stack`. It can be an impostor, and lookalikes such as `redis-helperz` are not matched.
+- Similar names from one ecosystem and day become one line with a count. That doesn't mean one attacker made them all. The single reports are in [`malware.json`](https://peleduri.github.io/zero-day-pulse/malware.json).
+- "At least" and "≥" mean the list was too long to read in full, a request failed or a record was incomplete.
+- A package that isn't listed is not known to be safe.
+
+They never affect the findings, the change list, the watchlist or Beat KEV. Turn it off with `malicious_packages.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml).
+
+---
+
 ## Threat context
 
 Some stories matter but aren't vulnerabilities, like attackers using the ARTEX AI pentest framework. These get a short sourced blurb and their latest headlines, and cards that name them get a "Mentions ARTEX" badge.
@@ -362,6 +376,7 @@ zero-day-pulse/
 │   ├── cve_record.py        # CVE records: versions, SSVC, publication dates
 │   ├── claims.py            # Does a text say a bug IS being exploited?
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
+│   ├── malware.py           # Malicious packages from GitHub's advisory database
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
 │   ├── report.py            # HTML dashboard + MD/JSON generation
 │   ├── private_stack.py     # The dashboard's private stack, kept in the reader's browser
@@ -392,6 +407,7 @@ Generated files live on the [`data` branch](https://github.com/peleduri/zero-day
 │   ├── latest.json          # Same as reports/latest.json
 │   ├── scoreboard.json      # Beat KEV numbers
 │   ├── health.json          # Feed health
+│   ├── malware.json         # Malicious packages of the last 7 days
 │   ├── history.json         # Changes of the last 30 days
 │   ├── feeds/               # findings.xml, changes.xml, breaches.xml
 │   ├── agent/v1/            # Agent file: JSON and schemas

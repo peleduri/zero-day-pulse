@@ -485,6 +485,16 @@ campaigns:
 eu_exploited_list:
   enabled: true
 
+# ── Malicious packages ────────────────────────────────────────────────────────
+# Packages GitHub's advisory database lists as malware. A section of its own: never a
+# finding, a change, a watchlist entry or a Beat KEV signal. A my_stack term matches only
+# when it is the whole package name or the npm scope. false or no section = off.
+malicious_packages:
+  enabled: true
+  window_days: 7     # whole UTC days including today, at most 14
+  max_pages: 20      # requests per run, 100 advisories each, at most 50
+  max_items: 20      # lines listed in the report, at most 50; all of them are in docs/malware.json
+
 cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 
 # Where the dashboard is served and the prefix of every id in docs/feeds/*.xml.
