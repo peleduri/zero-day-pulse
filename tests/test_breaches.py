@@ -14,11 +14,9 @@ class _Resp:
     def __init__(self, payload, error=None):
         self._payload, self._error = payload, error
 
-    def raise_for_status(self):
+    def json(self):
         if self._error:
             raise self._error
-
-    def json(self):
         return self._payload
 
 
@@ -100,7 +98,7 @@ def test_sec_keeps_item_105_once_per_filing(monkeypatch):
         _hit(adsh="0001234567-26-000003", form="8-K/A"),
         _hit(adsh="../../evil"),
     ]}}
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: calls.append(kw) or _Resp(payload))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: calls.append(kw) or _Resp(payload))
     got = br.fetch_sec_incidents(7, "me me@example.com", NOW)
     assert len(got) == 2
     assert got[0]["company"] == "ACME INC (ACME)"
@@ -114,11 +112,11 @@ def test_sec_keeps_item_105_once_per_filing(monkeypatch):
 def test_sec_retries_once_then_gives_up(monkeypatch):
     monkeypatch.setattr(br.time, "sleep", lambda s: None)
     replies = [_Resp({}, RuntimeError("500")), _Resp({"hits": {"hits": [_hit()]}})]
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: replies.pop(0))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: replies.pop(0))
     assert len(br.fetch_sec_incidents(7, "ua", NOW)) == 1
 
     n = []
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: n.append(1) or _Resp({}, RuntimeError("500")))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: n.append(1) or _Resp({}, RuntimeError("500")))
     assert br.fetch_sec_incidents(7, "ua", NOW) == []
     assert len(n) == br.SEC_ATTEMPTS
 
@@ -131,7 +129,7 @@ def _pwn(**kw):
 def test_hibp_filters(monkeypatch):
     rows = [_pwn(), _pwn(Name="Small", PwnCount=999_999), _pwn(Name="Old", AddedDate="2026-12-02T05:03:09Z"),
             _pwn(Name="Unverified", IsVerified=False), _pwn(Name="Combo", IsStealerLog=True)]
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp(rows))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: _Resp(rows))
     got = br.fetch_hibp_breaches(7, 1_000_000, NOW)
     assert [b["title"] for b in got] == ["Acme: 2,000,000 accounts leaked"]
     assert "Breached 2026-11-11" in got[0]["detail"]
@@ -144,7 +142,7 @@ def test_one_source_down_keeps_the_others(monkeypatch):
         if "sec.gov" in url:
             raise RuntimeError("down")
         return _Resp([_pwn()])
-    monkeypatch.setattr(br.requests, "get", get)
+    monkeypatch.setattr(br.fetch, "get", get)
     got = br.collect_breaches([_news("Acme confirms data breach")], now=NOW)
     assert [b["kind"] for b in got] == ["hibp", "news"]
 
@@ -172,19 +170,19 @@ def test_report_has_no_section_without_breaches():
 
 def test_malformed_records_are_skipped_not_fatal(monkeypatch):
     bad = [None, "x", _pwn(PwnCount="many"), _pwn(AddedDate=5), _pwn(DataClasses=5)]
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp(bad + [_pwn(Title="A\n# B")]))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: _Resp(bad + [_pwn(Title="A\n# B")]))
     assert [b["company"] for b in br.fetch_hibp_breaches(7, 1_000_000, NOW)] == ["A # B"]
 
     hits = [None, _hit(), _hit(adsh="0001234567-26-000009"), _hit(adsh="0001234567-26-000008")]
     hits[1]["_source"]["ciks"] = ["abc"]
     hits[2]["_source"]["display_names"] = [None]
-    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp({"hits": {"hits": hits}}))
+    monkeypatch.setattr(br.fetch, "get", lambda url, **kw: _Resp({"hits": {"hits": hits}}))
     assert [b["company"] for b in br.fetch_sec_incidents(7, "ua", NOW)] == ["CIK 723603", "ACME INC (ACME)"]
 
 
 def test_sec_reads_every_page(monkeypatch):
     pages = {0: [_hit(items=("8.01",))] * br.SEC_PAGE_SIZE, br.SEC_PAGE_SIZE: [_hit()]}
-    monkeypatch.setattr(br.requests, "get",
+    monkeypatch.setattr(br.fetch, "get",
                         lambda url, params, **kw: _Resp({"hits": {"hits": pages[params["from"]]}}))
     assert len(br.fetch_sec_incidents(7, "ua", NOW)) == 1
 
@@ -201,3 +199,10 @@ def test_markdown_in_titles_is_inert():
     md = generate_markdown_report([], "now", breaches=[{"kind": "news", "title": title, "source": "S"}])
     for live in ("](", "![", "https://evil", "#1", "GH-2", "www.evil"):
         assert live not in md
+
+
+@pytest.mark.parametrize("odd", ["0001-01-01 00:00:00+23:59", "9999-12-31T23:59:59-23:59"])
+def test_out_of_range_news_date_sorts_last(odd):
+    got = br.match_news([_news("Old confirms data breach", published=odd),
+                         _news("New confirms data breach")], CFG)
+    assert [b["title"] for b in got] == ["New confirms data breach", "Old confirms data breach"]

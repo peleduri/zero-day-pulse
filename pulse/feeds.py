@@ -29,13 +29,14 @@ def _patch_namespaces(raw: bytes) -> bytes:
     if not to_inject:
         return raw
     injection = b" " + b" ".join(to_inject)
-    return re.sub(rb"(<(?![?!])[^>]+?)(\/?>)", lambda m: m.group(1) + injection + m.group(2), raw, count=1)
+    # [^<>], not [^>]: rescanning from every "<" made this quadratic
+    return re.sub(rb"(<(?![?!])[^<>]+?)(\/?>)", lambda m: m.group(1) + injection + m.group(2), raw, count=1)
 
-import requests
 import yaml
 from pathlib import Path
 
-# filter.py imports nothing from pulse.*, so this cannot form an import cycle.
+# fetch.py and filter.py import nothing from pulse.*, so this cannot form an import cycle.
+from pulse import fetch
 from pulse.filter import extract_cve_ids
 
 
@@ -61,8 +62,7 @@ def strip_html(text: str) -> str:
 logger = logging.getLogger(__name__)
 
 CONFIG_PATH = Path(__file__).parent.parent / "config" / "feeds.yaml"
-REQUEST_HEADERS = {"User-Agent": "zero-day-pulse/1.0 (github.com/peleduri/zero-day-pulse)"}
-REQUEST_TIMEOUT = 20
+REQUEST_HEADERS = {"User-Agent": fetch.USER_AGENT}
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 
 # XML namespace shortcuts
@@ -117,7 +117,7 @@ def _parse_date(raw: str | None) -> datetime | None:
         try:
             dt = datetime.strptime(raw, fmt)
             return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-        except ValueError:
+        except (ValueError, OverflowError):  # overflow: year 1 or 9999 shifted to UTC
             continue
     return None
 
@@ -230,8 +230,7 @@ def fetch_feed(name: str, url: str, tags: List[str], lookback_hours: int, extra_
     cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
     try:
         headers = {**REQUEST_HEADERS, **(extra_headers or {})}
-        resp = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
-        resp.raise_for_status()
+        resp = fetch.get(url, headers=headers)
         root = _safe_ET.fromstring(_patch_namespaces(resp.content))
 
         # Detect Atom vs RSS
@@ -294,8 +293,7 @@ def fetch_github_advisories(lookback_hours: int) -> List[Dict]:
     try:
         params = {"per_page": 100, "sort": "published", "direction": "desc"}
         headers = {**REQUEST_HEADERS, "Accept": "application/vnd.github+json"}
-        resp = requests.get(url, headers=headers, params=params, timeout=REQUEST_TIMEOUT)
-        resp.raise_for_status()
+        resp = fetch.get(url, headers=headers, params=params)
         for adv in resp.json():
             published_raw = adv.get("published_at", "")
             published = _parse_date(published_raw)

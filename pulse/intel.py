@@ -8,16 +8,13 @@ import logging
 import re
 from typing import Dict, List, Optional, Tuple
 
-import requests
-
+from pulse import fetch
 from pulse.feeds import KEV_URL, REQUEST_HEADERS, load_config
 
 logger = logging.getLogger(__name__)
 
 EPSS_URL = "https://api.first.org/data/v1/epss"
 EPSS_BATCH_SIZE = 100
-EPSS_TIMEOUT = 30
-KEV_TIMEOUT = 30
 
 _CVE_ID_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 
@@ -45,8 +42,7 @@ def load_kev_catalog() -> Optional[Tuple[List[Dict], KevLookup]]:
     failure (network, HTTP status, or unexpected shape).
     """
     try:
-        resp = requests.get(kev_url(), headers=REQUEST_HEADERS, timeout=KEV_TIMEOUT)
-        resp.raise_for_status()
+        resp = fetch.get(kev_url(), headers=REQUEST_HEADERS)
         data = resp.json()
         records = data.get("vulnerabilities") if isinstance(data, dict) else None
         if not isinstance(records, list):
@@ -111,8 +107,7 @@ def fetch_epss(cves) -> Optional[EpssScores]:
         # IDs are regex-validated above, so they are safe to place in the query string.
         url = f"{EPSS_URL}?cve={','.join(batch)}"
         try:
-            resp = requests.get(url, headers=REQUEST_HEADERS, timeout=EPSS_TIMEOUT)
-            resp.raise_for_status()
+            resp = fetch.get(url, headers=REQUEST_HEADERS)
             scores.update(_parse_epss_batch(resp.json()))
         except Exception as e:
             logger.warning(f"[EPSS] batch {i // EPSS_BATCH_SIZE + 1} failed, discarding all EPSS data: {e}")

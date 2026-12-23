@@ -468,12 +468,8 @@ NEWS_URL = "https://news.example/feed.xml"
 
 
 class _Resp:
-    def __init__(self, status=200, body=b"", data=None):
-        self.status_code, self.content, self._data = status, body, data
-
-    def raise_for_status(self):
-        if self.status_code >= 400:
-            raise RuntimeError(f"HTTP {self.status_code}")
+    def __init__(self, body=b"", data=None):
+        self.content, self._data = body, data
 
     def json(self):
         return self._data
@@ -505,13 +501,13 @@ class EndToEndTests(unittest.TestCase):
                 return _Resp(data={"data": []})
             if url.startswith("https://api.github.com/advisories"):
                 return _Resp(data=[])
-            return _Resp(status=404)
+            raise RuntimeError("HTTP 404")
 
         args = ["--lookback-hours", "48", "--output-dir", str(d / "reports"),
                 "--state-file", str(d / "state" / "last_run.json"),
                 "--signals-file", str(d / "state" / "first_signal.json"),
                 "--scoreboard-file", str(d / "state" / "kev_scoreboard.jsonl")]
-        with mock.patch("requests.get", side_effect=fake_get), \
+        with mock.patch("pulse.fetch.get", side_effect=fake_get), \
                 mock.patch.object(pfeeds, "load_config", return_value=cfg), \
                 mock.patch("pulse.intel.load_config", return_value=cfg), \
                 mock.patch.object(pfeeds.time, "sleep"), \

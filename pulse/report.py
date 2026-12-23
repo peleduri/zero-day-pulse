@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import html as _html_mod
 import json
 import logging
@@ -7,7 +9,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from pulse.urls import safe_url
+from pulse.urls import clean_text, link_host, replace_surrogates, safe_url
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +52,7 @@ SUMMARY_EXCERPT_LEN = 400
 
 def _clip(val, limit: int = TITLE_MAX_LEN) -> str:
     """External text on one line, cut to ``limit`` characters. NOT escaped."""
-    text = " ".join(str(val or "").split())
+    text = " ".join(clean_text(val or "").split())
     return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
 
@@ -221,7 +223,7 @@ def _md_text(text) -> str:
     """External text as one inert Markdown line: no HTML, links, images, block
     markers, @mentions or #123 / GH-123 / owner/repo#123 cross-references.
     Escapes, so call it once, on raw text."""
-    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(str(text or "").split())))
+    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(clean_text(text or "").split())))
     text = re.sub(r"#(?=\d)", "#\u200b", text)
     text = re.sub(r"(?<![a-z0-9])(GH)-(?=\d)", "\\1-\u200b", text, flags=re.IGNORECASE)
     text = re.sub(r"://", ":\u200b//", text)  # bare URLs autolink
@@ -234,7 +236,7 @@ def _md_text(text) -> str:
 def _md_code(text) -> str:
     """External text as a code span. Nothing is live or unescaped inside one, so
     only a backtick or a line break could end it."""
-    return "`" + (" ".join(str(text).replace("`", "'").split()) or "?") + "`"
+    return "`" + (" ".join(clean_text(text).replace("`", "'").split()) or "?") + "`"
 
 
 def _date_or_unknown(b: Dict) -> str:
@@ -266,10 +268,7 @@ def _breaches_html(breaches: Optional[List[Dict]]) -> str:
         return ""
     items = []
     for b in breaches:
-        title = _esc(_title(b))
-        link = _safe_url(b.get("link"))
-        if link:
-            title = f'<a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        title = _headline_html(b.get("link"), _title(b))
         meta = " · ".join(_esc(p) for p in (_clip(_text(b.get("detail"))), b.get("source"),
                                             _date_or_unknown(b)) if p)
         items.append(f'<li><span class="badge badge-breach">{_esc(_BREACH_LABEL.get(b.get("kind"), ""))}</span> '
@@ -329,7 +328,7 @@ def _campaigns_html(campaigns: Optional[List[Dict]]) -> str:
             parts.append(f'<div class="sb-muted">{" · ".join(meta)}</div>')
         if c.get("headlines"):
             items = "".join(
-                f'<li>{anchor(h.get("link"), _title(h))}'
+                f'<li>{_headline_html(h.get("link"), _title(h))}'
                 f'<div class="sb-muted">{_esc(h.get("source") or "")} · {_date_or_unknown(h)}</div></li>'
                 for h in c["headlines"])
             parts.append(f'<ul class="context-news">{items}</ul>')
@@ -423,11 +422,26 @@ def _badge_key(f: Dict) -> str:
 
 def _esc(text: str) -> str:
     # L1: use stdlib so both " and ' are escaped
-    return _html_mod.escape(str(text), quote=True)
+    return _html_mod.escape(clean_text(text), quote=True)
 
 
 # H1: block javascript: and other non-http schemes
 _safe_url = safe_url
+
+
+HOST_MAX_LEN = 40
+
+
+def _headline_html(url, text) -> str:
+    """Escaped text, linked and followed by the destination host when ``url`` is safe."""
+    url = _safe_url(url)
+    if not url:
+        return _esc(text)
+    host = link_host(url).removeprefix("www.")
+    if len(host) > HOST_MAX_LEN:
+        host = "…" + host[-HOST_MAX_LEN:]  # the end says who owns it
+    return (f'<a href="{_esc(url)}" target="_blank" rel="noopener noreferrer">{_esc(text)}</a>'
+            f' <span class="host">({_esc(host)})</span>')
 
 
 def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
@@ -456,12 +470,8 @@ def _changes_html(changes: Optional[List[Dict]]) -> str:
         icon, text = _change_text(c)
         item = f'<span class="change-icon">{icon}</span> {_esc(text)}'
         title = _clip(_text(c.get("title")))
-        link = _safe_url(c.get("link"))
-        if title and link:
-            item += (f' — <a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">'
-                     f'{_esc(title)}</a>')
-        elif title:
-            item += f" — {_esc(title)}"
+        if title:
+            item += f' — {_headline_html(c.get("link"), title)}'
         items.append(f'<li class="change change-{_esc(c.get("kind", ""))}">{item}</li>')
     return ('<section class="section changes-section">'
             f'<h2 class="section-head changes-head">⚡ Changed since last run '
@@ -594,6 +604,186 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
     """)
 
 
+# The dashboard's only inline style and script. The CSP allows each by the hash of
+# its exact text, so injected markup can neither run nor restyle the page.
+_CSS = """
+:root {
+  --bg: #0d1117; --surface: #161b22; --surface2: #1c2128;
+  --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+  --red: #f85149; --red-dim: rgba(248,81,73,.15);
+  --orange: #f0883e; --orange-dim: rgba(240,136,62,.15);
+  --yellow: #d29922; --yellow-dim: rgba(210,153,34,.15);
+  --blue: #58a6ff; --blue-dim: rgba(88,166,255,.15);
+  --green: #3fb950;
+  --amber: #e3b341; --amber-dim: rgba(227,179,65,.15);
+  --grey: #6e7681;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        font-size: 15px; line-height: 1.6; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: .85em; }
+
+/* ── header ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 2rem;
+  display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: .6rem; }
+.pulse-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0 var(--red);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(248,81,73,.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(248,81,73,0); }
+  100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); }
+}
+.brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.5px; }
+.stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
+.stat-value { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.stat-value.kev     { color: var(--red); }
+.stat-value.zeroday { color: var(--orange); }
+.stat-value.epss    { color: var(--red); }
+.stat-value.stack   { color: var(--amber); }
+.stat-label { font-size: .65rem; text-transform: uppercase;
+               letter-spacing: .05em; color: var(--muted); margin-top: .15rem; }
+.generated { margin-left: auto; font-size: .8rem; color: var(--muted); }
+
+/* ── main ── */
+main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: flex; flex-direction: column; gap: .875rem; }
+
+/* ── cards ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--border);
+  /* Feed titles and summaries carry unbreakable tokens (long dotted
+     identifiers, bare URLs) that otherwise push the page wider than a
+     phone viewport and make the whole dashboard scroll sideways. */
+  overflow-wrap: anywhere;
+}
+.card-kev     { border-left-color: var(--red);    background: linear-gradient(90deg, var(--red-dim) 0%, var(--surface) 60%); }
+.card-zeroday { border-left-color: var(--orange); background: linear-gradient(90deg, var(--orange-dim) 0%, var(--surface) 60%); }
+.card-high    { border-left-color: var(--yellow); background: linear-gradient(90deg, var(--yellow-dim) 0%, var(--surface) 60%); }
+
+.card-top { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .5rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.badge { font-size: .68rem; font-weight: 700; padding: .2rem .5rem;
+          border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: .15rem; }
+.badge-kev     { background: var(--red);    color: #fff; }
+.badge-zeroday { background: var(--orange); color: #fff; }
+.badge-high    { background: var(--yellow); color: #fff; }
+.badge-info    { background: var(--border); color: var(--muted); }
+.epss-red      { background: var(--red);    color: #fff; }
+.epss-yellow   { background: var(--yellow); color: #fff; }
+.epss-grey     { background: var(--grey);   color: #fff; }
+.badge-kevdue  { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+.badge-ransom  { background: #8e1519; color: #fff; }
+.badge-stack   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
+
+/* ── sections ── */
+.section { display: flex; flex-direction: column; gap: .875rem; }
+.section-head { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
+                 color: var(--muted); padding-bottom: .35rem; border-bottom: 1px solid var(--border); }
+.stack-head { color: var(--amber); border-bottom-color: var(--amber); }
+.section-count { font-weight: 400; color: var(--muted); }
+.changes-head { color: var(--blue); border-bottom-color: var(--blue); }
+.changes { list-style: none; display: flex; flex-direction: column; gap: .4rem;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+            overflow-wrap: anywhere; }
+.change-icon { display: inline-block; width: 1.4em; }
+.breaches-head { color: var(--red); border-bottom-color: var(--red); }
+.breaches { list-style: none; display: flex; flex-direction: column; gap: .7rem;
+             background: var(--surface); border: 1px solid var(--border);
+             border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+             overflow-wrap: anywhere; }
+.context-head { color: var(--blue); border-bottom-color: var(--blue); }
+.context { display: flex; flex-direction: column; gap: .5rem;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+            overflow-wrap: anywhere; }
+.context-news { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.badge-context { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+.badge-breach { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+.scoreboard-head { color: var(--green); border-bottom-color: var(--green); }
+.scoreboard { display: flex; flex-direction: column; gap: .6rem;
+               background: var(--surface); border: 1px solid var(--border);
+               border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+               overflow-wrap: anywhere; }
+.sb-title { font-weight: 600; }
+.sb-muted { color: var(--muted); font-size: .8rem; }
+.stale { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber);
+         border-radius: 8px; padding: .7rem 1.25rem; font-size: .88rem; }
+.host { color: var(--muted); font-size: .75rem; }
+.sb-leads { list-style: none; display: flex; flex-direction: column; gap: .2rem; }
+
+.card-title { font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.card-meta  { font-size: .78rem; color: var(--muted); margin-bottom: .6rem;
+               display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.cve { background: var(--blue-dim); color: var(--blue);
+        border: 1px solid rgba(88,166,255,.25); border-radius: 4px;
+        padding: .05rem .35rem; }
+.no-cve { color: var(--muted); font-style: italic; font-size: .78rem; }
+.meta-sep { color: var(--border); }
+.summary { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
+
+/* ── misc ── */
+.empty { text-align: center; color: var(--muted); padding: 3rem; font-size: .9rem; }
+footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.5rem; border-top: 1px solid var(--border); }
+"""
+
+STALE_AFTER_HOURS = 13  # runs are 6 hours apart: two were missed
+
+# Only un-hides a banner; without JavaScript the page is complete, minus the warning.
+_STALE_JS = """
+(function () {
+  var made = document.getElementById("generated");
+  var banner = document.getElementById("stale");
+  if (Date.now() - Date.parse(made.dateTime) > %d * 3600000) banner.hidden = false;
+})();
+""" % STALE_AFTER_HOURS
+
+
+def _csp_hash(text: str) -> str:
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii") + "'"
+
+
+_CSP = (f"default-src 'none'; script-src {_csp_hash(_STALE_JS)}; style-src {_csp_hash(_CSS)}; "
+        "base-uri 'none'; form-action 'none'")
+
+# Kept out of the dedented page template: the hashes cover every space.
+_HTML_HEAD = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="{_CSP}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="1800">
+  <title>Zero Day Pulse</title>
+  <style>{_CSS}</style>
+</head>
+"""
+_HTML_TAIL = f"""<script id="stale-check">{_STALE_JS}</script>
+</body>
+</html>
+"""
+
+
+def _generated_html(timestamp: str) -> str:
+    """The "Updated" time, machine-readable for the stale-data check when it can be."""
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", timestamp)
+    attr = f' datetime="{m[1]}T{m[2]}Z"' if m else ""
+    return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
+
+
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
                          my_stack: Optional[List[str]] = None,
                          changes: Optional[List[Dict]] = None,
@@ -632,144 +822,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
 
-    return textwrap.dedent(f"""\
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <meta http-equiv="refresh" content="1800">
-          <title>Zero Day Pulse</title>
-          <style>
-            :root {{
-              --bg: #0d1117; --surface: #161b22; --surface2: #1c2128;
-              --border: #30363d; --text: #e6edf3; --muted: #8b949e;
-              --red: #f85149; --red-dim: rgba(248,81,73,.15);
-              --orange: #f0883e; --orange-dim: rgba(240,136,62,.15);
-              --yellow: #d29922; --yellow-dim: rgba(210,153,34,.15);
-              --blue: #58a6ff; --blue-dim: rgba(88,166,255,.15);
-              --green: #3fb950;
-              --amber: #e3b341; --amber-dim: rgba(227,179,65,.15);
-              --grey: #6e7681;
-            }}
-            *, *::before, *::after {{ box-sizing: border-box; margin: 0; padding: 0; }}
-            body {{ background: var(--bg); color: var(--text);
-                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-                    font-size: 15px; line-height: 1.6; }}
-            a {{ color: var(--blue); text-decoration: none; }}
-            a:hover {{ text-decoration: underline; }}
-            code {{ font-family: 'SFMono-Regular', Consolas, monospace; font-size: .85em; }}
-
-            /* ── header ── */
-            header {{
-              border-bottom: 1px solid var(--border);
-              padding: 1.25rem 2rem;
-              display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
-            }}
-            .brand {{ display: flex; align-items: center; gap: .6rem; }}
-            .pulse-dot {{
-              width: 12px; height: 12px; border-radius: 50%;
-              background: var(--red);
-              box-shadow: 0 0 0 0 var(--red);
-              animation: pulse 2s infinite;
-            }}
-            @keyframes pulse {{
-              0%   {{ box-shadow: 0 0 0 0 rgba(248,81,73,.7); }}
-              70%  {{ box-shadow: 0 0 0 8px rgba(248,81,73,0); }}
-              100% {{ box-shadow: 0 0 0 0 rgba(248,81,73,0); }}
-            }}
-            .brand h1 {{ font-size: 1.25rem; font-weight: 700; letter-spacing: -.5px; }}
-            .stats {{ display: flex; gap: 1.5rem; flex-wrap: wrap; }}
-            .stat {{ display: flex; flex-direction: column; align-items: center; min-width: 48px; }}
-            .stat-value {{ font-size: 1.5rem; font-weight: 700; line-height: 1; }}
-            .stat-value.kev     {{ color: var(--red); }}
-            .stat-value.zeroday {{ color: var(--orange); }}
-            .stat-value.epss    {{ color: var(--red); }}
-            .stat-value.stack   {{ color: var(--amber); }}
-            .stat-label {{ font-size: .65rem; text-transform: uppercase;
-                           letter-spacing: .05em; color: var(--muted); margin-top: .15rem; }}
-            .generated {{ margin-left: auto; font-size: .8rem; color: var(--muted); }}
-
-            /* ── main ── */
-            main {{ max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: flex; flex-direction: column; gap: .875rem; }}
-
-            /* ── cards ── */
-            .card {{
-              background: var(--surface); border: 1px solid var(--border);
-              border-radius: 8px; padding: 1.1rem 1.25rem;
-              border-left: 3px solid var(--border);
-              /* Feed titles and summaries carry unbreakable tokens (long dotted
-                 identifiers, bare URLs) that otherwise push the page wider than a
-                 phone viewport and make the whole dashboard scroll sideways. */
-              overflow-wrap: anywhere;
-            }}
-            .card-kev     {{ border-left-color: var(--red);    background: linear-gradient(90deg, var(--red-dim) 0%, var(--surface) 60%); }}
-            .card-zeroday {{ border-left-color: var(--orange); background: linear-gradient(90deg, var(--orange-dim) 0%, var(--surface) 60%); }}
-            .card-high    {{ border-left-color: var(--yellow); background: linear-gradient(90deg, var(--yellow-dim) 0%, var(--surface) 60%); }}
-
-            .card-top {{ display: flex; flex-direction: column; gap: .4rem; margin-bottom: .5rem; }}
-            .badges {{ display: flex; flex-wrap: wrap; gap: .35rem; }}
-            .badge {{ font-size: .68rem; font-weight: 700; padding: .2rem .5rem;
-                      border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: .15rem; }}
-            .badge-kev     {{ background: var(--red);    color: #fff; }}
-            .badge-zeroday {{ background: var(--orange); color: #fff; }}
-            .badge-high    {{ background: var(--yellow); color: #fff; }}
-            .badge-info    {{ background: var(--border); color: var(--muted); }}
-            .epss-red      {{ background: var(--red);    color: #fff; }}
-            .epss-yellow   {{ background: var(--yellow); color: #fff; }}
-            .epss-grey     {{ background: var(--grey);   color: #fff; }}
-            .badge-kevdue  {{ background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }}
-            .badge-ransom  {{ background: #8e1519; color: #fff; }}
-            .badge-stack   {{ background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }}
-
-            /* ── sections ── */
-            .section {{ display: flex; flex-direction: column; gap: .875rem; }}
-            .section-head {{ font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
-                             color: var(--muted); padding-bottom: .35rem; border-bottom: 1px solid var(--border); }}
-            .stack-head {{ color: var(--amber); border-bottom-color: var(--amber); }}
-            .section-count {{ font-weight: 400; color: var(--muted); }}
-            .changes-head {{ color: var(--blue); border-bottom-color: var(--blue); }}
-            .changes {{ list-style: none; display: flex; flex-direction: column; gap: .4rem;
-                        background: var(--surface); border: 1px solid var(--border);
-                        border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem; }}
-            .change-icon {{ display: inline-block; width: 1.4em; }}
-            .breaches-head {{ color: var(--red); border-bottom-color: var(--red); }}
-            .breaches {{ list-style: none; display: flex; flex-direction: column; gap: .7rem;
-                         background: var(--surface); border: 1px solid var(--border);
-                         border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
-                         overflow-wrap: anywhere; }}
-            .context-head {{ color: var(--blue); border-bottom-color: var(--blue); }}
-            .context {{ display: flex; flex-direction: column; gap: .5rem;
-                        background: var(--surface); border: 1px solid var(--border);
-                        border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
-                        overflow-wrap: anywhere; }}
-            .context-news {{ list-style: none; display: flex; flex-direction: column; gap: .5rem; }}
-            .badge-context {{ background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }}
-            .badge-breach {{ background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }}
-            .scoreboard-head {{ color: var(--green); border-bottom-color: var(--green); }}
-            .scoreboard {{ display: flex; flex-direction: column; gap: .6rem;
-                           background: var(--surface); border: 1px solid var(--border);
-                           border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
-                           overflow-wrap: anywhere; }}
-            .sb-title {{ font-weight: 600; }}
-            .sb-muted {{ color: var(--muted); font-size: .8rem; }}
-            .sb-leads {{ list-style: none; display: flex; flex-direction: column; gap: .2rem; }}
-
-            .card-title {{ font-size: .95rem; font-weight: 600; line-height: 1.4; }}
-            .card-meta  {{ font-size: .78rem; color: var(--muted); margin-bottom: .6rem;
-                           display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }}
-            .cve {{ background: var(--blue-dim); color: var(--blue);
-                    border: 1px solid rgba(88,166,255,.25); border-radius: 4px;
-                    padding: .05rem .35rem; }}
-            .no-cve {{ color: var(--muted); font-style: italic; font-size: .78rem; }}
-            .meta-sep {{ color: var(--border); }}
-            .summary {{ font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }}
-
-            /* ── misc ── */
-            .empty {{ text-align: center; color: var(--muted); padding: 3rem; font-size: .9rem; }}
-            footer {{ text-align: center; color: var(--muted); font-size: .78rem; padding: 1.5rem; border-top: 1px solid var(--border); }}
-          </style>
-        </head>
+    return _HTML_HEAD + textwrap.dedent(f"""\
         <body>
           <header>
             <div class="brand">
@@ -784,21 +837,44 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
               <div class="stat"><span class="stat-value kev">{len(breaches or [])}</span><span class="stat-label">Breaches</span></div>
               <div class="stat"><span class="stat-value">{total}</span><span class="stat-label">Total</span></div>
             </div>
-            <div class="generated">Updated {_esc(timestamp)}</div>
+            <div class="generated">{_generated_html(timestamp)}</div>
           </header>
           <main>
+            <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
             {cards_html}
           </main>
           <footer>
             Powered by {source_link}
             · refreshes every 30 min
           </footer>
-        </body>
-        </html>
-    """)
+    """) + _HTML_TAIL
 
 
 # ── persistence ───────────────────────────────────────────────────────────────
+
+def _json_safe(obj):
+    """A copy for the JSON files: unsafe links become "", and every string can be
+    encoded. The caller's findings are not changed."""
+    if isinstance(obj, str):
+        return replace_surrogates(obj)
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out = {k: safe_url(v) if k in ("link", "url") and isinstance(v, str) else _json_safe(v)
+           for k, v in obj.items()}
+    if out.get("link") == "" and obj.get("id") == obj.get("link"):
+        out["id"] = ""  # feeds without an id reuse the link
+    return out
+
+
+def _write(path: Path, text: str) -> None:
+    path.write_text(replace_surrogates(text), encoding="utf-8")
+
+
+def _write_json(path: Path, obj) -> None:
+    _write(path, json.dumps(_json_safe(obj), indent=2, default=str))
+
 
 def save_reports(findings: List[Dict], output_dir: str,
                  repo_url: str = "https://github.com/peleduri/zero-day-pulse",
@@ -836,29 +912,28 @@ def save_reports(findings: List[Dict], output_dir: str,
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
-    json_path.write_text(json.dumps(payload, indent=2, default=str))
-    md_path.write_text(generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns))
-
-    (out / "latest.json").write_text(json_path.read_text())
-    (out / "latest.md").write_text(md_path.read_text())
+    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns)
+    for path in (json_path, out / "latest.json"):
+        _write_json(path, payload)
+    for path in (md_path, out / "latest.md"):
+        _write(path, md)
 
     # "What changed" for this run, stamped with run_id so the workflow never re-posts a stale file
     changes_path = out / "changes.json"
-    changes_path.write_text(json.dumps(
-        {"run_id": run_id, "generated_at": ts.isoformat(), "changes": changes}, indent=2, default=str))
-    (out / "changes.md").write_text(generate_changes_markdown(changes))
+    _write_json(changes_path, {"run_id": run_id, "generated_at": ts.isoformat(), "changes": changes})
+    _write(out / "changes.md", generate_changes_markdown(changes))
 
     # HTML dashboard → docs/index.html (served by GitHub Pages)
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
-    html = generate_html_report(findings, human_ts, repo_url, my_stack, changes, scoreboard, breaches, campaigns)
-    (docs / "index.html").write_text(html)
-    (docs / "latest.json").write_text(json_path.read_text())
+    _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
+                                                     scoreboard, breaches, campaigns))
+    _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:
         # Raw numbers for Pages: https://peleduri.github.io/zero-day-pulse/scoreboard.json
         sb_path = docs / "scoreboard.json"
-        sb_path.write_text(json.dumps(scoreboard, indent=2, default=str))
+        _write_json(sb_path, scoreboard)
         paths_extra["scoreboard"] = str(sb_path)
 
     logger.info(f"Reports saved → {json_path}, {md_path}, {docs / 'index.html'}")

@@ -1,8 +1,11 @@
+import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
 
 from pulse.report import (_day, _md_code, _md_text, generate_changes_markdown,
-                          generate_html_report, generate_markdown_report)
+                          generate_html_report, generate_markdown_report, save_reports)
 
 
 class ReportKevCountTests(unittest.TestCase):
@@ -102,6 +105,71 @@ class MarkdownIsInertTests(unittest.TestCase):
     def test_text_cannot_open_a_block(self):
         for text in ("# h", "- item", "+ item", "1. item", "--- x", "==="):
             self.assertRegex(_md_text(text), r"^\d*\\")
+
+
+class HiddenTextAndLinkTests(unittest.TestCase):
+    BIDI = "Patch\u202e gpj.exe\u2066 now\u200b"
+
+    def test_hidden_characters_are_stripped_but_our_mention_guard_stays(self):
+        f = {"title": self.BIDI + " @bob", "summary": self.BIDI, "source": self.BIDI, "is_zero_day": True,
+             "cve_ids": ["CVE-2026-0001\u202e"], "stack_match": ["ng\u200binx"]}
+        md = generate_markdown_report([f], "now", ["nginx"])
+        html = generate_html_report([f], "now", my_stack=["nginx"])
+        for out in (md, html):
+            self.assertNotRegex(out, "[\u202e\u2066]")
+            self.assertIn("Patch gpj.exe now", out)
+        self.assertNotIn("\u200b", html)
+        self.assertIn("@\u200bbob", md)
+
+    def test_headline_links_show_their_host(self):
+        item = {"title": "T", "link": "https://www.news.example/a", "kind": "news", "source": "S"}
+        change = {"kind": "entered_kev", "cve": "CVE-2026-0001", "title": "T", "link": item["link"]}
+        shown = 'T</a> <span class="host">(news.example)</span>'
+        for kw in ({"breaches": [item]}, {"changes": [change]}, {"campaigns": [{"name": "C", "headlines": [item]}]}):
+            self.assertIn(shown, generate_html_report([], "now", **kw))
+        item["link"] = "https://www.cisa.gov@evil.example/"
+        html = generate_html_report([], "now", breaches=[item])
+        self.assertNotIn("evil.example", html)
+        self.assertNotIn('class="host"', html)
+
+    def test_long_host_keeps_its_end(self):
+        item = {"title": "T", "link": "https://" + "cisa.gov." * 9 + "evil.example/", "kind": "news"}
+        host = re.search(r'class="host">\((.*?)\)', generate_html_report([], "now", breaches=[item])).group(1)
+        self.assertTrue(host.startswith("…") and host.endswith(".evil.example"))
+        self.assertEqual(len(host), 41)
+
+
+class SaveReportsSafetyTests(unittest.TestCase):
+    def _save(self, findings, **kw):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        save_reports(findings, str(root / "reports"), run_id="1", **kw)
+        return root
+
+    def test_unsafe_links_are_empty_in_every_json_file(self):
+        bad = "javascript:alert(1)"
+        f = {"id": bad, "title": "t", "link": bad, "is_zero_day": True}
+        root = self._save([f, {"id": "CVE-2026-0001", "title": "u", "link": "https://ok.example/", "is_zero_day": True}],
+                          changes=[{"kind": "entered_kev", "cve": "C", "link": bad}, {"kind": "x", "link": None}],
+                          breaches=[{"title": "b", "link": "data:text/html,x"}],
+                          campaigns=[{"name": "c", "links": [{"title": "l", "url": bad}], "headlines": []}],
+                          scoreboard={"top_leads": [{"cve": "C", "link": bad}]})
+        for path in root.rglob("*.json"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), "javascript:|data:text")
+        data = json.loads((root / "docs" / "latest.json").read_text())
+        self.assertEqual([x["link"] for x in data["findings"]], ["", "https://ok.example/"])
+        self.assertEqual(data["findings"][1]["id"], "CVE-2026-0001")
+        self.assertIsNone(data["changes"][1]["link"])
+        self.assertEqual(f["link"], bad)  # the caller's data is not changed
+
+    def test_lone_surrogate_does_not_stop_the_run(self):
+        f = {"title": "a\ud800b", "summary": "\udfff", "source": "s\ud800", "is_zero_day": True,
+             "cve_ids": ["CVE-2026-0001"], "link": "https://a.example/\ud800"}
+        root = self._save([f], changes=[{"kind": "k\ud800", "cve": "C", "title": "\ud800"}])
+        for name in ("reports/latest.md", "docs/index.html", "docs/latest.json"):
+            self.assertIn("a\ufffdb" if not name.endswith("json") else "a\\ufffdb",
+                          (root / name).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
