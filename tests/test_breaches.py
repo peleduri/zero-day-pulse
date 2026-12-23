@@ -1,0 +1,208 @@
+from datetime import datetime, timezone
+
+import pytest
+
+from pulse import breaches as br
+from pulse.feeds import load_config
+from pulse.report import generate_html_report, generate_markdown_report
+
+NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+CFG = load_config()["breach_disclosures"]
+
+
+class _Resp:
+    def __init__(self, payload, error=None):
+        self._payload, self._error = payload, error
+
+    def raise_for_status(self):
+        if self._error:
+            raise self._error
+
+    def json(self):
+        return self._payload
+
+
+def _news(title, tags=("news",), **kw):
+    return {"title": title, "tags": list(tags), "link": "https://x.test/a",
+            "published": "2026-12-22T10:00:00+00:00", "source": "S", **kw}
+
+
+# Real headlines, collected 2026-12-22/23 from the feeds this project pulls.
+@pytest.mark.parametrize("title", [
+    "Coinbase discloses vendor data breach exposing KYC verification info",
+    "European railway operator Eurostar discloses data breach",
+    "Nestlé data breach exposed information of 1 million accounts",
+    "Yazio data breach exposes personal data of 26.5 million users",
+    "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+    "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+    "UK Labour Party confirms member data 'accessed' in cyber incident",
+    "USPS says it contained cyberattack after finding suspicious activity on servers",
+    "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+    "Hackers Accessed Data of 26.5 Million Yazio Users",
+    "Bitget hacked via zero-day in third-party security products",
+    # Made-up companies, common phrasings
+    "Acme warns customers of data breach",
+    "Acme suffers data breach",
+    "Acme hit by ransomware attack",
+    "Hackers breach Acme, steal customer data",
+    "Acme data breach affected 2 million people",
+    "Acme and Foo disclose data breaches",
+    "Acme says hackers stole customer data",
+    "Acme confirms breach through Oracle EBS flaw",
+])
+def test_disclosure_headlines_match(title):
+    assert [b["title"] for b in br.match_news([_news(title)], CFG)] == [title]
+
+
+@pytest.mark.parametrize("title", [
+    "US charges ShinyHunters members with operating BreachForums hacker forum",
+    "U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies",
+    "Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+    "Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks",
+    "LastPass warns of new phishing attacks targeting master passwords",
+    "Apple patches MobileBackup zero-day flaw exploited in attacks",
+    "FTC sues Roblox, alleging it failed to protect children from predators",
+    "VS Code zero-day lets hackers steal GitHub tokens in one click",
+    "Microsoft says new attack can hack AI agents",
+    "Researcher says critical flaw lets anyone hack your router",
+    "CISA says hackers exploit Fortinet flaw to breach networks",
+    "FBI disrupts Chinese hacking tools used to breach critical infrastructure",
+    "Acme says it was not hacked",
+    "Acme denies breach, says data is old",
+    "Critical bug exposes servers to unauthorized access",
+    "Company sued: lawsuit says data breach was preventable",
+])
+def test_other_headlines_do_not_match(title):
+    assert br.match_news([_news(title)], CFG) == []
+
+
+def test_only_news_tagged_feeds_and_no_duplicates():
+    t = "Acme confirms data breach"
+    assert br.match_news([_news(t, tags=("research",))], CFG) == []
+    assert len(br.match_news([_news(t), _news(t.upper())], CFG)) == 1
+
+
+def test_missing_terms_match_nothing():
+    assert br.match_news([_news("Acme confirms data breach")], {}) == []
+
+
+def _hit(adsh="0001234567-26-000001", items=("1.05", "9.01"), form="8-K", doc="a.htm"):
+    return {"_id": f"{adsh}:{doc}", "_source": {
+        "adsh": adsh, "ciks": ["0000723603"], "form": form, "items": list(items),
+        "display_names": ["ACME INC  (ACME)  (CIK 0000723603)"], "file_date": "2026-12-21"}}
+
+
+def test_sec_keeps_item_105_once_per_filing(monkeypatch):
+    calls = []
+    payload = {"hits": {"hits": [
+        _hit(), _hit(doc="ex99.htm"),
+        _hit(adsh="0001234567-26-000002", items=("8.01",)),
+        _hit(adsh="0001234567-26-000003", form="8-K/A"),
+        _hit(adsh="../../evil"),
+    ]}}
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: calls.append(kw) or _Resp(payload))
+    got = br.fetch_sec_incidents(7, "me me@example.com", NOW)
+    assert len(got) == 2
+    assert got[0]["company"] == "ACME INC (ACME)"
+    assert got[0]["link"] == ("https://www.sec.gov/Archives/edgar/data/723603/"
+                              "000123456726000001/0001234567-26-000001-index.htm")
+    assert "update" in got[1]["title"]
+    assert calls[0]["headers"]["User-Agent"] == "me me@example.com"
+    assert (calls[0]["params"]["startdt"], calls[0]["params"]["enddt"]) == ("2026-12-16", "2026-12-23")
+
+
+def test_sec_retries_once_then_gives_up(monkeypatch):
+    monkeypatch.setattr(br.time, "sleep", lambda s: None)
+    replies = [_Resp({}, RuntimeError("500")), _Resp({"hits": {"hits": [_hit()]}})]
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: replies.pop(0))
+    assert len(br.fetch_sec_incidents(7, "ua", NOW)) == 1
+
+    n = []
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: n.append(1) or _Resp({}, RuntimeError("500")))
+    assert br.fetch_sec_incidents(7, "ua", NOW) == []
+    assert len(n) == br.SEC_ATTEMPTS
+
+
+def _pwn(**kw):
+    return {"Name": "Acme", "Title": "Acme", "BreachDate": "2026-11-11", "AddedDate": "2026-12-20T05:03:09Z",
+            "PwnCount": 2_000_000, "DataClasses": ["Email addresses", "Names"], "IsVerified": True, **kw}
+
+
+def test_hibp_filters(monkeypatch):
+    rows = [_pwn(), _pwn(Name="Small", PwnCount=999_999), _pwn(Name="Old", AddedDate="2026-12-02T05:03:09Z"),
+            _pwn(Name="Unverified", IsVerified=False), _pwn(Name="Combo", IsStealerLog=True)]
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp(rows))
+    got = br.fetch_hibp_breaches(7, 1_000_000, NOW)
+    assert [b["title"] for b in got] == ["Acme: 2,000,000 accounts leaked"]
+    assert "Breached 2026-11-11" in got[0]["detail"]
+
+
+def test_one_source_down_keeps_the_others(monkeypatch):
+    monkeypatch.setattr(br.time, "sleep", lambda s: None)
+
+    def get(url, **kw):
+        if "sec.gov" in url:
+            raise RuntimeError("down")
+        return _Resp([_pwn()])
+    monkeypatch.setattr(br.requests, "get", get)
+    got = br.collect_breaches([_news("Acme confirms data breach")], now=NOW)
+    assert [b["kind"] for b in got] == ["hibp", "news"]
+
+
+def test_no_config_section_means_off(monkeypatch):
+    monkeypatch.setattr(br, "load_config", lambda: {})
+    assert br.collect_breaches([_news("Acme confirms data breach")], now=NOW) == []
+
+
+def test_report_escapes_external_text_and_renders_without_findings():
+    b = [{"kind": "news", "title": "<script>x</script> @bob hacked", "detail": "",
+          "link": "javascript:alert(1)", "published": "2026-12-22", "source": "S"}]
+    md = generate_markdown_report([], "now", breaches=b)
+    html = generate_html_report([], "now", breaches=b)
+    for out in (md, html):
+        assert "Breach disclosures" in out
+        assert "<script>x" not in out and "javascript:" not in out
+    assert "@bob" not in md
+
+
+def test_report_has_no_section_without_breaches():
+    assert "Breach disclosures" not in generate_markdown_report([], "now")
+    assert "Breach disclosures" not in generate_html_report([], "now")
+
+
+def test_malformed_records_are_skipped_not_fatal(monkeypatch):
+    bad = [None, "x", _pwn(PwnCount="many"), _pwn(AddedDate=5), _pwn(DataClasses=5)]
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp(bad + [_pwn(Title="A\n# B")]))
+    assert [b["company"] for b in br.fetch_hibp_breaches(7, 1_000_000, NOW)] == ["A # B"]
+
+    hits = [None, _hit(), _hit(adsh="0001234567-26-000009"), _hit(adsh="0001234567-26-000008")]
+    hits[1]["_source"]["ciks"] = ["abc"]
+    hits[2]["_source"]["display_names"] = [None]
+    monkeypatch.setattr(br.requests, "get", lambda url, **kw: _Resp({"hits": {"hits": hits}}))
+    assert [b["company"] for b in br.fetch_sec_incidents(7, "ua", NOW)] == ["CIK 723603", "ACME INC (ACME)"]
+
+
+def test_sec_reads_every_page(monkeypatch):
+    pages = {0: [_hit(items=("8.01",))] * br.SEC_PAGE_SIZE, br.SEC_PAGE_SIZE: [_hit()]}
+    monkeypatch.setattr(br.requests, "get",
+                        lambda url, params, **kw: _Resp({"hits": {"hits": pages[params["from"]]}}))
+    assert len(br.fetch_sec_incidents(7, "ua", NOW)) == 1
+
+
+def test_unparseable_news_date_sorts_last():
+    got = br.match_news([_news("Old confirms data breach", published="Fri, 01 Jan 2021 garbage"),
+                         _news("New confirms data breach")], CFG)
+    assert [b["title"] for b in got] == ["New confirms data breach", "Old confirms data breach"]
+    assert "unknown date" in generate_markdown_report([], "now", breaches=got[1:])
+
+
+def test_markdown_in_titles_is_inert():
+    title = "[reset](https://evil.test) ![p](https://evil.test/x.png) torvalds/linux#1 GH-2 www.evil.test"
+    md = generate_markdown_report([], "now", breaches=[{"kind": "news", "title": title, "source": "S"}])
+    for live in ("](", "![", "https://evil", "#1", "GH-2", "www.evil"):
+        assert live not in md
+
+
+def test_footer_credits_parallel_only_when_used():
+    assert "parallel.ai" not in generate_html_report([], "now")
+    assert "parallel.ai" in generate_html_report([{"title": "t", "enrichment": {"cvss_score": 9}}], "now")

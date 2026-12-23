@@ -3,6 +3,18 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.4.0.0] - 2026-12-23
+
+### Added
+- **Breach disclosures** (`pulse/breaches.py`): a "who got hacked" section in the report, dashboard and `latest.json` (`breaches`). Sources: SEC 8-K Item 1.05 filings, verified Have I Been Pwned breaches of 1M+ accounts (both last 7 days), and breach headlines from the `news` feeds. Configured under `breach_disclosures` in `config/feeds.yaml`. A failing source is logged and never fails the pipeline.
+- **Threat context** (`pulse/campaigns.py`): a sourced, dated blurb plus matching headlines for tools or actors listed under `campaigns` in `config/feeds.yaml`, starting with ARTEX, and a "Mentions ARTEX" badge on cards. Context only: no effect on the filter, zero-day labels, watchlist or Beat KEV.
+
+### Fixed
+- Atom feeds: plain-text `<summary>` and `<content>` were silently dropped, so those entries were filtered on their title alone.
+
+### Changed
+- README: Parallel AI enrichment is documented as optional and not in use on the live instance. The dashboard footer credits Parallel only when a report contains its enrichment.
+
 ## [0.3.0.0] - 2026-11-17
 
 ### Added

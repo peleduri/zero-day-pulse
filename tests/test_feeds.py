@@ -333,3 +333,11 @@ def test_real_config_kev_url_matches_default():
     import pulse.feeds as feeds
 
     assert intel.kev_url() == feeds.KEV_URL
+
+
+def test_atom_plain_text_summary_is_kept():
+    # A childless Element is falsy, so `find(summary) or find(content)` lost these.
+    now = datetime.now(timezone.utc).isoformat()
+    head = f"<entry><title>T</title><id>x</id><updated>{now}</updated>"
+    assert parse_atom_entries(f"{head}<summary>plain text</summary></entry>")[0]["summary"] == "plain text"
+    assert parse_atom_entries(f"{head}<content type='html'>&lt;p&gt;body&lt;/p&gt;</content></entry>")[0]["summary"] == "body"

@@ -207,8 +207,9 @@ def _parse_atom(root: ET.Element, name: str, tags: List[str], cutoff: datetime) 
             lel = entry.find(f"{{{a}}}link")
             link = lel.get("href", "") if lel is not None else ""
 
-        summary_el = entry.find(f"{{{a}}}summary") or entry.find(f"{{{a}}}content")
-        summary = strip_html((summary_el.text or "") if summary_el is not None else "")
+        # Not `find(...) or find(...)`: an element with no children is falsy, so a
+        # plain-text <summary> would be thrown away.
+        summary = strip_html(_text(entry, f"{{{a}}}summary", f"{{{a}}}content"))
 
         entries.append({
             "id":        _text(entry, f"{{{a}}}id") or link,

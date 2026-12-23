@@ -349,4 +349,124 @@ my_stack:
   - fortinet
   - fortigate
 
+# ── Breach disclosures ────────────────────────────────────────────────────────
+# "Who got hacked": SEC 8-K Item 1.05 filings, large leaks on Have I Been Pwned,
+# and headlines from feeds tagged `news`. Remove the whole section to turn it off.
+breach_disclosures:
+  # How far back SEC filings and HIBP additions are listed (news uses --lookback-hours)
+  window_days: 7
+  # Smallest HIBP breach worth listing, in accounts
+  hibp_min_accounts: 1000000
+  # SEC blocks clients without a contact in the User-Agent. Forks: use your own.
+  sec_user_agent: "zero-day-pulse peleduri@users.noreply.github.com"
+  # A headline needs one incident term AND one disclosure term, and no exclude
+  # term. Whole-word match, so list each form ("breach", "breaches", ...).
+  incident_terms:
+    - breach
+    - breached
+    - breaches
+    - data breaches
+    - hacked            # not bare "hack": "attack can hack AI agents"
+    - hackers stole
+    - hackers accessed
+    - cyberattack
+    - cyber attack
+    - cyber-attack
+    - cyber incident
+    - cybersecurity incident
+    - security incident
+    - ransomware attack
+    - data theft
+  disclosure_terms:
+    - confirm
+    - confirms
+    - confirmed
+    - disclose
+    - discloses
+    - disclosed
+    - warns
+    - suffers
+    - hit by
+    - says
+    - reveals
+    - admits
+    - acknowledges
+    - notifies
+    - notifying
+    - reports
+    - exposes
+    - exposed
+    - exposing
+    - stolen
+    - stole
+    - steal
+    - steals
+    - hacked via
+    - accessed
+    - impacts
+    - impacted
+    - affects
+    - affected
+    - disrupts
+    - linked to
+    - offline
+    - halts
+    - shuts down
+  exclude_terms:
+    # Round-ups and studies
+    - recap
+    - roundup
+    - cost of
+    - survey
+    # Attack technique stories and denials, not a disclosure
+    - to breach
+    - used to breach
+    - can be hacked
+    - not hacked
+    - denies
+    - vulnerability
+    - vulnerabilities
+    # Court and police stories about old hacks
+    - charges
+    - charged
+    - indictment
+    - indicted
+    - arrested
+    - sentenced
+    - pleads guilty
+    - lawsuit
+    - sues
+    - settlement
+    - fined
+
+# ── Threat context ────────────────────────────────────────────────────────────
+# Tools, actors or campaigns worth explaining: a dated blurb, sources and matching
+# headlines. Context only: never affects the filter, zero-day labels, the watchlist
+# or Beat KEV. Add one only with a primary source and someone to review it.
+# Remove the whole section to turn it off.
+campaigns:
+  - name: ARTEX
+    # Whole-word, case-insensitive, title + summary ("cleartext" does not match)
+    aliases:
+      - artex
+    exclude_terms: []
+    blurb: >-
+      ARTEX is an AI pentest framework, released as open source in July 2026.
+      Microsoft says state-backed and criminal actors now abuse it, and that it
+      adds no new attack techniques. The FBI dates malicious use to at least
+      August 2026. Reported ways in include stolen credentials, leaked secrets,
+      password spraying and web app flaws. CrowdStrike says finding ARTEX is not
+      enough to attribute an attack. An ARTEX headline does not mean a zero-day.
+    as_of: "2026-12-23"
+    # Required. After this date the blurb is hidden and a warning logged; headlines stay.
+    review_by: "2027-02-01"
+    max_headlines: 10
+    links:
+      - title: Microsoft defender guidance
+        url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+      - title: FBI FLASH (PDF)
+        url: https://www.ic3.gov/CSA/2026/261113.pdf
+      - title: CrowdStrike explainer
+        url: https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/
+
 cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
