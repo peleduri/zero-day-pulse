@@ -82,6 +82,12 @@ def test_a_branch_hotfix_is_never_named_as_the_fix():
     assert f5["fixed"] == "" and f5["branch_fixes"] is True
 
 
+def test_versions_without_a_fix_never_share_a_line_with_a_fix():
+    got = [(p["affected"], p["fixed"]) for p in cr.packages_from_record(
+        {"containers": {"cna": {"affected": REAL["CVE-2026-41709"]}}}) if p["name"] == "VMware Cloud Foundation"]
+    assert got == [("9.1.x.x; 9.0.x.x", ""), (">= 5.x, < 5.2.4", "5.2.4")]
+
+
 def test_default_status_affected_means_the_gaps_between_fixed_branches():
     p = _real("CVE-2026-46300")["Linux"]
     assert p["affected"].startswith(">= 3.9, < 5.10.257; >= 5.11, < 5.15.208; >= 5.16, < 6.1.174; ")
@@ -197,7 +203,7 @@ def test_one_limit_for_all_callers(net):
 
 
 def test_lookups_go_first_where_they_can_change_the_section(net):
-    known = [{"title": "k", "in_kev": True, "cve_ids": [f"CVE-2026-{i:04d}"]} for i in range(50)]
+    known = [{"title": "k", "in_kev": True, "cve_ids": [f"CVE-2026-{i:04d}"]} for i in range(cr.LOOKUPS_PER_RUN)]
     new = [{"title": "n", "cve_ids": [f"CVE-2025-{i:04d}"]} for i in range(20)]
     net.records = {f["cve_ids"][0]: _record(AXIOS) for f in known + new}
     cr.annotate_records(known + new, cr.CveRecords())
