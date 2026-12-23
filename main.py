@@ -205,11 +205,15 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[history] skipped: {e}")
 
-    # One page per watched CVE; the dashboard links only to those written. Never fatal.
+    # One page per watched or scoreboard CVE; the dashboard links only to those written. Never fatal.
     cve_pages = set()
     try:
-        from pulse.pages import write_cve_pages
-        cve_pages = write_cve_pages(docs_dir, new_state["cves"], findings, kev_lookup, scoreboard)
+        from pulse.pages import kept_entries, write_cve_pages
+        kept = kept_entries(scoreboard, new_state["cves"])
+        # Its own request: a failure here must not cost the findings their scores.
+        for cve, score in (fetch_epss(kept) or {}).items():
+            kept[cve]["epss"] = score["epss"]
+        cve_pages = write_cve_pages(docs_dir, new_state["cves"], findings, kev_lookup, scoreboard, kept=kept)
     except Exception as e:
         logger.warning(f"[pages] skipped: {e}")
 

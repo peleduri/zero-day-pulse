@@ -1,4 +1,7 @@
-"""One small page and one JSON file per watched CVE: ``docs/cve/<CVE>.html`` / ``.json``.
+"""One small page and one JSON file per CVE: ``docs/cve/<CVE>.html`` / ``.json``.
+
+Every watched CVE has one until it leaves the watchlist. A CVE on the Beat KEV scoreboard
+keeps its page, and only those lasting pages go into ``docs/sitemap.xml``.
 
 Everything is rebuilt from this run's data, so the folder needs no history and is
 kept out of git. Only an id that ``pulse.cve.norm_cve`` accepts unchanged becomes a file name.
@@ -20,13 +23,15 @@ from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
 
+KEPT_CAP = 1000          # lasting pages, newest KEV additions first; the publish gate takes 5000 files
 MAX_RELATED = 10
 MAX_OTHER_SOURCES = 5
 MAX_VERSION_LINES = 10
 # scripts/validate_artifact.py refuses the whole run if one file is over 256 KB
 MAX_PAGE_BYTES = 60_000
 MAX_FOLDER_BYTES = 20_000_000    # over this, further pages hold the basic facts only
-NOTE = ("This feed watches a CVE for about 14 days after it was last reported. "
+NOTE = ("This feed watches a CVE for about 14 days after it was last reported. CISA KEV additions "
+        "on the Beat KEV scoreboard keep their page. "
         "A CVE that is missing here is not known to be safe.")
 _FILE_RE = re.compile(rf"(?:{CVE_PATTERN})\.(?:html|json)")
 
@@ -48,6 +53,13 @@ ul { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
 .badge-high, .epss-yellow { background: var(--yellow); }
 """
 _PAGE_CSP = f"default-src 'none'; style-src {_csp_hash(_PAGE_CSS)}; base-uri 'none'; form-action 'none'"
+
+
+def kept_entries(scoreboard: Optional[Dict], watched) -> Dict[str, Dict]:
+    """CVE -> watchlist-like entry for scoreboard CVEs that are no longer watched."""
+    rows = sorted((scoreboard or {}).get("rows") or [], key=lambda r: (r["kev_date_added"], r["cve"]), reverse=True)
+    return {r["cve"]: {"in_kev": True, "first_seen": r.get("observed_at"), "last_seen": None}
+            for r in rows[:KEPT_CAP] if r["cve"] not in watched}
 
 
 def _kev(entry: Dict, record: Optional[Dict], catalog_ok: bool) -> Dict:
@@ -102,12 +114,12 @@ def _own_facts(cve: str, findings: List[Dict]) -> Dict:
     return out
 
 
-def _bounded(record: Dict, limit: int) -> tuple:
+def _bounded(record: Dict, limit: int, site_url: str) -> tuple:
     """``(record, JSON text, page)`` within ``limit`` bytes each: packages go first, then
     findings. What is dropped is counted."""
     r = dict(record)
     while True:
-        text, page = _json_text(r), cve_page(r)
+        text, page = _json_text(r), cve_page(r, site_url)
         if max(size_of(text), size_of(page)) <= limit:
             return r, text, page
         for key, count in (("packages", "packages_left_out"), ("findings", "findings_left_out")):
@@ -184,10 +196,37 @@ def _beat_kev_text(b: Dict) -> str:
     return "No early signal here before CISA listed it"
 
 
-def cve_page(r: Dict) -> str:
+def _product(kev: Dict) -> str:
+    vendor, product = kev["vendor"] or "", kev["product"] or ""
+    # "ServiceNow" + "ServiceNow AI Platform" says the name twice
+    return product if vendor and product.lower().startswith(vendor.lower()) else f"{vendor} {product}".strip()
+
+
+def _head(r: Dict, product: str, site_url: str) -> str:
+    """Title, description and address for search results and link previews."""
+    title = f'{r["cve"]}{f": {product}" if product else ""}'
+    about = f'{title}. {_kev_text(r["kev"])}. {_epss_label(r)}.'
+    if r["beat_kev"]:
+        about += f' {_beat_kev_text(r["beat_kev"])}.'
+    title, about, url = _esc(title), _esc(about), _esc(f'{site_url}cve/{r["cve"]}.html')
+    return (f'<title>{title} · Zero Day Pulse</title>\n<meta name="description" content="{about}">\n'
+            f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="article">\n'
+            f'<meta property="og:site_name" content="Zero Day Pulse">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{about}">')
+
+
+def write_sitemap(docs_dir, cves, site_url: str) -> None:
+    site = _esc(site_url)
+    urls = [site] + [f"{site}cve/{c}.html" for c in sorted(cves, reverse=True)]
+    _write(Path(docs_dir) / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+
+
+def cve_page(r: Dict, site_url: str) -> str:
     cve, kev = r["cve"], r["kev"]   # cve passed norm_cve
     rows = [("KEV", _esc(_kev_text(kev)))]
-    product = " ".join(p for p in (kev["vendor"], kev["product"]) if p)
+    product = _product(kev)
     if product:
         rows.append(("Product", _esc(product)))
     rows.append(("EPSS", f'<span class="badge epss-{_epss_level(r)}">{_esc(_epss_label(r))}</span>'))
@@ -217,7 +256,7 @@ def cve_page(r: Dict) -> str:
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="{_PAGE_CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{cve} · Zero Day Pulse</title>
+{_head(r, product, site_url)}
 <style>{_PAGE_CSS}</style>
 </head>
 <body>
@@ -238,10 +277,13 @@ def cve_page(r: Dict) -> str:
 
 
 def write_cve_pages(docs_dir, cves: Dict[str, Dict], findings: List[Dict], kev_lookup: Optional[Dict],
-                    scoreboard: Optional[Dict], now: Optional[datetime] = None) -> Set[str]:
-    """Write a page and JSON per watched CVE and remove those no longer watched.
+                    scoreboard: Optional[Dict], now: Optional[datetime] = None,
+                    kept: Optional[Dict[str, Dict]] = None) -> Set[str]:
+    """Write a page and JSON per CVE in ``cves`` (watched, then kept) and remove the others.
+    The sitemap lists the scoreboard's CVEs, whose pages stay.
     Returns the CVEs that have a page. One that fails is logged and has none."""
-    now = now or datetime.now(timezone.utc)
+    from pulse.syndication import load_site     # imports this module
+    now, site_url = now or datetime.now(timezone.utc), load_site().url
     rows = {r.get("cve"): r for r in (scoreboard or {}).get("rows") or []}
     fair = (scoreboard or {}).get("fair_buckets") or {}
     by_cve: Dict[str, List[Dict]] = {}
@@ -253,10 +295,11 @@ def write_cve_pages(docs_dir, cves: Dict[str, Dict], findings: List[Dict], kev_l
     folder.mkdir(parents=True, exist_ok=True)
     done: Set[str] = set()
     used = 0
-    for cve in [c for c in sorted(cves, reverse=True) if norm_cve(c) == c][:WATCH_CAP]:
+    watched = [c for c in sorted(cves, reverse=True) if norm_cve(c) == c and c not in (kept or {})][:WATCH_CAP]
+    for cve in watched + [c for c in kept or {} if norm_cve(c) == c]:
         try:
-            record = cve_record(cve, cves[cve], by_cve.get(cve, []), kev_lookup, rows.get(cve), now, fair.get(cve))
-            _, text, page = _bounded(record, MAX_PAGE_BYTES if used < MAX_FOLDER_BYTES else 0)
+            record = cve_record(cve, (kept or {}).get(cve) or cves[cve], by_cve.get(cve, []), kev_lookup, rows.get(cve), now, fair.get(cve))
+            _, text, page = _bounded(record, MAX_PAGE_BYTES if used < MAX_FOLDER_BYTES else 0, site_url)
             used += size_of(text) + size_of(page)
             _write(folder / f"{cve}.json", text)
             _write(folder / f"{cve}.html", page)
@@ -266,5 +309,10 @@ def write_cve_pages(docs_dir, cves: Dict[str, Dict], findings: List[Dict], kev_l
     for p in folder.iterdir():
         if _FILE_RE.fullmatch(p.name) and p.stem not in done and not p.is_dir():
             p.unlink()
+    try:
+        if done & set(rows):
+            write_sitemap(docs_dir, done & set(rows), site_url)
+    except Exception as e:
+        logger.warning(f"[pages] sitemap skipped: {e}")
     logger.info(f"[pages] {len(done)} CVE page(s) -> {folder}")
     return done
