@@ -69,13 +69,13 @@ MARKET = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
 
 
 def test_plugin_holds_exactly_these_files():
-    """A hook, an MCP server, a package.json (installed at install time) or a second script
+    """A hook, an MCP configuration, a package.json (installed at install time) or another script
     has to be added here on purpose."""
     files = {p.relative_to(PLUGIN).as_posix() for p in PLUGIN.rglob("*")
              if not p.is_dir() and "__pycache__" not in p.parts}
     assert files == {"README.md", "plugin.json", ".claude-plugin/plugin.json", "skills/standup/SKILL.md",
                      "skills/cve-status/SKILL.md", "skills/triage-repo/SKILL.md",
-                     "skills/triage-repo/scripts/triage_repo.py"}
+                     "skills/triage-repo/scripts/triage_repo.py", "mcp/server.py"}
     assert not [p for p in PLUGIN.rglob("*") if p.is_symlink()]
 
 
@@ -101,6 +101,13 @@ def test_manifests_declare_nothing_that_runs():
     assert PORTABLE["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
     assert set(MARKET) == {"name", "description", "owner", "plugins"}
     assert set(MARKET["plugins"][0]) == {"name", "source", "description", "category"}
+
+
+def test_the_mcp_server_is_never_started_for_plugin_users():
+    """The skills cover them. Clients read .mcp.json, mcp.json or "mcpServers" in a manifest."""
+    assert not [p for p in ROOT.rglob("*mcp.json") if "node_modules" not in p.parts]
+    for manifest in (CLAUDE, PORTABLE, MARKET, *MARKET["plugins"]):
+        assert not {"mcpServers", "hooks", "extensions"} & set(manifest)
 
 
 def test_everything_says_who_it_is_for():

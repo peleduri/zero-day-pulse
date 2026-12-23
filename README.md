@@ -136,6 +136,8 @@ claude plugin marketplace add peleduri/zero-day-pulse
 claude plugin install zero-day-pulse@zero-day-pulse
 ```
 
+For clients that can't run skills there is a [local, read-only MCP server](plugin/README.md#for-clients-that-cant-run-skills-a-local-mcp-server). You set it up by hand, pinned to a commit.
+
 ---
 
 ## Beat KEV scoreboard
@@ -360,7 +362,7 @@ zero-day-pulse/
 │   ├── history.py           # 30-day change history
 │   ├── scoreboard.py        # Beat KEV lead-time scoreboard
 │   └── urls.py              # Link checks and hidden-character clean-up
-├── plugin/                  # Skills that read the agent file (.claude-plugin/ is the marketplace)
+├── plugin/                  # Skills and a local MCP server that read the agent file (.claude-plugin/ is the marketplace)
 ├── scripts/
 │   ├── validate_artifact.py # Checks collected files before they are published
 │   ├── data_branch.sh       # Reads and writes the data branch
