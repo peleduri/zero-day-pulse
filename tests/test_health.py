@@ -77,7 +77,7 @@ def test_collection_reports_every_source(monkeypatch):
     def get(url, **kw):
         if "down" in url:
             raise RuntimeError("404")
-        if "api.github.com" in url:
+        if url.startswith("https://api.github.com/"):
             return mock.Mock(json=lambda: [{"published_at": "2026-11-04T10:00:00Z", "ghsa_id": "GHSA-x"}])
         return mock.Mock(content=atom if "atom" in url else rss)
     monkeypatch.setattr(feeds.fetch, "get", get)
