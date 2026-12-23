@@ -66,8 +66,29 @@ class WorkflowTests(unittest.TestCase):
     def test_publish_validates_before_it_writes(self):
         runs = [s.get("run", "") for s in self.wf["jobs"]["publish"]["steps"]]
         order = [next(i for i, r in enumerate(runs) if text in r) for text in
-                 ("sha256sum --check --strict", "python3 -I scripts/validate_artifact.py apply", "git add")]
+                 ("sha256sum --check --strict", "data_branch.sh prepare",
+                  "python3 -I scripts/validate_artifact.py apply", "data_branch.sh push")]
         self.assertEqual(order, sorted(set(order)))
+
+    def test_no_job_pushes_to_main(self):
+        text = WORKFLOW.read_text()
+        self.assertNotIn("git push", text)
+        self.assertNotIn("blob/main", text)
+        script = (ROOT / "scripts" / "data_branch.sh").read_text()
+        pushes = [l.strip() for l in script.splitlines() if re.search(r"\bpush -|\bpush origin", l)]
+        self.assertEqual(pushes, ['git -C "$1" push -q origin "HEAD:refs/heads/$BRANCH"'])
+        self.assertIn("BRANCH=${DATA_BRANCH:-data}", script)
+        self.assertNotIn("DATA_BRANCH", text)
+
+    def test_only_the_default_branch_publishes(self):
+        cond = self.wf["jobs"]["publish"]["if"]
+        self.assertIn("github.event_name == 'schedule'", cond)
+        self.assertIn("github.ref_name == github.event.repository.default_branch", cond)
+
+    def test_state_is_restored_before_collecting(self):
+        names = [s["name"] for s in self.wf["jobs"]["collect"]["steps"]]
+        self.assertLess(names.index("Restore state from the data branch"), names.index("Run Zero Day Pulse"))
+        self.assertEqual(self.wf["jobs"]["collect"]["outputs"]["base"], "${{ steps.restore.outputs.base }}")
 
     def test_tracker_gated_on_publish(self):
         job = self.wf["jobs"]["tracker"]

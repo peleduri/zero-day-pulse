@@ -55,6 +55,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      base: ${{ steps.restore.outputs.base }}
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
       digest: ${{ steps.upload.outputs.artifact-digest }}
 
@@ -63,6 +64,13 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+
+      - name: Restore state from the data branch
+        id: restore
+        # First run: no data branch yet, so the files on the default branch are used
+        env:
+          GIT_TOKEN: ${{ github.token }}
+        run: scripts/data_branch.sh restore . >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3.11
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -98,6 +106,9 @@ jobs:
 
   publish:
     needs: collect
+    # A manual run on another branch is a dry run: it tests and collects, nothing more.
+    # (Schedule runs always use the default branch, and their event may not name it.)
+    if: ${{ github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -124,40 +135,35 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > artifact.zip
           echo "${DIGEST#sha256:}  artifact.zip" | sha256sum --check --strict
 
+      - name: Prepare the data branch
+        env:
+          GIT_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.collect.outputs.base }}
+        run: scripts/data_branch.sh prepare _data . "$BASE"
+
       - name: Validate results
-        run: python3 -I scripts/validate_artifact.py apply artifact.zip . --run-id "$GITHUB_RUN_ID"
+        run: python3 -I scripts/validate_artifact.py apply artifact.zip _data --run-id "$GITHUB_RUN_ID"
 
       - name: Commit reports, state and HTML dashboard
         id: commit
         # Nothing to commit is still success; a failed push fails the job (so no tracker comment).
         env:
           GIT_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/ docs/ state/
-          if git diff --cached --quiet; then
-            echo "No new files to commit"
-          else
-            git commit -m "pulse: add report $(date -u '+%Y-%m-%d %H:%M UTC')"
-            auth=$(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)
-            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader \
-              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push origin HEAD
-          fi
+        run: scripts/data_branch.sh push _data
 
       - name: Upload published reports for the tracker
         id: reports
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: tracker-${{ github.run_number }}-${{ github.run_attempt }}
-          path: reports/
+          path: _data/reports/
           if-no-files-found: error
           retention-days: 1
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: docs/
+          path: _data/docs/
 
   tracker:
     needs: publish
@@ -200,7 +206,7 @@ jobs:
             const runUrl   = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
             const pagesUrl = `https://${owner}.github.io/${repo}/`;
             let body = fs.readFileSync(latestMd, 'utf8');
-            body += `\n\n---\n[Live dashboard](${pagesUrl}) · [Raw JSON](https://github.com/${owner}/${repo}/blob/main/reports/latest.json) · [Action run](${runUrl})`;
+            body += `\n\n---\n[Live dashboard](${pagesUrl}) · [Raw JSON](https://github.com/${owner}/${repo}/blob/data/reports/latest.json) · [Action run](${runUrl})`;
             body = body.substring(0, 65000);
 
             // Newest-first list of open labelled issues, matched on the EXACT tracker title.
