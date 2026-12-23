@@ -50,9 +50,10 @@ def test_mention_never_makes_a_finding_or_a_zero_day(monkeypatch):
 
 def test_real_config_keeps_tool_names_out_of_keywords():
     cfg = load_config()
-    aliases = {a.lower() for c in cfg["campaigns"] for a in c["aliases"]}
+    campaigns = cfg.get("campaigns") or []      # a fork may remove the section
+    aliases = {a.lower() for c in campaigns for a in c["aliases"]}
     assert not aliases & {k.lower() for k in cfg["zero_day_keywords"]}
-    for c in cfg["campaigns"]:
+    for c in campaigns:
         assert date.fromisoformat(c["review_by"]) > date.fromisoformat(c["as_of"])
         assert c["links"] and len(c["blurb"].split()) <= 90
 
@@ -113,6 +114,8 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
         _e("Acme confirms data breach"), _e("FBI warns about ARTEX"),
         _e("ARTEX hits critical CVE-2025-3248")])
     monkeypatch.setattr("pulse.campaigns.load_config", lambda: {"campaigns": [{**CFG, "review_by": "2999-01-01"}]})
+    monkeypatch.setattr("pulse.breaches.load_config", lambda: {"breach_disclosures": {
+        "sec_enabled": False, "incident_terms": ["data breach"], "disclosure_terms": ["confirms"]}})
     assert pulse_main.main([
         "--output-dir", str(tmp_path / "reports"), "--state-file", str(tmp_path / "s.json"),
         "--signals-file", str(tmp_path / "f.json"), "--scoreboard-file", str(tmp_path / "k.jsonl"),

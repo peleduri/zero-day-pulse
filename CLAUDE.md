@@ -49,7 +49,7 @@ Expectations when changing the pipeline:
 - Fixing a bug? Add the regression test in the same commit.
 - Stub the network at one place: `monkeypatch.setattr("pulse.fetch.get", stub)`.
 - New state file with its own env var? Point it at a temp path in `conftest.py`, so no test writes into `state/`.
-- Some tests check the shipped config: `sec_user_agent`, and that `breach_disclosures` and `campaigns` exist. A config change there needs its test changed too.
+- A fork must be able to change or delete `breach_disclosures` and `campaigns` without a failing test, so tests use their own config. `tests/fixtures/breach_disclosures.yaml` is a copy of the shipped section: change both. The check that they match runs only in this repository's CI.
 
 There is no Makefile or build step.
 
@@ -98,7 +98,7 @@ All feed URLs and keywords live in `config/feeds.yaml` — no code changes neede
 - `high_severity_keywords`: broader triage keywords (72 terms)
 - `priority_product_keywords`: watched products (37 terms — PAN-OS, Junos, FortiOS, NetScaler, BIG-IP, ...). An entry naming one of these AND carrying a CVE survives the filter and ranks above generic matches, but is NOT marked high-severity. Use product names only; broad substrings (`vpn`, `firewall`, bare vendor names) would flood the report. A missing section means none
 - `my_stack`: products/vendors/languages you run (ships with a fictional example stack — replace it); when non-empty, matching findings get a My Stack section, badges and stat. Empty means no stack-related output
-- `breach_disclosures`: `window_days` (SEC + HIBP), `hibp_min_accounts`, `sec_enabled` (`false` turns off only the SEC source), `sec_user_agent` (the project URL; never put an email address in it), `incident_terms` / `disclosure_terms` / `exclude_terms`. Missing section = feature off. When tuning terms, add the real headline to `tests/test_breaches.py`
+- `breach_disclosures`: `window_days` (SEC + HIBP), `hibp_min_accounts`, `sec_enabled` (`false` turns off only the SEC source), `sec_user_agent` (the project URL; never put an email address in it), `incident_terms` / `disclosure_terms` / `exclude_terms`. Missing section = feature off. When tuning terms, change `tests/fixtures/breach_disclosures.yaml` too and add the real headline to `tests/test_breaches.py`
 - `campaigns`: list of `name`, `aliases`, `exclude_terms`, `blurb`, `as_of`, `review_by` (required to show the blurb), `max_headlines`, `links`. Attribute every claim in a blurb and link a primary source. Never put a tool or actor name in `zero_day_keywords`: it mislabels stories
 - `cisa_kev_url`: CISA Known Exploited Vulnerabilities JSON endpoint (read by `intel.load_kev_catalog`; falls back to `KEV_URL`)
 

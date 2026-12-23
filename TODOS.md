@@ -22,18 +22,6 @@
 - **Context:** Observed twice by /qa on 2026-07-27 (`Read timed out. (read timeout=20)` in `pulse/feeds.py` `fetch_feed`). Low priority: the lookback is at least 24 hours, so the next run picks up a miss.
 - **Depends on / blocked by:** Nothing.
 
-## Forks
-
-### Editing some shipped settings fails the tests
-
-- **Priority:** P2
-- **What:** the workflow runs the tests before each report, and some of them check values in `config/feeds.yaml`. Changing `sec_user_agent`, or deleting `breach_disclosures` or `campaigns`, turns them red.
-- **Why:** the README asks forks to change `sec_user_agent`. A fork that does so gets no report until it edits the test too.
-- **Pros:** forks could change settings without touching tests.
-- **Cons:** the tests also guard this project's own values, so those checks need another home.
-- **Context:** `tests/test_breaches.py`, `tests/test_campaigns.py`. The README tells forks what to change until then.
-- **Depends on / blocked by:** Nothing.
-
 ## Completed
 
 ### Protect AI Blog feed is dead (404 on every run)

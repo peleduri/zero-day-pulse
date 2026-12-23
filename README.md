@@ -191,8 +191,6 @@ Keep **Copy the `main` branch only** checked, so your fork doesn't start with th
 
 In [`config/feeds.yaml`](config/feeds.yaml), replace the example `my_stack` with what you run and set `sec_user_agent` to your fork's URL. `my_stack` is published with your report, so list only what you're happy to make public.
 
-The workflow runs the tests first, and a few of them check the shipped config. If you change `sec_user_agent`, change it in `tests/test_breaches.py` in the same commit. If you delete `breach_disclosures`, some tests in `tests/test_breaches.py` and `tests/test_campaigns.py` need changing too. Run `python -m pytest tests/` before you push.
-
 To start with an empty watchlist and Beat KEV history, delete the `state/` folder from your fork before the first run. Otherwise you start from this project's.
 
 ### 4. Run it once

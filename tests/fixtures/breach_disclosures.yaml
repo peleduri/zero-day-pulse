@@ -1,0 +1,94 @@
+# The headline tests' own copy of this section, so a fork can change or delete the shipped one.
+# In this repository CI checks that both are the same.
+breach_disclosures:
+  # How far back SEC filings and HIBP additions are listed (news uses --lookback-hours)
+  window_days: 7
+  # Smallest HIBP breach worth listing, in accounts
+  hibp_min_accounts: 1000000
+  # Off: EDGAR answers 403 "Undeclared Automated Tool" to the agent below. It asks for a
+  # name plus a contact email. Set one in sec_user_agent (it is public), then turn this on.
+  sec_enabled: false
+  sec_user_agent: "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
+  # A headline needs one incident term AND one disclosure term, and no exclude
+  # term. Whole-word match, so list each form ("breach", "breaches", ...).
+  incident_terms:
+    - breach
+    - breached
+    - breaches
+    - data breaches
+    - hacked            # not bare "hack": "attack can hack AI agents"
+    - hackers stole
+    - hackers accessed
+    - cyberattack
+    - cyber attack
+    - cyber-attack
+    - cyber incident
+    - cybersecurity incident
+    - security incident
+    - ransomware attack
+    - data theft
+    - hack began        # "Acme hack began with ..."; bare "hack" is too broad
+  disclosure_terms:
+    - confirm
+    - confirms
+    - confirmed
+    - disclose
+    - discloses
+    - disclosed
+    - warns
+    - suffers
+    - hit by
+    - says
+    - reveals
+    - admits
+    - acknowledges
+    - notifies
+    - notifying
+    - reports
+    - exposes
+    - exposed
+    - exposing
+    - stolen
+    - stole
+    - steal
+    - steals
+    - hacked via
+    - accessed
+    - impacts
+    - impacted
+    - affects
+    - affected
+    - disrupts
+    - linked to
+    - offline
+    - halts
+    - shuts down
+    - hackers breach    # "Hackers breach ... at Acme" has no other disclosure word
+    - hackers breached
+    - hack began
+  exclude_terms:
+    # Round-ups and studies
+    - recap
+    - roundup
+    - cost of
+    - survey
+    # Attack technique stories and denials, not a disclosure
+    - to breach
+    - used to breach
+    - can be hacked
+    - not hacked
+    - denies
+    - vulnerability
+    - vulnerabilities
+    # Court and police stories about old hacks
+    - charges
+    - charged
+    - indictment
+    - indicted
+    - arrested
+    - sentenced
+    - pleads guilty
+    - lawsuit
+    - sues
+    - settlement
+    - fined

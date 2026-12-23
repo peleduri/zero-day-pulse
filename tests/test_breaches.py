@@ -1,14 +1,22 @@
+import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
 import requests
+import yaml
 
 from pulse import breaches as br
 from pulse.feeds import load_config
 from pulse.report import generate_html_report, generate_markdown_report
 
 NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
-CFG = load_config()["breach_disclosures"]
+CFG = yaml.safe_load((Path(__file__).parent / "fixtures" / "breach_disclosures.yaml").read_text())["breach_disclosures"]
+
+
+@pytest.fixture(autouse=True)
+def _own_config(monkeypatch):
+    monkeypatch.setattr(br, "load_config", lambda: {"breach_disclosures": CFG})
 
 
 class _Resp:
@@ -238,7 +246,13 @@ def test_sec_can_be_turned_off(monkeypatch):
         assert urls == expected
 
 
-def test_configured_sec_agent_names_the_project_without_an_email():
+@pytest.mark.skipif(os.environ.get("GITHUB_REPOSITORY") != "peleduri/zero-day-pulse",
+                    reason="checks this project's own settings; forks change them")
+def test_shipped_section_is_the_one_tested_here():
+    assert load_config()["breach_disclosures"] == CFG
+
+
+def test_sec_agent_names_the_project_without_an_email():
     assert CFG["sec_user_agent"] == "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
     assert CFG["sec_enabled"] is False   # until a contact email is set
 
