@@ -27,7 +27,7 @@ from pulse.exploited import is_exploited_now
 logger = logging.getLogger(__name__)
 
 CVE_RECORD_URL = "https://cveawg.mitre.org/api/cve/"
-LOOKUPS_PER_RUN = 60       # all callers together
+LOOKUPS_PER_RUN = 120      # all callers together; the busiest past run needed about 80
 LOOKUP_TIMEOUT = 10
 TOTAL_SECONDS = 120        # no new lookup starts after this much time spent waiting
 STOP_AFTER = 3             # failures in a row: the service is down, try next run
@@ -280,17 +280,24 @@ def packages_from_record(record: Dict, cve: str = "") -> List[Dict]:
     by_name = {name: list(dict.fromkeys(parts)) for name, parts in by_name.items()}
     for n, (name, parts) in enumerate(products):
         parts = list(dict.fromkeys(parts))
-        if len(by_name[name]) > MAX_COMPARED or n >= 2 * MAX_PACKAGES:
-            parts = [(r, "", more) for r, _, more in parts]
-        else:       # one more than is shown, so that "…" is still added
-            parts = fixes_only(parts[:MAX_RANGES + 1], by_name[name])
-        affected, fixed = _join(r for r, _, _ in parts), _join(f for _, f, _ in parts)
-        if not affected:
-            continue
-        p = package("", name, affected, fixed, cve)
-        if any(more for _, _, more in parts):
-            p["branch_fixes"] = True
-        out.append(p)
+        compare = len(by_name[name]) <= MAX_COMPARED and n < 2 * MAX_PACKAGES
+
+        def stated(group: List[Part]) -> List[Part]:
+            group = group[:MAX_RANGES + 1]      # one more than is shown, so that "…" is added
+            return fixes_only(group, by_name[name]) if compare else [(r, "", more) for r, _, more in group]
+        # A version with no fix never shares a line with another version's fix: next to
+        # "fixed in 5.2.4", affected 9.0 would read as covered.
+        groups = [stated([q for q in parts if bool(q[1]) is has_fix]) for has_fix in (False, True)]
+        if not any(f for _, f, _ in groups[1]):
+            groups = [stated(parts)]
+        for group in groups:
+            affected, fixed = _join(r for r, _, _ in group), _join(f for _, f, _ in group)
+            if not affected:
+                continue
+            p = package("", name, affected, fixed, cve)
+            if any(more for _, _, more in group):
+                p["branch_fixes"] = True
+            out.append(p)
     return out
 
 

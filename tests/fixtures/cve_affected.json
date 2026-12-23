@@ -620,5 +620,83 @@
     }
    ]
   }
+ ],
+ "CVE-2026-41709": [
+  {
+   "vendor": "VMware",
+   "product": "Cloud Foundation",
+   "versions": [
+    {
+     "status": "affected",
+     "version": "9.1.x.x"
+    },
+    {
+     "status": "affected",
+     "version": "9.0.x.x"
+    },
+    {
+     "status": "affected",
+     "version": "5.x",
+     "lessThan": "5.2.4",
+     "versionType": "custom"
+    }
+   ],
+   "defaultStatus": "unaffected"
+  },
+  {
+   "vendor": "VMware",
+   "product": "vSphere Foundation",
+   "versions": [
+    {
+     "status": "affected",
+     "version": "9.1.x.x"
+    },
+    {
+     "status": "affected",
+     "version": "9.0.x.x"
+    }
+   ],
+   "defaultStatus": "unaffected"
+  },
+  {
+   "vendor": "VMware",
+   "product": "ESX",
+   "versions": [
+    {
+     "status": "affected",
+     "version": "9.1.x.x",
+     "lessThan": "ESXi-9.1.0.0-25370933",
+     "versionType": "custom"
+    },
+    {
+     "status": "affected",
+     "version": "9.0.x.x",
+     "lessThan": "ESXi-9.0.2.0100-25595025",
+     "versionType": "custom"
+    },
+    {
+     "status": "affected",
+     "version": "8.0",
+     "lessThan": "ESXi80U3j-25429389",
+     "versionType": "custom"
+    }
+   ],
+   "defaultStatus": "unaffected"
+  },
+  {
+   "vendor": "VMware",
+   "product": "Telco Cloud Platform",
+   "versions": [
+    {
+     "status": "affected",
+     "version": "5.1.x"
+    },
+    {
+     "status": "affected",
+     "version": "5.0.x"
+    }
+   ],
+   "defaultStatus": "unaffected"
+  }
  ]
 }
