@@ -162,9 +162,12 @@ def test_history_keeps_residents_apart_from_accounts(load, tmp_path):
     assert all("accounts" not in e for e in events) and "Proliance" not in (tmp_path / "history.json").read_text()
     assert ph.load_history(str(tmp_path / "h.jsonl")) == events
     # A leak listed later leads; when it leaves its shorter window, the notice is not news again
-    leak = {**_other("hibp", "x", "x"), "also": [{k: notices[0][k] for k in ("title", "link", "source", "record")}]}
+    leak, = br.merge_duplicates([_other("hibp", "x", "Proliance Surgeons"), notices[0]])
     ph.record_history([], [leak], "2", tmp_path, str(tmp_path / "h.jsonl"), NOW)
     assert len(ph.record_history([], notices, "3", tmp_path, str(tmp_path / "h.jsonl"), NOW)) == 3
+    path = str(tmp_path / "leak_first.jsonl")
+    ph.record_history([], [leak], "1", tmp_path, path, NOW)
+    assert len(ph.record_history([], [notices[0]], "2", tmp_path, path, NOW)) == 1
 
 
 def test_report_labels_and_escapes(load):
