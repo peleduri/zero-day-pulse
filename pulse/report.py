@@ -133,7 +133,7 @@ def _stack_sorted(findings: List[Dict]) -> List[Dict]:
 # (heading, what it means, whether a finding belongs there)
 SECTIONS = (
     ("🔥 Exploited now",
-     "In CISA KEV, reported as exploited, or marked as actively exploited by CISA.",
+     "In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.",
      is_exploited_now),
     ("📋 New advisories", "No report of exploitation found in our sources. That is not proof of none.",
      lambda f: not is_exploited_now(f)),
@@ -169,6 +169,20 @@ def _other_sources(f: Dict) -> tuple[List[Dict], int]:
     return others[:SOURCES_SHOWN], max(0, len(others) - SOURCES_SHOWN)
 
 
+def _claims(f: Dict) -> List[str]:
+    """"ENISA / EU CSIRTs network (2026-11-23)" per exploited list naming this CVE."""
+    claims = f.get("exploited_claims")
+    return [_clip(c["by"]) + (f" ({_day(c.get('date'))})" if _day(c.get("date")) else "")
+            for c in claims if isinstance(c, dict) and c.get("by")] if isinstance(claims, list) else []
+
+
+def _uses_list(findings: List[Dict], scoreboard: Optional[Dict]) -> bool:
+    """Whether the page shows anything from the EU list, so its source must be named."""
+    return any(map(_claims, findings)) or bool(_sb_list_lines(scoreboard or {}))
+
+
+LISTS_NOTE = "Exploited-vulnerabilities list: ENISA and the EU CSIRTs network, via CIRCL Vulnerability-Lookup"
+LISTS_URL = "https://vulnerability.circl.lu/kev-catalogs"
 PACKAGES_LABEL = "Affected / Fixed (check your version)"
 PACKAGES_SHOWN = 3
 
@@ -240,6 +254,8 @@ def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
         if f.get("kev_forensic_triage"):
             kev += f" · 🔎 {FORENSIC_TRIAGE}"
         out.append(kev)
+    if _claims(f):
+        out.append("**Exploited according to:** " + _md_text(", ".join(_claims(f))))
     if _ssvc(f):
         out.append(f"**{SSVC_LABEL}:** {_md_text(_ssvc(f))}")
     terms = _stack_terms(f, stack_on)
@@ -512,6 +528,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         for f in group:
             i += 1
             lines += _finding_md(i, f, stack_on)
+    if _uses_list(findings, scoreboard):
+        lines += [f"_{LISTS_NOTE}_ <{LISTS_URL}>", ""]
     return "\n".join(lines)
 
 
@@ -590,6 +608,8 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
             parts.append('<span class="badge badge-ransom">☠ Ransomware</span>')
         if f.get("kev_forensic_triage"):
             parts.append(f'<span class="badge badge-kevdue">🔎 {_esc(FORENSIC_TRIAGE)}</span>')
+    for c in _claims(f):
+        parts.append(f'<span class="badge badge-kevdue">Exploited per {_esc(c)}</span>')
     if _possible_kev(f):
         parts.append(f'<span class="badge badge-possible" title="{_esc(POSSIBLE_NOTE)}">{_esc(_possible_kev(f))}</span>')
     for term in _stack_terms(f, stack_on):
@@ -657,6 +677,21 @@ SB_FAIR_NOTE = ("Fairer count: leaves out CVEs published on or after their KEV d
                 "have beaten. The first lines count them.")
 
 
+def _sb_list_lines(sb: Dict) -> List[str]:
+    """What the EU list had before CISA, one line per window. NOT escaped (numbers and
+    one date). Always apart from our own count."""
+    c = sb.get("catalogue_claims")
+    if not isinstance(c, dict) or not c.get("since"):
+        return []
+    lines = []
+    for days in sorted(c.get("windows") or {}, key=int):
+        w = c["windows"][days]
+        lines.append(f"EU exploited list, last {days} days: named {w['listed_earlier']} of {w['counted']} KEV additions "
+                     f"before CISA, {w['only_list']} of them not in our own Earlier count")
+    return lines + [f"Counted from {_day(c['since'])}, when we first read the list. "
+                    "These are the list's claims, not our wins."]
+
+
 def _sb_windows(sb: Dict):
     """[(days, window)] for each window present, in order."""
     wins = sb.get("windows") or {}
@@ -695,6 +730,8 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
                 line += f" <{link}>"
             lines.append(line)
         lines.append("")
+    if _sb_list_lines(sb):
+        lines += [f"- {line}" for line in _sb_list_lines(sb)] + [""]
     if sb.get("fair_buckets"):
         lines += [f"_{SB_FAIR_NOTE}_", ""]
     lines += [f"_{_md_text(sb.get('caveat'))}_", "", "---", ""]
@@ -728,6 +765,9 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
         parts.append(f'<div class="sb-window"><div class="sb-title">Biggest leads '
                      f'({_esc(sb.get("top_leads_window", ""))} days)</div>'
                      f'<ul class="sb-leads">{"".join(items)}</ul></div>')
+    if _sb_list_lines(sb):
+        parts.append('<div class="sb-window">' + "".join(
+            f'<div class="sb-muted">{_esc(line)}</div>' for line in _sb_list_lines(sb)) + "</div>")
     if sb.get("fair_buckets"):
         parts.append(f'<div class="sb-muted">{_esc(SB_FAIR_NOTE)}</div>')
     parts.append(f'<div class="sb-muted">{_esc(sb.get("caveat") or "")}</div>')
@@ -1013,6 +1053,8 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     cards_html = (_scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
                   + _campaigns_html(campaigns) + cards_html)
 
+    credit = (f'<br><a href="{LISTS_URL}" target="_blank" rel="noopener noreferrer">{LISTS_NOTE}</a>'
+              if _uses_list(findings, scoreboard) else "")
     safe_repo = _safe_url(repo_url)
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
@@ -1040,7 +1082,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           </main>
           <footer>
             Powered by {source_link}
-            · refreshes every 30 min
+            · refreshes every 30 min{credit}
           </footer>
     """) + _HTML_TAIL
 

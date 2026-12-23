@@ -3,6 +3,7 @@ import argparse
 import logging
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 logging.basicConfig(
     level=logging.INFO,
@@ -48,7 +49,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     # Lazy imports so errors surface clearly
-    from pulse.feeds  import collect_all_feeds
+    from pulse.feeds  import collect_all_feeds, load_config
+    from pulse.exploited_lists import CLAIMS_NAME, annotate_claims, count_claims, load_claims, update_seen
     from pulse.intel  import load_kev_catalog, fetch_epss, annotate_kev, annotate_epss
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
@@ -76,6 +78,13 @@ def main(argv=None) -> int:
     entries = collect_all_feeds(lookback_hours=lookback, kev_records=kev_records,
                                 results=feed_results)
 
+    # EU exploited list: one request, {} when switched off or down.
+    claims = {}
+    try:
+        claims = load_claims(load_config(), feed_results)
+    except Exception as e:
+        logger.warning(f"[EU exploited list] skipped: {e}")
+
     # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
     failing_feeds = []
     try:
@@ -93,6 +102,7 @@ def main(argv=None) -> int:
     # Pre-gate: CVE ids for every entry, then KEV lookup so old KEV CVEs pass the gate.
     attach_cve_ids(entries)
     annotate_kev(entries, kev_lookup)
+    annotate_claims(entries, claims)
 
     # Shared by Beat KEV and the findings: one limit on CVE record lookups per run.
     records = CveRecords()
@@ -108,6 +118,16 @@ def main(argv=None) -> int:
                                     records=records)
     except Exception as e:
         logger.warning(f"[scoreboard] skipped: {e}")
+
+    # What the EU list had before CISA: its own state file and its own count. Never fatal.
+    try:
+        from pulse.scoreboard import signals_path
+        seen = update_seen(str(Path(signals_path(args.signals_file)).with_name(CLAIMS_NAME)),
+                           claims, kev_lookup, started)
+        if scoreboard:
+            scoreboard["catalogue_claims"] = count_claims(seen, scoreboard, started)
+    except Exception as e:
+        logger.warning(f"[EU exploited list] not counted: {e}")
 
     # Who got hacked: separate from findings (no CVEs). Never fatal.
     breaches = []

@@ -170,12 +170,13 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
 
         # Survival gate:
         #   is_kev / in_kev / zero-day keyword ─────────────► KEEP (zero-day)
+        #   else a CVE on a known exploited list ───────────► KEEP (label unchanged)
         #   else no CVE id ─────────────────────────────────► DROP
         #   else severity keyword (is_hs) ──────────────────► KEEP (high-severity)
         #   else priority-product keyword (is_pp) ──────────► KEEP (product watch,
         #                                                      NOT high-severity)
         #   else ───────────────────────────────────────────► DROP
-        if not is_zd and not ((is_hs or is_pp) and cve_ids):
+        if not is_zd and not entry.get("exploited_claims") and not ((is_hs or is_pp) and cve_ids):
             continue
 
         # Deduplicate by CVE. KEV-feed entries are never dropped and win ties

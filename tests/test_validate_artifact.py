@@ -54,6 +54,7 @@ def written(tmp_path):
 
 def test_good_artifact_is_written(tmp_path):
     files = good(**{"docs/health.json": "{}", "state/feed_health.json": "{}", "state/kev_annotations.json": "{}",
+                    "state/catalogue_claims.json": "{}",
                     "state/history.jsonl": '{"a": 1}\n', "docs/feeds/all.xml": "<?xml version='1.0'?><rss/>",
                     "docs/cve/CVE-2026-1000.json": "{}", "docs/agent/v1/index.json": "[]"})
     assert apply(tmp_path, files) == 0

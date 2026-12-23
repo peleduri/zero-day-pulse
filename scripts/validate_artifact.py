@@ -38,6 +38,7 @@ FILES = {
     "state/first_signal.json":    (False, "object", 5 * MB),
     "state/kev_scoreboard.jsonl": (False, "jsonl",  10 * MB),
     "state/kev_annotations.json": (False, "json",   5 * MB),
+    "state/catalogue_claims.json": (False, "object", 2 * MB),
     "state/feed_health.json":     (False, "json",   1 * MB),
     "state/history.jsonl":        (False, "jsonl",  20 * MB),
 }
