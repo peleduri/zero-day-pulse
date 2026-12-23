@@ -15,11 +15,23 @@
 ### Full Disclosure feed times out intermittently
 
 - **Priority:** P4
-- **What:** `seclists.org/rss/fulldisclosure.rss` intermittently exceeds the 20s request timeout; it returned 200 when re-probed.
+- **What:** `seclists.org/rss/fulldisclosure.rss` intermittently exceeded the request timeout, then 20s; it returned 200 when re-probed. The limits are now 30s per read and 60s in total (`pulse/fetch.py`), so this may be gone. Check "Full Disclosure" in `docs/health.json` before doing anything.
 - **Why:** A timed-out feed silently contributes nothing for that run. Two runs 2 minutes apart differed by one finding purely because of this.
 - **Pros:** A retry (or a longer per-feed timeout) would stop findings appearing and disappearing between runs.
 - **Cons:** Adds retry complexity to a pipeline that currently degrades gracefully; seclists is slow, not broken.
-- **Context:** Observed twice by /qa on 2026-07-27 (`Read timed out. (read timeout=20)` in `pulse/feeds.py` `fetch_feed`). Low priority: the 6-hourly cadence means a miss is picked up on the next run.
+- **Context:** Observed twice by /qa on 2026-07-27 (`Read timed out. (read timeout=20)` in `pulse/feeds.py` `fetch_feed`). Low priority: the lookback is at least 24 hours, so the next run picks up a miss.
+- **Depends on / blocked by:** Nothing.
+
+## Forks
+
+### Editing some shipped settings fails the tests
+
+- **Priority:** P2
+- **What:** the workflow runs the tests before each report, and some of them check values in `config/feeds.yaml`. Changing `sec_user_agent`, or deleting `breach_disclosures` or `campaigns`, turns them red.
+- **Why:** the README asks forks to change `sec_user_agent`. A fork that does so gets no report until it edits the test too.
+- **Pros:** forks could change settings without touching tests.
+- **Cons:** the tests also guard this project's own values, so those checks need another home.
+- **Context:** `tests/test_breaches.py`, `tests/test_campaigns.py`. The README tells forks what to change until then.
 - **Depends on / blocked by:** Nothing.
 
 ## Completed

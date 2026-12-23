@@ -6,7 +6,7 @@
 
 > **For defenders deciding what to patch first.** Zero Day Pulse watches 30+ public sources for vulnerabilities that attackers are already using, lists which companies disclosed a breach, and publishes a live dashboard to GitHub Pages. No API keys needed.
 
-**[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](reports/latest.md)**
+**[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](https://github.com/peleduri/zero-day-pulse/blob/data/reports/latest.md)**
 
 ---
 
@@ -24,20 +24,23 @@ Found a security problem in this project? See [SECURITY.md](SECURITY.md).
 
 ## What it does
 
-Every 6 hours a GitHub Action:
+About every 6 hours a GitHub Action does the steps below. GitHub starts scheduled runs late or skips them, so the workflow tries every 3 hours and stops early when the last report is under 4 hours old. The dashboard shows a warning when its data is over 13 hours old.
 
-1. **Collects** vulnerability signals from 30+ public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API
-2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed
+1. **Collects** vulnerability signals from 33 public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API. By default each run looks back to the last run that left no gap (24 hours to 7 days), so a skipped run doesn't lose entries
+2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources
 3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, or that is a **new My Stack hit** is listed under "Changed since last run"
 5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
-6. **Publishes** a Markdown + JSON report committed to this repo, an HTML dashboard deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
+6. **Publishes** a Markdown + JSON report committed to the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data), an HTML dashboard deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
+
+A CVE that isn't listed here is not known to be safe. The report covers what the sources wrote about recently, not every vulnerability.
 
 ```
 RSS feeds + CISA KEV
         │
         ▼ pulse/feeds.py
-  Feed collector (30+ sources)
+  Feed collector
+  (33 feeds · KEV · GitHub advisories)
         │
         ├──► pulse/breaches.py
         │    Breach disclosures
@@ -49,7 +52,10 @@ RSS feeds + CISA KEV
         │
         ▼ pulse/report.py
   HTML dashboard + MD/JSON report
-  → GitHub Pages + repo commit
+        │
+        ▼ scripts/validate_artifact.py
+  Separate publish job checks the files
+  → data branch + GitHub Pages + tracker issue
 ```
 
 ---
@@ -61,7 +67,9 @@ Measures one claim: *does Zero Day Pulse see exploitation before CISA KEV lists 
 - **Signal:** a non-KEV entry whose own title + summary plainly says it is being exploited (`pulse/claims.py`), citing at most 2 CVEs, for a CVE not yet in KEV. The first one per CVE is stored in `state/first_signal.json` (180 days, max 5000).
 - **Rows:** every run walks the whole KEV catalog; each CVE added on or after the go-live date gets one write-once row in `state/kev_scoreboard.jsonl`: **earlier** (seen ≥ 1 day before `dateAdded`), **same day/late**, or **missed**.
 - **Numbers:** All and Edge (Fortinet, Ivanti, Cisco, Palo Alto Networks, Citrix, SonicWall, Check Point, F5, Juniper) over 30 and 90 days: % earlier, median/max lead, same day/late and missed. The first 14 days after go-live and old CVEs (CVE year more than 1 year before the KEV year) are excluded but counted. Windows with fewer than 10 counted additions show "collecting data since <go-live>".
+- **Fairer count:** a second set of lines leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. It shows signals that first arrived in the same run as the KEV entry on their own. The first lines still count everything. Publication dates come from the CVE record, up to 20 lookups per run, so some may still show as unknown.
 - **Corrections:** rows are never edited. Mistakes found by hand are listed with a reason and link in [`config/scoreboard_corrections.yaml`](config/scoreboard_corrections.yaml) and applied when the numbers are computed.
+- **Limits per source:** one source can add at most 20 signals per run and 100 per 30 days.
 - **Caveats:** a vendor saying a bug "may have been exploited" counts as a report of exploitation. Zero-days reported before a CVE ID exists can't be matched and count as missed; so do signals pruned before KEV lists the CVE. Lead is in whole days (±1).
 - **Raw numbers:** [`scoreboard.json`](https://peleduri.github.io/zero-day-pulse/scoreboard.json) on Pages.
 
@@ -77,9 +85,10 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 | [Have I Been Pwned](https://haveibeenpwned.com) | Verified breaches of 1M+ accounts added in the last 7 days. The hack itself can be older |
 | Feeds tagged `news` | Headlines like "Acme confirms data breach" within the lookback window |
 
-- Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it off.
+- Reports about the same company within three days become one item, led by the strongest source (SEC, then HIBP, then news). The rest are listed under it as "Also", and under `also` in the JSON.
+- Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it all off.
 - **SEC filings are off.** The SEC refuses automated clients that don't give a name and a contact email. To turn them on, set `sec_user_agent` to yours and `sec_enabled` to `true`. The config file is public, so use an address you don't mind sharing.
-- **Limits:** headline matching has no company-size filter, and two outlets covering one breach show up twice. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
+- **Limits:** headline matching has no company-size filter. Headlines are merged only when the wording makes the victim clear, so some breaches still show up twice. Two incidents at one company within three days become one item. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
 
 ---
 
@@ -87,7 +96,7 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 
 Some stories matter but aren't vulnerabilities, like attackers using the ARTEX AI pentest framework. These get a short sourced blurb and their latest headlines, and cards that name them get a "Mentions ARTEX" badge.
 
-- Configured under `campaigns` in [`config/feeds.yaml`](config/feeds.yaml). Delete the section to turn it off.
+- Configured under `campaigns` in [`config/feeds.yaml`](config/feeds.yaml). Use `campaigns: []` to turn it off.
 - Every blurb needs a `review_by` date. After it, the blurb is hidden until someone re-checks it.
 - It's context only. It never makes something a zero-day, and a mention doesn't mean that CVE was exploited with the tool.
 
@@ -136,7 +145,6 @@ Some stories matter but aren't vulnerabilities, like attackers using the ARTEX A
 |---|---|---|
 | [Embrace The Red](https://embracethered.com) | RSS | ⭐ Prompt injection & agent attacks |
 | [Simon Willison](https://simonwillison.net) | Atom | LLM security research |
-| [Protect AI](https://protectai.com/blog) | RSS | MLSecOps research |
 | [Trail of Bits](https://blog.trailofbits.com) | RSS | AI/ML security audits |
 | [HuggingFace Blog](https://huggingface.co/blog) | RSS | Model & supply chain issues |
 | [OpenAI Blog](https://openai.com/blog) | RSS | LLM safety & security |
@@ -158,9 +166,11 @@ Some stories matter but aren't vulnerabilities, like attackers using the ARTEX A
 
 A `priority_product_keywords` watchlist (PAN-OS, FortiOS, Junos, NetScaler, BIG-IP, ...) keeps any entry that names a watched product **and** cites a CVE, ranked below high-severity findings and above everything else, without marking it high-severity.
 
+If a feed fails four runs in a row it is listed under `failing` in [`health.json`](https://peleduri.github.io/zero-day-pulse/health.json), so a dead feed doesn't pass for a quiet one.
+
 Feed list and all keywords are fully configurable in [`config/feeds.yaml`](config/feeds.yaml) — no code changes needed.
 
-To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags, KEV vendor/product and AI-reported affected products. Matches get a **My Stack** section at the top of the dashboard and Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` nothing stack-related is shown.
+To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags and KEV vendor/product. Matches get a **My Stack** section at the top of the dashboard and Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` nothing stack-related is shown.
 
 ---
 
@@ -168,19 +178,30 @@ To highlight what you actually run, list products, vendors or languages under `m
 
 ### 1. Fork this repository
 
-### 2. Enable GitHub Pages
+Keep **Copy the `main` branch only** checked, so your fork doesn't start with this project's `data` branch.
 
-**Settings → Pages → Source → GitHub Actions**
+### 2. Turn on what the workflow needs
 
-### 3. Create the tracking issue label
+- **Actions tab:** enable workflows. Forks start with them off. Check that **Zero Day Pulse** itself is enabled, or the schedule won't run.
+- **Settings → General → Features:** turn on **Issues**, for the tracking issue.
+- **Settings → Pages → Source:** pick **GitHub Actions**.
+- **Issues → Labels → New label:** name `zero-day-pulse`, color `#e11d48`.
 
-**Issues → Labels → New label** — name: `zero-day-pulse`, color: `#e11d48`
+### 3. Make it yours
 
-### 4. Trigger the first run
+In [`config/feeds.yaml`](config/feeds.yaml), replace the example `my_stack` with what you run and set `sec_user_agent` to your fork's URL. `my_stack` is published with your report, so list only what you're happy to make public.
 
-**Actions → Zero Day Pulse → Run workflow**
+The workflow runs the tests first, and a few of them check the shipped config. If you change `sec_user_agent`, change it in `tests/test_breaches.py` in the same commit. If you delete `breach_disclosures`, some tests in `tests/test_breaches.py` and `tests/test_campaigns.py` need changing too. Run `python -m pytest tests/` before you push.
 
-Your dashboard will be live at `https://<your-username>.github.io/zero-day-pulse/`.
+To start with an empty watchlist and Beat KEV history, delete the `state/` folder from your fork before the first run. Otherwise you start from this project's.
+
+### 4. Run it once
+
+**Actions → Zero Day Pulse → Run workflow** on `main`. Leave the lookback empty for automatic.
+
+The first run creates your own `data` branch, which holds `state/`, `reports/` and `docs/` from then on. Nothing is committed to `main`. A manual run on any other branch only tests and collects. It publishes nothing.
+
+Your dashboard will be live at `https://<your-username>.github.io/zero-day-pulse/`. The tracking issue is created by the same run.
 
 ---
 
@@ -191,15 +212,22 @@ git clone https://github.com/peleduri/zero-day-pulse
 cd zero-day-pulse
 pip install -r requirements.txt
 
-python main.py --lookback-hours 48
+# Everything goes to a temp folder, so the tracked files stay untouched
+OUT=$(mktemp -d)
+python main.py --lookback-hours 48 \
+  --output-dir "$OUT/reports" \
+  --state-file "$OUT/state/last_run.json" \
+  --signals-file "$OUT/state/first_signal.json" \
+  --scoreboard-file "$OUT/state/kev_scoreboard.jsonl" \
+  --health-file "$OUT/state/feed_health.json"
 ```
 
-Reports are written to `reports/latest.md` and `reports/latest.json`.
+The report is in `$OUT/reports/latest.md` and `latest.json`, the dashboard in `$OUT/docs/index.html`.
 
-Run the tests (offline, HTTP mocked; pytest runs both the pytest and the `unittest` suites — CI runs this before the pipeline):
+Run the tests (offline, HTTP mocked; pytest runs both the pytest and the `unittest` suites — CI runs this on every pull request, and the workflow runs it before each report):
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest tests/
 ```
 
@@ -207,11 +235,12 @@ python -m pytest tests/
 
 | Flag | Default | Description |
 |---|---|---|
-| `--lookback-hours` | `24` | How far back to collect entries |
-| `--output-dir` | `reports` | Output directory for reports |
+| `--lookback-hours` | automatic | How far back to collect entries. Automatic means the time since the last run that left no gap, plus 6 hours, never under 24 or over 168. A number is used as is |
+| `--output-dir` | `reports` | Output directory for reports. The dashboard goes to `docs` next to it |
 | `--state-file` | `$PULSE_STATE_PATH` or `state/last_run.json` | Watchlist state for "what changed" (no file = baseline run, no changes) |
 | `--signals-file` | `$PULSE_SIGNALS_PATH` or `state/first_signal.json` | Beat KEV first signal per CVE |
 | `--scoreboard-file` | `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl` | Beat KEV rows (no file = go-live today) |
+| `--health-file` | `$PULSE_HEALTH_PATH` or `state/feed_health.json` | Feed health: last success, last item and failures in a row per source |
 
 ---
 
@@ -219,52 +248,80 @@ python -m pytest tests/
 
 ```
 zero-day-pulse/
-├── .github/workflows/
-│   └── zero-day-pulse.yml   # Scheduled GitHub Action (every 6h)
+├── .github/
+│   ├── dependabot.yml       # Monthly grouped updates for pip and actions
+│   └── workflows/
+│       ├── ci.yml           # Tests and workflow lint on pull requests and main
+│       └── zero-day-pulse.yml # Collect, publish, tracker issue, Pages
 ├── config/
-│   └── feeds.yaml           # Feed URLs and zero-day keywords
+│   ├── feeds.yaml           # Feed URLs, keywords, stack, breaches, threat context
+│   └── scoreboard_corrections.yaml # Hand corrections to Beat KEV, with reasons
 ├── pulse/
-│   ├── feeds.py             # RSS/Atom + CISA KEV collection
+│   ├── fetch.py             # Every network request, with size, time and address limits
+│   ├── feeds.py             # RSS/Atom, CISA KEV and GitHub advisory entries
+│   ├── health.py            # Feed health: which sources stopped answering
+│   ├── limits.py            # Per-source limits, so one feed can't crowd out the rest
+│   ├── cve.py               # The one CVE id pattern
 │   ├── intel.py             # CISA KEV catalog lookup + FIRST EPSS scores
 │   ├── filter.py            # Zero-day signal detection, dedup & sort
+│   ├── claims.py            # Does a text say a bug IS being exploited?
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
 │   ├── report.py            # HTML dashboard + MD/JSON generation
-│   ├── state.py             # Watchlist state + "what changed" diff
+│   ├── state.py             # Watchlist state, "what changed" diff, automatic lookback
 │   ├── scoreboard.py        # Beat KEV lead-time scoreboard
-│   └── urls.py              # Shared http/https-only URL check
-├── tests/                   # test suite (python -m pytest tests/)
-├── docs/
-│   ├── index.html           # GitHub Pages dashboard (auto-generated)
-│   └── scoreboard.json      # Beat KEV numbers (auto-generated)
+│   └── urls.py              # Link checks and hidden-character clean-up
+├── scripts/
+│   ├── validate_artifact.py # Checks collected files before they are published
+│   ├── data_branch.sh       # Reads and writes the data branch
+│   └── schedule_guard.py    # Skips a scheduled run when the last report is fresh
+├── tests/                   # Test suite (python -m pytest tests/)
+├── requirements*.in         # Direct dependencies
+├── requirements*.txt        # Lock files with hashes, built from the .in files
+├── SECURITY.md              # How to report a vulnerability
+└── main.py                  # CLI entry point
+```
+
+Generated files live on the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data). The copies on `main` only seed the first run and aren't updated after it.
+
+```
+├── docs/                    # Served by GitHub Pages
+│   ├── index.html           # Dashboard
+│   ├── latest.json          # Same as reports/latest.json
+│   ├── scoreboard.json      # Beat KEV numbers
+│   └── health.json          # Feed health
 ├── reports/
 │   ├── latest.md            # Latest report (Markdown)
 │   ├── latest.json          # Latest report (JSON, includes `changes`, `breaches`, `campaigns`)
 │   └── changes.json         # This run's change list, stamped with run_id
-├── state/
-│   ├── last_run.json        # Rolling 14-day CVE watchlist (created by the first run)
-│   ├── first_signal.json    # Beat KEV: first zero-day signal per CVE
-│   └── kev_scoreboard.jsonl # Beat KEV: go-live header + one row per KEV addition
-└── main.py                  # CLI entry point
+└── state/
+    ├── last_run.json        # Rolling 14-day CVE watchlist
+    ├── first_signal.json    # Beat KEV: first report of exploitation per CVE
+    ├── kev_scoreboard.jsonl # Beat KEV: go-live header + one row per KEV addition
+    ├── kev_annotations.json # CVE publication dates, looked up once
+    └── feed_health.json     # Last success, last item, failures in a row
 ```
 
 ---
 
 ## Security
 
-This tool fetches content from external sources and renders it publicly. The following mitigations are in place:
+This tool reads content it doesn't control and publishes the result. What's in place:
 
-- **XSS**: All external content is HTML-escaped before rendering; `javascript:` and `data:` URL schemes are blocked
-- **XML bomb / XXE**: Feed parsing uses [`defusedxml`](https://github.com/tiran/defusedxml)
-- **Supply chain**: All GitHub Actions are pinned to immutable commit SHAs; Python dependencies are pinned with `==`
-- **Shell injection**: `workflow_dispatch` inputs are passed via environment variables, never interpolated into shell commands
-- **Secrets**: none. The pipeline uses no API keys
+- **Rendering:** external text is HTML-escaped on the dashboard and printed as plain text in the Markdown report. Only plain `http` and `https` links are kept, and headlines show the host they link to.
+- **Dashboard:** a strict Content Security Policy allows only the page's own style and script, each by hash.
+- **Fetching:** every request goes through one helper: `https` only, public addresses only, with caps on size, time and redirects. Feeds are parsed with [`defusedxml`](https://github.com/tiran/defusedxml).
+- **Workflow:** the job that reads feeds has no write access. A separate job checks its files against a fixed list and publishes them. It installs nothing.
+- **Dependencies:** Python packages are locked with hashes and installed as wheels only. Actions are pinned to commit SHAs. Dependabot proposes updates seven days after release.
+- **Secrets:** none. The pipeline uses no API keys.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Contributing
 
-Pull requests are welcome. To add a new feed, edit [`config/feeds.yaml`](config/feeds.yaml) — no Python changes needed. To add new zero-day keywords, update the `zero_day_keywords` list in the same file.
+Pull requests are welcome. To add a new feed, edit [`config/feeds.yaml`](config/feeds.yaml) — no Python changes needed. Wording that means "being exploited" lives in `pulse/claims.py`: add the real headline to `tests/test_claims.py` with it. It decides the Beat KEV numbers too.
 
 Please open an issue before submitting large changes.
 
