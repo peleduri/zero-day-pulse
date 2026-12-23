@@ -76,6 +76,7 @@ prepare() {
   git -C "$work" config user.name  "github-actions[bot]"
   git -C "$work" config user.email "github-actions[bot]@users.noreply.github.com"
   echo "reports/changes.md" >> "$work/.git/info/exclude"  # only for the tracker comment
+  echo "docs/cve/" >> "$work/.git/info/exclude"  # rebuilt every run; Pages takes it from WORK
   if [[ $now == none ]]; then
     git -C "$work" add -A
     git -C "$work" commit -q --allow-empty -m "data: start from the files on the default branch"

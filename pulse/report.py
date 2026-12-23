@@ -187,18 +187,18 @@ PACKAGES_LABEL = "Affected / Fixed (check your version)"
 PACKAGES_SHOWN = 3
 
 
-def _packages(f: Dict) -> List[str]:
+def _packages(f: Dict, shown: int = PACKAGES_SHOWN) -> List[str]:
     """One plain-text line per affected package. NOT escaped."""
     pkgs = f.get("packages")
     pkgs = [p for p in pkgs if isinstance(p, dict)] if isinstance(pkgs, list) else []
     out = []
-    for p in pkgs[:PACKAGES_SHOWN]:
+    for p in pkgs[:shown]:
         name = " ".join(t for t in (_clip(p.get("ecosystem")), _clip(p.get("name"))) if t)
         fixed = _clip(p.get("fixed"))
         out.append(f"{name}: {_clip(p.get('affected')) or 'versions not listed'} → "
                    + (f"fixed in {fixed}" if fixed else "no fixed version listed"))
     left_out = f.get("packages_left_out") if type(f.get("packages_left_out")) is int else 0
-    if pkgs and (more := max(0, len(pkgs) - PACKAGES_SHOWN) + left_out):
+    if pkgs and (more := max(0, len(pkgs) - shown) + left_out):
         out.append(f"{more} more in the advisory")
     return out
 
@@ -792,7 +792,13 @@ def _facts_html(f: Dict) -> str:
     return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {v}</div>' for k, v in rows)
 
 
-def _finding_card(f: Dict, stack_on: bool = False) -> str:
+def _cve_html(cve, cve_pages) -> str:
+    """CVE badge, linked to its page if this run wrote one (pulse.pages checks the id)."""
+    badge = f'<code class="cve">{_esc(cve)}</code>'
+    return f'<a href="cve/{_esc(cve)}.html">{badge}</a>' if cve in (cve_pages or ()) else badge
+
+
+def _finding_card(f: Dict, stack_on: bool = False, cve_pages=None) -> str:
     bkey = _badge_key(f)
     badge_html, card_cls = _HTML_BADGE[bkey]
     title  = _esc(_title(f))
@@ -805,7 +811,7 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
     safe_link  = _safe_url(link)
     title_html = (f'<a href="{_esc(safe_link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
                   if safe_link else title)
-    cve_html = " ".join(f'<code class="cve">{_esc(c)}</code>' for c in cves) if cves else '<span class="no-cve">No CVE</span>'
+    cve_html = " ".join(_cve_html(c, cve_pages) for c in cves) if cves else '<span class="no-cve">No CVE</span>'
 
     return textwrap.dedent(f"""\
         <article class="card {card_cls}">
@@ -1014,11 +1020,11 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
-def _sections_html(findings: List[Dict], stack_on: bool) -> str:
+def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> str:
     return "\n".join(
         f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
         f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
-        + "\n".join(_finding_card(f, stack_on) for f in group) + "</section>"
+        + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>"
         for head, note, group in _by_section(findings))
 
 
@@ -1027,14 +1033,15 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                          changes: Optional[List[Dict]] = None,
                          scoreboard: Optional[Dict] = None,
                          breaches: Optional[List[Dict]] = None,
-                         campaigns: Optional[List[Dict]] = None) -> str:
+                         campaigns: Optional[List[Dict]] = None,
+                         cve_pages: Optional[set] = None) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = _sections_html(findings, stack_on) if findings else (
+    cards_html = _sections_html(findings, stack_on, cve_pages) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
@@ -1047,7 +1054,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             cards_html = (
                 '<section class="section stack-section">'
                 f'<h2 class="section-head stack-head">🎯 My Stack <span class="section-count">{len(stack_hits)}</span></h2>'
-                + "\n".join(_finding_card(f, stack_on) for f in stack_hits)
+                + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits)
                 + '</section>\n<section class="section">'
                 f'<h2 class="section-head">All Findings <span class="section-count">{total}</span></h2>'
                 + cards_html + '</section>'
@@ -1123,7 +1130,8 @@ def save_reports(findings: List[Dict], output_dir: str,
                  run_id: Optional[str] = None,
                  scoreboard: Optional[Dict] = None,
                  breaches: Optional[List[Dict]] = None,
-                 campaigns: Optional[List[Dict]] = None) -> Dict[str, str]:
+                 campaigns: Optional[List[Dict]] = None,
+                 cve_pages: Optional[set] = None) -> Dict[str, str]:
     from pulse.state import current_run_id
 
     changes = list(changes or [])
@@ -1168,7 +1176,7 @@ def save_reports(findings: List[Dict], output_dir: str,
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
     _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
-                                                     scoreboard, breaches, campaigns))
+                                                     scoreboard, breaches, campaigns, cve_pages))
     _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:

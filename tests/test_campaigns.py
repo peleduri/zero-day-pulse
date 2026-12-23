@@ -127,3 +127,5 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
     assert "Threat context" in (tmp_path / "reports" / "latest.md").read_text()
     events = json.loads((tmp_path / "docs" / "history.json").read_text())["events"]
     assert [(e["kind"], e["source"]) for e in events] == [("breach_listed", "news")]
+    assert (tmp_path / "docs" / "cve" / "CVE-2025-3248.html").is_file()
+    assert 'href="cve/CVE-2025-3248.html"' in (tmp_path / "docs" / "index.html").read_text()
