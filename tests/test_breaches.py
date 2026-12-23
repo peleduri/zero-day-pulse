@@ -240,7 +240,7 @@ def test_sec_can_be_turned_off(monkeypatch):
 
 def test_configured_sec_agent_names_the_project_without_an_email():
     assert CFG["sec_user_agent"] == "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
-    assert CFG["sec_enabled"] is True
+    assert CFG["sec_enabled"] is False  # SEC refuses clients without a contact email
 
 
 # ── merging duplicates ───────────────────────────────────────────────────────
@@ -309,6 +309,7 @@ def test_merge_needs_known_dates_within_three_days():
 
 
 def test_strongest_source_leads(monkeypatch):
+    monkeypatch.setattr(br, "load_config", lambda: {"breach_disclosures": {**CFG, "sec_enabled": True}})
     sec = _hit()
     sec["_source"].update(display_names=["Voya Financial, Inc.  (VOYA)  (CIK 0000723603)"],
                           file_date="2026-12-21")

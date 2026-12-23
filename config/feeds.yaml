@@ -18,7 +18,8 @@ feeds:
     tags: [cloud, aws, blog]
 
   - name: Google Security Blog
-    url: https://security.googleblog.com/feeds/posts/default
+    # The blog's own feed address redirects here through plain http, which we refuse
+    url: https://feeds.feedburner.com/GoogleOnlineSecurityBlog
     tags: [cloud, google, research]
 
   # ── Container & Kubernetes ────────────────────────────────────────────────
@@ -353,9 +354,9 @@ breach_disclosures:
   window_days: 7
   # Smallest HIBP breach worth listing, in accounts
   hibp_min_accounts: 1000000
-  # Set to false if EDGAR keeps answering 403 (see "[SEC 8-K] failed" in the log)
-  sec_enabled: true
-  # SEC asks clients to identify themselves. Forks: use your own project URL.
+  # Off: SEC answers 403 "Undeclared Automated Tool" to a project URL (checked 2026-12-23).
+  # It asks for a contact email. To use this source, put yours below and set this to true.
+  sec_enabled: false
   sec_user_agent: "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
   # A headline needs one incident term AND one disclosure term, and no exclude
   # term. Whole-word match, so list each form ("breach", "breaches", ...).
