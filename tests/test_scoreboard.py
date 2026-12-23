@@ -14,7 +14,6 @@ from pulse.report import generate_html_report, generate_markdown_report, save_re
 
 NOW = datetime(2026, 11, 17, 12, 0, tzinfo=timezone.utc)
 GO_LIVE = date(2026, 8, 1)          # well past warm-up for November rows
-ZD = ["zero-day", "exploited in the wild"]
 
 
 def _entry(title, cves, summary="", published="2026-11-17T08:00:00+00:00", source="News",
@@ -54,62 +53,103 @@ class _TmpDir(unittest.TestCase):
 
 class SignalTests(unittest.TestCase):
     def test_keyword_match_on_own_text(self):
-        found, _ = sbm.collect_signals([_entry("Acme zero-day exploited", ["CVE-2026-1000"])], {}, ZD)
+        found, _ = sbm.collect_signals([_entry("Acme zero-day exploited", ["CVE-2026-1000"])], {})
         self.assertEqual(list(found), ["CVE-2026-1000"])
-        found, _ = sbm.collect_signals([_entry("Acme patch notes", ["CVE-2026-1000"])], {}, ZD)
+        found, _ = sbm.collect_signals([_entry("Acme patch notes", ["CVE-2026-1000"])], {})
         self.assertEqual(found, {})
 
     def test_ignores_in_kev_and_is_zero_day(self):
         # flags alone (no keyword in the text) never make a signal
         e = _entry("Acme advisory", ["CVE-2026-1000"], in_kev=True, is_zero_day=True)
-        self.assertEqual(sbm.collect_signals([e], {}, ZD)[0], {})
+        self.assertEqual(sbm.collect_signals([e], {})[0], {})
         # keyword in text: the flags don't matter either way
-        e = _entry("Acme zero-day", ["CVE-2026-1000"], in_kev=False, is_zero_day=False)
-        self.assertIn("CVE-2026-1000", sbm.collect_signals([e], {}, ZD)[0])
+        e = _entry("Acme zero-day exploited in attacks", ["CVE-2026-1000"], in_kev=False, is_zero_day=False)
+        self.assertIn("CVE-2026-1000", sbm.collect_signals([e], {})[0])
 
     def test_kev_feed_entry_never_signals(self):
-        e = _entry("CVE-2026-1000 — zero-day", ["CVE-2026-1000"], is_kev=True, source="CISA KEV")
-        self.assertEqual(sbm.collect_signals([e], None, ZD)[0], {})
+        e = _entry("CVE-2026-1000 — zero-day exploited in attacks", ["CVE-2026-1000"], is_kev=True, source="CISA KEV")
+        self.assertEqual(sbm.collect_signals([e], None)[0], {})
 
     def test_cve_already_in_kev_gets_no_signal(self):
         e = _entry("Old bug exploited in the wild", ["CVE-2026-1000", "CVE-2026-2000"])
-        found, _ = sbm.collect_signals([e], {"CVE-2026-1000": {}}, ZD)
+        found, _ = sbm.collect_signals([e], {"CVE-2026-1000": {}})
         self.assertEqual(list(found), ["CVE-2026-2000"])
 
     def test_roundup_over_two_cves_gives_no_signal(self):
-        e = _entry("Patch Tuesday: one zero-day", ["CVE-2026-1001", "CVE-2026-1002", "CVE-2026-1003"])
-        found, capped = sbm.collect_signals([e], {}, ZD)
+        e = _entry("Patch Tuesday: one zero-day exploited in attacks", ["CVE-2026-1001", "CVE-2026-1002", "CVE-2026-1003"])
+        found, capped = sbm.collect_signals([e], {})
         self.assertEqual(found, {})
         self.assertEqual(capped, 1)
-        two = _entry("Chain zero-day", ["CVE-2026-1001", "CVE-2026-1002"])
-        self.assertEqual(sorted(sbm.collect_signals([two], {}, ZD)[0]), ["CVE-2026-1001", "CVE-2026-1002"])
+        two = _entry("Chain zero-day exploited in attacks", ["CVE-2026-1001", "CVE-2026-1002"])
+        self.assertEqual(sorted(sbm.collect_signals([two], {})[0]), ["CVE-2026-1001", "CVE-2026-1002"])
 
     def test_failed_catalog_load_still_records(self):
-        found, _ = sbm.collect_signals([_entry("zero-day", ["CVE-2026-1000"])], None, ZD)
+        found, _ = sbm.collect_signals([_entry("zero-day exploited in attacks", ["CVE-2026-1000"])], None)
         self.assertIn("CVE-2026-1000", found)
 
-    def test_uses_config_keywords_by_default(self):
-        found, _ = sbm.collect_signals([_entry("Actively exploited Acme bug", ["CVE-2026-1000"])], {})
-        self.assertIn("CVE-2026-1000", found)
+    def test_zero_day_topic_words_are_not_a_signal(self):
+        # both are in zero_day_keywords; neither says anyone is being attacked
+        for title in ("Acme agent: prompt injection in MCP tool", "Unpatched Acme zero-day disclosed"):
+            found, _ = sbm.collect_signals([_entry(title, ["CVE-2026-1000"])], {})
+            self.assertEqual(found, {}, title)
 
     def test_signals_taken_before_dedup_keep_earliest(self):
-        early = _entry("Acme zero-day (first report)", ["CVE-2026-1000"],
+        early = _entry("Acme zero-day exploited in attacks (first report)", ["CVE-2026-1000"],
                        published="2026-11-16T01:00:00+00:00", source="Early Blog",
                        link="https://early.example/1")
         late_kev = _entry("CVE-2026-1000 — Acme", ["CVE-2026-1000"], is_kev=True,
                           published="2026-11-17", source="CISA KEV")
-        late = _entry("Acme zero-day roundup", ["CVE-2026-1000"],
+        late = _entry("Acme zero-day exploited in attacks roundup", ["CVE-2026-1000"],
                       published="2026-11-17T01:00:00+00:00", source="Late News")
-        undated = _entry("Acme zero-day", ["CVE-2026-1000"], published="", source="Undated")
+        undated = _entry("Acme zero-day exploited in attacks", ["CVE-2026-1000"], published="", source="Undated")
         entries = [late, undated, early, late_kev]
         # no KEV lookup hit (catalog loaded but CVE not listed yet)
-        found, _ = sbm.collect_signals(entries, {}, ZD)
+        found, _ = sbm.collect_signals(entries, {})
         self.assertEqual(found["CVE-2026-1000"]["source"], "Early Blog")
         # dedup would keep only one finding: the scoreboard must not depend on it
-        with mock.patch("pulse.filter._load_keywords", return_value=(ZD, [], [])):
+        with mock.patch("pulse.filter._load_keywords", return_value=(["zero-day"], [], [])):
             kept = filter_zero_days([dict(e) for e in entries])
         self.assertEqual(len(kept), 1)
         self.assertEqual(kept[0]["source"], "CISA KEV")
+
+
+class CorrectionTests(_TmpDir):
+    VOID = {"cve": "CVE-2026-1000", "action": "void", "link": "https://n.example/x", "reason": "wrong bug"}
+    CREDIT = {"cve": "CVE-2026-2000", "action": "credit", "link": "https://n.example/y",
+              "observed_at": "2026-11-10T23:30:00+00:00", "source": "News", "reason": "missed wording"}
+
+    def _load(self, items):
+        p = self.dir / "c.yaml"
+        p.write_text(json.dumps({"corrections": items}), encoding="utf-8")
+        return sbm.load_corrections(p)
+
+    def test_rows_are_corrected_in_a_copy(self):
+        rows = [_row("CVE-2026-1000", "2026-11-14", "earlier", 9), _row("CVE-2026-2000", "2026-11-14", "missed")]
+        before = json.dumps(rows)
+        a, b = sbm.corrected_rows(rows, self._load([self.VOID, self.CREDIT]))
+        self.assertEqual((a["bucket"], a["lead_days"], a["correction"]), ("missed", None, "wrong bug"))
+        self.assertEqual((b["bucket"], b["lead_days"], b["correction"]), ("earlier", 4, "missed wording"))
+        self.assertEqual(json.dumps(rows), before)
+
+    def test_void_matches_the_link_so_a_later_real_signal_counts(self):
+        c = self._load([self.VOID])
+        self.assertEqual(sbm.void_signals({"CVE-2026-1000": {"link": "https://n.example/x"}}, c), {})
+        real = {"CVE-2026-1000": {"link": "https://n.example/real"}}
+        self.assertEqual(sbm.void_signals(real, c), real)
+
+    def test_credit_never_overrides_a_measured_row(self):
+        r = _row("CVE-2026-2000", "2026-11-14", "same_day_or_late", 0)
+        self.assertEqual(sbm.corrected_rows([r], self._load([self.CREDIT])), [r])
+
+    def test_incomplete_corrections_are_ignored(self):
+        bad = [{**self.VOID, "reason": ""}, {**self.CREDIT, "observed_at": "soon"},
+               {**self.VOID, "link": "javascript:alert(1)"}, "x"]
+        self.assertEqual(self._load(bad), {})
+
+    def test_shipped_file_is_complete(self):
+        import yaml
+        raw = yaml.safe_load(sbm.CORRECTIONS_PATH.read_text(encoding="utf-8"))["corrections"]
+        self.assertEqual(len(sbm.load_corrections()), len(raw))
 
 
 class EdgeVendorTests(unittest.TestCase):
@@ -138,11 +178,11 @@ class SignalFileTests(_TmpDir):
             self.assertEqual(sbm.load_signals(self.sig), {})
 
     def test_first_signal_is_never_overwritten(self):
-        e1 = _entry("zero-day", ["CVE-2026-1000"], source="First")
+        e1 = _entry("zero-day exploited in attacks", ["CVE-2026-1000"], source="First")
         sig, added = sbm.update_signals({}, {"CVE-2026-1000": e1}, NOW)
         self.assertEqual(added, 1)
         later = NOW + timedelta(days=2)
-        sig2, added2 = sbm.update_signals(sig, {"CVE-2026-1000": _entry("zero-day", ["CVE-2026-1000"],
+        sig2, added2 = sbm.update_signals(sig, {"CVE-2026-1000": _entry("zero-day exploited in attacks", ["CVE-2026-1000"],
                                                                         source="Second")}, later)
         self.assertEqual(added2, 0)
         self.assertEqual(sig2["CVE-2026-1000"]["source"], "First")
@@ -151,7 +191,7 @@ class SignalFileTests(_TmpDir):
         self.assertEqual(sbm.load_signals(self.sig), sig2)
 
     def test_link_and_published_sanitized(self):
-        e = _entry("zero-day", ["CVE-2026-1000"], link="javascript:alert(1)", published="garbage")
+        e = _entry("zero-day exploited in attacks", ["CVE-2026-1000"], link="javascript:alert(1)", published="garbage")
         sig, _ = sbm.update_signals({}, {"CVE-2026-1000": e}, NOW)
         self.assertIsNone(sig["CVE-2026-1000"]["link"])
         self.assertIsNone(sig["CVE-2026-1000"]["published"])
@@ -234,7 +274,7 @@ class ScoreboardFileTests(_TmpDir):
         self.assertEqual(r1["run"]["new_rows"], 1)
         before = Path(self.sb).read_text()
         # A later signal for the same CVE must not rewrite its missed row
-        late = _entry("zero-day", ["CVE-2026-0001"])
+        late = _entry("zero-day exploited in attacks", ["CVE-2026-0001"])
         r2 = sbm.run_scoreboard([late], recs, {}, now=NOW + timedelta(days=1),
                                 signals_file=self.sig, scoreboard_file=self.sb)
         self.assertEqual(r2["run"]["new_rows"], 0)
@@ -296,7 +336,7 @@ class ScoreboardFileTests(_TmpDir):
     def test_corrupt_signal_file_does_not_crash(self):
         Path(self.sig).write_text("\x00\x01 not json")
         Path(self.sb).write_text("total garbage\n")
-        r = sbm.run_scoreboard([_entry("zero-day", ["CVE-2026-0009"])], [], {}, now=NOW,
+        r = sbm.run_scoreboard([_entry("zero-day exploited in attacks", ["CVE-2026-0009"])], [], {}, now=NOW,
                                signals_file=self.sig, scoreboard_file=self.sb)
         self.assertIsNotNone(r)
         self.assertIn("CVE-2026-0009", sbm.load_signals(self.sig))

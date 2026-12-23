@@ -1,0 +1,96 @@
+# Hand corrections to the Beat KEV scoreboard. Public on purpose.
+#
+# state/kev_scoreboard.jsonl is write-once and is never edited. These are applied when
+# the numbers are computed, and each corrected row in scoreboard.json carries its reason.
+#   void:   drop the signal with this exact link. A later, real signal still counts.
+#   credit: a report we published before the KEV date that the old rules did not count.
+#           observed_at is when that report was published here, not the article date.
+# Reviewed 2026-12-23 against the text saved in reports/latest.json at the time.
+
+corrections:
+  # Wrong or missing results
+  - cve: CVE-2026-123903
+    action: void
+    link: "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html"
+    reason: "The headline's zero-day was CVE-2026-123890. Nothing said this CVE was exploited."
+  - cve: CVE-2026-138442
+    action: credit
+    observed_at: "2026-12-18T11:42:57+00:00"
+    source: "The Hacker News Security"
+    link: "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    reason: "Headline said Exploited in Attacks. The keyword list had no such phrase."
+  - cve: CVE-2026-136858
+    action: credit
+    observed_at: "2026-12-04T20:00:20+00:00"
+    source: "Bleeping Computer"
+    link: "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    reason: "Reported as used in attacks to hijack build agents. The keyword list missed the wording."
+  - cve: CVE-2026-145705
+    action: credit
+    observed_at: "2026-12-14T23:44:21+00:00"
+    source: "The Hacker News Security"
+    link: "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+    reason: "Etherscan said its servers were breached with this flaw and CVE-2026-142748."
+  - cve: CVE-2026-23871
+    action: credit
+    observed_at: "2026-11-20T23:27:42+00:00"
+    source: "The Hacker News Security"
+    link: "https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html"
+    reason: "WhatsApp said it suspects the flaw may have been exploited in scam messages."
+  # Not in KEV yet. These matched a topic word and would have become false wins if listed.
+  - cve: CVE-2026-102287
+    action: void
+    link: "https://github.com/advisories/GHSA-gr6h-4wpf-xp52"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-110796
+    action: void
+    link: "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-129817
+    action: void
+    link: "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-141275
+    action: void
+    link: "https://www.ivanti.com/blog/december-2026-security-update"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-141546
+    action: void
+    link: "https://github.com/advisories/GHSA-wfmg-598x-58c5"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-142393
+    action: void
+    link: "https://www.ivanti.com/blog/december-2026-security-update"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-59972
+    action: void
+    link: "https://github.com/advisories/GHSA-2756-j7rr-9464"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-62955
+    action: void
+    link: "https://github.com/advisories/GHSA-2pj4-v76f-wjvx"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-63129
+    action: void
+    link: "https://github.com/advisories/GHSA-2m9m-6cr5-9x25"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-64853
+    action: void
+    link: "https://github.com/advisories/GHSA-4j3m-92w4-89g3"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-83816
+    action: void
+    link: "https://github.com/advisories/GHSA-3mgh-93r5-r7jf"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-83817
+    action: void
+    link: "https://github.com/advisories/GHSA-8hp3-xxrg-v9c8"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-94563
+    action: void
+    link: "https://github.com/advisories/GHSA-j79f-jrwm-2f2h"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."
+  - cve: CVE-2026-95857
+    action: void
+    link: "https://github.com/advisories/GHSA-4pxc-9x5p-39fc"
+    reason: "Matched a zero-day keyword. The text does not say it was exploited."

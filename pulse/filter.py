@@ -4,6 +4,8 @@ import yaml
 from pathlib import Path
 from typing import Dict, List
 
+from pulse.claims import claims_exploitation
+
 logger = logging.getLogger(__name__)
 
 CONFIG_PATH = Path(__file__).parent.parent / "config" / "feeds.yaml"
@@ -100,8 +102,10 @@ def _score_entry(
     entry: Dict, zd_keywords: List[str], hs_keywords: List[str], pp_keywords: List[str]
 ) -> tuple[bool, bool, bool]:
     text = f"{entry.get('title', '')} {entry.get('summary', '')}"
-    # in_kev (any cited CVE is anywhere in the KEV catalog) counts as a zero-day signal
-    is_zd = bool(entry.get("is_kev") or entry.get("in_kev") or _matches_any(text, zd_keywords))
+    # in_kev (any cited CVE is anywhere in the KEV catalog) counts as a zero-day signal,
+    # and so does a plain "exploited in attacks" the keyword list has no entry for
+    is_zd = bool(entry.get("is_kev") or entry.get("in_kev") or _matches_any(text, zd_keywords)
+                 or claims_exploitation(entry.get("title", ""), entry.get("summary", "")))
     is_hs = _matches_any(text, hs_keywords)
     is_pp = _matches_any(text, pp_keywords)
     return is_zd, is_hs, is_pp
