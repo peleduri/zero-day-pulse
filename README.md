@@ -248,7 +248,14 @@ If a feed fails four runs in a row it is listed under `failing` in [`health.json
 
 Feed list and all keywords are fully configurable in [`config/feeds.yaml`](config/feeds.yaml) — no code changes needed.
 
-To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags and KEV vendor/product. Matches get a **My Stack** section at the top of the dashboard and Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` nothing stack-related is shown.
+To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags and KEV vendor/product. Matches get a **My Stack** section at the top of the dashboard and Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` no My Stack section is shown.
+
+**`my_stack` is public.** It is in your repo and in the published report. To keep what you run to yourself, use the **🔒 Private stack** panel on the dashboard instead:
+
+- Add vendors, products or packages. Matching findings get a badge and a count, and **Show only my stack** hides the rest.
+- The terms are saved in that browser only. They are never sent anywhere or put in an address, so they don't follow you to another device.
+- It matches like `my_stack`, plus package names, but only on what the page shows. Long summaries are cut, and the cut part isn't searched.
+- Browser storage is shared by every page on the same `<username>.github.io` address, so other Pages sites of that account could read the terms.
 
 ---
 
@@ -269,7 +276,7 @@ Keep **Copy the `main` branch only** checked, so your fork doesn't start with th
 
 The skills in `plugin/` always read this project's feed, not your fork's.
 
-In [`config/feeds.yaml`](config/feeds.yaml), replace the example `my_stack` with what you run. It is published with your report, so list only what you're happy to make public.
+In [`config/feeds.yaml`](config/feeds.yaml), replace the example `my_stack` with what you run. It is published with your report, so list only what you're happy to make public. Otherwise set `my_stack: []` and use the dashboard's private stack panel.
 
 Set `site.url` to your Pages address and `site.feed_tag` to a tag of your own, such as `tag:<your-username>.github.io,2026:zero-day-pulse/`. Do it before the first run and never change `feed_tag` after it: every feed entry would get a new id, and all your subscribers would be told about everything again.
 
@@ -353,6 +360,7 @@ zero-day-pulse/
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
 │   ├── report.py            # HTML dashboard + MD/JSON generation
+│   ├── private_stack.py     # The dashboard's private stack, kept in the reader's browser
 │   ├── pages.py             # One page and JSON file per watched CVE
 │   ├── syndication.py       # Atom feeds
 │   ├── state.py             # Watchlist state, "what changed" diff, automatic lookback

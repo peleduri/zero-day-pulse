@@ -310,6 +310,8 @@ priority_product_keywords:
 # summary, tags, KEV vendor/product, AI affected_products) get a "My Stack"
 # section and badges. Case-insensitive, whole-word match ("eks" does not match
 # "weeks"). Empty = no stack-related output at all.
+# PUBLIC: this list is in your repo and your report. For a private one, use the
+# "Private stack" panel on the dashboard, which stays in your browser.
 # Example stack (fictional): a ~300-person SaaS on AWS/Kubernetes with
 # Microsoft 365, Okta, Atlassian and a Fortinet edge. Replace with your own.
 my_stack:
