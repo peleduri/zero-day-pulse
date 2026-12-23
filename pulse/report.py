@@ -1157,6 +1157,13 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
                overflow-wrap: anywhere; }
 .sb-title { font-weight: 600; }
 .sb-muted { color: var(--muted); font-size: .8rem; }
+.subscribe { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: .75rem 1rem; margin-bottom: 1rem; }
+.subscribe summary { cursor: pointer; font-weight: 600; }
+.subscribe dl { display: grid; grid-template-columns: 3.5rem 1fr; gap: .75rem; margin-top: .75rem; font-size: .9rem; }
+.subscribe dt { color: var(--muted); }
+.subscribe dd { min-width: 0; }
+.subscribe code { display: block; margin: .35rem 0; overflow-wrap: anywhere; user-select: all; }
 .stale { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber);
          border-radius: 8px; padding: .7rem 1.25rem; font-size: .88rem; }
 .host { color: var(--muted); font-size: .75rem; }
@@ -1228,12 +1235,27 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
-def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> str:
+def _subscribe_html() -> str:
+    """Ways to follow the feeds. Links and text to copy only: nobody's address is collected."""
+    from pulse.syndication import load_site     # imports this module
+    feed = _esc(f"{load_site().url}feeds/findings.xml")
+    return f"""<details class="subscribe"><summary>🔔 Get alerts in Slack, RSS or email</summary>
+<dl>
+<dt>Slack</dt><dd>Add Slack's RSS app, then post this in a channel:<code>/feed subscribe {feed}</code></dd>
+<dt>RSS</dt><dd><a href="feeds/findings.xml">Exploited now</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></dd>
+<dt>Email</dt><dd>Paste this address into <a href="https://blogtrottr.com" target="_blank" rel="noopener noreferrer">Blogtrottr</a>:<code>{feed}</code>
+<span class="sb-muted">A separate service: it gets your email address, we don't. Its free plan shows ads.</span></dd>
+</dl></details>"""
+
+
+def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None, exploited: Optional[bool] = None) -> str:
+    """The finding sections; ``exploited`` True or False gives only that half."""
     return "\n".join(
         f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
         f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
         + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>"
-        for head, note, group in _by_section(findings))
+        for head, note, group in _by_section(findings)
+        if exploited is None or is_exploited_now(group[0]) == exploited)
 
 
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
@@ -1251,27 +1273,28 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = _sections_html(findings, stack_on, cve_pages) if findings else (
+    # What to patch first comes first; how well this project does comes after it.
+    exploited_html = _sections_html(findings, stack_on, cve_pages, True) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
+    stack_html = ""
     stack_stat = ""
     if stack_on:
         stack_hits = _stack_sorted(findings)
         stack_stat = (f'<div class="stat"><span class="stat-value stack">{len(stack_hits)}</span>'
                       f'<span class="stat-label">My Stack</span></div>')
         if stack_hits:
-            cards_html = (
+            stack_html = (
                 '<section class="section stack-section">'
                 f'<h2 class="section-head stack-head">🎯 My Stack <span class="section-count">{len(stack_hits)}</span></h2>'
                 + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits)
-                + '</section>\n<section class="section">'
-                f'<h2 class="section-head">All Findings <span class="section-count">{total}</span></h2>'
-                + cards_html + '</section>'
+                + '</section>'
             )
 
-    cards_html = (private_stack.panel(stack_on) + _scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
-                  + _campaigns_html(campaigns) + cards_html)
+    cards_html = (_subscribe_html() + private_stack.panel(stack_on) + _changes_html(changes) + exploited_html + stack_html
+                  + _breaches_html(breaches) + _campaigns_html(campaigns) + _scoreboard_html(scoreboard)
+                  + _sections_html(findings, stack_on, cve_pages, False))
 
     if left_out:
         cards_html += f'<p class="sb-muted">{_esc(LEFT_OUT.format(left_out))}</p>'
@@ -1303,7 +1326,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
             {kev_warning}
-            <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
             {cards_html}
           </main>
           <footer>

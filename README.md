@@ -30,7 +30,7 @@ About every 6 hours a GitHub Action does the steps below. GitHub starts schedule
 2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources. The report then splits into **Exploited now** and **New advisories** (see [What to patch first](#what-to-patch-first))
 3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, whose **KEV ransomware flag changed**, or that is a **new My Stack hit** is listed under "Changed since last run". The last 30 days of changes are kept in [`history.json`](https://peleduri.github.io/zero-day-pulse/history.json)
-5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
+5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and a panel in the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
 6. **Publishes** a Markdown + JSON report committed to the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data), an HTML dashboard with [Atom feeds](#subscribe) and a [page per watched CVE](#cve-pages) deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
 
 A CVE that isn't listed here is not known to be safe. The report covers what the sources wrote about recently, not every vulnerability.
@@ -104,6 +104,8 @@ Each CVE gets one entry in `findings.xml`, dated when it was first listed here, 
 ```
 /feed subscribe https://peleduri.github.io/zero-day-pulse/feeds/findings.xml
 ```
+
+**Email:** paste the feed address into an RSS-to-email service such as [Blogtrottr](https://blogtrottr.com). It gets your email address, this project doesn't. Its free plan shows ads.
 
 **Teams:** in the Workflows app, build a flow from the RSS trigger ["When a feed item is published"](https://learn.microsoft.com/connectors/rss) that posts to a channel. We haven't tested this. Microsoft says the trigger can skip items that share a publish time, and entries from the same run do share one, so check the first posts against the dashboard.
 
@@ -266,7 +268,7 @@ If a feed fails four runs in a row it is listed under `failing` in [`health.json
 
 Feed list and all keywords are fully configurable in [`config/feeds.yaml`](config/feeds.yaml) — no code changes needed.
 
-To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags and KEV vendor/product. Matches get a **My Stack** section at the top of the dashboard and Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` no My Stack section is shown.
+To highlight what you actually run, list products, vendors or languages under `my_stack` in the same file (e.g. `nginx`, `eks`, `openssl`). Matching is case-insensitive and whole-word (`eks` matches "Amazon EKS", not "weeks") against the title, summary, tags and KEV vendor/product. Matches get a **My Stack** section, below **Exploited now** on the dashboard and near the top of the Markdown report. The repo ships with a fictional example stack; replace it with yours. With `my_stack: []` no My Stack section is shown.
 
 **`my_stack` is public.** It is in your repo and in the published report. To keep what you run to yourself, use the **🔒 Private stack** panel on the dashboard instead:
 

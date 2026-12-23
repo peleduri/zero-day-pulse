@@ -105,8 +105,9 @@ class MyStackSectionTests(unittest.TestCase):
 
     def test_html_section_order_and_full_list_unchanged(self):
         html = _body(generate_html_report(self.FINDINGS, "now", my_stack=["a", "b"]))
-        stack_part, all_part = html.split("All Findings", 1)
-        stack_part = stack_part.split("🎯 My Stack", 1)[1]
+        before, rest = html.split("🎯 My Stack", 1)
+        stack_part, after = rest.split("📋 New advisories", 1)
+        all_part = before + after
         self.assertNotIn("no-match", stack_part)
         self.assertEqual(self._order(stack_part, self.EXPECTED), self.EXPECTED)
         # grouped into exploited now / new advisories, input order kept inside each
