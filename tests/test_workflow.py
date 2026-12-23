@@ -4,7 +4,8 @@ from pathlib import Path
 
 import yaml
 
-WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "zero-day-pulse.yml"
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOW = ROOT / ".github" / "workflows" / "zero-day-pulse.yml"
 
 
 def _steps(wf):
@@ -59,15 +60,37 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("-r requirements-dev.txt", install)
         self.assertLess(names.index("Install dependencies"), names.index("Run tests"))
 
-    def test_dev_requirements_pinned(self):
-        req = WORKFLOW.parent.parent.parent / "requirements-dev.txt"
-        lines = [l.strip() for l in req.read_text().splitlines() if l.strip() and not l.startswith("#")]
-        self.assertTrue(lines)
-        for l in lines:
-            self.assertRegex(l, r"^[A-Za-z0-9_.\[\]-]+==[\w.]+$", l)
+    def test_lock_files_pinned_and_hashed(self):
+        for name in ("requirements", "requirements-dev"):
+            text = (ROOT / f"{name}.txt").read_text().replace("\\\n", " ")
+            reqs = [l.split() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
+            self.assertTrue(reqs)
+            locked = set()
+            for spec, *hashes in reqs:
+                self.assertRegex(spec, r"^[a-z0-9_.-]+==[\w.]+$")
+                self.assertTrue(hashes, f"{spec} has no hash")
+                for h in hashes:
+                    self.assertRegex(h, r"^--hash=sha256:[0-9a-f]{64}$")
+                locked.add(spec)
+            # The lock must be rebuilt whenever the .in file changes
+            direct = [l.strip() for l in (ROOT / f"{name}.in").read_text().splitlines()
+                      if l.strip() and l[0] not in "#-"]
+            self.assertTrue(direct)
+            self.assertLessEqual(set(direct), locked)
+
+    def test_requests_is_a_fixed_release(self):
+        ver = re.search(r"^requests==(\d+)\.(\d+)\.(\d+)", (ROOT / "requirements.txt").read_text(), re.M)
+        self.assertGreaterEqual(tuple(map(int, ver.groups())), (2, 33, 0))
+
+    def test_installs_only_hashed_wheels_and_no_cache(self):
+        for s in _steps(self.wf):
+            for line in s.get("run", "").splitlines():
+                if "pip install" in line:
+                    self.assertIn("--require-hashes --only-binary :all:", line)
+            self.assertNotIn("cache", s.get("with", {}))
 
     def test_state_not_gitignored(self):
-        ignore = (WORKFLOW.parent.parent.parent / ".gitignore").read_text().splitlines()
+        ignore = (ROOT / ".gitignore").read_text().splitlines()
         rules = [l.strip() for l in ignore if l.strip() and not l.startswith("#")]
         self.assertFalse(any(re.match(r"^/?state/?$", r) or r in ("state/last_run.json", "reports/changes.json")
                              for r in rules))

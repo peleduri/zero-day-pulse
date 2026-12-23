@@ -1,0 +1,5 @@
+# Direct runtime dependencies. Edit this file, then rebuild the lock with Python 3.11 on Linux:
+#   pip-compile --generate-hashes --strip-extras requirements.in
+requests==2.34.2
+pyyaml==6.0.2
+defusedxml==0.7.1

@@ -1,0 +1,4 @@
+# Test-only dependencies. Rebuild after requirements.txt, same Python:
+#   pip-compile --generate-hashes --strip-extras requirements-dev.in
+-c requirements.txt
+pytest==9.0.3
