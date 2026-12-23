@@ -1,0 +1,16 @@
+{
+  "name": "zero-day-pulse",
+  "description": "Skills from the Zero Day Pulse project, for defenders deciding what to patch first.",
+  "owner": {
+    "name": "peleduri",
+    "url": "https://github.com/peleduri"
+  },
+  "plugins": [
+    {
+      "name": "zero-day-pulse",
+      "source": "./plugin",
+      "description": "For defenders deciding what to patch first: what changed in CISA KEV and EPSS, the status of a CVE, and which locked npm and pip packages to check. Read-only, no exploit code.",
+      "category": "security"
+    }
+  ]
+}
