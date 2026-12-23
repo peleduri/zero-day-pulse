@@ -82,7 +82,7 @@ Cards also show, when known:
 
 The EU list comes from ENISA and the EU CSIRTs network, read through [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu/kev-catalogs). Set `eu_exploited_list.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml) to turn it off. What it named before CISA is counted on its own under Beat KEV and never added to our numbers.
 
-CVE records are looked up at most 60 times per run, first for findings not yet known as exploited. In a busy run some cards lack versions and SSVC.
+CVE records are looked up at most 120 times per run, first for findings not yet known as exploited. In a busy run some cards lack versions and SSVC.
 
 ---
 
