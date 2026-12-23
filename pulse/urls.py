@@ -1,4 +1,4 @@
-"""Shared URL-safety helper used by report rendering and enrichment parsing."""
+"""Shared URL-safety helper for every external link the report renders."""
 import re
 
 _SAFE_URL_RE = re.compile(r"^https?://", re.IGNORECASE)

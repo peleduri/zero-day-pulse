@@ -3,6 +3,12 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.5.0.0] - 2026-12-23
+
+### Removed
+- **Parallel AI enrichment**: `pulse/enrich.py`, the `parallel-web-tools` dependency, the `PARALLEL_API_KEY` secret, the `--max-enrich` and `--skip-enrichment` flags, and the `max_enrich` workflow input. Commands that still pass those flags now fail.
+- Output only enrichment could fill: PoC and Advisory buttons, the affected/fixed versions line, the "Enriched" stat, and `enriched` in `latest.json`.
+
 ## [0.4.0.0] - 2026-12-23
 
 ### Added

@@ -22,6 +22,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.wf["concurrency"],
                          {"group": "zero-day-pulse", "cancel-in-progress": False})
 
+    def test_no_secrets_used(self):
+        self.assertNotIn("secrets.", WORKFLOW.read_text())
+
     def test_every_action_pinned_to_sha(self):
         uses = [s["uses"] for s in _steps(self.wf) if "uses" in s]
         self.assertTrue(uses)

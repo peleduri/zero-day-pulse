@@ -114,7 +114,7 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
         _e("ARTEX hits critical CVE-2025-3248")])
     monkeypatch.setattr("pulse.campaigns.load_config", lambda: {"campaigns": [{**CFG, "review_by": "2999-01-01"}]})
     assert pulse_main.main([
-        "--skip-enrichment", "--output-dir", str(tmp_path / "reports"), "--state-file", str(tmp_path / "s.json"),
+        "--output-dir", str(tmp_path / "reports"), "--state-file", str(tmp_path / "s.json"),
         "--signals-file", str(tmp_path / "f.json"), "--scoreboard-file", str(tmp_path / "k.jsonl")]) == 0
     data = json.loads((tmp_path / "docs" / "latest.json").read_text())
     assert [b["title"] for b in data["breaches"]] == ["Acme confirms data breach"]

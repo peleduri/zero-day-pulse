@@ -18,17 +18,10 @@ class StackMatchTests(unittest.TestCase):
         self.assertEqual(stack_match(f, ["nginx", "linux", "LINUX", "nginx", "absent"]),
                          ["nginx", "linux"])
 
-    def test_kev_vendor_product_tags_and_affected_products(self):
+    def test_kev_vendor_product_and_tags(self):
         self.assertEqual(stack_match({"title": "x", "kev_vendor": "Fortinet"}, ["fortinet"]), ["fortinet"])
         self.assertEqual(stack_match({"title": "x", "kev_product": "FortiOS"}, ["fortios"]), ["fortios"])
         self.assertEqual(stack_match({"title": "x", "tags": ["kubernetes", "k8s"]}, ["k8s"]), ["k8s"])
-        self.assertEqual(
-            stack_match({"title": "x", "enrichment": {"affected_products": "OpenSSL 3.x, curl"}}, ["curl"]),
-            ["curl"])
-        self.assertEqual(
-            stack_match({"title": "x", "enrichment": {"affected_products": ["Redis"]}}, ["redis"]),
-            ["redis"])
-        self.assertEqual(stack_match({"title": "x", "enrichment": None}, ["redis"]), [])
 
     def test_special_char_terms(self):
         self.assertEqual(stack_match({"title": "Bug in C++ runtime"}, ["c++"]), ["c++"])

@@ -6,7 +6,6 @@ import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
-from urllib.parse import urlsplit
 
 from pulse.urls import safe_url
 
@@ -76,38 +75,6 @@ def _is_high_epss(f: Dict) -> bool:
     return v is not None and v >= EPSS_HIGH
 
 
-def _enrichment(f: Dict) -> Dict:
-    e = f.get("enrichment")
-    return e if isinstance(e, dict) else {}
-
-
-def _poc_url(f: Dict) -> str:
-    """PoC link only when the AI said exactly True AND the URL is http(s)."""
-    e = _enrichment(f)
-    if e.get("exploit_available") is not True:
-        return ""
-    return _safe_url(e.get("exploit_url"))
-
-
-def _is_nvd(url: str) -> bool:
-    host = (urlsplit(url).hostname or "").lower().rstrip(".")
-    return host == "nvd.nist.gov" or host.endswith(".nvd.nist.gov")
-
-
-def _advisory_url(f: Dict) -> str:
-    """Vendor advisory link: http(s) only, and never NVD (#3: vendor page, not NVD)."""
-    url = _safe_url(_enrichment(f).get("vendor_advisory"))
-    try:
-        return "" if not url or _is_nvd(url) else url
-    except ValueError:  # malformed netloc (e.g. bad IPv6 literal)
-        return ""
-
-
-def _versions(f: Dict) -> tuple[str, str]:
-    e = _enrichment(f)
-    return _text(e.get("affected_versions")), _text(e.get("fixed_version"))
-
-
 def _stack_terms(f: Dict, stack_on: bool) -> List[str]:
     if not stack_on:
         return []
@@ -134,33 +101,8 @@ def _md_url(url) -> str:
     return "" if any(c in url for c in "<> \t\n") else url
 
 
-def _render_enrichment_md(enrichment: Dict | None) -> str:
-    if not enrichment:
-        return ""
-    field_labels = [
-        ("technical_details",   "Technical Details"),
-        ("affected_products",   "Affected Products"),
-        ("cvss_score",          "CVSS Score"),
-        ("cvss_vector",         "CVSS Vector"),
-        ("exploit_available",   "Exploit Available"),
-        ("patch_available",     "Patch Available"),
-        ("active_exploitation", "Active Exploitation"),
-        ("threat_actors",       "Threat Actors"),
-        ("mitigation",          "Mitigation"),
-        ("vendor_advisory",     "Vendor Advisory"),
-    ]
-    lines = ["", "**Parallel AI Enrichment:**", ""]
-    for key, label in field_labels:
-        val = enrichment.get(key)
-        if val and str(val).strip() not in ("", "N/A", "Unknown", "None", "null"):
-            if isinstance(val, list):
-                val = ", ".join(str(v) for v in val)
-            lines.append(f"- **{label}:** {val}")
-    return "\n".join(lines) if len(lines) > 3 else ""
-
-
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
-    """KEV due, stack terms, affected→fixed and PoC/Advisory links as Markdown lines."""
+    """KEV due, stack terms and threat-context mentions as Markdown lines."""
     out: List[str] = []
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
@@ -174,23 +116,6 @@ def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
         out.append("**My Stack:** " + ", ".join(f"`{_html_mod.escape(t)}`" for t in terms))
     if _mentions(f):
         out.append("**Mentions:** " + ", ".join(_md_text(n) for n in _mentions(f)))
-    affected, fixed = _versions(f)
-    if affected or fixed:
-        parts = []
-        if affected:
-            parts.append(f"**Affected:** {_html_mod.escape(affected)}")
-        if fixed:
-            parts.append(f"**Fixed:** {_html_mod.escape(fixed)}")
-        out.append(" → ".join(parts))
-    links = []
-    poc = _md_url(_poc_url(f))
-    if poc:
-        links.append(f"**PoC:** <{poc}>")
-    adv = _md_url(_advisory_url(f))
-    if adv:
-        links.append(f"**Advisory:** <{adv}>")
-    if links:
-        out.append(" &nbsp;|&nbsp; ".join(links))
     return out
 
 
@@ -389,7 +314,6 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
     hs_n  = sum(1 for f in findings if f.get("is_high_severity") and not f.get("is_zero_day"))
-    en_n  = sum(1 for f in findings if f.get("enrichment"))
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     stack_stat = ""
     if stack_on:
@@ -405,8 +329,7 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         f"🟠 Zero-Day: {zd_n} &nbsp;|&nbsp; "
         f"🟡 High: {hs_n} &nbsp;|&nbsp; "
         f"{stack_stat}"
-        f"🏴 Breaches: {len(breaches or [])} &nbsp;|&nbsp; "
-        f"✨ Enriched: {en_n}",
+        f"🏴 Breaches: {len(breaches or [])}",
         "",
         "---",
         "",
@@ -445,9 +368,6 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         if summary:
             excerpt = summary[:400] + ("…" if len(summary) > 400 else "")
             lines += ["", f"> {excerpt}"]
-        enrichment_md = _render_enrichment_md(f.get("enrichment"))
-        if enrichment_md:
-            lines.append(enrichment_md)
         lines += ["", "---", ""]
 
     return "\n".join(lines)
@@ -474,45 +394,8 @@ def _esc(text: str) -> str:
     return _html_mod.escape(str(text), quote=True)
 
 
-# H1: block javascript: and other non-http schemes (shared with enrich.py)
+# H1: block javascript: and other non-http schemes
 _safe_url = safe_url
-
-
-def _enrichment_html(enrichment: Dict | None) -> str:
-    if not enrichment:
-        return ""
-    field_labels = [
-        ("technical_details",   "Technical Details"),
-        ("affected_products",   "Affected Products"),
-        ("cvss_score",          "CVSS Score"),
-        ("cvss_vector",         "CVSS Vector"),
-        ("exploit_available",   "Exploit Available"),
-        ("patch_available",     "Patch Available"),
-        ("active_exploitation", "Active Exploitation"),
-        ("threat_actors",       "Threat Actors"),
-        ("mitigation",          "Mitigation"),
-        ("vendor_advisory",     "Vendor Advisory"),
-    ]
-    rows = []
-    for key, label in field_labels:
-        val = enrichment.get(key)
-        if val and str(val).strip() not in ("", "N/A", "Unknown", "None", "null"):
-            if isinstance(val, list):
-                val = ", ".join(str(v) for v in val)
-            rows.append(
-                f'<div class="enrich-row">'
-                f'<span class="enrich-label">{_esc(label)}</span>'
-                f'<span class="enrich-value">{_esc(str(val))}</span>'
-                f'</div>'
-            )
-    if not rows:
-        return ""
-    return (
-        '<div class="enrichment">'
-        '<div class="enrich-header">✨ Parallel AI Enrichment</div>'
-        + "".join(rows) +
-        '</div>'
-    )
 
 
 def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
@@ -530,30 +413,6 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
     for name in _mentions(f):
         parts.append(f'<span class="badge badge-context">Mentions {_esc(name)}</span>')
     return "".join(parts)
-
-
-def _card_extras_html(f: Dict) -> str:
-    affected, fixed = _versions(f)
-    out = []
-    if affected or fixed:
-        sides = []
-        if affected:
-            sides.append(f'Affected: <code>{_esc(affected)}</code>')
-        if fixed:
-            sides.append(f'Fixed: <code>{_esc(fixed)}</code>')
-        out.append('<div class="versions">' + " → ".join(sides) + "</div>")
-    buttons = []
-    poc = _poc_url(f)
-    if poc:
-        buttons.append(f'<a class="btn btn-poc" href="{_esc(poc)}" target="_blank" '
-                       f'rel="noopener noreferrer">PoC Available</a>')
-    adv = _advisory_url(f)
-    if adv:
-        buttons.append(f'<a class="btn btn-advisory" href="{_esc(adv)}" target="_blank" '
-                       f'rel="noopener noreferrer">Advisory</a>')
-    if buttons:
-        out.append('<div class="actions">' + "".join(buttons) + "</div>")
-    return "".join(out)
 
 
 def _changes_html(changes: Optional[List[Dict]]) -> str:
@@ -699,8 +558,6 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
             <span>{pub}</span>
           </div>
           {"<p class='summary'>" + summary + ("…" if len(f.get("summary","")) > 400 else "") + "</p>" if summary else ""}
-          {_card_extras_html(f)}
-          {_enrichment_html(f.get("enrichment"))}
         </article>
     """)
 
@@ -714,7 +571,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
-    en_n  = sum(1 for f in findings if f.get("enrichment"))
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
@@ -743,10 +599,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     safe_repo = _safe_url(repo_url)
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
-
-    # Credit Parallel only when this report actually contains its enrichment
-    parallel_credit = (' · <a href="https://parallel.ai" target="_blank" rel="noopener noreferrer">Parallel AI</a>'
-                       if en_n else "")
 
     return textwrap.dedent(f"""\
         <!DOCTYPE html>
@@ -800,7 +652,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             .stat-value {{ font-size: 1.5rem; font-weight: 700; line-height: 1; }}
             .stat-value.kev     {{ color: var(--red); }}
             .stat-value.zeroday {{ color: var(--orange); }}
-            .stat-value.enriched {{ color: var(--green); }}
             .stat-value.epss    {{ color: var(--red); }}
             .stat-value.stack   {{ color: var(--amber); }}
             .stat-label {{ font-size: .65rem; text-transform: uppercase;
@@ -838,16 +689,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             .badge-kevdue  {{ background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }}
             .badge-ransom  {{ background: #8e1519; color: #fff; }}
             .badge-stack   {{ background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }}
-
-            /* ── versions + action buttons ── */
-            .versions {{ font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }}
-            .versions code {{ color: var(--text); }}
-            .actions {{ display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .25rem; }}
-            .btn {{ font-size: .75rem; font-weight: 600; padding: .3rem .7rem;
-                    border-radius: 6px; color: #fff; }}
-            .btn:hover {{ text-decoration: none; filter: brightness(1.15); }}
-            .btn-poc      {{ background: var(--red); }}
-            .btn-advisory {{ background: #1f6feb; }}
 
             /* ── sections ── */
             .section {{ display: flex; flex-direction: column; gap: .875rem; }}
@@ -892,20 +733,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             .meta-sep {{ color: var(--border); }}
             .summary {{ font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }}
 
-            /* ── enrichment ── */
-            .enrichment {{
-              margin-top: .75rem; padding-top: .75rem;
-              border-top: 1px solid var(--border);
-            }}
-            .enrich-header {{ font-size: .7rem; text-transform: uppercase;
-                               letter-spacing: .06em; color: var(--green);
-                               font-weight: 600; margin-bottom: .5rem; }}
-            .enrich-row {{ display: flex; gap: .5rem; font-size: .82rem;
-                           padding: .2rem 0; border-bottom: 1px solid var(--surface2); }}
-            .enrich-row:last-child {{ border-bottom: none; }}
-            .enrich-label {{ color: var(--muted); flex-shrink: 0; width: 160px; }}
-            .enrich-value {{ color: var(--text); }}
-
             /* ── misc ── */
             .empty {{ text-align: center; color: var(--muted); padding: 3rem; font-size: .9rem; }}
             footer {{ text-align: center; color: var(--muted); font-size: .78rem; padding: 1.5rem; border-top: 1px solid var(--border); }}
@@ -924,7 +751,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
               {stack_stat}
               <div class="stat"><span class="stat-value kev">{len(breaches or [])}</span><span class="stat-label">Breaches</span></div>
               <div class="stat"><span class="stat-value">{total}</span><span class="stat-label">Total</span></div>
-              <div class="stat"><span class="stat-value enriched">{en_n}</span><span class="stat-label">Enriched</span></div>
             </div>
             <div class="generated">Updated {_esc(timestamp)}</div>
           </header>
@@ -932,7 +758,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             {cards_html}
           </main>
           <footer>
-            Powered by {source_link}{parallel_credit}
+            Powered by {source_link}
             · refreshes every 30 min
           </footer>
         </body>
@@ -966,7 +792,6 @@ def save_reports(findings: List[Dict], output_dir: str,
         "total":     len(findings),
         "kev":       sum(1 for f in findings if _is_kev(f)),
         "zero_day":  sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f)),
-        "enriched":  sum(1 for f in findings if f.get("enrichment")),
         "high_epss": sum(1 for f in findings if _is_high_epss(f)),
     }
     if my_stack:

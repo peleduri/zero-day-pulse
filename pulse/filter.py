@@ -46,13 +46,6 @@ def _stack_text(finding: Dict) -> str:
     tags = finding.get("tags")
     if isinstance(tags, (list, tuple)):
         parts.extend(tags)
-    enrichment = finding.get("enrichment")
-    if isinstance(enrichment, dict):
-        products = enrichment.get("affected_products")
-        if isinstance(products, (list, tuple)):
-            parts.extend(products)
-        else:
-            parts.append(products)
     # newline separator so a term can't match across two fields
     return "\n".join(str(p) for p in parts if p)
 

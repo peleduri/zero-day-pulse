@@ -20,16 +20,8 @@ def main(argv=None) -> int:
         help="Collect entries published within this many hours (default: 24)",
     )
     parser.add_argument(
-        "--max-enrich", type=int, default=10,
-        help="Maximum findings to enrich with Parallel AI (default: 10)",
-    )
-    parser.add_argument(
         "--output-dir", default="reports",
         help="Directory to write reports into (default: reports)",
-    )
-    parser.add_argument(
-        "--skip-enrichment", action="store_true",
-        help="Skip Parallel AI enrichment (useful for testing without an API key)",
     )
     parser.add_argument(
         "--state-file", default=None,
@@ -53,11 +45,10 @@ def main(argv=None) -> int:
     from pulse.intel  import load_kev_catalog, fetch_epss, annotate_kev, annotate_epss
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
-    from pulse.enrich import enrich_with_parallel
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
 
-    logger.info(f"Starting Zero Day Pulse  lookback={args.lookback_hours}h  max_enrich={args.max_enrich}")
+    logger.info(f"Starting Zero Day Pulse  lookback={args.lookback_hours}h")
 
     # One KEV catalog download per run: feeds "new KEV additions" + the CVE lookup.
     kev_catalog = load_kev_catalog()
@@ -112,10 +103,6 @@ def main(argv=None) -> int:
     annotate_epss(findings, epss)
     findings = sort_findings(findings)
 
-    if not args.skip_enrichment and findings:
-        findings = enrich_with_parallel(findings, max_items=args.max_enrich)
-
-    # After enrichment so AI affected_products counts toward stack matches.
     my_stack = load_my_stack()
     annotate_stack(findings, my_stack)
 
@@ -130,13 +117,11 @@ def main(argv=None) -> int:
 
     kev = sum(1 for f in findings if f.get("in_kev") or f.get("is_kev"))
     zd  = sum(1 for f in findings if f.get("is_zero_day") and not (f.get("in_kev") or f.get("is_kev")))
-    en  = sum(1 for f in findings if f.get("enrichment"))
 
     print(f"\nZero Day Pulse complete")
     print(f"  Total findings : {len(findings)}")
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
-    print(f"  Enriched       : {en}")
     print(f"  Breaches       : {len(breaches)}")
     if my_stack:
         print(f"  My Stack       : {sum(1 for f in findings if f.get('stack_match'))}")
