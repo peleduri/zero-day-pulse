@@ -11,6 +11,13 @@ For AI agents and scripts: the same results without any text from a feed.
 - **Agent file** (`pulse/agent_file.py`): `agent/v1/` on Pages holds findings, changes, KEV lead times and breaches as JSON with schemas. Only ids, dates, numbers, flags and values from fixed lists. Names and versions are the one exception: they must fit a strict pattern and are marked `x-external`.
 - **Plugin** (`plugin/`, experimental) with three read-only skills: `standup`, `cve-status` and `triage-repo`. This repo is its marketplace. No hooks, no MCP server, no API key. `triage-repo` names every folder and included file it did not read.
 
+## [0.7.1.0] - 2026-12-23
+
+### Added
+- CVEs on the Beat KEV scoreboard keep their page after they leave the watchlist, so links and search results don't break.
+- CVE pages have the product in the title, a description, a canonical address and link-preview text.
+- `docs/sitemap.xml` lists the dashboard and the pages that stay.
+
 ## [0.7.0.0] - 2026-12-23
 
 What to patch first: what is exploited now, and which versions are affected.

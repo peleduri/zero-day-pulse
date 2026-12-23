@@ -35,6 +35,7 @@ FILES = {
     "docs/scoreboard.json":       (False, "object", 5 * MB),
     "docs/health.json":           (False, "json",   1 * MB),
     "docs/history.json":          (False, "object", 5 * MB),
+    "docs/sitemap.xml":           (False, "xml",    1 * MB),
     "state/last_run.json":        (True,  "object", 5 * MB),
     "state/first_signal.json":    (False, "object", 5 * MB),
     "state/kev_scoreboard.jsonl": (False, "jsonl",  10 * MB),
