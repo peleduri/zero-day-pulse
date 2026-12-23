@@ -50,6 +50,7 @@ class KevCatalogTests(unittest.TestCase):
         self.assertEqual(lookup["CVE-2021-44228"], {
             "date_added": "2021-12-10", "due_date": "2021-12-24",
             "vendor": "Apache", "product": "Log4j2", "ransomware": True,
+            "forensic_triage": False,
         })
         self.assertFalse(lookup["CVE-2021-45046"]["ransomware"])
 

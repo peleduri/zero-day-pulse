@@ -1,16 +1,24 @@
 """CVE records: one bounded, cached reader per run, shared by every caller.
 
-Beat KEV needs publication dates and the report needs affected versions. Both read
-the same record, so they share one :class:`CveRecords`: a record is downloaded at
-most once per run, and all callers together stay within the limits below.
+Beat KEV needs publication dates; the report needs affected versions and CISA's SSVC
+values. All read the same record, so they share one :class:`CveRecords`: a record is
+downloaded at most once per run, and all callers together stay within the limits below.
 
 Record format: https://github.com/CVEProject/cve-schema (CVE Record Format 5.x).
+
+SSVC: CISA's Vulnrichment data is published inside the record, in the ``containers.adp``
+entry whose ``providerMetadata.orgId`` is CISA's. There ``metrics[].other`` has
+``type: "ssvc"`` and ``content.options``, a list of one-key objects: ``Exploitation``
+(none / poc / active), ``Automatable`` (yes / no) and ``Technical Impact`` (partial /
+total). Source: https://github.com/cisagov/vulnrichment (README; the ``orgId`` and
+``active`` were read in its record for CVE-2026-138442 on 2026-12-23). These are CISA's
+inputs, shown as they are: no BOD 26-04 deadline or tier is derived from them.
 """
 import importlib
 import logging
 import re
 import time
-from typing import Dict, Iterable, List
+from typing import Dict, Iterable, List, Optional
 
 from pulse.cve import norm_cve
 
@@ -22,6 +30,14 @@ LOOKUP_TIMEOUT = 10
 TOTAL_SECONDS = 120        # no new lookup starts after this much time spent waiting
 STOP_AFTER = 3             # failures in a row: the service is down, try next run
 CVES_PER_FINDING = 3       # a round-up does not use up the lookups of other findings
+
+CISA_ADP_ORG_ID = "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+# record option -> (our field, allowed values from least to most urgent)
+SSVC_OPTIONS = {
+    "Exploitation":     ("exploitation", ("none", "poc", "active")),
+    "Automatable":      ("automatable", ("no", "yes")),
+    "Technical Impact": ("technical_impact", ("partial", "total")),
+}
 
 MAX_PACKAGES = 50          # per finding; what does not fit is counted in packages_left_out
 MAX_RANGES = 6             # per product
@@ -140,16 +156,46 @@ def packages_from_record(record: Dict) -> List[Dict]:
     return out
 
 
+# ── CISA SSVC ─────────────────────────────────────────────────────────────────
+
+def ssvc_from_record(record: Dict) -> Optional[Dict]:
+    """``{exploitation, automatable, technical_impact}`` as CISA published them, or
+    ``None`` unless all three are present with known values."""
+    containers = record.get("containers")
+    best = None
+    for adp in _dicts(containers.get("adp") if isinstance(containers, dict) else None):
+        provider = adp.get("providerMetadata")
+        if not isinstance(provider, dict) or provider.get("orgId") != CISA_ADP_ORG_ID:
+            continue
+        for metric in _dicts(adp.get("metrics")):
+            other = metric.get("other")
+            content = other.get("content") if isinstance(other, dict) and other.get("type") == "ssvc" else None
+            if not isinstance(content, dict):
+                continue
+            given = {k: str(v).lower() for o in _dicts(content.get("options")) for k, v in o.items()}
+            values = {field: given.get(option) for option, (field, _) in SSVC_OPTIONS.items()}
+            when = str(content.get("timestamp") or "")
+            if (all(values[field] in allowed for field, allowed in SSVC_OPTIONS.values())
+                    and (best is None or when > best[0])):
+                best = (when, values)
+    return best[1] if best else None
+
+
+def _urgency(ssvc: Dict) -> tuple:
+    return tuple(allowed.index(ssvc[field]) for field, allowed in SSVC_OPTIONS.values())
+
+
 def annotate_records(findings: List[Dict], records: CveRecords) -> List[Dict]:
-    """Fill ``packages`` from CVE records for findings without any (in place).
+    """Fill ``ssvc``, and ``packages`` for findings without any, from CVE records (in
+    place). With several CVEs, ``ssvc`` is the most urgent one's, never a mix.
 
     Findings are served in order, first CVE of each, then second, then third. Stops
-    at the shared limit; a finding that got no lookup simply lacks the field."""
+    at the shared limit; a finding that got no lookup simply lacks the fields."""
     try:
         for n in range(CVES_PER_FINDING):
             for f in findings:
                 cves = f.get("cve_ids") or []
-                if n >= len(cves) or f.get("packages"):
+                if n >= len(cves):
                     continue
                 try:
                     record = records.get(cves[n])
@@ -158,9 +204,11 @@ def annotate_records(findings: List[Dict], records: CveRecords) -> List[Dict]:
                 except Exception as e:
                     logger.info(f"[cve record] {cves[n]}: {e}")
                     continue
-                packages = packages_from_record(record)
-                if packages:
+                packages, ssvc = packages_from_record(record), ssvc_from_record(record)
+                if packages and not f.get("packages"):
                     set_packages(f, packages)
+                if ssvc and (not f.get("ssvc") or _urgency(ssvc) > _urgency(f["ssvc"])):
+                    f["ssvc"] = ssvc
     except Unavailable as e:
         logger.info(f"[cve record] {e}")
     return findings

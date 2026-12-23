@@ -149,16 +149,52 @@ def _packages(f: Dict) -> List[str]:
     return out
 
 
+def _today() -> date:
+    """The day the countdown is measured from; a function so tests can move the clock."""
+    return datetime.now(timezone.utc).date()
+
+
+def _due(f: Dict) -> tuple[str, str, bool]:
+    """(KEV due date, countdown text, overdue). The countdown is true on the day the
+    report is built, so it is always shown together with the date."""
+    day = _day(f.get("kev_due_date"))
+    if not day:
+        return "", "", False
+    left = (date.fromisoformat(day) - _today()).days
+    if left == 0:
+        return day, "due today", False
+    days = f"{abs(left)} day{'' if abs(left) == 1 else 's'}"
+    return day, f"{days} left" if left > 0 else f"overdue by {days}", left < 0
+
+
+FORENSIC_TRIAGE = "CISA asks to check for compromise"
+SSVC_LABEL = "CISA SSVC"
+
+
+def _ssvc(f: Dict) -> str:
+    s = f.get("ssvc")
+    if not isinstance(s, dict):
+        return ""
+    return " · ".join(f"{label} {_clip(s[key])}" for key, label in (
+        ("exploitation", "exploitation"), ("automatable", "automatable"),
+        ("technical_impact", "technical impact")) if s.get(key))
+
+
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
     """KEV due, stack terms and threat-context mentions as Markdown lines."""
     out: List[str] = []
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
-        if _day(f.get("kev_due_date")):
-            kev += f", due {_day(f['kev_due_date'])}"
+        due, countdown, overdue = _due(f)
+        if due:
+            kev += f", due {due} ({'⏰ ' if overdue else ''}{countdown})"
         if f.get("kev_ransomware"):
             kev += " · ☠️ known ransomware use"
+        if f.get("kev_forensic_triage"):
+            kev += f" · 🔎 {FORENSIC_TRIAGE}"
         out.append(kev)
+    if _ssvc(f):
+        out.append(f"**{SSVC_LABEL}:** {_md_text(_ssvc(f))}")
     terms = _stack_terms(f, stack_on)
     if terms:
         out.append("**My Stack:** " + ", ".join(_md_code(t) for t in terms))
@@ -493,11 +529,13 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
     parts = [badge_html,
              f'<span class="badge badge-epss epss-{level}">{_esc(_epss_label(f))}</span>']
     if f.get("in_kev"):
-        due = _day(f.get("kev_due_date"))
-        kev = f"KEV due {due}" if due else "In KEV"
-        parts.append(f'<span class="badge badge-kevdue">{_esc(kev)}</span>')
+        due, countdown, overdue = _due(f)
+        kev = f"KEV due {due} · {countdown}" if due else "In KEV"
+        parts.append(f'<span class="badge {"badge-overdue" if overdue else "badge-kevdue"}">{_esc(kev)}</span>')
         if f.get("kev_ransomware"):
             parts.append('<span class="badge badge-ransom">☠ Ransomware</span>')
+        if f.get("kev_forensic_triage"):
+            parts.append(f'<span class="badge badge-kevdue">🔎 {_esc(FORENSIC_TRIAGE)}</span>')
     for term in _stack_terms(f, stack_on):
         parts.append(f'<span class="badge badge-stack">{_esc(term)}</span>')
     for name in _mentions(f):
@@ -644,7 +682,8 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
 
 def _facts_html(f: Dict) -> str:
     """Label and value lines between the card's meta line and its summary."""
-    facts = [(PACKAGES_LABEL, p) for p in _packages(f)]
+    facts = [(SSVC_LABEL, _ssvc(f))] if _ssvc(f) else []
+    facts += [(PACKAGES_LABEL, p) for p in _packages(f)]
     return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {_esc(v)}</div>'
                    for k, v in facts)
 
@@ -765,6 +804,7 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
 .epss-yellow   { background: var(--yellow); color: #fff; }
 .epss-grey     { background: var(--grey);   color: #fff; }
 .badge-kevdue  { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+.badge-overdue { background: var(--red); color: #fff; }
 .badge-ransom  { background: #8e1519; color: #fff; }
 .badge-stack   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
 
