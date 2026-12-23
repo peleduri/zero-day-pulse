@@ -7,7 +7,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from pulse.urls import safe_url
+from pulse.urls import clean_text, link_host, replace_surrogates, safe_url
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ SUMMARY_EXCERPT_LEN = 400
 
 def _clip(val, limit: int = TITLE_MAX_LEN) -> str:
     """External text on one line, cut to ``limit`` characters. NOT escaped."""
-    text = " ".join(str(val or "").split())
+    text = " ".join(clean_text(val or "").split())
     return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
 
@@ -221,7 +221,7 @@ def _md_text(text) -> str:
     """External text as one inert Markdown line: no HTML, links, images, block
     markers, @mentions or #123 / GH-123 / owner/repo#123 cross-references.
     Escapes, so call it once, on raw text."""
-    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(str(text or "").split())))
+    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(clean_text(text or "").split())))
     text = re.sub(r"#(?=\d)", "#\u200b", text)
     text = re.sub(r"(?<![a-z0-9])(GH)-(?=\d)", "\\1-\u200b", text, flags=re.IGNORECASE)
     text = re.sub(r"://", ":\u200b//", text)  # bare URLs autolink
@@ -234,7 +234,7 @@ def _md_text(text) -> str:
 def _md_code(text) -> str:
     """External text as a code span. Nothing is live or unescaped inside one, so
     only a backtick or a line break could end it."""
-    return "`" + (" ".join(str(text).replace("`", "'").split()) or "?") + "`"
+    return "`" + (" ".join(clean_text(text).replace("`", "'").split()) or "?") + "`"
 
 
 def _date_or_unknown(b: Dict) -> str:
@@ -266,10 +266,7 @@ def _breaches_html(breaches: Optional[List[Dict]]) -> str:
         return ""
     items = []
     for b in breaches:
-        title = _esc(_title(b))
-        link = _safe_url(b.get("link"))
-        if link:
-            title = f'<a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        title = _headline_html(b.get("link"), _title(b))
         meta = " · ".join(_esc(p) for p in (_clip(_text(b.get("detail"))), b.get("source"),
                                             _date_or_unknown(b)) if p)
         items.append(f'<li><span class="badge badge-breach">{_esc(_BREACH_LABEL.get(b.get("kind"), ""))}</span> '
@@ -329,7 +326,7 @@ def _campaigns_html(campaigns: Optional[List[Dict]]) -> str:
             parts.append(f'<div class="sb-muted">{" · ".join(meta)}</div>')
         if c.get("headlines"):
             items = "".join(
-                f'<li>{anchor(h.get("link"), _title(h))}'
+                f'<li>{_headline_html(h.get("link"), _title(h))}'
                 f'<div class="sb-muted">{_esc(h.get("source") or "")} · {_date_or_unknown(h)}</div></li>'
                 for h in c["headlines"])
             parts.append(f'<ul class="context-news">{items}</ul>')
@@ -423,11 +420,26 @@ def _badge_key(f: Dict) -> str:
 
 def _esc(text: str) -> str:
     # L1: use stdlib so both " and ' are escaped
-    return _html_mod.escape(str(text), quote=True)
+    return _html_mod.escape(clean_text(text), quote=True)
 
 
 # H1: block javascript: and other non-http schemes
 _safe_url = safe_url
+
+
+HOST_MAX_LEN = 40
+
+
+def _headline_html(url, text) -> str:
+    """Escaped text, linked and followed by the destination host when ``url`` is safe."""
+    url = _safe_url(url)
+    if not url:
+        return _esc(text)
+    host = link_host(url).removeprefix("www.")
+    if len(host) > HOST_MAX_LEN:
+        host = "…" + host[-HOST_MAX_LEN:]  # the end says who owns it
+    return (f'<a href="{_esc(url)}" target="_blank" rel="noopener noreferrer">{_esc(text)}</a>'
+            f' <span class="host">({_esc(host)})</span>')
 
 
 def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
@@ -456,12 +468,8 @@ def _changes_html(changes: Optional[List[Dict]]) -> str:
         icon, text = _change_text(c)
         item = f'<span class="change-icon">{icon}</span> {_esc(text)}'
         title = _clip(_text(c.get("title")))
-        link = _safe_url(c.get("link"))
-        if title and link:
-            item += (f' — <a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">'
-                     f'{_esc(title)}</a>')
-        elif title:
-            item += f" — {_esc(title)}"
+        if title:
+            item += f' — {_headline_html(c.get("link"), title)}'
         items.append(f'<li class="change change-{_esc(c.get("kind", ""))}">{item}</li>')
     return ('<section class="section changes-section">'
             f'<h2 class="section-head changes-head">⚡ Changed since last run '
@@ -731,7 +739,8 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             .changes-head {{ color: var(--blue); border-bottom-color: var(--blue); }}
             .changes {{ list-style: none; display: flex; flex-direction: column; gap: .4rem;
                         background: var(--surface); border: 1px solid var(--border);
-                        border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem; }}
+                        border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+                        overflow-wrap: anywhere; }}
             .change-icon {{ display: inline-block; width: 1.4em; }}
             .breaches-head {{ color: var(--red); border-bottom-color: var(--red); }}
             .breaches {{ list-style: none; display: flex; flex-direction: column; gap: .7rem;
@@ -753,6 +762,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                            overflow-wrap: anywhere; }}
             .sb-title {{ font-weight: 600; }}
             .sb-muted {{ color: var(--muted); font-size: .8rem; }}
+            .host {{ color: var(--muted); font-size: .75rem; }}
             .sb-leads {{ list-style: none; display: flex; flex-direction: column; gap: .2rem; }}
 
             .card-title {{ font-size: .95rem; font-weight: 600; line-height: 1.4; }}
@@ -800,6 +810,30 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
 
 # ── persistence ───────────────────────────────────────────────────────────────
 
+def _json_safe(obj):
+    """A copy for the JSON files: unsafe links become "", and every string can be
+    encoded. The caller's findings are not changed."""
+    if isinstance(obj, str):
+        return replace_surrogates(obj)
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out = {k: safe_url(v) if k in ("link", "url") and isinstance(v, str) else _json_safe(v)
+           for k, v in obj.items()}
+    if out.get("link") == "" and obj.get("id") == obj.get("link"):
+        out["id"] = ""  # feeds without an id reuse the link
+    return out
+
+
+def _write(path: Path, text: str) -> None:
+    path.write_text(replace_surrogates(text), encoding="utf-8")
+
+
+def _write_json(path: Path, obj) -> None:
+    _write(path, json.dumps(_json_safe(obj), indent=2, default=str))
+
+
 def save_reports(findings: List[Dict], output_dir: str,
                  repo_url: str = "https://github.com/peleduri/zero-day-pulse",
                  my_stack: Optional[List[str]] = None,
@@ -836,29 +870,28 @@ def save_reports(findings: List[Dict], output_dir: str,
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
-    json_path.write_text(json.dumps(payload, indent=2, default=str))
-    md_path.write_text(generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns))
-
-    (out / "latest.json").write_text(json_path.read_text())
-    (out / "latest.md").write_text(md_path.read_text())
+    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns)
+    for path in (json_path, out / "latest.json"):
+        _write_json(path, payload)
+    for path in (md_path, out / "latest.md"):
+        _write(path, md)
 
     # "What changed" for this run, stamped with run_id so the workflow never re-posts a stale file
     changes_path = out / "changes.json"
-    changes_path.write_text(json.dumps(
-        {"run_id": run_id, "generated_at": ts.isoformat(), "changes": changes}, indent=2, default=str))
-    (out / "changes.md").write_text(generate_changes_markdown(changes))
+    _write_json(changes_path, {"run_id": run_id, "generated_at": ts.isoformat(), "changes": changes})
+    _write(out / "changes.md", generate_changes_markdown(changes))
 
     # HTML dashboard → docs/index.html (served by GitHub Pages)
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
-    html = generate_html_report(findings, human_ts, repo_url, my_stack, changes, scoreboard, breaches, campaigns)
-    (docs / "index.html").write_text(html)
-    (docs / "latest.json").write_text(json_path.read_text())
+    _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
+                                                     scoreboard, breaches, campaigns))
+    _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:
         # Raw numbers for Pages: https://peleduri.github.io/zero-day-pulse/scoreboard.json
         sb_path = docs / "scoreboard.json"
-        sb_path.write_text(json.dumps(scoreboard, indent=2, default=str))
+        _write_json(sb_path, scoreboard)
         paths_extra["scoreboard"] = str(sb_path)
 
     logger.info(f"Reports saved → {json_path}, {md_path}, {docs / 'index.html'}")
