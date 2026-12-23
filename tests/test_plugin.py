@@ -42,7 +42,7 @@ def test_skill_reads_only_the_agent_file(name):
     front, body = load(name)
     urls = re.findall(r"https?://[^\s`)>]+", str(front) + body)
     assert set(urls) <= {af.BASE_URL, SITE} and af.BASE_URL in urls
-    assert set(re.findall(r"\b\w+\.json\b", body)) <= set(af.ABOUT) | {"package.json"}
+    assert set(re.findall(r"\b\w+\.json\b", body)) <= set(af.ABOUT) | {"lock.json"}
 
 
 @pytest.mark.parametrize("name", SKILLS)
@@ -56,4 +56,4 @@ def test_skill_states_its_limits(name):
 
 
 def test_skills_shipped():
-    assert SKILLS == ["cve-status", "standup"]
+    assert SKILLS == ["cve-status", "standup", "triage-repo"]
