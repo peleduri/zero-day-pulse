@@ -1,10 +1,12 @@
 """Breach disclosures: companies that said, or are confirmed, to have been hacked.
 
-Three sources, none needing an API key:
+Four sources, none needing an API key:
 
 * SEC EDGAR — Form 8-K filings listing Item 1.05 (Material Cybersecurity
   Incidents). The company itself is the author, so this is the strongest signal.
 * Have I Been Pwned — verified breaches with at least ``hibp_min_accounts`` accounts.
+* Washington State Attorney General -- breach notices, off unless ``wa_enabled``. They
+  count residents of Washington only, never everyone affected.
 * Headlines from the already-collected feeds tagged ``news``.
 
 These are incidents, not vulnerabilities: they usually carry no CVE, so they stay
@@ -32,13 +34,20 @@ SEC_ATTEMPTS = 2        # EDGAR search returns sporadic 5xx
 SEC_RETRY_DELAY = 3
 REPLY_EXCERPT_LEN = 200
 HIBP_URL = "https://haveibeenpwned.com/api/v3/breaches"
+WA_URL = "https://data.wa.gov/resource/sb4j-ca4h.json"
+WA_PAGE = "https://www.atg.wa.gov/data-breach-notifications"    # the office's own list, with the letters
+WA_NAME = "Washington State Attorney General's Office"
+WA_MAX_ROWS = 25
+# Longest window, and the default. pulse.history forgets a breach after this many days, so
+# a notice listed for longer would be announced a second time.
+WA_MAX_DAYS = 30
 
 DEFAULT_WINDOW_DAYS = 7
 DEFAULT_MIN_ACCOUNTS = 1_000_000
 MAX_NEWS = 25
 MERGE_DAYS = 3
 
-_KIND_ORDER = {"sec": 0, "hibp": 1, "news": 2}
+_KIND_ORDER = {"sec": 0, "hibp": 1, "wa": 2, "news": 3}
 _ADSH_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
 _CIK_SUFFIX_RE = re.compile(r"\s*\(CIK \d+\)\s*$")
 # HIBP flags for lists that are not one company being breached
@@ -202,6 +211,93 @@ def fetch_hibp_breaches(window_days: int, min_accounts: int, now: datetime) -> L
     return out
 
 
+# ── Washington State Attorney General ─────────────────────────────────────────
+
+def wa_enabled(config: Optional[Dict]) -> bool:
+    """``breach_disclosures.wa_enabled`` in config/feeds.yaml. Off unless it is ``true``."""
+    section = (config or {}).get("breach_disclosures")
+    return isinstance(section, dict) and section.get("wa_enabled") is True
+
+
+def _wa_date(value) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(str(value)[:10]).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _wa_item(r: Dict) -> Optional[Dict]:
+    """One notice, or None if it has no usable id, name or filing date."""
+    filed = _wa_date(r.get("datesubmitted"))
+    name = _one_line(r.get("name") or "").replace("\u2019", "'").strip(" ,;")[:120].rstrip()
+    record = str(r.get("id") or "")
+    if filed is None or not name or not re.fullmatch(r"[0-9]{1,12}", record):
+        return None
+    # "Unknown" or missing stays unknown; the state has about 8 million residents
+    count = str(r.get("washingtoniansaffected") or "").strip()
+    residents = int(count) if re.fullmatch(r"[0-9]{1,8}", count) else None
+    cause, attack = (_one_line(r.get(k) or "")[:60] for k in ("databreachcause", "cyberattacktype"))
+    start, end = (_wa_date(r.get(k)) for k in ("datestart", "dateend"))
+    detail = ["Breach notice, counts Washington residents only"]
+    if cause:
+        detail.append(cause + (f" ({attack})" if attack and attack.lower() not in ("other", "unknown") else ""))
+    if start:
+        until = f" to {end.date()}" if end and end > start else ""
+        detail.append(f"breach dated {start.date()}{until}")
+    return {
+        "kind":      "wa",
+        "company":   name,
+        "title":     f"{name}: " + ("number of Washington residents affected not known" if residents is None
+                                    else f"{residents:,} Washington residents affected"),
+        "detail":    " · ".join(detail),
+        "link":      WA_PAGE,
+        "published": filed.isoformat(),
+        "source":    WA_NAME,
+        "record":    f"wa:{record}",    # the link is the same for all, and a count can be corrected
+        "washington_residents": residents,
+    }
+
+
+def load_wa_notices(config: Optional[Dict], results: Optional[Dict] = None,
+                    now: Optional[datetime] = None) -> List[Dict]:
+    """Notices FILED inside ``wa_window_days``; [] when switched off or on any failure.
+
+    The dataset can run weeks behind (on 2026-12-22 its newest notice was from
+    2026-12-01), so ``window_days`` would mostly find nothing. The window stays on the
+    filing date, which every item shows. ``results`` gets one entry for pulse.health,
+    unless switched off."""
+    if not wa_enabled(config):
+        return []
+    now = now or datetime.now(timezone.utc)
+    days = min(_positive_int(config["breach_disclosures"].get("wa_window_days"), WA_MAX_DAYS), WA_MAX_DAYS)
+    cutoff = now - timedelta(days=days)
+    found: Dict[str, Dict] = {}
+    newest, ok = None, False
+    try:
+        rows = fetch.get(WA_URL, headers=REQUEST_HEADERS, params={
+            "$where": f"datesubmitted >= '{cutoff.date()}T00:00:00'",
+            "$order": "datesubmitted DESC", "$limit": 200}).json()
+        if not isinstance(rows, list):
+            raise ValueError("reply is not a list")
+        items = [item for r in rows if isinstance(r, dict) and (item := _wa_item(r))]
+        if rows and not items:
+            raise ValueError("no usable record: the format may have changed")
+        for item in items:
+            if cutoff <= datetime.fromisoformat(item["published"]) <= now:
+                found.setdefault(item["record"], item)
+        newest = max((i["published"] for i in found.values()), default=None)
+        ok = True
+    except Exception as e:
+        logger.warning(f"[{WA_NAME}] failed: {e}")
+    if results is not None:
+        results[WA_NAME] = {"ok": ok, "last_item": newest}
+    out = sorted(found.values(), key=_recency, reverse=True)
+    if len(out) > WA_MAX_ROWS:
+        logger.warning(f"[{WA_NAME}] {len(out)} notices: only the newest {WA_MAX_ROWS} are used")
+    logger.info(f"[{WA_NAME}] {len(out)} notice(s) filed in {days}d")
+    return out[:WA_MAX_ROWS]
+
+
 # ── News headlines ────────────────────────────────────────────────────────────
 
 def match_news(entries: List[Dict], cfg: Dict) -> List[Dict]:
@@ -338,8 +434,10 @@ def _same_company(a: Dict, b: Dict) -> bool:
     """Equal names, or one name continues the other with words the shorter one's own
     title uses ("financial services giant Voya" / "Voya Financial"). Never on a shared
     first word alone: Delta Dental is not Delta Air Lines."""
+    # A Washington title is our own wording: "Washington" in it is no part of the name
     (short, title), (long, _) = sorted(
-        ((x["key"], x["item"]["title"]) for x in (a, b)), key=lambda p: len(p[0]))
+        ((x["key"], x["item"]["company" if x["item"]["kind"] == "wa" else "title"]) for x in (a, b)),
+        key=lambda p: len(p[0]))
     if not short or long[:len(short)] != short:
         return False
     return set(long[len(short):]) <= {w.lower() for w in _NAME_TOKEN_RE.findall(title)}
@@ -349,8 +447,8 @@ def merge_duplicates(found: List[Dict]) -> List[Dict]:
     """Fold reports about one company within MERGE_DAYS into the first one listed.
 
     ``found`` must be sorted strongest source first. Every returned item has an
-    ``also`` list of ``{title, link, source, published}``. Two SEC filings, or two
-    HIBP entries, are separate records and never fold into each other."""
+    ``also`` list of ``{title, link, source, published}``, plus ``record`` if it has one.
+    Two SEC filings, two HIBP entries or two Washington notices are separate records and never fold into each other."""
     groups: List[Dict] = []
     for item in found:
         date = _recency(item)
@@ -364,7 +462,8 @@ def merge_duplicates(found: List[Dict]) -> List[Dict]:
                     and abs(this["date"] - lead["date"]) <= timedelta(days=MERGE_DAYS)
                     and (item["kind"] == "news" or item["kind"] != lead["item"]["kind"])
                     and _same_company(lead, this)):
-                lead["item"]["also"].append({k: item[k] for k in ("title", "link", "source", "published")})
+                lead["item"]["also"].append({
+                    k: item[k] for k in ("title", "link", "source", "published", "record") if k in item})
                 logger.info(f"[breaches] merged {item['title']!r} into {lead['item']['title']!r}")
                 break
         else:
@@ -372,9 +471,10 @@ def merge_duplicates(found: List[Dict]) -> List[Dict]:
     return [g["item"] for g in groups]
 
 
-def collect_breaches(entries: List[Dict], now: Optional[datetime] = None) -> List[Dict]:
-    """All disclosures: company filings first, then big leaks, then headlines;
-    newest first within each, duplicates merged. [] when ``breach_disclosures`` is not configured."""
+def collect_breaches(entries: List[Dict], now: Optional[datetime] = None,
+                     wa_notices: Optional[List[Dict]] = None) -> List[Dict]:
+    """All disclosures: company filings first, then big leaks, then ``wa_notices`` (from
+    :func:`load_wa_notices`), then headlines; newest first within each, duplicates merged. [] when ``breach_disclosures`` is not configured."""
     cfg = (load_config() or {}).get("breach_disclosures")
     if not isinstance(cfg, dict):
         return []
@@ -388,6 +488,7 @@ def collect_breaches(entries: List[Dict], now: Optional[datetime] = None) -> Lis
     else:
         found = fetch_sec_incidents(days, ua, now)
     found += fetch_hibp_breaches(days, _positive_int(cfg.get("hibp_min_accounts"), DEFAULT_MIN_ACCOUNTS), now)
+    found += wa_notices or []
     found += match_news(entries, cfg)
     found.sort(key=_recency, reverse=True)
     found.sort(key=lambda b: _KIND_ORDER[b["kind"]])

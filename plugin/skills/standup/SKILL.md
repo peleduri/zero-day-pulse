@@ -27,7 +27,7 @@ This is for defenders deciding what to patch first. Report status, affected and 
    - **Ransomware flag:** `ransomware_flag`.
    - **Due:** rows in `kev_lead_times.json` with a `kev_due_date` in the next 7 days, soonest first, then those overdue by up to 7 days.
    - **Fixes:** for the CVEs above, `packages` and `products` in `findings.json` give affected and fixed versions, when known. Each names its `cve`: use only those of the CVE you report.
-   - **Breaches:** entries in `breaches.json` published in the period.
+   - **Breaches:** entries in `breaches.json` published in the period. `washington_residents`, if present, counts residents of Washington State only: say so, and never give it as the total or compare it with `accounts`.
 
 ## Answer
 
