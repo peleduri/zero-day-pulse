@@ -3,7 +3,7 @@ import json
 import logging
 import re
 import textwrap
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -42,6 +42,38 @@ def _text(val) -> str:
     if isinstance(val, (list, tuple)):
         val = ", ".join(str(v) for v in val if _has_value(v))
     return str(val).strip() if _has_value(val) else ""
+
+
+TITLE_MAX_LEN = 300
+SUMMARY_EXCERPT_LEN = 400
+
+
+def _clip(val, limit: int = TITLE_MAX_LEN) -> str:
+    """External text on one line, cut to ``limit`` characters. NOT escaped."""
+    text = " ".join(str(val or "").split())
+    return text if len(text) <= limit else text[:limit].rstrip() + "…"
+
+
+def _title(item: Dict) -> str:
+    return _clip(item.get("title")) or "Untitled"
+
+
+def _summary(f: Dict) -> str:
+    """Summary excerpt; advisory text is Markdown, so drop its "### " heading marks."""
+    text = re.sub(r"(?m)^#{1,6}[ \t]+", "", str(f.get("summary") or ""))
+    return _clip(text, SUMMARY_EXCERPT_LEN)
+
+
+def _day(val) -> str:
+    """The YYYY-MM-DD part of a date, or "" if it is not a real date."""
+    day = str(val or "")[:10]
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
+        return ""
+    try:
+        date.fromisoformat(day)
+    except ValueError:
+        return ""
+    return day
 
 
 def _epss(f: Dict) -> Optional[float]:
@@ -95,25 +127,19 @@ def _stack_sorted(findings: List[Dict]) -> List[Dict]:
     return hits
 
 
-def _md_url(url) -> str:
-    # safe_url, plus nothing that could break out of a <...> autolink
-    url = _safe_url(url)
-    return "" if any(c in url for c in "<> \t\n") else url
-
-
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
     """KEV due, stack terms and threat-context mentions as Markdown lines."""
     out: List[str] = []
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
-        if f.get("kev_due_date"):
-            kev += f", due {_html_mod.escape(str(f['kev_due_date']))}"
+        if _day(f.get("kev_due_date")):
+            kev += f", due {_day(f['kev_due_date'])}"
         if f.get("kev_ransomware"):
             kev += " · ☠️ known ransomware use"
         out.append(kev)
     terms = _stack_terms(f, stack_on)
     if terms:
-        out.append("**My Stack:** " + ", ".join(f"`{_html_mod.escape(t)}`" for t in terms))
+        out.append("**My Stack:** " + ", ".join(_md_code(t) for t in terms))
     if _mentions(f):
         out.append("**Mentions:** " + ", ".join(_md_text(n) for n in _mentions(f)))
     return out
@@ -125,10 +151,9 @@ def _stack_highlights_md(findings: List[Dict]) -> List[str]:
         return []
     lines = ["## 🎯 My Stack Highlights", ""]
     for f in hits:
-        cves = ", ".join(f"`{c}`" for c in f.get("cve_ids") or []) or "_No CVE_"
-        terms = ", ".join(f"`{_html_mod.escape(t)}`" for t in _stack_terms(f, True))
-        title = _html_mod.escape(str(f.get("title", "Untitled")))
-        lines.append(f"- {_severity_badge(f)} — {title} — {cves} — {_epss_label(f)} — {terms}")
+        cves = ", ".join(_md_code(c) for c in f.get("cve_ids") or []) or "_No CVE_"
+        terms = ", ".join(_md_code(t) for t in _stack_terms(f, True))
+        lines.append(f"- {_severity_badge(f)} — {_md_text(_title(f))} — {cves} — {_epss_label(f)} — {terms}")
     return lines + ["", "---", ""]
 
 
@@ -148,7 +173,8 @@ def _change_text(c: Dict) -> tuple[str, str]:
     kind = c.get("kind")
     cve = str(c.get("cve") or "")
     if kind == "entered_kev":
-        due = f" (due {c['kev_due_date']})" if c.get("kev_due_date") else ""
+        day = _day(c.get("kev_due_date"))
+        due = f" (due {day})" if day else ""
         ransom = " · known ransomware use" if c.get("kev_ransomware") else ""
         return "🔴", f"{cve} entered KEV{due}{ransom}"
     if kind == "epss_crossed":
@@ -167,11 +193,11 @@ def _changes_md(changes: Optional[List[Dict]]) -> List[str]:
     lines = [f"## ⚡ Changed since last run ({len(changes)})", ""]
     for c in changes:
         icon, text = _change_text(c)
-        line = f"- {icon} {_html_mod.escape(_no_mention(text))}"
-        title = _text(c.get("title"))
+        line = f"- {icon} {_md_text(text)}"
+        title = _clip(_text(c.get("title")))
         if title:
-            line += f" — {_html_mod.escape(_no_mention(title))}"
-        link = _md_url(c.get("link"))
+            line += f" — {_md_text(title)}"
+        link = _safe_url(c.get("link"))
         if link:
             line += f" <{link}>"
         lines.append(line)
@@ -192,19 +218,27 @@ _MD_SPECIAL_RE = re.compile(r"([\\`*_\[\]()!~|])")
 
 
 def _md_text(text) -> str:
-    """External text for the tracker issue: no HTML, links, images, @mentions or
-    #123 / GH-123 / owner/repo#123 cross-references."""
-    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(str(text).split())))
+    """External text as one inert Markdown line: no HTML, links, images, block
+    markers, @mentions or #123 / GH-123 / owner/repo#123 cross-references.
+    Escapes, so call it once, on raw text."""
+    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(str(text or "").split())))
     text = re.sub(r"#(?=\d)", "#\u200b", text)
-    text = re.sub(r"\b(GH)-(?=\d)", "\\1-\u200b", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<![a-z0-9])(GH)-(?=\d)", "\\1-\u200b", text, flags=re.IGNORECASE)
     text = re.sub(r"://", ":\u200b//", text)  # bare URLs autolink
-    text = re.sub(r"\bwww\.", "www\u200b.", text, flags=re.IGNORECASE)
+    text = re.sub(r"(www)\.", "\\1\u200b.", text, flags=re.IGNORECASE)
+    # a leading "# ", "- ", "+ ", "---", "===" or "1. " would start a block
+    text = re.sub(r"^(\d*)([#+=.-])(?=[\s#=-]|$)", r"\1\\\2", text)
     return _html_mod.escape(text, quote=False)
 
 
-def _breach_date(b: Dict) -> str:
-    day = str(b.get("published") or "")[:10]
-    return day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) else "unknown date"
+def _md_code(text) -> str:
+    """External text as a code span. Nothing is live or unescaped inside one, so
+    only a backtick or a line break could end it."""
+    return "`" + (" ".join(str(text).replace("`", "'").split()) or "?") + "`"
+
+
+def _date_or_unknown(b: Dict) -> str:
+    return _day(b.get("published")) or "unknown date"
 
 
 def _breaches_md(breaches: Optional[List[Dict]]) -> List[str]:
@@ -214,12 +248,12 @@ def _breaches_md(breaches: Optional[List[Dict]]) -> List[str]:
     lines = [f"## 🏴 Breach disclosures ({len(breaches)})", ""]
     for b in breaches:
         label = _BREACH_LABEL.get(b.get("kind"), "")
-        line = f"- **{label}** — {_md_text(b.get('title') or 'Untitled')}"
-        detail = _text(b.get("detail"))
+        line = f"- **{label}** — {_md_text(_title(b))}"
+        detail = _clip(_text(b.get("detail")))
         if detail:
             line += f" — {_md_text(detail)}"
-        line += f" — {_md_text(b.get('source') or '')}, {_breach_date(b)}"
-        link = _md_url(b.get("link"))
+        line += f" — {_md_text(b.get('source') or '')}, {_date_or_unknown(b)}"
+        link = _safe_url(b.get("link"))
         if link:
             line += f" <{link}>"
         lines.append(line)
@@ -232,12 +266,12 @@ def _breaches_html(breaches: Optional[List[Dict]]) -> str:
         return ""
     items = []
     for b in breaches:
-        title = _esc(b.get("title") or "Untitled")
+        title = _esc(_title(b))
         link = _safe_url(b.get("link"))
         if link:
             title = f'<a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
-        meta = " · ".join(_esc(p) for p in (_text(b.get("detail")), b.get("source"),
-                                            _breach_date(b)) if p)
+        meta = " · ".join(_esc(p) for p in (_clip(_text(b.get("detail"))), b.get("source"),
+                                            _date_or_unknown(b)) if p)
         items.append(f'<li><span class="badge badge-breach">{_esc(_BREACH_LABEL.get(b.get("kind"), ""))}</span> '
                      f'{title}<div class="sb-muted">{meta}</div></li>')
     return ('<section class="section breaches-section">'
@@ -261,15 +295,15 @@ def _campaigns_md(campaigns: Optional[List[Dict]]) -> List[str]:
     for c in campaigns:
         lines += [f"### {_md_text(c.get('name'))}", ""]
         if c.get("blurb"):
-            as_of = f" _(as of {_md_text(c['as_of'])})_" if c.get("as_of") else ""
+            as_of = f" _(as of {_day(c['as_of'])})_" if _day(c.get("as_of")) else ""
             lines += [f"{_md_text(c['blurb'])}{as_of}", ""]
         for link in c.get("links") or []:
-            url = _md_url(link.get("url"))
+            url = _safe_url(link.get("url"))
             if url:
                 lines.append(f"- Source: {_md_text(link.get('title'))} <{url}>")
         for h in c.get("headlines") or []:
-            line = f"- 📰 {_md_text(h.get('title') or 'Untitled')} — {_md_text(h.get('source') or '')}, {_breach_date(h)}"
-            url = _md_url(h.get("link"))
+            line = f"- 📰 {_md_text(_title(h))} — {_md_text(h.get('source') or '')}, {_date_or_unknown(h)}"
+            url = _safe_url(h.get("link"))
             lines.append(line + (f" <{url}>" if url else ""))
         lines.append("")
     return lines + ["---", ""]
@@ -290,13 +324,13 @@ def _campaigns_html(campaigns: Optional[List[Dict]]) -> str:
         parts = [f'<div class="sb-title">{_esc(c.get("name") or "")}</div>']
         if c.get("blurb"):
             parts.append(f'<div>{_esc(c["blurb"])}</div>')
-            meta = [f"As of {_esc(c['as_of'])}"] if c.get("as_of") else []
+            meta = [f"As of {_day(c['as_of'])}"] if _day(c.get("as_of")) else []
             meta += [anchor(l.get("url"), l.get("title") or "Source") for l in c.get("links") or []]
             parts.append(f'<div class="sb-muted">{" · ".join(meta)}</div>')
         if c.get("headlines"):
             items = "".join(
-                f'<li>{anchor(h.get("link"), h.get("title") or "Untitled")}'
-                f'<div class="sb-muted">{_esc(h.get("source") or "")} · {_breach_date(h)}</div></li>'
+                f'<li>{anchor(h.get("link"), _title(h))}'
+                f'<div class="sb-muted">{_esc(h.get("source") or "")} · {_date_or_unknown(h)}</div></li>'
                 for h in c["headlines"])
             parts.append(f'<ul class="context-news">{items}</ul>')
         blocks.append('<div class="context">' + "".join(parts) + "</div>")
@@ -348,14 +382,13 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
 
     for i, f in enumerate(findings, 1):
         badge   = _severity_badge(f)
-        title   = _html_mod.escape(str(f.get("title", "Untitled")))
+        title   = _md_text(_title(f))
         cves    = f.get("cve_ids", [])
-        cve_str = " | ".join(f"`{c}`" for c in cves) if cves else "_No CVE_"
-        source  = _html_mod.escape(str(f.get("source", "Unknown")))
-        pub     = (f.get("published") or "")[:10] or "unknown date"
-        link    = _md_url(f.get("link", ""))
-        # H2: strip any residual HTML so markdown renderers can't execute it
-        summary = _html_mod.escape(f.get("summary", ""))
+        cve_str = " | ".join(_md_code(c) for c in cves) if cves else "_No CVE_"
+        source  = _md_text(f.get("source") or "Unknown")
+        pub     = _date_or_unknown(f)
+        link    = _safe_url(f.get("link", ""))
+        summary = _summary(f)
 
         lines += [f"## {i}. {badge} — {title}", ""]
         lines += [f"**CVE:** {cve_str} &nbsp;|&nbsp; **Source:** {source} &nbsp;|&nbsp; **Published:** {pub}"]
@@ -366,8 +399,7 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         if link:
             lines += [f"**Reference:** <{link}>"]
         if summary:
-            excerpt = summary[:400] + ("…" if len(summary) > 400 else "")
-            lines += ["", f"> {excerpt}"]
+            lines += ["", f"> {_md_text(summary)}"]
         lines += ["", "---", ""]
 
     return "\n".join(lines)
@@ -403,7 +435,7 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
     parts = [badge_html,
              f'<span class="badge badge-epss epss-{level}">{_esc(_epss_label(f))}</span>']
     if f.get("in_kev"):
-        due = f.get("kev_due_date")
+        due = _day(f.get("kev_due_date"))
         kev = f"KEV due {due}" if due else "In KEV"
         parts.append(f'<span class="badge badge-kevdue">{_esc(kev)}</span>')
         if f.get("kev_ransomware"):
@@ -423,7 +455,7 @@ def _changes_html(changes: Optional[List[Dict]]) -> str:
     for c in changes:
         icon, text = _change_text(c)
         item = f'<span class="change-icon">{icon}</span> {_esc(text)}'
-        title = _text(c.get("title"))
+        title = _clip(_text(c.get("title")))
         link = _safe_url(c.get("link"))
         if title and link:
             item += (f' — <a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">'
@@ -473,7 +505,7 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
     """Markdown "Beat KEV" panel; [] when there is no scoreboard."""
     if not sb:
         return []
-    go_live = _html_mod.escape(str(sb.get("go_live") or "?"))
+    go_live = _day(sb.get("go_live")) or "?"
     lines = ["## 🏁 Beat KEV", ""]
     for days, w in _sb_windows(sb):
         ex = w.get("excluded") or {}
@@ -487,13 +519,13 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
         lines.append(f"**Biggest leads ({_html_mod.escape(str(sb.get('top_leads_window', '')))} days)**")
         lines.append("")
         for lead in leads:
-            line = f"- {_html_mod.escape(_no_mention(_sb_lead_text(lead)))}"
-            link = _md_url(lead.get("link"))
+            line = f"- {_md_text(_sb_lead_text(lead))}"
+            link = _safe_url(lead.get("link"))
             if link:
                 line += f" <{link}>"
             lines.append(line)
         lines.append("")
-    lines += [f"_{_html_mod.escape(str(sb.get('caveat') or ''), quote=False)}_", "", "---", ""]
+    lines += [f"_{_md_text(sb.get('caveat'))}_", "", "---", ""]
     return lines
 
 
@@ -501,7 +533,7 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
     """Dashboard "Beat KEV" panel; "" when there is no scoreboard."""
     if not sb:
         return ""
-    go_live = str(sb.get("go_live") or "?")
+    go_live = _day(sb.get("go_live")) or "?"
     parts = []
     for days, w in _sb_windows(sb):
         ex = w.get("excluded") or {}
@@ -532,12 +564,12 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
 def _finding_card(f: Dict, stack_on: bool = False) -> str:
     bkey = _badge_key(f)
     badge_html, card_cls = _HTML_BADGE[bkey]
-    title  = _esc(f.get("title", "Untitled"))
+    title  = _esc(_title(f))
     link   = f.get("link", "")
     cves   = f.get("cve_ids", [])
     source = _esc(f.get("source", ""))
-    pub    = _esc((f.get("published") or "")[:10] or "—")
-    summary = _esc((f.get("summary") or "")[:400])
+    pub    = _day(f.get("published")) or "—"
+    summary = _esc(_summary(f))
 
     safe_link  = _safe_url(link)
     title_html = (f'<a href="{_esc(safe_link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
@@ -557,7 +589,7 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
             <span class="meta-sep">·</span>
             <span>{pub}</span>
           </div>
-          {"<p class='summary'>" + summary + ("…" if len(f.get("summary","")) > 400 else "") + "</p>" if summary else ""}
+          {"<p class='summary'>" + summary + "</p>" if summary else ""}
         </article>
     """)
 
