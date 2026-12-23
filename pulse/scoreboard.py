@@ -48,6 +48,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import yaml
 
 from pulse.claims import claims_exploitation
+from pulse.cve import norm_cve
 from pulse.limits import MAX_NEW_SIGNALS_PER_SOURCE, MAX_SIGNALS_PER_SOURCE_30D, fair_keep
 from pulse.urls import safe_url
 
@@ -83,8 +84,6 @@ _EDGE_PREFIXES = ("fortinet", "ivanti", "cisco", "paloalto", "citrix",
 
 CAVEAT = "Zero-days reported before a CVE ID exists can't be matched and count as missed."
 
-_CVE_ID_RE = re.compile(r"^CVE-(\d{4})-\d{4,}$")
-
 
 def _utcnow() -> datetime:
     """The run time (``observed_at``); a function so tests can move the clock."""
@@ -104,11 +103,6 @@ def scoreboard_path(path: Optional[str] = None) -> str:
 
 
 # ── small helpers ─────────────────────────────────────────────────────────────
-
-def _norm_cve(c) -> Optional[str]:
-    c = str(c or "").strip().upper()
-    return c if _CVE_ID_RE.match(c) else None
-
 
 def _parse_ts(s) -> Optional[datetime]:
     if not isinstance(s, str) or not s:
@@ -156,7 +150,7 @@ def is_signal_entry(entry: Dict) -> bool:
     """
     if entry.get("is_kev"):
         return False
-    cves = [c for c in (_norm_cve(x) for x in entry.get("cve_ids") or []) if c]
+    cves = [c for c in (norm_cve(x) for x in entry.get("cve_ids") or []) if c]
     if not cves or len(set(cves)) > MAX_SIGNAL_CVES:
         return False
     return claims_exploitation(entry.get("title", ""), entry.get("summary", ""))
@@ -182,7 +176,7 @@ def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict]) -> Tupl
             continue
         pub = _parse_ts(e.get("published"))
         key = (pub is None, pub or datetime.max.replace(tzinfo=timezone.utc), i)
-        for cve in {c for c in (_norm_cve(x) for x in e.get("cve_ids") or []) if c}:
+        for cve in {c for c in (norm_cve(x) for x in e.get("cve_ids") or []) if c}:
             if kev_lookup is not None and cve in kev_lookup:
                 continue
             by_source = best.setdefault(cve, {})
@@ -206,7 +200,7 @@ def load_signals(path: Optional[str] = None) -> Dict[str, Dict]:
         return {}
     out = {}
     for cve, raw in data.items():
-        cve = _norm_cve(cve)
+        cve = norm_cve(cve)
         if cve and isinstance(raw, dict) and _parse_ts(raw.get("observed_at")):
             out[cve] = {
                 "observed_at": str(raw["observed_at"]),
@@ -292,7 +286,7 @@ def load_corrections(path=None) -> Dict[str, Dict]:
         return {}
     out: Dict[str, Dict] = {}
     for c in items if isinstance(items, list) else []:
-        cve = _norm_cve(c.get("cve")) if isinstance(c, dict) else None
+        cve = norm_cve(c.get("cve")) if isinstance(c, dict) else None
         ok = (cve and cve not in out and c.get("reason") and safe_url(c.get("link"))
               and (c.get("action") == "void"
                    or (c.get("action") == "credit" and _parse_ts(c.get("observed_at")))))
@@ -332,7 +326,7 @@ def corrected_rows(rows: List[Dict], corrections: Dict[str, Dict]) -> List[Dict]
 # ── scoreboard file ───────────────────────────────────────────────────────────
 
 def _valid_row(r) -> bool:
-    return (isinstance(r, dict) and _norm_cve(r.get("cve")) is not None
+    return (isinstance(r, dict) and norm_cve(r.get("cve")) is not None
             and _parse_day(r.get("kev_date_added")) is not None
             and r.get("bucket") in BUCKETS)
 
@@ -369,7 +363,7 @@ def load_scoreboard(path: Optional[str] = None) -> Tuple[Optional[date], List[Di
             logger.warning(f"[scoreboard] {p}:{n} skipped (unparseable or not a valid row)")
             dirty = True
             continue
-        cve = _norm_cve(obj["cve"])
+        cve = norm_cve(obj["cve"])
         if cve in seen:
             logger.warning(f"[scoreboard] {p}:{n} duplicate row for {cve} skipped (first wins)")
             dirty = True
@@ -410,7 +404,7 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
     for r in kev_records:
         if not isinstance(r, dict):
             continue
-        cve = _norm_cve(r.get("cveID"))
+        cve = norm_cve(r.get("cveID"))
         added = _parse_day(r.get("dateAdded"))
         if not cve or added is None or added < go_live or cve in have:
             continue
@@ -427,7 +421,7 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
             "kev_date_added": added.isoformat(),
             "vendor":         str(r.get("vendorProject") or ""),
             "product":        str(r.get("product") or ""),
-            "cve_year":       int(_CVE_ID_RE.match(cve).group(1)),
+            "cve_year":       int(cve.split("-")[1]),
             "observed_at":    sig["observed_at"] if sig else None,
             "source":         sig["source"] if sig else None,
             "link":           (safe_url(sig.get("link")) or None) if sig else None,
@@ -450,8 +444,8 @@ def exclusion(row: Dict, go_live: date) -> Optional[str]:
         return "warm_up"
     year = row.get("cve_year")
     if not isinstance(year, int):
-        m = _CVE_ID_RE.match(str(row.get("cve") or ""))
-        year = int(m.group(1)) if m else added.year
+        cve = norm_cve(row.get("cve"))
+        year = int(cve.split("-")[1]) if cve else added.year
     if year < added.year - 1:
         return "old_cve"
     return None

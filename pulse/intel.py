@@ -5,18 +5,16 @@ Neither source needs an API key. Every failure is logged and returned as ``None`
 complete one. Nothing here is fatal to the pipeline.
 """
 import logging
-import re
 from typing import Dict, List, Optional, Tuple
 
 from pulse import fetch
+from pulse.cve import norm_cve
 from pulse.feeds import KEV_URL, REQUEST_HEADERS, load_config
 
 logger = logging.getLogger(__name__)
 
 EPSS_URL = "https://api.first.org/data/v1/epss"
 EPSS_BATCH_SIZE = 100
-
-_CVE_ID_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 
 KevLookup = Dict[str, Dict]
 EpssScores = Dict[str, Dict]
@@ -79,7 +77,7 @@ def _parse_epss_batch(payload) -> EpssScores:
         if not isinstance(row, dict):
             raise ValueError("non-object row in 'data'")
         cve = str(row.get("cve", "")).strip().upper()
-        if not _CVE_ID_RE.match(cve):
+        if not norm_cve(cve):
             raise ValueError(f"invalid cve in row: {cve!r}")
         epss = float(row["epss"])
         pct = float(row["percentile"])
@@ -97,7 +95,7 @@ def fetch_epss(cves) -> Optional[EpssScores]:
     is never treated as complete.
     """
     unique = sorted({c.strip().upper() for c in cves if isinstance(c, str)})
-    unique = [c for c in unique if _CVE_ID_RE.match(c)]
+    unique = [c for c in unique if norm_cve(c)]
     if not unique:
         return {}
 

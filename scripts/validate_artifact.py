@@ -157,7 +157,7 @@ def _scoreboard(text):
             go_live = row.get("go_live")
             continue
         cve = str(row.get("cve") or "").strip().upper()
-        if (re.fullmatch(r"CVE-\d{4}-\d{4,}", cve, re.ASCII)
+        if (re.fullmatch(r"CVE-\d{4}-\d{4,19}", cve, re.ASCII)   # as in pulse/cve.py
                 and re.match(r"\d{4}-\d{2}-\d{2}", str(row.get("kev_date_added")))
                 and row.get("bucket") in ("earlier", "same_day_or_late", "missed")):
             rows.setdefault(cve, {**row, "cve": cve})

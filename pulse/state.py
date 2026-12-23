@@ -26,12 +26,12 @@ import json
 import logging
 import math
 import os
-import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from pulse.cve import norm_cve
 from pulse.limits import MAX_NEW_CVES_PER_SOURCE, fair_keep
 from pulse.urls import safe_url
 
@@ -47,8 +47,6 @@ LOOKBACK_FLOOR_HOURS = 24
 LOOKBACK_CAP_HOURS = 168
 LOOKBACK_MARGIN_HOURS = 6     # late-published and backdated entries
 KIND_ORDER = {"entered_kev": 0, "epss_crossed": 1, "new_stack_hit": 2}
-
-_CVE_ID_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 
 
 def state_path(path: Optional[str] = None) -> str:
@@ -105,9 +103,11 @@ def load_state(path: Optional[str] = None) -> Optional[Dict]:
         return None
     cves = {}
     for cve, raw in data["cves"].items():
-        cve = str(cve).strip().upper()
-        if _CVE_ID_RE.match(cve) and isinstance(raw, dict):
+        cve = norm_cve(cve)
+        if cve and isinstance(raw, dict):
             cves[cve] = _clean_entry(raw)
+    if len(cves) < len(data["cves"]):
+        logger.warning(f"[state] dropped {len(data['cves']) - len(cves)} invalid watchlist entr(ies)")
     return {
         "stack_terms_hash": data.get("stack_terms_hash") if isinstance(data.get("stack_terms_hash"), str) else None,
         "generated_at":     data.get("generated_at"),
@@ -191,8 +191,8 @@ def _current_by_cve(findings: List[Dict]) -> Dict[str, Dict]:
     for f in findings:
         sm = f.get("stack_match") if isinstance(f.get("stack_match"), list) else []
         for cve in f.get("cve_ids") or []:
-            cve = str(cve).strip().upper()
-            if not _CVE_ID_RE.match(cve):
+            cve = norm_cve(cve)
+            if not cve:
                 continue
             cur = out.setdefault(cve, {"finding": f, "stack_match": [], "sources": set()})
             cur["sources"].update(s["source"] for s in f.get("sources") or [] if cve in s["cve_ids"])

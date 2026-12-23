@@ -5,12 +5,12 @@ from pathlib import Path
 from typing import Dict, List
 
 from pulse.claims import claims_exploitation
+from pulse.cve import CVE_RE, valid_cves
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
 
 CONFIG_PATH = Path(__file__).parent.parent / "config" / "feeds.yaml"
-CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
 
 
 def _load_keywords() -> tuple[List[str], List[str], List[str]]:
@@ -85,10 +85,11 @@ def attach_cve_ids(entries: List[Dict]) -> List[Dict]:
     """Pre-gate step: give EVERY raw entry (RSS/Atom included) its ``cve_ids``.
 
     Entries that already carry ids from a structured source (KEV, GHSA) keep
-    them; all others get the CVEs cited in their title + summary.
+    the valid ones; all others get the CVEs cited in their title + summary.
     """
     for entry in entries:
-        if not entry.get("cve_ids"):
+        entry["cve_ids"] = valid_cves(entry.get("cve_ids"))
+        if not entry["cve_ids"]:
             text = f"{entry.get('title', '')} {entry.get('summary', '')}"
             entry["cve_ids"] = extract_cve_ids(text)
     return entries
