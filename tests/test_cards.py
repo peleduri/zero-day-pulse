@@ -105,8 +105,11 @@ class MyStackSectionTests(unittest.TestCase):
 
     def test_html_section_order_and_full_list_unchanged(self):
         html = _body(generate_html_report(self.FINDINGS, "now", my_stack=["a", "b"]))
-        stack_part, all_part = html.split("All Findings", 1)
-        stack_part = stack_part.split("🎯 My Stack", 1)[1]
+        exploited, tail = html.split('<section class="section stack-section">', 1)
+        stack_part, rest = tail.split("</section>", 1)
+        all_part = exploited + rest
+        self.assertIn("Exploited now", exploited)
+        self.assertIn("New advisories", rest)
         self.assertNotIn("no-match", stack_part)
         self.assertEqual(self._order(stack_part, self.EXPECTED), self.EXPECTED)
         # grouped into exploited now / new advisories, input order kept inside each
@@ -116,11 +119,13 @@ class MyStackSectionTests(unittest.TestCase):
         self.assertIn('<span class="badge badge-stack">b</span>', html)
         self.assertIn("stack-head", html)
 
-    def test_markdown_highlights_at_top(self):
+    def test_markdown_highlights_follow_exploited_now(self):
         md = generate_markdown_report(self.FINDINGS, "now", my_stack=["a", "b"])
         self.assertIn("## 🎯 My Stack Highlights", md)
-        top, full = md.split("## 1. ", 1)
-        self.assertIn("My Stack Highlights", top)
+        full, tail = md.split("## 🎯 My Stack Highlights", 1)
+        self.assertIn("Exploited now", full)
+        top, rest = tail.split("## 📋 New advisories", 1)
+        self.assertIn("no-match", full + rest)
         self.assertEqual(self._order(top, self.EXPECTED), self.EXPECTED)
         self.assertNotIn("no-match", top)
         self.assertIn("**My Stack:** `a`, `b`", full)

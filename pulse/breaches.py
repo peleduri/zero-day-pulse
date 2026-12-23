@@ -5,7 +5,7 @@ Four sources, none needing an API key:
 * SEC EDGAR — Form 8-K filings listing Item 1.05 (Material Cybersecurity
   Incidents). The company itself is the author, so this is the strongest signal.
 * Have I Been Pwned — verified breaches with at least ``hibp_min_accounts`` accounts.
-* Washington State Attorney General -- breach notices, off unless ``wa_enabled``. They
+* Washington State Attorney General -- breach notices, only with ``wa_enabled: true``. They
   count residents of Washington only, never everyone affected.
 * Headlines from the already-collected feeds tagged ``news``.
 

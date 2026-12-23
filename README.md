@@ -28,9 +28,9 @@ About every 6 hours a GitHub Action does the steps below. GitHub starts schedule
 
 1. **Collects** vulnerability signals from 33 public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API. By default each run looks back to the last run that left no gap (24 hours to 7 days), so a skipped run doesn't lose entries
 2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources. The report then splits into **Exploited now** and **New advisories** (see [What to patch first](#what-to-patch-first))
-3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
+3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned, Washington State notices and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, whose **KEV ransomware flag changed**, or that is a **new My Stack hit** is listed under "Changed since last run". The last 30 days of changes are kept in [`history.json`](https://peleduri.github.io/zero-day-pulse/history.json)
-5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
+5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the end of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
 6. **Publishes** a Markdown + JSON report committed to the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data), an HTML dashboard with [Atom feeds](#subscribe) and a [page per watched CVE](#cve-pages) deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
 
 A CVE that isn't listed here is not known to be safe. The report covers what the sources wrote about recently, not every vulnerability.
@@ -84,6 +84,20 @@ Cards also show, when known:
 The EU list comes from ENISA and the EU CSIRTs network, read through [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu/kev-catalogs). Set `eu_exploited_list.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml) to turn it off. What it named before CISA is counted on its own under Beat KEV and never added to our numbers.
 
 CVE records are looked up at most 120 times per run, first for findings not yet known as exploited. In a busy run some cards lack versions and SSVC.
+
+---
+
+## How it compares with OSV.dev
+
+[OSV.dev](https://osv.dev) answers "does this package version have a known vulnerability?". Zero Day Pulse answers "what is being attacked now, so what do I patch first?". They work well together.
+
+| | OSV.dev | Zero Day Pulse |
+|---|---|---|
+| Covers | Open source packages and Linux distributions, in depth | What recent reports say is exploited, closed products such as firewalls included |
+| You use it to | Look up a package version or scan a project | Read a dashboard, a feed or a tracker issue |
+| Shows | Affected versions and fixes | KEV status and due dates, the EU exploited list, EPSS, affected and fixed versions, breach disclosures |
+
+To check all your dependencies, use [OSV-Scanner](https://github.com/google/osv-scanner). The `triage-repo` skill here only compares npm and pip lockfiles with the latest report.
 
 ---
 
@@ -163,20 +177,20 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 |---|---|
 | [SEC EDGAR](https://www.sec.gov/edgar/search/) | Every 8-K or 8-K/A with Item 1.05 (Material Cybersecurity Incidents) from the last 7 days. Written by the company itself. **Off by default:** needs a contact email, see below |
 | [Have I Been Pwned](https://haveibeenpwned.com) | Verified breaches of 1M+ accounts added in the last 7 days. The hack itself can be older |
-| [Washington State Attorney General](https://www.atg.wa.gov/data-breach-notifications) | **Off by default.** Breach notices filed in the last 30 days. See below |
+| [Washington State Attorney General](https://www.atg.wa.gov/data-breach-notifications) | Breach notices filed in the last 30 days, counting Washington residents only. See below |
 | Feeds tagged `news` | Headlines like "Acme confirms data breach" within the lookback window |
 
 - Reports about the same company within three days become one item, led by the strongest source (SEC, then HIBP, then news). The rest are listed under it as "Also", and under `also` in the JSON.
 - Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it off.
 - **SEC filings are off.** The SEC refuses automated clients that don't give a name and a contact email. To turn them on, set `sec_user_agent` to yours and `sec_enabled` to `true`. The config file is public, so use an address you don't mind sharing.
-- **Washington notices:** the [dataset](https://data.wa.gov/d/sb4j-ca4h) states no licence, so whoever runs the project decides. To turn it on, set `wa_enabled: true`; items credit the Washington State Attorney General's Office. The numbers count residents of Washington only, not everyone affected, and are labelled that way. Notices can appear weeks after filing, so each shows its filing date.
+- **Washington notices:** the [dataset](https://data.wa.gov/d/sb4j-ca4h) is public but states no licence. This project uses it; if you run a fork, that is your decision (`wa_enabled: false` turns it off). Items credit the Washington State Attorney General's Office. The numbers count residents of Washington only, not everyone affected, and are labelled that way. Notices can appear weeks after filing, so each shows its filing date.
 - **Limits:** headline matching has no company-size filter. Headlines are merged only when the wording makes the victim clear, so some breaches still show up twice. Two incidents at one company within three days become one item. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
 
 ---
 
 ## Malicious packages
 
-Packages that [GitHub's advisory database](https://github.com/advisories?query=type%3Amalware) lists as malware. They rarely have a CVE, so they get their own section at the end of the report and dashboard: counts per day and ecosystem for the last 7 days, and a short list.
+Packages that [GitHub's advisory database](https://github.com/advisories?query=type%3Amalware) lists as malware. They rarely have a CVE, so they get their own section near the end of the report and dashboard: counts per day and ecosystem for the last 7 days, and a short list.
 
 - **If you installed a listed version**, treat that machine as compromised and rotate, from a clean machine, every password, key and token it could reach. Updating or removing the package is not enough.
 - **Name matches** come first. A package matches when its whole name or npm scope is in `my_stack`. It can be an impostor, and lookalikes such as `redis-helperz` are not matched.

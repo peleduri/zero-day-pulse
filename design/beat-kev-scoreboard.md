@@ -107,7 +107,7 @@ What people use today (prices are the vendors' listed rates from November 2026, 
 
    The panel shows "collecting data since <go-live>" for any window with fewer than 10 counted additions.
 9. **Outputs.**
-   - A "Beat KEV" panel at the top of the dashboard and `latest.md`, with a caveat line: "Zero-days reported before a CVE ID exists can't be matched and count as missed."
+   - A "Beat KEV" panel on the dashboard and in `latest.md` (at the top at first, at the end since 0.10.0.0), with a caveat line: "Zero-days reported before a CVE ID exists can't be matched and count as missed."
    - The raw numbers go to **`docs/scoreboard.json`**, which Pages serves at `https://peleduri.github.io/zero-day-pulse/scoreboard.json`. `docs/` is already in the workflow's `git add`.
    - All text is escaped and links go through `safe_url`.
    - The weekly post is written by hand from the panel.

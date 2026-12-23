@@ -419,12 +419,12 @@ class RenderTests(unittest.TestCase):
         rows += [_row(f"CVE-2026-{i + 10:04d}", "2026-11-10", "missed") for i in range(n_missed)]
         return sbm.compute_scoreboard(rows, GO_LIVE, date(2026, 11, 17))
 
-    def test_markdown_panel_at_top_and_escaped(self):
+    def test_markdown_panel_at_the_end_and_escaped(self):
         md = generate_markdown_report([{"title": "x", "cve_ids": [], "is_zero_day": True}], "now",
                                       changes=[{"kind": "entered_kev", "cve": "CVE-2026-9"}],
                                       scoreboard=self._sb())
-        self.assertLess(md.index("🏁 Beat KEV"), md.index("Changed since last run"))
-        self.assertLess(md.index("🏁 Beat KEV"), md.index("## 1."))
+        self.assertLess(md.index("## 1."), md.index("🏁 Beat KEV"))
+        self.assertLess(md.index("Changed since last run"), md.index("🏁 Beat KEV"))
         self.assertIn("collecting data since 2026-08-01", md)
         self.assertIn(sbm.CAVEAT, md)
         self.assertIn("Excluded: 0 warm-up, 0 old CVEs", md)
@@ -440,11 +440,11 @@ class RenderTests(unittest.TestCase):
                       " · Same day/late 0 · Missed 10", md)
         self.assertIn("Edge devices: collecting data since 2026-08-01 — Counted 1 · Earlier 1", md)  # "<b>Check Point</b>" is not Edge
 
-    def test_html_panel_escaped_and_first(self):
+    def test_html_panel_escaped_and_last(self):
         html = generate_html_report([{"title": "x", "cve_ids": [], "is_zero_day": True}], "now",
                                     scoreboard=self._sb())
         self.assertIn("🏁 Beat KEV", html)
-        self.assertLess(html.index("scoreboard-section"), html.index('class="card'))
+        self.assertLess(html.index('class="card'), html.index("scoreboard-section"))
         self.assertNotIn("<script>", html)
         self.assertNotIn("<b>Check Point", html)
         self.assertNotIn("javascript:", html)

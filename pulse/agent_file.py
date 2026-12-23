@@ -54,7 +54,7 @@ _ECOSYSTEM_ALIASES = {"pypi": "pip", "packagist": "composer", "crates.io": "rust
                       "github actions": "actions", "golang": "go"}
 # Who may be named as saying "exploited". Anything else is dropped.
 CLAIM_SOURCES = ("ENISA / EU CSIRTs network",)
-# The Washington notices are off by default. Their kind, fields and texts are in the files
+# The Washington notices can be switched off. Their kind, fields and texts are in the files
 # and schemas only while they are on, which is when config_sources names them.
 BREACH_SOURCES = {"sec": "SEC EDGAR", "hibp": "Have I Been Pwned"}
 SSVC = {"exploitation": ("none", "poc", "active"), "automatable": ("yes", "no"),
