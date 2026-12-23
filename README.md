@@ -6,7 +6,7 @@
 
 > **For defenders deciding what to patch first.** Zero Day Pulse watches 30+ public sources for vulnerabilities that attackers are already using, lists which companies disclosed a breach, and publishes a live dashboard to GitHub Pages. No API keys needed.
 
-**[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](https://github.com/peleduri/zero-day-pulse/blob/data/reports/latest.md)**
+**[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](https://github.com/peleduri/zero-day-pulse/blob/data/reports/latest.md)** &nbsp;|&nbsp; **[Subscribe →](#subscribe)**
 
 ---
 
@@ -29,9 +29,9 @@ About every 6 hours a GitHub Action does the steps below. GitHub starts schedule
 1. **Collects** vulnerability signals from 33 public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API. By default each run looks back to the last run that left no gap (24 hours to 7 days), so a skipped run doesn't lose entries
 2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources. The report then splits into **Exploited now** and **New advisories** (see [What to patch first](#what-to-patch-first))
 3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
-4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, or that is a **new My Stack hit** is listed under "Changed since last run"
+4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, whose **KEV ransomware flag changed**, or that is a **new My Stack hit** is listed under "Changed since last run". The last 30 days of changes are kept in [`history.json`](https://peleduri.github.io/zero-day-pulse/history.json)
 5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
-6. **Publishes** a Markdown + JSON report committed to the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data), an HTML dashboard deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
+6. **Publishes** a Markdown + JSON report committed to the [`data` branch](https://github.com/peleduri/zero-day-pulse/tree/data), an HTML dashboard with [Atom feeds](#subscribe) and a [page per watched CVE](#cve-pages) deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
 
 A CVE that isn't listed here is not known to be safe. The report covers what the sources wrote about recently, not every vulnerability.
 
@@ -52,6 +52,7 @@ RSS feeds + CISA KEV
         │
         ▼ pulse/report.py
   HTML dashboard + MD/JSON report
+  + CVE pages + Atom feeds
         │
         ▼ scripts/validate_artifact.py
   Separate publish job checks the files
@@ -83,6 +84,40 @@ Cards also show, when known:
 The EU list comes from ENISA and the EU CSIRTs network, read through [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu/kev-catalogs). Set `eu_exploited_list.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml) to turn it off. What it named before CISA is counted on its own under Beat KEV and never added to our numbers.
 
 CVE records are looked up at most 120 times per run, first for findings not yet known as exploited. In a busy run some cards lack versions and SSVC.
+
+---
+
+## Subscribe
+
+Three Atom feeds. Use them in any feed reader, or in Slack or Teams.
+
+| Feed | What you get |
+|---|---|
+| [`findings.xml`](https://peleduri.github.io/zero-day-pulse/feeds/findings.xml) | Everything under [Exploited now](#what-to-patch-first). New advisories stay on the dashboard |
+| [`changes.xml`](https://peleduri.github.io/zero-day-pulse/feeds/changes.xml) | A watched CVE entered KEV, its EPSS crossed 10% or 50%, or its KEV ransomware flag changed |
+| [`breaches.xml`](https://peleduri.github.io/zero-day-pulse/feeds/breaches.xml) | Companies that disclosed a breach |
+
+Each CVE gets one entry in `findings.xml`, dated when it was first listed here, so it isn't announced again on every run. After a busy run some entries follow in the next ones. The entry is not rewritten later: a CVE listed first as "Exploited" that then enters KEV shows up in `changes.xml`.
+
+**Slack:** [add the RSS app](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack) to your workspace, then post this in the channel:
+
+```
+/feed subscribe https://peleduri.github.io/zero-day-pulse/feeds/findings.xml
+```
+
+**Teams:** in the Workflows app, build a flow from the RSS trigger ["When a feed item is published"](https://learn.microsoft.com/connectors/rss) that posts to a channel. We haven't tested this. Microsoft says the trigger can skip items that share a publish time, and entries from the same run do share one, so check the first posts against the dashboard.
+
+A CVE that isn't in the feeds is not known to be safe. Keep your vendors' own advisories.
+
+---
+
+## CVE pages
+
+Every CVE on the watchlist has a page and a JSON file: KEV status and due date, EPSS, affected and fixed versions, CISA SSVC, when it was first seen here, its Beat KEV result and the findings that name it in the latest run. CVE badges on the dashboard link to them.
+
+- Address: `https://peleduri.github.io/zero-day-pulse/cve/<CVE>.html`, or `.json`.
+- When the KEV catalog can't be read, a page shows the last known KEV status and says so.
+- A page goes away about 14 days after the CVE was last reported. For a permanent link, use the CVE record or NVD.
 
 ---
 
@@ -217,6 +252,8 @@ Keep **Copy the `main` branch only** checked, so your fork doesn't start with th
 
 In [`config/feeds.yaml`](config/feeds.yaml), replace the example `my_stack` with what you run and set `sec_user_agent` to your fork's URL. `my_stack` is published with your report, so list only what you're happy to make public.
 
+Set `site.url` to your Pages address and `site.feed_tag` to a tag of your own, such as `tag:<your-username>.github.io,2026:zero-day-pulse/`. Do it before the first run and never change `feed_tag` after it: every feed entry would get a new id, and all your subscribers would be told about everything again.
+
 To start with an empty watchlist and Beat KEV history, delete the `state/` folder from your fork before the first run. Otherwise you start from this project's.
 
 ### 4. Run it once
@@ -243,7 +280,8 @@ python main.py --lookback-hours 48 \
   --state-file "$OUT/state/last_run.json" \
   --signals-file "$OUT/state/first_signal.json" \
   --scoreboard-file "$OUT/state/kev_scoreboard.jsonl" \
-  --health-file "$OUT/state/feed_health.json"
+  --health-file "$OUT/state/feed_health.json" \
+  --history-file "$OUT/state/history.jsonl"
 ```
 
 The report is in `$OUT/reports/latest.md` and `latest.json`, the dashboard in `$OUT/docs/index.html`.
@@ -265,6 +303,7 @@ python -m pytest tests/
 | `--signals-file` | `$PULSE_SIGNALS_PATH` or `state/first_signal.json` | Beat KEV first signal per CVE |
 | `--scoreboard-file` | `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl` | Beat KEV rows (no file = go-live today) |
 | `--health-file` | `$PULSE_HEALTH_PATH` or `state/feed_health.json` | Feed health: last success, last item and failures in a row per source |
+| `--history-file` | `$PULSE_HISTORY_PATH` or `state/history.jsonl` | 30-day change history |
 
 ---
 
@@ -278,7 +317,7 @@ zero-day-pulse/
 │       ├── ci.yml           # Tests and workflow lint on pull requests and main
 │       └── zero-day-pulse.yml # Collect, publish, tracker issue, Pages
 ├── config/
-│   ├── feeds.yaml           # Feed URLs, keywords, stack, breaches, threat context
+│   ├── feeds.yaml           # Feed URLs, keywords, stack, breaches, threat context, site address
 │   └── scoreboard_corrections.yaml # Hand corrections to Beat KEV, with reasons
 ├── pulse/
 │   ├── fetch.py             # Every network request, with size, time and address limits
@@ -295,7 +334,10 @@ zero-day-pulse/
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
 │   ├── report.py            # HTML dashboard + MD/JSON generation
+│   ├── pages.py             # One page and JSON file per watched CVE
+│   ├── syndication.py       # Atom feeds
 │   ├── state.py             # Watchlist state, "what changed" diff, automatic lookback
+│   ├── history.py           # 30-day change history
 │   ├── scoreboard.py        # Beat KEV lead-time scoreboard
 │   └── urls.py              # Link checks and hidden-character clean-up
 ├── scripts/
@@ -316,7 +358,10 @@ Generated files live on the [`data` branch](https://github.com/peleduri/zero-day
 │   ├── index.html           # Dashboard
 │   ├── latest.json          # Same as reports/latest.json
 │   ├── scoreboard.json      # Beat KEV numbers
-│   └── health.json          # Feed health
+│   ├── health.json          # Feed health
+│   ├── history.json         # Changes of the last 30 days
+│   ├── feeds/               # findings.xml, changes.xml, breaches.xml
+│   └── cve/                 # One page and JSON file per watched CVE (served, not committed)
 ├── reports/
 │   ├── latest.md            # Latest report (Markdown)
 │   ├── latest.json          # Latest report (JSON, includes `changes`, `breaches`, `campaigns`)
@@ -327,6 +372,7 @@ Generated files live on the [`data` branch](https://github.com/peleduri/zero-day
     ├── kev_scoreboard.jsonl # Beat KEV: go-live header + one row per KEV addition
     ├── kev_annotations.json # CVE publication dates, looked up once
     ├── catalogue_claims.json # When we first saw each CVE on the EU exploited list
+    ├── history.jsonl        # One change per line, 30 days
     └── feed_health.json     # Last success, last item, failures in a row
 ```
 

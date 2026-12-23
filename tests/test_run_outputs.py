@@ -51,7 +51,8 @@ def _run(d, run_id, now, records, monkeypatch):
     assert main_mod.main(["--output-dir", str(d / "reports"), "--state-file", str(s / "last_run.json"),
                           "--signals-file", str(s / "first_signal.json"),
                           "--scoreboard-file", str(s / "kev_scoreboard.jsonl"),
-                          "--health-file", str(s / "feed_health.json")]) == 0
+                          "--health-file", str(s / "feed_health.json"),
+                          "--history-file", str(s / "history.jsonl")]) == 0
     return json.loads((d / "docs" / "scoreboard.json").read_text())
 
 
@@ -81,7 +82,9 @@ def test_two_runs_keep_the_numbers_and_every_file_passes_the_gate(tmp_path, monk
     # Whatever a run writes must be on the gate's list, or the next run starts without it
     wrote = {f for f in _files(d, "docs", "reports", "state") if not f.startswith("reports/pulse_")}
     assert _files(tmp_path / "out2", "docs", "reports", "state") == wrote
-    assert {"state/kev_annotations.json", "state/feed_health.json", "state/catalogue_claims.json"} <= wrote
+    assert {"state/kev_annotations.json", "state/feed_health.json", "state/catalogue_claims.json", "state/history.jsonl",
+            "docs/history.json", "docs/cve/CVE-2026-55501.html", "docs/cve/CVE-2026-55501.json",
+            "docs/feeds/findings.xml", "docs/feeds/changes.xml", "docs/feeds/breaches.xml"} <= wrote
     va.check(va.read_tree(d), "2", previous=before)      # the stored rows survived
     assert "CVE-2026-55501" in json.loads((d / "state" / "first_signal.json").read_text())
     (finding,) = [f for f in json.loads((d / "docs" / "latest.json").read_text())["findings"]

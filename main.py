@@ -46,6 +46,11 @@ def main(argv=None) -> int:
         help="Feed health state "
              "(default: $PULSE_HEALTH_PATH or state/feed_health.json)",
     )
+    parser.add_argument(
+        "--history-file", default=None,
+        help="30-day change history "
+             "(default: $PULSE_HISTORY_PATH or state/history.jsonl)",
+    )
     args = parser.parse_args(argv)
 
     # Lazy imports so errors surface clearly
@@ -173,9 +178,35 @@ def main(argv=None) -> int:
     new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id,
                                     covered=covered)
 
+    docs_dir = Path(args.output_dir).parent / "docs"
+
+    # 30-day change history. Never fatal.
+    history = None
+    try:
+        from pulse.history import record_history, straight_to_kev
+        history = record_history(changes + straight_to_kev(state, new_state, kev_lookup), breaches, run_id, docs_dir, args.history_file)
+    except Exception as e:
+        logger.warning(f"[history] skipped: {e}")
+
+    # One page per watched CVE; the dashboard links only to those written. Never fatal.
+    cve_pages = set()
+    try:
+        from pulse.pages import write_cve_pages
+        cve_pages = write_cve_pages(docs_dir, new_state["cves"], findings, kev_lookup, scoreboard)
+    except Exception as e:
+        logger.warning(f"[pages] skipped: {e}")
+
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,
-                         campaigns=campaigns, kev_read=kev_lookup is not None)
+                         campaigns=campaigns, cve_pages=cve_pages, kev_read=kev_lookup is not None)
+
+    # Atom feeds. Never fatal.
+    try:
+        from pulse.syndication import write_feeds
+        write_feeds(docs_dir, findings, breaches, history, kev_lookup, new_state["cves"])
+    except Exception as e:
+        logger.warning(f"[feeds] skipped: {e}")
+
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 

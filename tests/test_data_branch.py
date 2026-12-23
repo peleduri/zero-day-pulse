@@ -182,3 +182,32 @@ def test_push_is_refused_when_the_branch_moves_in_between(repo):
     put(work, results("3"))
     assert repo.sh("3", "push", work).returncode != 0
     assert repo.refs() == refs
+
+
+def test_cve_pages_reach_pages_but_not_the_branch(repo):
+    """Through the real pack step, with main's .gitignore, over two runs."""
+    put(repo.main, {".gitignore": (ROOT / ".gitignore").read_text()})
+    repo.git("add", "-A", cwd=repo.main)
+    repo.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "ignore", cwd=repo.main)
+    repo.git("push", "-q", str(repo.remote), "main", cwd=repo.main)
+
+    def run(run_id, *cves):
+        base, tree = repo.restore(run_id)
+        assert not (tree / "docs" / "cve").exists()
+        pages = {f"docs/cve/{c}.{ext}": "{}" for c in cves for ext in ("html", "json")}
+        put(tree, results(run_id, **{"docs/history.json": "{}", "docs/feeds/changes.xml": "<?xml ?><feed/>", **pages}))
+        out = repo.tmp / f"out{run_id}"
+        subprocess.run([sys.executable, str(GATE), "pack", str(tree), str(out), "--run-id", run_id], check=True)
+        files = {str(p.relative_to(out)): p.read_text() for p in out.rglob("*") if p.is_file()}
+        assert set(pages) <= set(files)
+        assert repo.publish(run_id, base, files)
+        served = repo.tmp / f"work{repo.n}" / "docs"     # what the workflow uploads to Pages
+        assert {f"docs/cve/{p.name}" for p in (served / "cve").iterdir()} == set(pages)
+        names = repo.git("ls-tree", "-r", "--name-only", "data", cwd=repo.remote).split()
+        assert not [n for n in names if n.startswith("docs/cve")]
+        assert {"docs/history.json", "docs/feeds/changes.xml", "docs/index.html"} <= set(names)
+
+    run("2", "CVE-2026-1000", "CVE-2026-1001")
+    run("3", "CVE-2026-1001", "CVE-2026-1002")
+    workflow = (ROOT / ".github" / "workflows" / "zero-day-pulse.yml").read_text()
+    assert "path: _data/docs/" in workflow

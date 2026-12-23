@@ -479,3 +479,10 @@ eu_exploited_list:
   enabled: true
 
 cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+
+# Where the dashboard is served and the prefix of every id in docs/feeds/*.xml.
+# Forks: change both before the first run. Changing feed_tag later gives every entry a
+# new id, so all subscribers are told about everything again.
+site:
+  url: https://peleduri.github.io/zero-day-pulse/
+  feed_tag: "tag:peleduri.github.io,2026:zero-day-pulse/"

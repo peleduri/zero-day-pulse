@@ -512,7 +512,8 @@ class EndToEndTests(unittest.TestCase):
                 "--state-file", str(d / "state" / "last_run.json"),
                 "--signals-file", str(d / "state" / "first_signal.json"),
                 "--scoreboard-file", str(d / "state" / "kev_scoreboard.jsonl"),
-                "--health-file", str(d / "state" / "feed_health.json")]
+                "--health-file", str(d / "state" / "feed_health.json"),
+                "--history-file", str(d / "state" / "history.jsonl")]
         with mock.patch("pulse.fetch.get", side_effect=fake_get), \
                 mock.patch.object(pfeeds, "load_config", return_value=cfg), \
                 mock.patch("pulse.intel.load_config", return_value=cfg), \

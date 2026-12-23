@@ -161,6 +161,7 @@ def _unchecked(findings: List[Dict]) -> int:
 KEV_UNREAD = ("The CISA KEV catalog could not be read in this run. KEV status is from the last run that "
               "could, and new KEV additions are missing.")
 KEV_LAST_KNOWN = "In KEV when last checked"
+LEFT_OUT = "{} more findings are not shown here, the least urgent ones. The report would be too large to publish."
 
 
 POSSIBLE_NOTE = "matched by vendor and product name, not confirmed"
@@ -205,12 +206,12 @@ PACKAGES_SHOWN = 3
 BRANCH_FIXES = "some branches have earlier fixes, see the advisory"
 
 
-def _packages(f: Dict) -> List[str]:
+def _packages(f: Dict, shown: int = PACKAGES_SHOWN) -> List[str]:
     """One plain-text line per affected package. NOT escaped."""
     pkgs = f.get("packages")
     pkgs = [p for p in pkgs if isinstance(p, dict)] if isinstance(pkgs, list) else []
     out = []
-    for p in pkgs[:PACKAGES_SHOWN]:
+    for p in pkgs[:shown]:
         name = " ".join(t for t in (_clip(p.get("ecosystem")), _clip(p.get("name"))) if t)
         if p.get("cve") and len(f.get("cve_ids") or []) > 1:
             name = f"{_clip(p['cve'])}, {name}"     # the versions belong to this CVE only
@@ -219,7 +220,7 @@ def _packages(f: Dict) -> List[str]:
                    + (f"fixed in {fixed}" + (" (by branch)" if ";" in fixed else "") if fixed else "no fixed version listed")
                    + (f" ({BRANCH_FIXES})" if p.get("branch_fixes") else ""))
     left_out = f.get("packages_left_out") if type(f.get("packages_left_out")) is int else 0
-    if pkgs and (more := max(0, len(pkgs) - PACKAGES_SHOWN) + left_out):
+    if pkgs and (more := max(0, len(pkgs) - shown) + left_out):
         out.append(f"{more} more in the advisory")
     return out
 
@@ -326,6 +327,9 @@ def _change_text(c: Dict) -> tuple[str, str]:
     if kind == "epss_crossed":
         return "📈", (f"{cve} EPSS {_fmt_epss(c.get('old_epss'))} → {_fmt_epss(c.get('new_epss'))}"
                       f" (crossed {_fmt_epss(c.get('threshold'))})")
+    if kind == "ransomware_flag":
+        now = "known ransomware use" if c.get("kev_ransomware") else "no known ransomware use"
+        return "☠️", f"{cve} KEV ransomware flag changed: {now}"
     if kind == "new_stack_hit":
         terms = ", ".join(str(t) for t in c.get("stack_match") or [])
         return "🎯", f"New My Stack hit: {cve} [{terms}]"
@@ -507,7 +511,7 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
                              scoreboard: Optional[Dict] = None,
                              breaches: Optional[List[Dict]] = None,
                              campaigns: Optional[List[Dict]] = None,
-                             kev_read: bool = True) -> str:
+                             kev_read: bool = True, left_out: int = 0) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -554,6 +558,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         for f in group:
             i += 1
             lines += _finding_md(i, f, stack_on)
+    if left_out:
+        lines += [f"_{LEFT_OUT.format(left_out)}_", ""]
     if _uses_list(findings, scoreboard):
         lines += [f"_{LISTS_NOTE}_ <{LISTS_URL}>", ""]
     return "\n".join(lines)
@@ -817,7 +823,13 @@ def _facts_html(f: Dict) -> str:
     return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {v}</div>' for k, v in rows)
 
 
-def _finding_card(f: Dict, stack_on: bool = False) -> str:
+def _cve_html(cve, cve_pages) -> str:
+    """CVE badge, linked to its page if this run wrote one (pulse.pages checks the id)."""
+    badge = f'<code class="cve">{_esc(cve)}</code>'
+    return f'<a href="cve/{_esc(cve)}.html">{badge}</a>' if cve in (cve_pages or ()) else badge
+
+
+def _finding_card(f: Dict, stack_on: bool = False, cve_pages=None) -> str:
     bkey = _badge_key(f)
     badge_html, card_cls = _HTML_BADGE[bkey]
     title  = _esc(_title(f))
@@ -830,7 +842,7 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
     safe_link  = _safe_url(link)
     title_html = (f'<a href="{_esc(safe_link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
                   if safe_link else title)
-    cve_html = " ".join(f'<code class="cve">{_esc(c)}</code>' for c in cves) if cves else '<span class="no-cve">No CVE</span>'
+    cve_html = " ".join(_cve_html(c, cve_pages) for c in cves) if cves else '<span class="no-cve">No CVE</span>'
 
     return textwrap.dedent(f"""\
         <article class="card {card_cls}">
@@ -1023,6 +1035,9 @@ _HTML_HEAD = f"""<!DOCTYPE html>
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
   <meta name="description" content="For defenders: vulnerabilities being exploited now, what changed since the last run, and who disclosed a breach.">
+  <link rel="alternate" type="application/atom+xml" title="Exploited vulnerabilities" href="feeds/findings.xml">
+  <link rel="alternate" type="application/atom+xml" title="Changes" href="feeds/changes.xml">
+  <link rel="alternate" type="application/atom+xml" title="Breaches" href="feeds/breaches.xml">
   <style>{_CSS}</style>
 </head>
 """
@@ -1039,11 +1054,11 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
-def _sections_html(findings: List[Dict], stack_on: bool) -> str:
+def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> str:
     return "\n".join(
         f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
         f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
-        + "\n".join(_finding_card(f, stack_on) for f in group) + "</section>"
+        + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>"
         for head, note, group in _by_section(findings))
 
 
@@ -1053,14 +1068,15 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                          scoreboard: Optional[Dict] = None,
                          breaches: Optional[List[Dict]] = None,
                          campaigns: Optional[List[Dict]] = None,
-                         kev_read: bool = True) -> str:
+                         cve_pages: Optional[set] = None,
+                         kev_read: bool = True, left_out: int = 0) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = _sections_html(findings, stack_on) if findings else (
+    cards_html = _sections_html(findings, stack_on, cve_pages) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
@@ -1073,7 +1089,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             cards_html = (
                 '<section class="section stack-section">'
                 f'<h2 class="section-head stack-head">🎯 My Stack <span class="section-count">{len(stack_hits)}</span></h2>'
-                + "\n".join(_finding_card(f, stack_on) for f in stack_hits)
+                + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits)
                 + '</section>\n<section class="section">'
                 f'<h2 class="section-head">All Findings <span class="section-count">{total}</span></h2>'
                 + cards_html + '</section>'
@@ -1082,6 +1098,8 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     cards_html = (_scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
                   + _campaigns_html(campaigns) + cards_html)
 
+    if left_out:
+        cards_html += f'<p class="sb-muted">{_esc(LEFT_OUT.format(left_out))}</p>'
     credit = (f'<br><a href="{LISTS_URL}" target="_blank" rel="noopener noreferrer">{LISTS_NOTE}</a>'
               if _uses_list(findings, scoreboard) else "")
     kev_warning = "" if kev_read else f'<div class="stale" role="status">⚠️ {_esc(KEV_UNREAD)}</div>'
@@ -1109,6 +1127,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
             {kev_warning}
+            <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
             {cards_html}
           </main>
           <footer>
@@ -1141,7 +1160,43 @@ def _write(path: Path, text: str) -> None:
 
 
 def _write_json(path: Path, obj) -> None:
-    _write(path, json.dumps(_json_safe(obj), indent=2, default=str))
+    _write(path, _json_text(obj))
+
+
+def _json_text(obj) -> str:
+    return json.dumps(_json_safe(obj), indent=2, default=str)
+
+
+# Below the caps in scripts/validate_artifact.py, which refuses the whole run. A run that
+# is too big must lose its least urgent items, never the report.
+LATEST_JSON_LIMIT, LATEST_MD_LIMIT, INDEX_LIMIT = 6_000_000, 4_500_000, 8_000_000
+CHANGES_LIMIT, BREACHES_LIMIT, CAMPAIGNS_LIMIT = 700_000, 1_000_000, 300_000
+ROWS_LIMIT = 3_000_000
+
+
+def size_of(text: str) -> int:
+    return len(replace_surrogates(text).encode("utf-8"))
+
+
+def within(items: List, limit: int) -> List:
+    """The first items that together stay under ``limit`` bytes of JSON."""
+    total = 0
+    for n, item in enumerate(items):
+        total += size_of(_json_text(item)) * 5 // 4      # indentation grows with depth
+        if total > limit:
+            logger.warning(f"[report] {len(items) - n} of {len(items)} items left out: too much text to publish")
+            return items[:n]
+    return items
+
+
+def _render_within(render, findings: List[Dict], limit: int) -> str:
+    """``render(findings, left_out)`` with as many findings as fit into ``limit`` bytes."""
+    n = len(findings)
+    text = render(findings, 0)
+    while (size := size_of(text)) > limit and n:
+        n = min(n - 1, int(n * limit / size * 0.9))
+        text = render(findings[:n], len(findings) - n)
+    return text
 
 
 def save_reports(findings: List[Dict], output_dir: str,
@@ -1152,10 +1207,13 @@ def save_reports(findings: List[Dict], output_dir: str,
                  scoreboard: Optional[Dict] = None,
                  breaches: Optional[List[Dict]] = None,
                  campaigns: Optional[List[Dict]] = None,
+                 cve_pages: Optional[set] = None,
                  kev_read: bool = True) -> Dict[str, str]:
     from pulse.state import current_run_id
 
-    changes = list(changes or [])
+    changes = within(list(changes or []), CHANGES_LIMIT)
+    breaches = within(list(breaches or []), BREACHES_LIMIT)
+    campaigns = within(list(campaigns or []), CAMPAIGNS_LIMIT)
     run_id = str(run_id or current_run_id())
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -1178,14 +1236,16 @@ def save_reports(findings: List[Dict], output_dir: str,
         payload["my_stack"] = sum(1 for f in findings if f.get("stack_match"))
     payload["run_id"] = run_id
     payload["changes"] = changes
-    payload["breaches"] = list(breaches or [])
-    payload["campaigns"] = list(campaigns or [])
-    payload["findings"] = findings
+    payload["breaches"] = breaches
+    payload["campaigns"] = campaigns
+    payload["findings"] = within(findings, LATEST_JSON_LIMIT)
+    if len(payload["findings"]) < len(findings):
+        payload["findings_left_out"] = len(findings) - len(payload["findings"])
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
-    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns,
-                                  kev_read)
+    md = _render_within(lambda shown, left: generate_markdown_report(
+        shown, human_ts, my_stack, changes, scoreboard, breaches, campaigns, kev_read, left), findings, LATEST_MD_LIMIT)
     for path in (json_path, out / "latest.json"):
         _write_json(path, payload)
     for path in (md_path, out / "latest.md"):
@@ -1199,14 +1259,18 @@ def save_reports(findings: List[Dict], output_dir: str,
     # HTML dashboard → docs/index.html (served by GitHub Pages)
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
-    _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
-                                                     scoreboard, breaches, campaigns, kev_read))
+    _write(docs / "index.html", _render_within(lambda shown, left: generate_html_report(
+        shown, human_ts, repo_url, my_stack, changes, scoreboard, breaches, campaigns, cve_pages, kev_read, left),
+        findings, INDEX_LIMIT))
     _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:
         # Raw numbers for Pages: https://peleduri.github.io/zero-day-pulse/scoreboard.json
         sb_path = docs / "scoreboard.json"
-        _write_json(sb_path, scoreboard)
+        rows = scoreboard.get("rows") or []
+        newest = within(rows[::-1], ROWS_LIMIT)[::-1]
+        _write_json(sb_path, scoreboard if len(newest) == len(rows)
+                    else {**scoreboard, "rows": newest, "rows_left_out": len(rows) - len(newest)})
         paths_extra["scoreboard"] = str(sb_path)
 
     logger.info(f"Reports saved → {json_path}, {md_path}, {docs / 'index.html'}")
