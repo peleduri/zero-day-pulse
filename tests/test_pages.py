@@ -37,7 +37,7 @@ def test_page_and_json(tmp_path):
                  'Acme bug</a> <span class="host">(news.example)</span>', 'href="../index.html"',
                  "not known to be safe"):
         assert text in html
-    assert data["kev"] == {"listed": True, "date_added": "2026-12-22", "due_date": "2027-01-12",
+    assert data["kev"] == {"listed": True, "last_known": False, "date_added": "2026-12-22", "due_date": "2027-01-12",
                            "ransomware": True, "forensic_triage": False, "vendor": "Acme", "product": "Gateway"}
     assert (data["epss"], data["first_seen"], data["beat_kev"]["lead_days"]) == (0.42, "2026-12-20", 2)
     assert "not known to be safe" in data["note"]
@@ -78,16 +78,33 @@ def test_versions_ssvc_and_claims_of_this_cve_only(tmp_path):
                  "exploitation active", "ENISA / EU CSIRTs network (2026-12-01)", "CISA asks to check for compromise"):
         assert text in page
     assert {k: data[k] for k in facts} == facts and data["packages_left_out"] == 4
-    # with two CVEs in one finding, the facts may be about the other one
+    # with two CVEs in one finding, a version line names its CVE and SSVC may be about the other one
+    both = _finding(cve_ids=[CVE, OTHER], ssvc=facts["ssvc"], packages=[
+        {"name": "one", "affected": "< 1", "fixed": "1", "cve": CVE}, {"name": "two", "affected": "< 2", "fixed": "2", "cve": OTHER}])
+    _, files = _write(tmp_path, {CVE: ENTRY, OTHER: ENTRY}, [both])
+    assert "one: &lt; 1" in files[f"{CVE}.html"] and "two: " not in files[f"{CVE}.html"] and "exploitation active" not in files[f"{CVE}.html"]
     _, files = _write(tmp_path, {CVE: ENTRY, OTHER: ENTRY}, [_finding(cve_ids=[CVE, OTHER], **facts)])
     assert "fixed in" not in files[f"{OTHER}.html"] and "packages" not in json.loads(files[f"{OTHER}.json"])
+
+
+def test_a_page_is_cut_before_the_publish_gate_would_refuse_it(tmp_path, monkeypatch):
+    pkgs = [{"ecosystem": "npm", "name": f"{i}" + "\U0001f600" * 190, "affected": "\U0001f600" * 199, "fixed": "&" * 199, "cve": CVE}
+            for i in range(50)]
+    f = _finding(title="\U0001f600" * 300, packages=pkgs, packages_left_out=7)
+    _, files = _write(tmp_path, findings=[f] * 12)
+    data = json.loads(files[f"{CVE}.json"])
+    assert all(len(t.encode()) <= pages.MAX_PAGE_BYTES for t in files.values())
+    assert 0 < len(data["packages"]) < 50 and data["packages_left_out"] >= 57 - len(data["packages"])
+    monkeypatch.setattr(pages, "MAX_FOLDER_BYTES", 0)
+    data = json.loads(_write(tmp_path, findings=[f])[1][f"{CVE}.json"])
+    assert data["packages"] == data["findings"] == [] and data["findings_left_out"] == 1 and data["epss"] == 0.42
 
 
 def test_catalog_failure_is_not_reported_as_unlisted(tmp_path):
     cves = {CVE: {**ENTRY, "in_kev": None}, OTHER: {**ENTRY, "in_kev": True}}
     _, files = _write(tmp_path, cves, kev=None)
     assert "Unknown: the catalog could not be read" in files[f"{CVE}.html"]
-    assert "In the KEV catalog" in files[f"{OTHER}.html"]
+    assert "In KEV when last checked. The catalog could not be read in this run" in files[f"{OTHER}.html"]
 
 
 @pytest.mark.parametrize("bad", ["CVE-2026-0001/../../x", "../CVE-2026-0001", "CVE-2026-001", "cve-2026-0001",

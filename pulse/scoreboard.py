@@ -75,6 +75,8 @@ CORRECTIONS_PATH = Path(__file__).parent.parent / "config" / "scoreboard_correct
 
 SIGNAL_DAYS = 180
 SIGNAL_CAP = 5000
+MAX_STORED_LINK = 500     # characters in the JSON file
+MAX_NEW_ROWS = 1000       # per run; the rest follow in the next runs
 MAX_SIGNAL_CVES = 2       # a round-up citing more CVEs gives no signal at all
 WARMUP_DAYS = 14
 WINDOWS = (30, 90)
@@ -164,6 +166,20 @@ def is_edge_vendor(vendor) -> bool:
     return bool(norm) and norm.startswith(_EDGE_PREFIXES)
 
 
+def _stored_name(value) -> str:
+    """A catalog name for a write-once row: at most 200 characters in the JSON file."""
+    text = str(value or "")[:200]
+    while len(json.dumps(text)) > 202:
+        text = text[:-1]
+    return text
+
+
+def _stored_link(url) -> Optional[str]:
+    """A link for the state files. 5000 signals with very long ones would be too big to publish."""
+    url = safe_url(url)
+    return url if url and len(json.dumps(url)) <= MAX_STORED_LINK else None
+
+
 # ── signals ───────────────────────────────────────────────────────────────────
 
 def is_signal_entry(entry: Dict) -> bool:
@@ -233,7 +249,7 @@ def load_signals(path: Optional[str] = None) -> Dict[str, Dict]:
                 "observed_at": str(raw["observed_at"]),
                 "published":   raw.get("published") if isinstance(raw.get("published"), str) else None,
                 "source":      str(raw.get("source") or ""),
-                "link":        safe_url(raw.get("link")) or None,
+                "link":        _stored_link(raw.get("link")),
             }
     return out
 
@@ -280,7 +296,7 @@ def update_signals(signals: Dict[str, Dict], new: Dict[str, List[Dict]],
             "observed_at": now.isoformat(),
             "published":   pub.isoformat() if pub else None,
             "source":      str(e.get("source") or ""),
-            "link":        safe_url(e.get("link")) or None,
+            "link":        _stored_link(e.get("link")),
         }
         added += 1
     if refused:
@@ -448,8 +464,8 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
         new.append({
             "cve":            cve,
             "kev_date_added": added.isoformat(),
-            "vendor":         str(r.get("vendorProject") or ""),
-            "product":        str(r.get("product") or ""),
+            "vendor":         _stored_name(r.get("vendorProject")),
+            "product":        _stored_name(r.get("product")),
             "cve_year":       int(cve.split("-")[1]),
             "observed_at":    sig["observed_at"] if sig else None,
             "source":         sig["source"] if sig else None,
@@ -461,7 +477,7 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
             "cve_published":  None,
         })
     new.sort(key=lambda x: (x["kev_date_added"], x["cve"]))
-    return new
+    return new[:MAX_NEW_ROWS]
 
 
 # ── CVE publication dates (annotations) ───────────────────────────────────────

@@ -66,22 +66,24 @@ RSS feeds + CISA KEV
 **Exploited now** holds a finding when at least one of these is true:
 
 - one of its CVEs is in CISA KEV
-- its text, or a merged report about the same CVE, says it is being exploited
+- its text, or a merged report about the same CVE, says it is being exploited. This includes headlines like "Exploited Exchange Zero-Day", which Beat KEV doesn't count
 - CISA's SSVC data says exploitation is active
 - the EU exploited list names one of its CVEs
 
-Everything else is under **New advisories**. That means our sources report no exploitation, not that there is none.
+Everything else is under **New advisories**. That means we didn't recognise a report of exploitation, not that there is none. The section says how many of its CVEs could not be checked against CISA's SSVC data in that run.
+
+When the KEV catalog can't be read, the page says so. CVEs that were in KEV when last checked stay under Exploited now, marked as last known.
 
 Cards also show, when known:
 
-- **Affected / fixed versions**, from the GitHub advisory or the CVE record. Check your own version: Linux distributions often fix a bug without changing the upstream version number. Up to 50 packages per finding are kept in the JSON, and `packages_left_out` counts the rest.
+- **Affected / fixed versions**, from the GitHub advisory or the CVE record. "Fixed in" is the end of an affected range. If single branches have earlier hotfixes, the card points to the advisory instead of naming one. A product whose record is unclear is left out. With several CVEs, each line names its CVE. Check your own version: Linux distributions often fix a bug without changing the upstream version number. Up to 50 packages per finding are kept in the JSON, and `packages_left_out` counts the rest.
 - **KEV due date** with the days left. It binds US federal agencies, for others it is a guide. "CISA asks to check for compromise" means CISA set its forensic-triage flag.
 - **CISA SSVC**: exploitation, automatable, technical impact, as CISA published them.
 - **Possibly CVE-...**: a guess for a headline that names no CVE, matched by vendor and product name. Not confirmed.
 
 The EU list comes from ENISA and the EU CSIRTs network, read through [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu/kev-catalogs). Set `eu_exploited_list.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml) to turn it off. What it named before CISA is counted on its own under Beat KEV and never added to our numbers.
 
-CVE records are looked up at most 60 times per run, so in a busy run some cards lack versions and SSVC.
+CVE records are looked up at most 60 times per run, first for findings not yet known as exploited. In a busy run some cards lack versions and SSVC.
 
 ---
 
@@ -114,6 +116,7 @@ A CVE that isn't in the feeds is not known to be safe. Keep your vendors' own ad
 Every CVE on the watchlist has a page and a JSON file: KEV status and due date, EPSS, affected and fixed versions, CISA SSVC, when it was first seen here, its Beat KEV result and the findings that name it in the latest run. CVE badges on the dashboard link to them.
 
 - Address: `https://peleduri.github.io/zero-day-pulse/cve/<CVE>.html`, or `.json`.
+- When the KEV catalog can't be read, a page shows the last known KEV status and says so.
 - A page goes away about 14 days after the CVE was last reported. For a permanent link, use the CVE record or NVD.
 
 ---

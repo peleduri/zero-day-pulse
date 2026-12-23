@@ -28,7 +28,7 @@ from pulse.feeds import load_config
 from pulse.history import breach_event, find_breach, utc_stamp
 from pulse.limits import fair_keep
 from pulse.pages import other_sources
-from pulse.report import _change_text, _claims, _clip, _date_or_unknown, _day, _epss_label, _esc, _packages, _title, _write
+from pulse.report import KEV_LAST_KNOWN, _change_text, _claims, _clip, _date_or_unknown, _day, _epss_label, _esc, _packages, _title, _write, size_of
 from pulse.scoreboard import MAX_SIGNAL_CVES, _parse_ts
 from pulse.urls import link_host, safe_url
 
@@ -40,6 +40,8 @@ ENTRY_CAP = 500          # room for KEEP_DAYS of entries: one pushed out early w
 MAX_NEW_PER_RUN = 25     # the rest follow in the next runs
 MAX_PER_SOURCE = 25      # current entries one source may hold, so it cannot fill a feed
 KEEP_DAYS = 30
+MAX_LINK_LEN = 2500      # escaped
+MAX_FEED_BYTES = 4_500_000   # scripts/validate_artifact.py refuses the whole run over 5 MB
 _ATOM = "{http://www.w3.org/2005/Atom}"
 _TAG_RE = re.compile(r"tag:[A-Za-z0-9.@-]+,[0-9]{4}(?:-[0-9]{2}){0,2}:[A-Za-z0-9._~/-]+")
 
@@ -78,16 +80,17 @@ _NOT_URI_RE = re.compile(r"%(?![0-9A-Fa-f]{2})|[^A-Za-z0-9._~:/?@!$&'()*+,;=%-]"
 
 def _uri(url: str) -> str:
     """A link from ``safe_url`` as a valid URI: whatever is not allowed after the host is
-    percent-encoded. Applying it twice changes nothing."""
+    percent-encoded. Applying it twice changes nothing. "" if that makes it too long."""
     host, path = re.fullmatch(r"(\w+://[^/?#]*)(.*)", url, re.DOTALL).groups()
     path, hash_sign, fragment = path.partition("#")
     path, fragment = (_NOT_URI_RE.sub(lambda m: quote(m[0], safe="", errors="replace"), s) for s in (path, fragment))
-    return host + path + hash_sign + fragment
+    out = host + path + hash_sign + fragment
+    return out if len(_esc(out)) <= MAX_LINK_LEN else ""
 
 
 def _entry_xml(e: Dict, site: Site) -> str:
     return (f'<entry>\n<id>{site.tag}{_x(e["id"])}</id>\n<title type="text">{_x(e["title"])}</title>\n'
-            f'<link rel="alternate" href="{_esc(_uri(safe_url(e["link"]) or site.url))}"/>\n'
+            f'<link rel="alternate" href="{_esc(_uri(safe_url(e["link"]) or site.url) or site.url)}"/>\n'
             f'<published>{e["date"]}</published>\n<updated>{e["date"]}</updated>\n'
             f'<summary type="text">{_x(e["summary"])}</summary>\n</entry>\n')
 
@@ -177,6 +180,8 @@ def _source_line(item: Dict, others: Iterable[str] = ()) -> str:
 
 def _reason(f: Dict) -> str:
     """Why a finding that is not in KEV counts as exploited."""
+    if f.get("kev_last_known"):
+        return f"{KEV_LAST_KNOWN}. The catalog could not be read in this run"
     if says_exploited(f):
         return "Reported as exploited"
     if (f.get("ssvc") or {}).get("exploitation") == "active":
@@ -198,17 +203,22 @@ def finding_entries(findings: List[Dict], kev_lookup: Optional[Dict], cves: Dict
         if not f.get("exploited_now"):
             continue
         ids = valid_cves(f.get("cve_ids"))
-        kev = [c for c in ids if c in (kev_lookup or {})]
+        if kev_lookup is None:      # catalog down: what the state file says, so no id changes
+            kev = [c for c in ids if (cves.get(c) or {}).get("in_kev") is True]
+        else:
+            kev = [c for c in ids if c in kev_lookup]
         # in_kev alone also sets exploited_now, so ask the wording about the others
         clear = len(ids) == 1 or (len(ids) <= MAX_SIGNAL_CVES and says_exploited(f))
         named = kev + [c for c in ids if clear and c not in kev]
         title = _title(f)
         base = {"link": f.get("link"), "source": str(f.get("source") or "")}
-        versions = [_clip(v, 150) for v in _packages(f, 1)[:1]] if len(ids) == 1 else []
+        own = {c: {"packages": [p for p in f.get("packages") or [] if p.get("cve") == c or len(ids) == 1]} for c in ids}
         for cve in named:
             due = _day((kev_lookup or {}).get(cve, {}).get("due_date"))
-            facts = ["In CISA KEV" + (f", due {due}" if due else "") if cve in kev else _reason(f)]
-            facts += [_epss_label(cves.get(cve) or {}), *versions, _source_line(f, other_sources(f, cve))]
+            facts = [_reason(f) if cve not in kev else KEV_LAST_KNOWN if kev_lookup is None
+                     else "In CISA KEV" + (f", due {due}" if due else "")]
+            facts += [_epss_label(cves.get(cve) or {}), *[_clip(v, 150) for v in _packages(own[cve], 1)[:1]],
+                      _source_line(f, other_sources(f, cve))]
             out.append({**base, "id": f"finding/{cve}", "summary": " · ".join(facts),
                         "title": f"[{'KEV' if cve in kev else 'Exploited'}] " + (title if cve in title else f"{cve}: {title}"),
                         "since": (cves.get(cve) or {}).get("first_seen")})
@@ -272,7 +282,12 @@ def write_feeds(docs_dir, findings: List[Dict], breaches: List[Dict], history: O
     done = []
     for name, (title, entries) in feeds.items():
         try:
-            _write(folder / f"{name}.xml", atom(name, f"Zero Day Pulse: {title}", entries(), now, site))
+            listed = entries()
+            text = atom(name, f"Zero Day Pulse: {title}", listed, now, site)
+            while size_of(text) > MAX_FEED_BYTES and listed:       # newest first
+                listed = listed[:len(listed) * 9 // 10]
+                text = atom(name, f"Zero Day Pulse: {title}", listed, now, site)
+            _write(folder / f"{name}.xml", text)
             done.append(name)
         except Exception as e:
             logger.warning(f"[feeds] {name}.xml not updated: {e}")

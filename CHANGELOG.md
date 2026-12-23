@@ -16,8 +16,8 @@ For AI agents and scripts: the same results without any text from a feed.
 What to patch first: what is exploited now, and which versions are affected.
 
 ### Added
-- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough.
-- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON). Check your own version: distributions backport fixes.
+- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough. New advisories says how many CVEs were not checked against CISA's SSVC data. When the KEV catalog can't be read, the last known status stays and the page says so.
+- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON, each with its CVE). "Fixed in" is only ever the end of an affected range. Check your own version: distributions backport fixes.
 - **CISA decision data:** the KEV forensic-triage flag, a countdown to the due date, and CISA's SSVC values.
 - **EU exploited list** (ENISA and the EU CSIRTs network, read through CIRCL). Listed CVEs stay in the report with their source named. A separate count shows what the list named before CISA. It never changes the Beat KEV numbers. Turn it off with `eu_exploited_list.enabled`.
 - **Possible CVE** for an exploitation headline without one, when its vendor and product fit exactly one recent KEV entry. Labelled "possibly", and kept out of the watchlist and Beat KEV.
@@ -25,6 +25,7 @@ What to patch first: what is exploited now, and which versions are affected.
 - **Atom feeds** (`pulse/syndication.py`): `feeds/findings.xml` (exploited now), `feeds/changes.xml` (entered KEV, EPSS crossed 10% or 50%, KEV ransomware flag changed) and `feeds/breaches.xml`. An entry keeps its id and date, so readers are not told twice. Setup for Slack and Teams is in the README. Teams is untested.
 - **`site`** in `config/feeds.yaml`: the public address and the id prefix of feed entries. Forks set both before their first run.
 - **A page and JSON file per watched CVE** (`pulse/pages.py`) under `cve/`, linked from the dashboard's CVE badges. Rebuilt every run and not committed.
+- **Size limits:** a run with far too much text now drops the least urgent items and says how many, instead of failing to publish.
 - **30-day change history** (`pulse/history.py`): `state/history.jsonl`, published as `docs/history.json`. New flag `--history-file`.
 - **New change:** a watched CVE's KEV ransomware flag changed. It also triggers a comment on the tracker issue.
 
