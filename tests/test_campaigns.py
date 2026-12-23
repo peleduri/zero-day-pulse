@@ -119,9 +119,11 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
     assert pulse_main.main([
         "--output-dir", str(tmp_path / "reports"), "--state-file", str(tmp_path / "s.json"),
         "--signals-file", str(tmp_path / "f.json"), "--scoreboard-file", str(tmp_path / "k.jsonl"),
-        "--health-file", str(tmp_path / "h.json")]) == 0
+        "--health-file", str(tmp_path / "h.json"), "--history-file", str(tmp_path / "h.jsonl")]) == 0
     data = json.loads((tmp_path / "docs" / "latest.json").read_text())
     assert [b["title"] for b in data["breaches"]] == ["Acme confirms data breach"]
     assert len(data["campaigns"][0]["headlines"]) == 2
     assert data["findings"][0]["campaigns"] == ["ARTEX"]
     assert "Threat context" in (tmp_path / "reports" / "latest.md").read_text()
+    events = json.loads((tmp_path / "docs" / "history.json").read_text())["events"]
+    assert [(e["kind"], e["source"]) for e in events] == [("breach_listed", "news")]

@@ -5,7 +5,7 @@ tracked individually::
 
     {stack_terms_hash, generated_at, run_id, covered_until,
      cves: {CVE: {first_seen, last_seen, in_kev, epss, stack_match, stack_terms_hash,
-                  sources}}}
+                  sources, kev_ransomware}}}
 
 Each run re-checks the whole watchlist against the fresh KEV catalog and EPSS
 scores and emits only changes:
@@ -13,6 +13,7 @@ scores and emits only changes:
 * ``entered_kev``   — a watched CVE stored ``in_kev=false`` is now in KEV.
 * ``epss_crossed``  — a watched CVE's EPSS went from below 0.1 (or 0.5) to at or
                       above it; the highest threshold crossed is reported.
+* ``ransomware_flag`` — the KEV "known ransomware use" flag of a watched CVE changed.
 * ``new_stack_hit`` — a CVE's stack match went from empty to non-empty under the
                       same ``my_stack`` terms; a first-seen CVE that matches emits.
 
@@ -46,7 +47,7 @@ EPSS_THRESHOLDS = (0.1, 0.5)
 LOOKBACK_FLOOR_HOURS = 24
 LOOKBACK_CAP_HOURS = 168
 LOOKBACK_MARGIN_HOURS = 6     # late-published and backdated entries
-KIND_ORDER = {"entered_kev": 0, "epss_crossed": 1, "new_stack_hit": 2}
+KIND_ORDER = {"entered_kev": 0, "epss_crossed": 1, "new_stack_hit": 2, "ransomware_flag": 3}
 
 
 def state_path(path: Optional[str] = None) -> str:
@@ -77,10 +78,12 @@ def _clean_entry(raw: Dict) -> Dict:
     sm = raw.get("stack_match")
     in_kev = raw.get("in_kev")
     src = raw.get("sources")     # absent in older state files
+    ransomware = raw.get("kev_ransomware")     # absent in older state files
     return {
         "first_seen":       str(raw.get("first_seen") or ""),
         "last_seen":        str(raw.get("last_seen") or raw.get("first_seen") or ""),
         "in_kev":           in_kev if isinstance(in_kev, bool) else None,
+        "kev_ransomware":   ransomware if isinstance(ransomware, bool) else None,
         "epss":             _num(raw.get("epss")),
         "stack_match":      [str(t) for t in sm] if isinstance(sm, list) else [],
         "stack_terms_hash": raw.get("stack_terms_hash") if isinstance(raw.get("stack_terms_hash"), str) else None,
@@ -301,6 +304,14 @@ def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional
                                 "kev_due_date": k.get("due_date") or None,
                                 "kev_ransomware": bool(k.get("ransomware"))})
 
+        # ── KEV ransomware flag ── (None = not in KEV, or not known yet: no alert)
+        ransomware = old_ransomware = old.get("kev_ransomware") if old else None
+        if kev_lookup is not None:
+            ransomware = bool(kev_lookup[cve].get("ransomware")) if in_kev else None
+            if watched and None not in (old_ransomware, ransomware) and ransomware != old_ransomware:
+                changes.append({"kind": "ransomware_flag", "cve": cve, **_context(cur),
+                                "kev_ransomware": ransomware})
+
         # ── EPSS ── (FIRST having no score for a CVE keeps the stored value)
         old_epss = old["epss"] if old else None
         if epss is None or cve not in epss:
@@ -328,6 +339,7 @@ def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional
             "first_seen":       old["first_seen"] if old and old["first_seen"] else now_s,
             "last_seen":        now_s if cur is not None else (old["last_seen"] if old else now_s),
             "in_kev":           in_kev,
+            "kev_ransomware":   ransomware,
             "epss":             new_epss,
             "stack_match":      list(sm),
             "stack_terms_hash": sm_hash,

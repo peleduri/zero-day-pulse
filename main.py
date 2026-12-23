@@ -46,6 +46,11 @@ def main(argv=None) -> int:
         help="Feed health state "
              "(default: $PULSE_HEALTH_PATH or state/feed_health.json)",
     )
+    parser.add_argument(
+        "--history-file", default=None,
+        help="30-day change history "
+             "(default: $PULSE_HISTORY_PATH or state/history.jsonl)",
+    )
     args = parser.parse_args(argv)
 
     # Lazy imports so errors surface clearly
@@ -170,6 +175,16 @@ def main(argv=None) -> int:
     run_id = current_run_id()
     new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id,
                                     covered=covered)
+
+    docs_dir = Path(args.output_dir).parent / "docs"
+
+    # 30-day change history. Never fatal.
+    history = None
+    try:
+        from pulse.history import record_history
+        history = record_history(changes, breaches, run_id, docs_dir, args.history_file)
+    except Exception as e:
+        logger.warning(f"[history] skipped: {e}")
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,

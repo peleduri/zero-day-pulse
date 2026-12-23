@@ -303,6 +303,9 @@ def _change_text(c: Dict) -> tuple[str, str]:
     if kind == "epss_crossed":
         return "📈", (f"{cve} EPSS {_fmt_epss(c.get('old_epss'))} → {_fmt_epss(c.get('new_epss'))}"
                       f" (crossed {_fmt_epss(c.get('threshold'))})")
+    if kind == "ransomware_flag":
+        now = "known ransomware use" if c.get("kev_ransomware") else "no known ransomware use"
+        return "☠️", f"{cve} KEV ransomware flag changed: {now}"
     if kind == "new_stack_hit":
         terms = ", ".join(str(t) for t in c.get("stack_match") or [])
         return "🎯", f"New My Stack hit: {cve} [{terms}]"
