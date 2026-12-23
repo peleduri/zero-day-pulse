@@ -29,7 +29,8 @@ def _patch_namespaces(raw: bytes) -> bytes:
     if not to_inject:
         return raw
     injection = b" " + b" ".join(to_inject)
-    return re.sub(rb"(<(?![?!])[^>]+?)(\/?>)", lambda m: m.group(1) + injection + m.group(2), raw, count=1)
+    # [^<>], not [^>]: rescanning from every "<" made this quadratic
+    return re.sub(rb"(<(?![?!])[^<>]+?)(\/?>)", lambda m: m.group(1) + injection + m.group(2), raw, count=1)
 
 import yaml
 from pathlib import Path
@@ -116,7 +117,7 @@ def _parse_date(raw: str | None) -> datetime | None:
         try:
             dt = datetime.strptime(raw, fmt)
             return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-        except ValueError:
+        except (ValueError, OverflowError):  # overflow: year 1 or 9999 shifted to UTC
             continue
     return None
 

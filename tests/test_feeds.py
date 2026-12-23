@@ -340,3 +340,32 @@ def test_atom_plain_text_summary_is_kept():
     head = f"<entry><title>T</title><id>x</id><updated>{now}</updated>"
     assert parse_atom_entries(f"{head}<summary>plain text</summary></entry>")[0]["summary"] == "plain text"
     assert parse_atom_entries(f"{head}<content type='html'>&lt;p&gt;body&lt;/p&gt;</content></entry>")[0]["summary"] == "body"
+
+
+# ── hostile input ────────────────────────────────────────────────────────────
+
+def test_text_cleanup_time_does_not_explode():
+    import time
+
+    from pulse.feeds import _patch_namespaces, strip_html
+    start = time.monotonic()
+    _patch_namespaces(b"content:" + b"<" * 100_000)     # took minutes when quadratic
+    for piece in ("<", "<a ", "</", "<!--", "<![CDATA[", '<a x="', "&lt;a "):
+        strip_html("<" + piece * 50_000)
+    assert time.monotonic() - start < 5
+
+
+def test_missing_namespace_is_still_added():
+    from pulse.feeds import _patch_namespaces
+    raw = b'<?xml version="1.0"?><!-- c --><rss version="2.0"><dc:date>x</dc:date></rss>'
+    assert ET.fromstring(_patch_namespaces(raw)).tag == "rss"
+
+
+def test_out_of_range_date_does_not_lose_the_feed(monkeypatch):
+    from unittest import mock
+
+    import pulse.feeds as feeds
+    body = (b"<rss><channel><item><title>odd</title><pubDate>0001-01-01T00:00:00+23:59</pubDate></item>"
+            b"<item><title>fine</title></item></channel></rss>")
+    monkeypatch.setattr(feeds.fetch, "get", lambda url, **kw: mock.Mock(content=body))
+    assert [e["title"] for e in feeds.fetch_feed("X", "https://x.test", [], 24)] == ["odd", "fine"]

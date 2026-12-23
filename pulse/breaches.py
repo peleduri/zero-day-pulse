@@ -59,9 +59,9 @@ def _recency(b: Dict) -> str:
     """Sort key: ISO date, or "" (last) when the date can't be parsed."""
     try:
         dt = datetime.fromisoformat(b["published"])
-    except (TypeError, ValueError):
+        return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc).isoformat()
+    except (TypeError, ValueError, OverflowError):  # overflow: year 1 or 9999 shifted to UTC
         return ""
-    return (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc).isoformat()
 
 
 def _positive_int(value, default: int) -> int:

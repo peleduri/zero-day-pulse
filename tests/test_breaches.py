@@ -199,3 +199,10 @@ def test_markdown_in_titles_is_inert():
     md = generate_markdown_report([], "now", breaches=[{"kind": "news", "title": title, "source": "S"}])
     for live in ("](", "![", "https://evil", "#1", "GH-2", "www.evil"):
         assert live not in md
+
+
+@pytest.mark.parametrize("odd", ["0001-01-01 00:00:00+23:59", "9999-12-31T23:59:59-23:59"])
+def test_out_of_range_news_date_sorts_last(odd):
+    got = br.match_news([_news("Old confirms data breach", published=odd),
+                         _news("New confirms data breach")], CFG)
+    assert [b["title"] for b in got] == ["New confirms data breach", "Old confirms data breach"]
