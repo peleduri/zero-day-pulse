@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-23 18:54 UTC &nbsp;|&nbsp; **Total:** 33 &nbsp;|&nbsp; 🔴 KEV: 8 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 22 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 8
+> **Generated:** 2026-12-23 19:13 UTC &nbsp;|&nbsp; **Total:** 33 &nbsp;|&nbsp; 🔴 KEV: 8 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 22 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 8
 
 ---
 
@@ -472,5 +472,45 @@ _We did not recognise a report of exploitation in our sources. There may still b
 > Summary DevGuard's multi-tenant backend exposes several \*\*read\*\* \(\`GET\`\) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to the authenticated user. Route-level RBAC only authorizes the \*carrier\* path \(org/project/asset slugs\); it d…
 
 ---
+
+## 📦 Malicious packages (413 reports in 7 days)
+
+_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
+
+**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
+
+| Day (UTC) | npm | pip | rust | other | all |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | 15 | 6 | 0 | 0 | 21 |
+| 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
+| 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
+| 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
+| 2026-12-19 | 8 | 26 | 0 | 0 | 34 |
+| 2026-12-18 | 29 | 33 | 0 | 2 | 64 |
+| 2026-12-17 | 65 | 11 | 0 | 3 | 79 |
+
+- npm `supunfernando-baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-vjxg-5m5g-7rq5>
+- npm `test-forge-utils-helper` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-v384-jxxm-qj8c>
+- npm `@xzipss/baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-97vc-v8xc-g89f>
+- npm `@dcdavidev/thehouse-win32-x64` — \= 2.9.1 · 2026-12-23 · <https://github.com/advisories/GHSA-rf2j-px52-5wjx>
+- npm `agent-free` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-jx33-532g-92jj>
+- npm `prime-coding-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-8rc7-cm2r-2xgp>
+- npm `codebuff-cli` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-x82r-vw2x-767r>
+- npm `replit-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-4g63-ffv8-j9xh>
+- npm `orbitron-tui` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-cx4f-xhjc-wpv6>
+- npm `rapyd-client` — \= 1.0.0 · 2026-12-23 · <https://github.com/advisories/GHSA-j2p6-333w-vpwg>
+- npm `@johnruff215-dev/solana-wallet-tracker` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-pv96-mh9f-g53v>
+- npm `@notrainer/nobtrainer-sdk` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-23q5-m4gh-xvv5>
+- npm `orbitron-cli` — \= 1.0.1 · 2026-12-23 · <https://github.com/advisories/GHSA-mfvx-x53p-mrpm>
+- pip `tg-sync-flash-91` — \= 0.1.0 · 2026-12-23 · <https://github.com/advisories/GHSA-9w5f-hpwj-gvm2>
+- pip `tg-sync-flash-88` — \= 1.0.0 · 2026-12-23 · <https://github.com/advisories/GHSA-7hhp-qcp9-2jph>
+- pip `tg-sync-flash-90` — \= 0.1.0; = 0.1.1 · 2026-12-23 · <https://github.com/advisories/GHSA-287c-4cf4-7w7f>
+- pip `tg-host-helper-99` — \= 0.2.1; = 0.2.2; = 0.2.3; = 0.2.4; = 0.2.5 · 2026-12-23 · <https://github.com/advisories/GHSA-8w3v-p3hv-vh7p>
+- pip `tg-sync-flash-93` — \= 0.1.0 · 2026-12-23 · <https://github.com/advisories/GHSA-q453-hx77-6q57>
+- npm `@vinzzstarid/baileys` — \= 7.0.4 · 2026-12-23 · <https://github.com/advisories/GHSA-vxqq-g3f3-8mrm>
+- npm `termtint` — \= 1.0.0; = 1.0.2; = 1.0.1 · 2026-12-23 · <https://github.com/advisories/GHSA-rjhg-9q87-5vf8>
+
+_393 more reports are counted but not listed here._  
+_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 _Exploited-vulnerabilities list: ENISA and the EU CSIRTs network, via CIRCL Vulnerability-Lookup_ <https://vulnerability.circl.lu/kev-catalogs>

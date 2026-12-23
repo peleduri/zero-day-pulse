@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://peleduri.github.io/zero-day-pulse/agent/v1/index-schema.json",
+  "title": "Zero Day Pulse index.json",
+  "type": "object",
+  "description": "This list.",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)$",
+      "description": "When this data was collected (UTC)."
+    },
+    "note": {
+      "type": "string",
+      "const": "A CVE, package or company that is not listed here was not seen in this window. That never means it is safe or unaffected."
+    },
+    "base_url": {
+      "type": "string",
+      "const": "https://peleduri.github.io/zero-day-pulse/agent/v1/"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "enum": [
+              "status.json",
+              "findings.json",
+              "changes.json",
+              "kev_lead_times.json",
+              "breaches.json"
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "enum": [
+              "status-schema.json",
+              "findings-schema.json",
+              "changes-schema.json",
+              "kev_lead_times-schema.json",
+              "breaches-schema.json"
+            ]
+          },
+          "about": {
+            "type": "string",
+            "enum": [
+              "Age and coverage of the data, and counts. Read this first.",
+              "Vulnerabilities in the latest report, with KEV, EPSS, package and version facts.",
+              "What changed: CVEs that entered KEV or crossed an EPSS threshold, newest first.",
+              "Every recent KEV addition, its due date, and whether a public signal came first.",
+              "Companies that filed a breach with the SEC or were added to Have I Been Pwned."
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "schema",
+          "about"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "note",
+    "base_url",
+    "files"
+  ]
+}

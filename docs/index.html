@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2LAwljO9/QREVyLc37yELiAs4V8iHPYo1AhRFkAPfUo='; style-src 'sha256-uIFF5mBLMUy5QpFSs8rgbWtXINioHzIO+BLj/dT3yD4='; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8bUIYZ7QrJXKdmqJUmZXBHPwzF5WufcF0B5ITVCFAFU='; style-src 'sha256-o82RVJrh+km56D2fZF/Ds1h3dXyflD/Jlq4ZhqDNwY0='; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
@@ -149,6 +149,36 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
 /* ── misc ── */
 .empty { text-align: center; color: var(--muted); padding: 3rem; font-size: .9rem; }
 footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.5rem; border-top: 1px solid var(--border); }
+
+/* ── private stack ── */
+[hidden] { display: none !important; }
+.ps { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: .35rem 1rem; font-size: .85rem; overflow-wrap: anywhere; }
+.ps summary { cursor: pointer; padding: .3rem 0; font-weight: 600; }
+.ps-body { display: flex; flex-direction: column; gap: .5rem; padding: .3rem 0 .6rem; color: var(--muted); }
+.ps-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
+.ps-row > input { flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 16px; color-scheme: dark; }
+.ps-row > input, .ps button { min-height: 2.5rem; padding: .3rem .7rem; border-radius: 6px;
+      border: 1px solid var(--grey); background: var(--surface2); color: var(--text); }
+.ps button { font: inherit; cursor: pointer; }
+.ps :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ps-terms { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ps-toggle { display: flex; align-items: center; gap: .4rem; min-height: 2.5rem; cursor: pointer; }
+.ps-toggle input { width: 1.1rem; height: 1.1rem; }
+.ps-warn { color: var(--amber); }
+.badge-private { background: var(--blue-dim); color: var(--blue); border: 1px dashed var(--blue);
+      white-space: normal; overflow-wrap: anywhere; flex-shrink: 1; }
+
+/* ── malicious packages ── */
+.mal { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+        padding: .9rem 1.25rem; font-size: .88rem; overflow-wrap: anywhere;
+        display: flex; flex-direction: column; gap: .7rem; }
+.mal-scroll { overflow-x: auto; }
+.mal-counts { overflow-wrap: normal; border-collapse: collapse; font-size: .8rem; width: 100%; }
+.mal-counts th, .mal-counts td { text-align: right; padding: .15rem .3rem; border-bottom: 1px solid var(--border); }
+.mal-counts th:first-child { text-align: left; font-weight: 400; white-space: nowrap; }
+.mal-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.mal summary { cursor: pointer; color: var(--blue); margin-bottom: .6rem; }
 </style>
 </head>
         <body>
@@ -165,16 +195,38 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
               <div class="stat"><span class="stat-value kev">8</span><span class="stat-label">Breaches</span></div>
               <div class="stat"><span class="stat-value">33</span><span class="stat-label">Total</span></div>
             </div>
-            <div class="generated">Updated <time id="generated" datetime="2026-12-23T18:54Z">2026-12-23 18:54 UTC</time></div>
+            <div class="generated">Updated <time id="generated" datetime="2026-12-23T19:13Z">2026-12-23 19:13 UTC</time></div>
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over 13 hours old. Recent runs may have failed.</div>
 
             <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
-            <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 18 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">CVE-2026-138442 ServiceNow +4d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">CVE-2026-145705 Microsoft +2d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
+            <section id="ps" class="ps" aria-label="Private stack" hidden>
+<details>
+<summary>🔒 Private stack: highlight what you run</summary>
+<div class="ps-body">
+<p id="ps-privacy">Your terms are saved in this browser only and are never sent anywhere. The 🎯 My Stack section is separate: it comes from this site's public config file.</p>
+<p id="ps-blocked" class="ps-warn" hidden>This browser blocks storage, so your terms are lost when the page reloads.</p>
+<label for="ps-input">Vendor, product or package</label>
+<div class="ps-row">
+<input id="ps-input" type="text" list="ps-names" maxlength="60" aria-describedby="ps-privacy" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+<datalist id="ps-names"></datalist>
+<button id="ps-add" type="button">Add</button>
+<button id="ps-clear" type="button">Clear all</button>
+</div>
+<ul id="ps-terms" class="ps-terms" aria-label="Your terms"></ul>
+<p>Whole words, any case. Long summaries are cut, and the part you don't see isn't searched. No match doesn't mean you're not affected.</p>
+</div>
+</details>
+<div class="ps-row">
+<p id="ps-status" role="status"></p>
+<label id="ps-toggle" class="ps-toggle" hidden><input id="ps-only" type="checkbox"> Show only my stack</label>
+</div>
+</section>
+<section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 18 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">CVE-2026-138442 ServiceNow +4d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">CVE-2026-145705 Microsoft +2d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
 <section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">8</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener noreferrer">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener noreferrer">Financial services giant Voya discloses data breach affecting advisors</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div><div class="sb-muted">Also: <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener noreferrer">Voya Financial Discloses Data Breach Impacting Thousands</a> <span class="host">(securityweek.com)</span> · SecurityWeek · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener noreferrer">Insurance giant Sompo warns of breach exposing 27.6 million records</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener noreferrer">Hackers breach Microsoft Cloud Partner environments at Dicker Data</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li></ul></section>
 <section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div></div></section>
-<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">2</span></h2><article class="card card-high">
+<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">2</span></h2><article class="card card-high" data-names="chrome-devtools-axi" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">chrome</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x439-jhfh-v9x2" target="_blank" rel="noopener noreferrer">chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands</a></h2>
@@ -190,7 +242,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary `chrome-devtools-axi` runs a long-lived local &quot;bridge&quot; HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server&#x27;s request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentic…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-tags="news&#10;malware">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">fortinet</span></div>
     <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener noreferrer">InfraTrust warns of exploited network device flaws, AI-powered attacks</a></h2>
@@ -206,7 +258,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section"><h2 class="section-head">All Findings <span class="section-count">33</span></h2><section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">12</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev">
+<section class="section"><h2 class="section-head">All Findings <span class="section-count">33</span></h2><section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">12</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev" data-names="Google&#10;Brotli&#10;Google Brotli" data-tags="network&#10;paloalto&#10;psirt&#10;advisory">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 100%</span><span class="badge badge-overdue">KEV due 2026-11-10 · overdue by 43 days</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
     <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-111497" target="_blank" rel="noopener noreferrer">CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)</a></h2>
@@ -222,7 +274,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="PHP Group&#10;PHP&#10;PHP Group PHP" data-tags="network&#10;paloalto&#10;psirt&#10;advisory">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 100%</span><span class="badge badge-overdue">KEV due 2026-10-29 · overdue by 55 days</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-11-23)</span></div>
     <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-109618" target="_blank" rel="noopener noreferrer">CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)</a></h2>
@@ -238,7 +290,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="Quantum&#10;CatDV&#10;Quantum CatDV" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2026-12-26 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156441" target="_blank" rel="noopener noreferrer">CVE-2026-156441 — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability</a></h2>
@@ -254,7 +306,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance w…</p>
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="Six Apart&#10;Movable Type&#10;Six Apart Ltd. Movable Type&#10;Six Apart Ltd. Movable Type Advanced&#10;Alfasado Inc. PowerCMS" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-yellow">EPSS 26%</span><span class="badge badge-kevdue">KEV due 2026-12-26 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank" rel="noopener noreferrer">CVE-2026-125615 — Six Apart Movable Type OS Command Injection Vulnerability</a></h2>
@@ -270,7 +322,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Securi…</p>
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="Apple&#10;iOS and iPadOS&#10;Apple iOS and iPadOS" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2026-12-25 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener noreferrer">CVE-2026-145459 — Apple iOS and iPadOS SQL Injection Vulnerability</a></h2>
@@ -286,7 +338,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Apple | Product: iOS and iPadOS. Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N…</p>
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="Quantum&#10;CatDV&#10;Quantum CatDV" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-kevdue">KEV due 2026-12-26 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156442" target="_blank" rel="noopener noreferrer">CVE-2026-156442 — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability</a></h2>
@@ -302,7 +354,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing S…</p>
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="Six Apart&#10;Movable Type&#10;Six Apart Ltd. Movable Type&#10;Six Apart Ltd. Movable Type Advanced" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2026-12-26 · 3 days left</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener noreferrer">CVE-2026-144980 — Six Apart Movable Type Observable Discrepancy Vulnerability</a></h2>
@@ -318,7 +370,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see…</p>
 </article>
 
-<article class="card card-kev">
+<article class="card card-kev" data-names="ServiceNow&#10;ServiceNow AI Platform" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 3%</span><span class="badge badge-kevdue">KEV due 2026-12-25 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442" target="_blank" rel="noopener noreferrer">CVE-2026-138442 — ServiceNow AI Platform Unsafe Reflection Vulnerability</a></h2>
@@ -334,7 +386,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: ServiceNow | Product: ServiceNow AI Platform. ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance. Required action: Apply mitigations in accordance with vendor instructions, ens…</p>
 </article>
 
-<article class="card card-zeroday">
+<article class="card card-zeroday" data-tags="news&#10;malware">
   <div class="card-top">
     <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-possible" title="matched by vendor and product name, not confirmed">Possibly CVE-2026-138442, in KEV since 2026-12-22</span></div>
     <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">ServiceNow warns of AI Platform zero-day exploited in attacks</a></h2>
@@ -350,7 +402,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]</p>
 </article>
 
-<article class="card card-zeroday">
+<article class="card card-zeroday" data-tags="news&#10;research">
   <div class="card-top">
     <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
     <h2 class="card-title"><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener noreferrer">Critical Trellix Vulnerabilities Linked to Zero-Day Attacks</a></h2>
@@ -366,7 +418,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .</p>
 </article>
 
-<article class="card card-zeroday">
+<article class="card card-zeroday" data-tags="news&#10;research">
   <div class="card-top">
     <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-possible" title="matched by vendor and product name, not confirmed">Possibly CVE-2026-138442, in KEV since 2026-12-22</span></div>
     <h2 class="card-title"><a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener noreferrer">CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day</a></h2>
@@ -382,7 +434,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-tags="news&#10;malware">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">fortinet</span></div>
     <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener noreferrer">InfraTrust warns of exploited network device flaws, AI-powered attacks</a></h2>
@@ -398,7 +450,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">21</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-high">
+<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">21</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-high" data-names="MongoDB Ops Manager" data-tags="news&#10;zeroday">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener noreferrer">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a></h2>
@@ -414,7 +466,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console&#x27;s most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="openclaw" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-4wvr-f35r-f8w4" target="_blank" rel="noopener noreferrer">OpenClaw : message.action could trust spoofed requester provenance</a></h2>
@@ -430,7 +482,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary `message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender&#x27;s identifier to channel authorization checks. This advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted op…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="openclaw" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-72p2-79fg-pvph" target="_blank" rel="noopener noreferrer">OpenClaw: Trusted-host DNS checks could admit unspecified addresses</a></h2>
@@ -446,7 +498,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary Trusted-host DNS checks could admit unspecified addresses. In affected versions, a trusted hostname that resolved to `0.0.0.0` or `::` could connect to a loopback service despite OpenClaw&#x27;s SSRF destination checks. This advisory is scoped to fetches that use the trusted-host DNS recheck. It does not change OpenClaw&#x27;s trusted-operator model: authenticated Gateway operators, installed plugin…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-shared&#10;org.openidentityplatform.openam:openam-oauth2" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-xq25-2x9w-94w9" target="_blank" rel="noopener noreferrer">OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)</a></h2>
@@ -462,7 +514,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary OpenAM 16.1.2 added a URL validator that is meant to stop server-side request forgery (SSRF) through URLs that OpenAM fetches on a client&#x27;s behalf: the `sector_identifier_uri` supplied during OpenID Connect dynamic client registration (CVE-2026-63467) and the callback URL registered through the entitlement listener REST endpoint (CVE-2026-63484). The address check in that validator is inco…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-federation-library" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-qcqm-7432-wg7r" target="_blank" rel="noopener noreferrer">OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints</a></h2>
@@ -478,7 +530,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary OpenAM&#x27;s legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints — the SOAP receiver and the HTTP-Redirect binding servlets — accept federation-management requests without authenticating the caller. With the default configuration these requests are not required to be signed, so nothing verifies that a request really comes from the circle-of-trust partner it claims to come from, an…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="snowflake-sdk&#10;snowflake-connector-python&#10;net.snowflake:snowflake-jdbc&#10;net.snowflake:snowflake-jdbc-thin&#10;net.snowflake:snowflake-jdbc-fips&#10;github.com/snowflakedb/gosnowflake&#10;Snowflake.Data&#10;github.com/snowflakedb/gosnowflake/v2" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q57w-g8rw-8595" target="_blank" rel="noopener noreferrer">Snowflake drivers: Workload identity attestation generated before login host validation</a></h2>
@@ -494,7 +546,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake f…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="github.com/netbirdio/netbird" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-28q5-j9qm-gx35" target="_blank" rel="noopener noreferrer">NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket</a></h2>
@@ -510,7 +562,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary Any unprivileged local user can make the NetBird daemon read arbitrary files as root. The daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the root-privileged daemon to include that file in the bundle and upload it to an attacker-controlled loopback…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="chrome-devtools-axi" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">chrome</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x439-jhfh-v9x2" target="_blank" rel="noopener noreferrer">chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands</a></h2>
@@ -526,7 +578,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary `chrome-devtools-axi` runs a long-lived local &quot;bridge&quot; HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server&#x27;s request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentic…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="crw-server" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-qq8c-fch4-cxq7" target="_blank" rel="noopener noreferrer">fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive</a></h2>
@@ -542,7 +594,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Impact In `crw-server` before 0.26.1 the API key authentication layer was applied only to the API router. Three operational routes were mounted on the base router and therefore sat outside that boundary: - `POST /admin/breakers/reset` - `GET /metrics` - `GET /metrics/renderer-breakers` On a deployment that had API keys configured, these three routes were still reachable with no credential. The who…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="AbstractIntegratedModule" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-cj6c-8r52-wgg4" target="_blank" rel="noopener noreferrer">AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer</a></h2>
@@ -558,7 +610,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>- Vulnerabilities and Impacts AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — pickle.loads() before signature verification (line 6797) CONFIRMED. The exact sequence is: message = pickle.loads(data) # line 6797 — deserializes first if not self._verify_signature(...): # line 6802 — verifies AFTER This is a real pre…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="AbstractIntegratedModule" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-38q3-4r84-crr8" target="_blank" rel="noopener noreferrer">AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer</a></h2>
@@ -574,7 +626,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>- Vulnerabilities and Impacts AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: ✅ Vulnerability — allowed_ips empty = allow all (line 5714) CONFIRMED. The logic: if self.allowed_ips and ip not in self.allowed_ips: return False When allowed_ips is an empty set (default, line 5652), the condition short-circuits to False → return True…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="mcp-shell-server" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-56qh-7rgp-wfgr" target="_blank" rel="noopener noreferrer">mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)</a></h2>
@@ -590,7 +642,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary mcp-shell-server runs shell commands for MCP clients and relies on a command allowlist plus per command argument hardening to stay safe. The project explicitly promises that even when git is on the allowlist, it cannot be used to run arbitrary commands. Its SECURITY.md states that default argument hardening rejects &quot;git external aliases such as git -c alias.pwn=!sh -c &quot;touch marker&quot; pwn ev…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-core" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q49f-qmq2-hgc9" target="_blank" rel="noopener noreferrer">OpenAM: Pre-authentication LDAP injection (certificate authentication)</a></h2>
@@ -606,7 +658,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary The certificate authentication module builds LDAP search filters from certificate Subject DN attribute values (e.g. CN, UID) by direct string concatenation, without RFC 4515 escaping (`AMCertStore.setSearchFilter`). An attacker who can present a client certificate with LDAP filter metacharacters (`*`, `(`, `)`, `\`) in its Subject DN can inject into the filter. This occurs **pre-authentica…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-certs" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-4cw7-9wf6-5536" target="_blank" rel="noopener noreferrer">OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)</a></h2>
@@ -622,7 +674,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary When CRL checking is enabled in the certificate authentication module, OpenAM fetches the CRL Distribution Point URL taken from a presented client certificate **before** completing PKIX trust-chain validation. An unauthenticated attacker can present a self-signed certificate carrying a crafted `crlDistributionPoints` extension and make the server issue an HTTP request to an arbitrary URL —…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-rest" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-g499-5qm8-4grm" target="_blank" rel="noopener noreferrer">OpenAM has stored SSRF via entitlement listener registration</a></h2>
@@ -638,7 +690,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary The entitlement listener REST endpoint (`POST /openam/ws/1/entitlement/listener`) registers a client-supplied `url` as a policy-change notification callback without validating its scheme, host or address. When any entitlement policy is created, modified or deleted, OpenAM issues an HTTP POST (with policy metadata in the body) to every registered URL — a **persistent, stored server-side req…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-entitlements" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-f4gj-9m66-8rcx" target="_blank" rel="noopener noreferrer">OpenAM has remote code execution via XACML policy import</a></h2>
@@ -654,7 +706,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary The XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary classes from attacker-controlled XACML XML. `XACMLPrivilegeUtils.createDefaultObject()` calls `Class.forName(className).newInstance()`, where `className` is taken from the `DataType` attribute of `&lt;AttributeValue&gt;` elements in the imported policy, with no allowlist. The `instanceof` type check runs only *after* ins…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-oauth2" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-7c7p-4mff-c9vg" target="_blank" rel="noopener noreferrer">OpenAM has SSRF in OIDC dynamic client registration</a></h2>
@@ -670,7 +722,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary The OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL&#x27;s scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-side request forgery (SSRF)**. When open dynamic client registration is enabled, it is exploitable **witho…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="org.openidentityplatform.openam:openam-core" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-w858-46wv-v45w" target="_blank" rel="noopener noreferrer">OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)</a></h2>
@@ -686,7 +738,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary An unauthenticated attacker can register an arbitrary callback URL via the legacy JAXRPC endpoint (`/jaxrpc/*`, methods `registerNotificationURL` / `registerNotificationURL_idrepo`). OpenAM then sends a server-side HTTP POST to every registered URL on each service-configuration change, resulting in a **persistent, stored server-side request forgery (SSRF)**. No authentication is required t…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="suricata-update" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-6v4p-4w5x-9fp2" target="_blank" rel="noopener noreferrer">suricata-update: rule archive path traversal allows arbitrary file write</a></h2>
@@ -702,7 +754,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Impact suricata-update&#x27;s embedded-file handling for downloaded rule archives did not confine destination paths for files referenced by rule keywords such as `lua`, `filemd5`, `filesha1`, and `filesha256`. A malicious tar or zip rule archive can reference members containing `../` so that suricata-update writes attacker-controlled files outside the configured rules directory. Patches Upgrade to suri…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="keyguard-express" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-f3h5-h6ch-chp2" target="_blank" rel="noopener noreferrer">KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens</a></h2>
@@ -718,7 +770,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it — it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the…</p>
 </article>
 
-<article class="card card-high">
+<article class="card card-high" data-names="github.com/l3montree-dev/devguard" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-rc2h-3q45-5h55" target="_blank" rel="noopener noreferrer">DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)</a></h2>
@@ -733,17 +785,196 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> go github.com/l3montree-dev/devguard: &lt;= 1.7.3 → fixed in 1.8.0</div>
   <p class='summary'>Summary DevGuard&#x27;s multi-tenant backend exposes several **read** (`GET`) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to the authenticated user. Route-level RBAC only authorizes the *carrier* path (org/project/asset slugs); it d…</p>
 </article>
-</section></section>
+</section></section><section class="section malware-section"><h2 class="section-head">📦 Malicious packages <span class="section-count">413 reports in 7 days</span></h2><p class="section-note">Packages that GitHub&#x27;s advisory database lists as malware. There is usually no CVE. A package that isn&#x27;t listed here is not known to be safe.</p><div class="mal"><p><strong>If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.</strong></p><div class="mal-scroll"><table class="mal-counts"><thead><tr><th scope="col">UTC</th><th scope="col">npm</th><th scope="col">pip</th><th scope="col">rust</th><th scope="col">other</th><th scope="col">all</th></tr></thead><tbody><tr><th scope="row">12-23</th><td>15</td><td>6</td><td>0</td><td>0</td><td>21</td></tr><tr><th scope="row">12-22</th><td>82</td><td>4</td><td>3</td><td>0</td><td>89</td></tr><tr><th scope="row">12-21</th><td>68</td><td>6</td><td>1</td><td>0</td><td>75</td></tr><tr><th scope="row">12-20</th><td>35</td><td>12</td><td>3</td><td>1</td><td>51</td></tr><tr><th scope="row">12-19</th><td>8</td><td>26</td><td>0</td><td>0</td><td>34</td></tr><tr><th scope="row">12-18</th><td>29</td><td>33</td><td>0</td><td>2</td><td>64</td></tr><tr><th scope="row">12-17</th><td>65</td><td>11</td><td>0</td><td>3</td><td>79</td></tr></tbody></table></div><details><summary>Latest reports (20 lines)</summary><ul class="mal-list"><li>npm <code>supunfernando-baileys</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-vjxg-5m5g-7rq5" target="_blank" rel="noopener noreferrer">GHSA-vjxg-5m5g-7rq5</a></div></li><li>npm <code>test-forge-utils-helper</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-v384-jxxm-qj8c" target="_blank" rel="noopener noreferrer">GHSA-v384-jxxm-qj8c</a></div></li><li>npm <code>@xzipss/baileys</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-97vc-v8xc-g89f" target="_blank" rel="noopener noreferrer">GHSA-97vc-v8xc-g89f</a></div></li><li>npm <code>@dcdavidev/thehouse-win32-x64</code><div class="sb-muted">= 2.9.1 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-rf2j-px52-5wjx" target="_blank" rel="noopener noreferrer">GHSA-rf2j-px52-5wjx</a></div></li><li>npm <code>agent-free</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-jx33-532g-92jj" target="_blank" rel="noopener noreferrer">GHSA-jx33-532g-92jj</a></div></li><li>npm <code>prime-coding-agent</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-8rc7-cm2r-2xgp" target="_blank" rel="noopener noreferrer">GHSA-8rc7-cm2r-2xgp</a></div></li><li>npm <code>codebuff-cli</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-x82r-vw2x-767r" target="_blank" rel="noopener noreferrer">GHSA-x82r-vw2x-767r</a></div></li><li>npm <code>replit-agent</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-4g63-ffv8-j9xh" target="_blank" rel="noopener noreferrer">GHSA-4g63-ffv8-j9xh</a></div></li><li>npm <code>orbitron-tui</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-cx4f-xhjc-wpv6" target="_blank" rel="noopener noreferrer">GHSA-cx4f-xhjc-wpv6</a></div></li><li>npm <code>rapyd-client</code><div class="sb-muted">= 1.0.0 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-j2p6-333w-vpwg" target="_blank" rel="noopener noreferrer">GHSA-j2p6-333w-vpwg</a></div></li><li>npm <code>@johnruff215-dev/solana-wallet-tracker</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-pv96-mh9f-g53v" target="_blank" rel="noopener noreferrer">GHSA-pv96-mh9f-g53v</a></div></li><li>npm <code>@notrainer/nobtrainer-sdk</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-23q5-m4gh-xvv5" target="_blank" rel="noopener noreferrer">GHSA-23q5-m4gh-xvv5</a></div></li><li>npm <code>orbitron-cli</code><div class="sb-muted">= 1.0.1 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-mfvx-x53p-mrpm" target="_blank" rel="noopener noreferrer">GHSA-mfvx-x53p-mrpm</a></div></li><li>pip <code>tg-sync-flash-91</code><div class="sb-muted">= 0.1.0 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-9w5f-hpwj-gvm2" target="_blank" rel="noopener noreferrer">GHSA-9w5f-hpwj-gvm2</a></div></li><li>pip <code>tg-sync-flash-88</code><div class="sb-muted">= 1.0.0 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-7hhp-qcp9-2jph" target="_blank" rel="noopener noreferrer">GHSA-7hhp-qcp9-2jph</a></div></li><li>pip <code>tg-sync-flash-90</code><div class="sb-muted">= 0.1.0; = 0.1.1 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-287c-4cf4-7w7f" target="_blank" rel="noopener noreferrer">GHSA-287c-4cf4-7w7f</a></div></li><li>pip <code>tg-host-helper-99</code><div class="sb-muted">= 0.2.1; = 0.2.2; = 0.2.3; = 0.2.4; = 0.2.5 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-8w3v-p3hv-vh7p" target="_blank" rel="noopener noreferrer">GHSA-8w3v-p3hv-vh7p</a></div></li><li>pip <code>tg-sync-flash-93</code><div class="sb-muted">= 0.1.0 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-q453-hx77-6q57" target="_blank" rel="noopener noreferrer">GHSA-q453-hx77-6q57</a></div></li><li>npm <code>@vinzzstarid/baileys</code><div class="sb-muted">= 7.0.4 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-vxqq-g3f3-8mrm" target="_blank" rel="noopener noreferrer">GHSA-vxqq-g3f3-8mrm</a></div></li><li>npm <code>termtint</code><div class="sb-muted">= 1.0.0; = 1.0.2; = 1.0.1 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-rjhg-9q87-5vf8" target="_blank" rel="noopener noreferrer">GHSA-rjhg-9q87-5vf8</a></div></li></ul></details><p class="sb-muted">393 more reports are counted but not listed here.</p><p class="sb-muted"><a href="malware.json">Full list (JSON)</a> · <a href="https://github.com/advisories?query=type%3Amalware" target="_blank" rel="noopener noreferrer">GitHub Advisory Database, CC BY 4.0</a></p></div></section>
+
           </main>
           <footer>
             Powered by <a href="https://github.com/peleduri/zero-day-pulse" target="_blank" rel="noopener noreferrer">GitHub</a>
             · refreshes every 30 min<br><a href="https://vulnerability.circl.lu/kev-catalogs" target="_blank" rel="noopener noreferrer">Exploited-vulnerabilities list: ENISA and the EU CSIRTs network, via CIRCL Vulnerability-Lookup</a>
           </footer>
-<script id="stale-check">
+<script id="page-script">
 (function () {
   var made = document.getElementById("generated");
   var banner = document.getElementById("stale");
   if (Date.now() - Date.parse(made.dateTime) > 13 * 3600000) banner.hidden = false;
+})();
+
+(function () {
+  "use strict";
+
+  var MAX_TERMS = 50, MAX_LEN = 60, MAX_STORED = 20000;
+  var WORD = /[\p{L}\p{N}_]/u;
+
+  // One clean line, or "" if it can't be a term.
+  function cleanTerm(value) {
+    if (typeof value !== "string" || value.length > MAX_STORED) return "";
+    var term = value.replace(/\s+/g, " ").replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu, "").trim();
+    return term.length <= MAX_LEN ? term : "";
+  }
+
+  // Anything at all may be in storage: keep what is a valid term, drop the rest.
+  function readTerms(raw) {
+    var list, out = [], seen = new Set();
+    if (typeof raw !== "string" || raw.length > MAX_STORED) return out;
+    try { list = JSON.parse(raw); } catch (e) { return out; }
+    if (!Array.isArray(list)) return out;
+    list.forEach(function (value) {
+      var term = cleanTerm(value), key = term.toLowerCase();
+      if (!term || seen.has(key) || out.length >= MAX_TERMS) return;
+      seen.add(key);
+      out.push(term);
+    });
+    return out;
+  }
+
+  // Same rule as stack_match in pulse/filter.py: whole word, any case.
+  function hasTerm(lowerText, term) {
+    var t = term.toLowerCase();
+    for (var i = lowerText.indexOf(t); t && i >= 0; i = lowerText.indexOf(t, i + 1)) {
+      var before = Array.from(lowerText.slice(Math.max(0, i - 2), i)).pop() || "";
+      var after = Array.from(lowerText.slice(i + t.length, i + t.length + 2))[0] || "";
+      if (!WORD.test(before) && !WORD.test(after)) return true;
+    }
+    return false;
+  }
+
+  function stackMatch(lowerText, terms) {
+    return terms.filter(function (term) { return hasTerm(lowerText, term); });
+  }
+
+  var KEY = "zero-day-pulse:private-stack";
+  function $(id) { return document.getElementById(id); }
+  function text(el) { return el ? el.textContent : ""; }
+  function all(selector, root) { return Array.from((root || document).querySelectorAll(selector)); }
+
+  var input = $("ps-input"), only = $("ps-only");
+  var terms = [], blocked = false;
+
+  var cards = all("article.card").map(function (el) {
+    var words = [text(el.querySelector(".card-title")), text(el.querySelector(".summary")),
+                 el.dataset.names || "", el.dataset.tags || ""];
+    // The section for the public config repeats cards from below: count each finding once.
+    return { el: el, text: words.join("\n").toLowerCase(), copy: !!el.parentNode.querySelector(".stack-head") };
+  });
+  var total = cards.filter(function (c) { return !c.copy; }).length;
+  var sections = all("section.section").filter(function (s) { return s.querySelector("article.card"); })
+    .map(function (s) {
+      var count = s.querySelector(".section-count");
+      return { el: s, count: count, was: text(count) };
+    });
+
+  function load() {
+    try { terms = readTerms(localStorage.getItem(KEY)); } catch (e) { blocked = true; }
+  }
+
+  function save() {
+    try {
+      if (terms.length) localStorage.setItem(KEY, JSON.stringify(terms));
+      else localStorage.removeItem(KEY);
+    } catch (e) { blocked = true; }
+  }
+
+  function render(message) {
+    var hits = 0;
+    if (!terms.length) only.checked = false;
+    cards.forEach(function (card) {
+      all(".badge-private", card.el).forEach(function (b) { b.remove(); });
+      var found = stackMatch(card.text, terms);
+      found.forEach(function (term) {
+        var badge = document.createElement("span");
+        badge.className = "badge badge-private";
+        badge.textContent = "🔒 " + term;
+        card.el.querySelector(".badges").append(badge);
+      });
+      if (found.length && !card.copy) hits += 1;
+      card.el.hidden = only.checked && !found.length;
+    });
+    sections.forEach(function (s) {
+      var inside = all("article.card", s.el);
+      var left = inside.filter(function (el) { return !el.hidden; }).length;
+      s.el.hidden = !left;
+      if (s.count) s.count.textContent = left < inside.length ? left + " of " + inside.length : s.was;
+    });
+
+    $("ps-terms").replaceChildren.apply($("ps-terms"), terms.map(function (term) {
+      var item = document.createElement("li"), button = document.createElement("button");
+      button.type = "button";
+      button.textContent = term + " ✕";
+      button.setAttribute("aria-label", "Remove " + term);
+      button.addEventListener("click", function () { remove(term); });
+      item.append(button);
+      return item;
+    }));
+    $("ps-clear").hidden = $("ps-toggle").hidden = !terms.length;
+    $("ps-blocked").hidden = !blocked;
+    var state = terms.length ? hits + " of " + total + " findings match your private stack." : "";
+    $("ps-status").textContent = [message, state].filter(Boolean).join(" ");
+  }
+
+  // Start from what is stored now: another tab may have changed it.
+  function change(edit) {
+    if (!blocked) load();
+    var message = edit();
+    save();
+    render(message);
+  }
+
+  function add() {
+    var typed = input.value, term = cleanTerm(typed);
+    input.focus();
+    if (!term) {
+      render(typed.trim() ? "That can't be used as a term." : "Type a term first.");
+      return;
+    }
+    change(function () {
+      var key = term.toLowerCase();
+      if (terms.some(function (t) { return t.toLowerCase() === key; })) return "Already in your list.";
+      if (terms.length >= MAX_TERMS) return "The list is full (" + MAX_TERMS + " terms).";
+      terms.push(term);
+      input.value = "";
+      return "Added.";
+    });
+  }
+
+  function remove(term) {
+    var at = terms.indexOf(term);
+    change(function () {
+      terms = terms.filter(function (t) { return t !== term; });
+      return "Removed.";
+    });
+    var buttons = all("button", $("ps-terms"));
+    (buttons[Math.min(at, buttons.length - 1)] || input).focus();
+  }
+
+  $("ps-add").addEventListener("click", add);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); add(); }
+  });
+  $("ps-clear").addEventListener("click", function () {
+    change(function () { terms = []; return "Cleared."; });
+    input.focus();
+  });
+  only.addEventListener("change", function () { render(""); });
+  window.addEventListener("storage", function (e) {
+    if (e.key === KEY || e.key === null) { load(); render(""); }
+  });
+
+  var names = new Map();
+  cards.forEach(function (card) {
+    (card.el.dataset.names || "").split("\n").forEach(function (name) {
+      if (cleanTerm(name) && !names.has(name.toLowerCase())) names.set(name.toLowerCase(), name);
+    });
+  });
+  Array.from(names.values()).sort().slice(0, 300).forEach(function (name) {
+    var option = document.createElement("option");
+    option.value = name;
+    $("ps-names").append(option);
+  });
+
+  only.checked = false;
+  load();
+  render("");
+  $("ps").hidden = false;
 })();
 </script>
 </body>
