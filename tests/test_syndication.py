@@ -129,6 +129,17 @@ def test_which_of_two_cves_cisa_means_is_not_guessed(publish):
     assert re.fullmatch("[0-9a-f]{16}", _ids([e])[0]) and "Marked as actively exploited by CISA" in e["summary"]
 
 
+def test_kev_down_announces_nothing_new_and_says_so(publish):
+    f = _hot(title="Two bugs", cve_ids=[CVE, NEW], in_kev=True)
+    first = publish([f], kev=KEV)["findings"]
+    down = {**f, "in_kev": False, "kev_last_known": True}
+    cves = {CVE: {"in_kev": True}, "CVE-2026-0003": {"in_kev": True}}
+    assert publish([down], now=NOW + H6, kev=None, cves=cves)["findings"] == first
+    alone = _hot("CVE-2026-0003", title="Old bug", kev_last_known=True)
+    (e,) = [e for e in publish([alone], now=NOW + H6, kev=None, cves=cves)["findings"] if e not in first]
+    assert e["title"].startswith("[KEV]") and "In KEV when last checked" in e["summary"]
+
+
 def test_an_item_that_flaps_is_announced_once(publish):
     """SSVC comes from a lookup that can fail, so exploited_now can go away and come back."""
     pkgs = [{"ecosystem": "npm", "name": "acme", "affected": "< 2", "fixed": "2"}]

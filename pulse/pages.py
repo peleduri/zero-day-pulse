@@ -11,9 +11,10 @@ from typing import Dict, List, Optional, Set
 
 from pulse.cve import CVE_PATTERN, norm_cve, valid_cves
 from pulse.history import utc_stamp
-from pulse.report import (FORENSIC_TRIAGE, LISTS_URL, SSVC_LABEL, _badge_key, _claims, _clip, _csp_hash, _CSS,
+from pulse.cve_record import add_packages
+from pulse.report import (FORENSIC_TRIAGE, KEV_LAST_KNOWN, LISTS_URL, SSVC_LABEL, _badge_key, _claims, _clip, _csp_hash, _CSS,
                           _date_or_unknown, _day, _epss, _epss_label, _epss_level, _esc, _headline_html,
-                          _HTML_BADGE, _packages, _ssvc, _title, _write, _write_json)
+                          _HTML_BADGE, _json_text, _packages, _ssvc, _title, _write, size_of)
 from pulse.state import WATCH_CAP
 from pulse.urls import safe_url
 
@@ -22,6 +23,9 @@ logger = logging.getLogger(__name__)
 MAX_RELATED = 10
 MAX_OTHER_SOURCES = 5
 MAX_VERSION_LINES = 10
+# scripts/validate_artifact.py refuses the whole run if one file is over 256 KB
+MAX_PAGE_BYTES = 60_000
+MAX_FOLDER_BYTES = 20_000_000    # over this, further pages hold the basic facts only
 NOTE = ("This feed watches a CVE for about 14 days after it was last reported. "
         "A CVE that is missing here is not known to be safe.")
 _FILE_RE = re.compile(rf"(?:{CVE_PATTERN})\.(?:html|json)")
@@ -52,6 +56,7 @@ def _kev(entry: Dict, record: Optional[Dict], catalog_ok: bool) -> Dict:
     r = record or {}
     return {
         "listed":     listed,
+        "last_known": not catalog_ok and listed is True,     # from an earlier run
         "date_added": _day(r.get("date_added")) or None,
         "due_date":   _day(r.get("due_date")) or None,
         "ransomware": bool(r.get("ransomware")) if record else entry.get("kev_ransomware"),
@@ -81,17 +86,38 @@ def _related(f: Dict, cve: str) -> Dict:
 
 
 def _own_facts(cve: str, findings: List[Dict]) -> Dict:
-    """``packages``, ``ssvc`` and ``exploited_claims`` from findings about this CVE only.
-    In a finding with several CVEs they may belong to another one."""
+    """``packages`` that name this CVE, plus ``ssvc``, ``exploited_claims`` and packages
+    without a CVE from findings about this CVE only: in others they may belong to another one."""
     out: Dict = {}
     for f in findings:
-        if valid_cves(f.get("cve_ids")) == [cve]:
-            for key in ("packages", "ssvc", "exploited_claims"):
-                if f.get(key) and key not in out:
-                    out[key] = f[key]
-                    if key == "packages" and f.get("packages_left_out"):
-                        out["packages_left_out"] = f["packages_left_out"]
+        alone = valid_cves(f.get("cve_ids")) == [cve]
+        ours = [p for p in f.get("packages") or [] if isinstance(p, dict) and (p.get("cve") == cve or alone and not p.get("cve"))]
+        if ours:
+            add_packages(out, ours)
+            if f.get("packages_left_out"):
+                out["packages_left_out"] = out.get("packages_left_out", 0) + f["packages_left_out"]
+        for key in ("ssvc", "exploited_claims"):
+            if alone and f.get(key):
+                out.setdefault(key, f[key])
     return out
+
+
+def _bounded(record: Dict, limit: int) -> tuple:
+    """``(record, JSON text, page)`` within ``limit`` bytes each: packages go first, then
+    findings. What is dropped is counted."""
+    r = dict(record)
+    while True:
+        text, page = _json_text(r), cve_page(r)
+        if max(size_of(text), size_of(page)) <= limit:
+            return r, text, page
+        for key, count in (("packages", "packages_left_out"), ("findings", "findings_left_out")):
+            if r.get(key):
+                keep = len(r[key]) // 2
+                r[count] = r.get(count, 0) + len(r[key]) - keep
+                r[key] = r[key][:keep]
+                break
+        else:
+            return r, text, page
 
 
 def _beat_kev(row: Optional[Dict], fair: Optional[str]) -> Optional[Dict]:
@@ -131,6 +157,8 @@ def _kev_text(kev: Dict) -> str:
         return "Unknown: the catalog could not be read"
     if not kev["listed"]:
         return "Not in the KEV catalog"
+    if kev["last_known"]:
+        return f"{KEV_LAST_KNOWN}. The catalog could not be read in this run"
     parts = ["In the KEV catalog"]
     if kev["date_added"]:
         parts[0] += f" since {kev['date_added']}"
@@ -180,6 +208,8 @@ def cve_page(r: Dict) -> str:
     items = "".join(
         f'<li>{_HTML_BADGE[f["level"]][0]} {_headline_html(f["link"], f["title"])}'
         f'<div class="muted">{_esc(", ".join([f["source"], *f["also_reported_by"]]))} · {_date_or_unknown(f)}</div></li>\n' for f in r["findings"])
+    if r.get("findings_left_out"):
+        items += f'<li class="muted">{r["findings_left_out"]} more not shown</li>\n'
     related = f"<ul>\n{items}</ul>" if items else '<p class="muted">None in the latest run.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -222,11 +252,13 @@ def write_cve_pages(docs_dir, cves: Dict[str, Dict], findings: List[Dict], kev_l
     folder = Path(docs_dir) / "cve"
     folder.mkdir(parents=True, exist_ok=True)
     done: Set[str] = set()
+    used = 0
     for cve in [c for c in sorted(cves, reverse=True) if norm_cve(c) == c][:WATCH_CAP]:
         try:
             record = cve_record(cve, cves[cve], by_cve.get(cve, []), kev_lookup, rows.get(cve), now, fair.get(cve))
-            page = cve_page(record)
-            _write_json(folder / f"{cve}.json", record)
+            _, text, page = _bounded(record, MAX_PAGE_BYTES if used < MAX_FOLDER_BYTES else 0)
+            used += size_of(text) + size_of(page)
+            _write(folder / f"{cve}.json", text)
             _write(folder / f"{cve}.html", page)
             done.add(cve)
         except Exception as e:

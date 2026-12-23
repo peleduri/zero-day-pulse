@@ -116,6 +116,7 @@ A CVE that isn't in the feeds is not known to be safe. Keep your vendors' own ad
 Every CVE on the watchlist has a page and a JSON file: KEV status and due date, EPSS, affected and fixed versions, CISA SSVC, when it was first seen here, its Beat KEV result and the findings that name it in the latest run. CVE badges on the dashboard link to them.
 
 - Address: `https://peleduri.github.io/zero-day-pulse/cve/<CVE>.html`, or `.json`.
+- When the KEV catalog can't be read, a page shows the last known KEV status and says so.
 - A page goes away about 14 days after the CVE was last reported. For a permanent link, use the CVE record or NVD.
 
 ---
