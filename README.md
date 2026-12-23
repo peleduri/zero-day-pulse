@@ -105,6 +105,8 @@ Each CVE gets one entry in `findings.xml`, dated when it was first listed here, 
 /feed subscribe https://peleduri.github.io/zero-day-pulse/feeds/findings.xml
 ```
 
+**Email:** paste the feed address into an RSS-to-email service such as [Blogtrottr](https://blogtrottr.com). It gets your email address, this project doesn't. Its free plan shows ads.
+
 **Teams:** in the Workflows app, build a flow from the RSS trigger ["When a feed item is published"](https://learn.microsoft.com/connectors/rss) that posts to a channel. We haven't tested this. Microsoft says the trigger can skip items that share a publish time, and entries from the same run do share one, so check the first posts against the dashboard.
 
 A CVE that isn't in the feeds is not known to be safe. Keep your vendors' own advisories.

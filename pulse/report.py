@@ -1157,6 +1157,13 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
                overflow-wrap: anywhere; }
 .sb-title { font-weight: 600; }
 .sb-muted { color: var(--muted); font-size: .8rem; }
+.subscribe { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: .75rem 1rem; margin-bottom: 1rem; }
+.subscribe summary { cursor: pointer; font-weight: 600; }
+.subscribe dl { display: grid; grid-template-columns: 3.5rem 1fr; gap: .75rem; margin-top: .75rem; font-size: .9rem; }
+.subscribe dt { color: var(--muted); }
+.subscribe dd { min-width: 0; }
+.subscribe code { display: block; margin: .35rem 0; overflow-wrap: anywhere; user-select: all; }
 .stale { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber);
          border-radius: 8px; padding: .7rem 1.25rem; font-size: .88rem; }
 .host { color: var(--muted); font-size: .75rem; }
@@ -1221,6 +1228,19 @@ _HTML_TAIL = f"""<script id="page-script">{_PAGE_JS}</script>
 """
 
 
+def _subscribe_html() -> str:
+    """Ways to follow the feeds. Links and text to copy only: nobody's address is collected."""
+    from pulse.syndication import load_site     # imports this module
+    feed = _esc(f"{load_site().url}feeds/findings.xml")
+    return f"""<details class="subscribe"><summary>🔔 Get alerts in Slack, RSS or email</summary>
+<dl>
+<dt>Slack</dt><dd>Add Slack's RSS app, then post this in a channel:<code>/feed subscribe {feed}</code></dd>
+<dt>RSS</dt><dd><a href="feeds/findings.xml">Exploited now</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></dd>
+<dt>Email</dt><dd>Paste this address into <a href="https://blogtrottr.com" target="_blank" rel="noopener noreferrer">Blogtrottr</a>:<code>{feed}</code>
+<span class="sb-muted">A separate service: it gets your email address, we don't. Its free plan shows ads.</span></dd>
+</dl></details>"""
+
+
 def _generated_html(timestamp: str) -> str:
     """The "Updated" time, machine-readable for the stale-data check when it can be."""
     m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", timestamp)
@@ -1283,6 +1303,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
 
+    cards_html = _subscribe_html() + cards_html
     return _HTML_HEAD + textwrap.dedent(f"""\
         <body>
           <header>
@@ -1303,7 +1324,6 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
             {kev_warning}
-            <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
             {cards_html}
           </main>
           <footer>
