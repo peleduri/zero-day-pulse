@@ -195,7 +195,7 @@ def test_cve_pages_reach_pages_but_not_the_branch(repo):
         base, tree = repo.restore(run_id)
         assert not (tree / "docs" / "cve").exists()
         pages = {f"docs/cve/{c}.{ext}": "{}" for c in cves for ext in ("html", "json")}
-        put(tree, results(run_id, **{"docs/history.json": "{}", "docs/feeds/changes.xml": "<?xml ?><feed/>", **pages}))
+        put(tree, results(run_id, **{"docs/history.json": "{}", "docs/malware.json": "{}", "docs/feeds/changes.xml": "<?xml ?><feed/>", **pages}))
         out = repo.tmp / f"out{run_id}"
         subprocess.run([sys.executable, str(GATE), "pack", str(tree), str(out), "--run-id", run_id], check=True)
         files = {str(p.relative_to(out)): p.read_text() for p in out.rglob("*") if p.is_file()}
@@ -204,7 +204,8 @@ def test_cve_pages_reach_pages_but_not_the_branch(repo):
         served = repo.tmp / f"work{repo.n}" / "docs"     # what the workflow uploads to Pages
         assert {f"docs/cve/{p.name}" for p in (served / "cve").iterdir()} == set(pages)
         names = repo.git("ls-tree", "-r", "--name-only", "data", cwd=repo.remote).split()
-        assert not [n for n in names if n.startswith("docs/cve")]
+        assert (served / "malware.json").exists()
+        assert not [n for n in names if n.startswith(("docs/cve", "docs/malware"))]
         assert {"docs/history.json", "docs/feeds/changes.xml", "docs/index.html"} <= set(names)
 
     run("2", "CVE-2026-1000", "CVE-2026-1001")

@@ -90,6 +90,23 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[EU exploited list] skipped: {e}")
 
+    # Washington State breach notices: one request, [] when switched off or down.
+    wa_notices = []
+    try:
+        from pulse.breaches import load_wa_notices
+        wa_notices = load_wa_notices(load_config(), feed_results)
+    except Exception as e:
+        logger.warning(f"[Washington notices] skipped: {e}")
+
+    # Malicious packages: their own section, never findings (no CVE). Before the health
+    # record, so that a dead source shows up there. Never fatal.
+    malware = None
+    try:
+        from pulse.malware import collect_malware
+        malware = collect_malware(feed_results)
+    except Exception as e:
+        logger.warning(f"[malicious packages] skipped: {e}")
+
     # Feed health: a dead feed otherwise looks like a quiet one. Never fatal.
     failing_feeds = []
     try:
@@ -140,7 +157,7 @@ def main(argv=None) -> int:
     breaches = []
     try:
         from pulse.breaches import collect_breaches
-        breaches = collect_breaches(entries)
+        breaches = collect_breaches(entries, wa_notices=wa_notices)
     except Exception as e:
         logger.warning(f"[breaches] skipped: {e}")
 
@@ -202,7 +219,8 @@ def main(argv=None) -> int:
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,
-                         campaigns=campaigns, cve_pages=cve_pages, kev_read=kev_lookup is not None)
+                         campaigns=campaigns, cve_pages=cve_pages, kev_read=kev_lookup is not None,
+                         malware=malware)
 
     # Atom feeds. Never fatal.
     try:
@@ -210,6 +228,13 @@ def main(argv=None) -> int:
         write_feeds(docs_dir, findings, breaches, history, kev_lookup, new_state["cves"])
     except Exception as e:
         logger.warning(f"[feeds] skipped: {e}")
+
+    # Agent file: the same results without any feed text. Reads docs/history.json, so it
+    # comes after the change history. Logs its own failures.
+    from pulse.agent_file import write_agent_files
+    write_agent_files(docs_dir, findings, state=new_state, changes=changes,
+                      scoreboard=scoreboard, breaches=breaches, kev_lookup=kev_lookup, epss=epss,
+                      failing_feeds=failing_feeds, run_id=run_id)
 
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
@@ -224,6 +249,9 @@ def main(argv=None) -> int:
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
     print(f"  Breaches       : {len(breaches)}")
+    if malware:
+        print(f"  Bad packages   : {malware['total'] if malware['read'] else 'could not be read'}"
+              f"{'' if malware['complete'] or not malware['read'] else ' or more'}")
     print(f"  Failing feeds  : {len(failing_feeds)}")
     if my_stack:
         print(f"  My Stack       : {sum(1 for f in findings if f.get('stack_match'))}")

@@ -3,6 +3,22 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.9.0.0] - 2026-12-23
+
+### Added
+- **Private stack** on the dashboard (`pulse/private_stack.py`): list what you run and see what matches. It stays in your browser and is never sent anywhere. `my_stack` in the config is unchanged, and public.
+- **Malicious packages** (`pulse/malware.py`): a section with daily counts and a short list from GitHub's advisory database. The full list is `malware.json` on Pages, not committed.
+- **Local MCP server** (`plugin/mcp/server.py`) for clients that can't run skills. Four read-only tools that read only the agent file. The plugin never starts it.
+- **Washington State breach notices**, off by default (`wa_enabled`): the dataset states no licence. They count residents of that state only.
+
+## [0.8.0.0] - 2026-12-23
+
+For AI agents and scripts: the same results without any text from a feed.
+
+### Added
+- **Agent file** (`pulse/agent_file.py`): `agent/v1/` on Pages holds findings, changes, KEV lead times and breaches as JSON with schemas. Only ids, dates, numbers, flags and values from fixed lists. Names and versions are the one exception: they must fit a strict pattern and are marked `x-external`.
+- **Plugin** (`plugin/`, experimental) with three read-only skills: `standup`, `cve-status` and `triage-repo`. This repo is its marketplace. No hooks, no MCP server, no API key. `triage-repo` names every folder and included file it did not read.
+
 ## [0.7.1.0] - 2026-12-23
 
 ### Added
