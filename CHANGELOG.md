@@ -3,6 +3,18 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.7.0.0] - 2026-12-23
+
+What to patch first: what is exploited now, and which versions are affected.
+
+### Added
+- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough.
+- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON). Check your own version: distributions backport fixes.
+- **CISA decision data:** the KEV forensic-triage flag, a countdown to the due date, and CISA's SSVC values.
+- **EU exploited list** (ENISA and the EU CSIRTs network, read through CIRCL). Listed CVEs stay in the report with their source named. A separate count shows what the list named before CISA. It never changes the Beat KEV numbers. Turn it off with `eu_exploited_list.enabled`.
+- **Possible CVE** for an exploitation headline without one, when its vendor and product fit exactly one recent KEV entry. Labelled "possibly", and kept out of the watchlist and Beat KEV.
+- Cards list the other sources that reported the same thing.
+
 ## [0.6.0.0] - 2026-12-23
 
 Security and reliability. Generated files move off `main`, and a missed run no longer means missed entries.

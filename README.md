@@ -27,7 +27,7 @@ Found a security problem in this project? See [SECURITY.md](SECURITY.md).
 About every 6 hours a GitHub Action does the steps below. GitHub starts scheduled runs late or skips them, so the workflow tries every 3 hours and stops early when the last report is under 4 hours old. The dashboard shows a warning when its data is over 13 hours old.
 
 1. **Collects** vulnerability signals from 33 public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API. By default each run looks back to the last run that left no gap (24 hours to 7 days), so a skipped run doesn't lose entries
-2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources
+2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed. Findings merged as duplicates keep the names of all their sources. The report then splits into **Exploited now** and **New advisories** (see [What to patch first](#what-to-patch-first))
 3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, or that is a **new My Stack hit** is listed under "Changed since last run"
 5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
@@ -57,6 +57,30 @@ RSS feeds + CISA KEV
   Separate publish job checks the files
   → data branch + GitHub Pages + tracker issue
 ```
+
+---
+
+## What to patch first
+
+**Exploited now** holds a finding when at least one of these is true:
+
+- one of its CVEs is in CISA KEV
+- its text, or a merged report about the same CVE, says it is being exploited
+- CISA's SSVC data says exploitation is active
+- the EU exploited list names one of its CVEs
+
+Everything else is under **New advisories**. That means our sources report no exploitation, not that there is none.
+
+Cards also show, when known:
+
+- **Affected / fixed versions**, from the GitHub advisory or the CVE record. Check your own version: Linux distributions often fix a bug without changing the upstream version number. Up to 50 packages per finding are kept in the JSON, and `packages_left_out` counts the rest.
+- **KEV due date** with the days left. It binds US federal agencies, for others it is a guide. "CISA asks to check for compromise" means CISA set its forensic-triage flag.
+- **CISA SSVC**: exploitation, automatable, technical impact, as CISA published them.
+- **Possibly CVE-...**: a guess for a headline that names no CVE, matched by vendor and product name. Not confirmed.
+
+The EU list comes from ENISA and the EU CSIRTs network, read through [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu/kev-catalogs). Set `eu_exploited_list.enabled: false` in [`config/feeds.yaml`](config/feeds.yaml) to turn it off. What it named before CISA is counted on its own under Beat KEV and never added to our numbers.
+
+CVE records are looked up at most 60 times per run, so in a busy run some cards lack versions and SSVC.
 
 ---
 
@@ -262,6 +286,9 @@ zero-day-pulse/
 │   ├── cve.py               # The one CVE id pattern
 │   ├── intel.py             # CISA KEV catalog lookup + FIRST EPSS scores
 │   ├── filter.py            # Zero-day signal detection, dedup & sort
+│   ├── exploited.py         # What counts as "exploited now", and possible CVEs for headlines
+│   ├── exploited_lists.py   # EU exploited list, read through CIRCL
+│   ├── cve_record.py        # CVE records: versions, SSVC, publication dates
 │   ├── claims.py            # Does a text say a bug IS being exploited?
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
 │   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
@@ -297,6 +324,7 @@ Generated files live on the [`data` branch](https://github.com/peleduri/zero-day
     ├── first_signal.json    # Beat KEV: first report of exploitation per CVE
     ├── kev_scoreboard.jsonl # Beat KEV: go-live header + one row per KEV addition
     ├── kev_annotations.json # CVE publication dates, looked up once
+    ├── catalogue_claims.json # When we first saw each CVE on the EU exploited list
     └── feed_health.json     # Last success, last item, failures in a row
 ```
 
