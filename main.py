@@ -205,6 +205,13 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[feeds] skipped: {e}")
 
+    # Agent file: the same results without any feed text. Reads docs/history.json, so it
+    # comes after the change history. Logs its own failures.
+    from pulse.agent_file import write_agent_files
+    write_agent_files(docs_dir, findings, state=new_state, changes=changes,
+                      scoreboard=scoreboard, breaches=breaches, kev_lookup=kev_lookup, epss=epss,
+                      failing_feeds=failing_feeds, run_id=run_id)
+
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 
