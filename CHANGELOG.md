@@ -3,6 +3,15 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.10.0.0] - 2026-12-23
+
+### Changed
+- **Exploited now comes first** on the dashboard and in the report. Beat KEV moved to the end. In between: changes, My Stack, new advisories, breaches, threat context and malicious packages.
+- **Washington State breach notices are on.** The dataset states no licence, so forks should decide for themselves (`wa_enabled`).
+
+### Added
+- README: how Zero Day Pulse compares with OSV.dev.
+
 ## [0.9.0.0] - 2026-12-23
 
 ### Added

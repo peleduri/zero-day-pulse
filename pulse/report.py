@@ -712,27 +712,22 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     ]
     if not kev_read:
         lines += [f"> ⚠️ {KEV_UNREAD}", ""]
-    lines += _scoreboard_md(scoreboard)
-    lines += _changes_md(changes)
-    lines += _breaches_md(breaches)
-    lines += _campaigns_md(campaigns)
-
+    # What to patch comes first, our own score last. Same order as the dashboard.
     if not findings:
-        lines += ["_No actionable findings in this period._", ""] + _malware_md(malware)
-        return "\n".join(lines)
-
-    if stack_on:
-        lines += _stack_highlights_md(findings)
-
-    i = 0
+        lines += ["_No actionable findings in this period._", ""]
+    i, urgent, rest = 0, [], []
     for head, note, group in _by_section(findings):
-        lines += [f"## {head} ({len(group)})", "", f"_{note}_", ""]
+        part = urgent if any(map(is_exploited_now, group)) else rest
+        part += [f"## {head} ({len(group)})", "", f"_{note}_", ""]
         for f in group:
             i += 1
-            lines += _finding_md(i, f, stack_on)
+            part += _finding_md(i, f, stack_on)
     if left_out:
-        lines += [f"_{LEFT_OUT.format(left_out)}_", ""]
-    lines += _malware_md(malware)
+        rest += [f"_{LEFT_OUT.format(left_out)}_", ""]
+    lines += urgent + _changes_md(changes)
+    if stack_on:
+        lines += _stack_highlights_md(findings)
+    lines += rest + _breaches_md(breaches) + _campaigns_md(campaigns) + _malware_md(malware) + _scoreboard_md(scoreboard)
     if _uses_list(findings, scoreboard):
         lines += [f"_{LISTS_NOTE}_ <{LISTS_URL}>", ""]
     return "\n".join(lines)
@@ -1248,12 +1243,19 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
-def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> str:
-    return "\n".join(
-        f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
-        f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
-        + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>"
-        for head, note, group in _by_section(findings))
+def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> tuple[str, str]:
+    """(the "Exploited now" section, the other sections)."""
+    urgent, rest = "", ""
+    for head, note, group in _by_section(findings):
+        exploited = any(map(is_exploited_now, group))
+        part = (f'<section class="section"><h2 class="section-head{" exploited-head" if exploited else ""}">'
+                f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
+                + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>\n")
+        if exploited:
+            urgent += part
+        else:
+            rest += part
+    return urgent, rest
 
 
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
@@ -1271,31 +1273,27 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = _sections_html(findings, stack_on, cve_pages) if findings else (
-        '<div class="empty">No actionable findings in this period.</div>'
-    )
+    urgent, rest = _sections_html(findings, stack_on, cve_pages)
+    if not findings:
+        urgent = '<div class="empty">No actionable findings in this period.</div>'
+    if left_out:
+        rest += f'<p class="sb-muted">{_esc(LEFT_OUT.format(left_out))}</p>'
 
-    stack_stat = ""
+    stack_stat = stack_html = ""
     if stack_on:
         stack_hits = _stack_sorted(findings)
         stack_stat = (f'<div class="stat"><span class="stat-value stack">{len(stack_hits)}</span>'
                       f'<span class="stat-label">My Stack</span></div>')
         if stack_hits:
-            cards_html = (
+            stack_html = (
                 '<section class="section stack-section">'
                 f'<h2 class="section-head stack-head">🎯 My Stack <span class="section-count">{len(stack_hits)}</span></h2>'
-                + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits)
-                + '</section>\n<section class="section">'
-                f'<h2 class="section-head">All Findings <span class="section-count">{total}</span></h2>'
-                + cards_html + '</section>'
-            )
+                + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits) + '</section>\n')
 
-    cards_html = (private_stack.panel(stack_on) + _scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
-                  + _campaigns_html(campaigns) + cards_html)
-
-    if left_out:
-        cards_html += f'<p class="sb-muted">{_esc(LEFT_OUT.format(left_out))}</p>'
-    cards_html += _malware_html(malware)
+    # What to patch comes first, our own score last. Same order as the Markdown report.
+    cards_html = (private_stack.panel(stack_on) + urgent + _changes_html(changes) + stack_html + rest
+                  + _breaches_html(breaches) + _campaigns_html(campaigns) + _malware_html(malware)
+                  + _scoreboard_html(scoreboard))
     credit = (f'<br><a href="{LISTS_URL}" target="_blank" rel="noopener noreferrer">{LISTS_NOTE}</a>'
               if _uses_list(findings, scoreboard) else "")
     kev_warning = "" if kev_read else f'<div class="stale" role="status">⚠️ {_esc(KEV_UNREAD)}</div>'
