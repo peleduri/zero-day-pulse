@@ -439,4 +439,34 @@ breach_disclosures:
     - settlement
     - fined
 
+# ── Threat context ────────────────────────────────────────────────────────────
+# Tools, actors or campaigns worth explaining: a dated blurb, sources and matching
+# headlines. Context only: never affects the filter, zero-day labels, the watchlist
+# or Beat KEV. Add one only with a primary source and someone to review it.
+# Remove the whole section to turn it off.
+campaigns:
+  - name: ARTEX
+    # Whole-word, case-insensitive, title + summary ("cleartext" does not match)
+    aliases:
+      - artex
+    exclude_terms: []
+    blurb: >-
+      ARTEX is an AI pentest framework, released as open source in July 2026.
+      Microsoft says state-backed and criminal actors now abuse it, and that it
+      adds no new attack techniques. The FBI dates malicious use to at least
+      August 2026. Reported ways in include stolen credentials, leaked secrets,
+      password spraying and web app flaws. CrowdStrike says finding ARTEX is not
+      enough to attribute an attack. An ARTEX headline does not mean a zero-day.
+    as_of: "2026-12-23"
+    # Required. After this date the blurb is hidden and a warning logged; headlines stay.
+    review_by: "2027-02-01"
+    max_headlines: 10
+    links:
+      - title: Microsoft defender guidance
+        url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+      - title: FBI FLASH (PDF)
+        url: https://www.ic3.gov/CSA/2026/261113.pdf
+      - title: CrowdStrike explainer
+        url: https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/
+
 cisa_kev_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json

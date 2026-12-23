@@ -95,6 +95,14 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[breaches] skipped: {e}")
 
+    # Threat context: tags entries that mention a tracked tool/actor. Never fatal.
+    campaigns = []
+    try:
+        from pulse.campaigns import collect_campaigns
+        campaigns = collect_campaigns(entries)
+    except Exception as e:
+        logger.warning(f"[campaigns] skipped: {e}")
+
     findings = filter_zero_days(entries)
     logger.info(f"Findings after filter: {len(findings)}")
 
@@ -115,7 +123,8 @@ def main(argv=None) -> int:
     new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id)
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
-                         scoreboard=scoreboard, breaches=breaches)
+                         scoreboard=scoreboard, breaches=breaches,
+                         campaigns=campaigns)
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 

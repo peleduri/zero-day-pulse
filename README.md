@@ -70,6 +70,16 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 
 ---
 
+## Threat context
+
+Some stories matter but aren't vulnerabilities, like attackers using the ARTEX AI pentest framework. These get a short sourced blurb and their latest headlines, and cards that name them get a "Mentions ARTEX" badge.
+
+- Configured under `campaigns` in [`config/feeds.yaml`](config/feeds.yaml). Delete the section to turn it off.
+- Every blurb needs a `review_by` date. After it, the blurb is hidden until someone re-checks it.
+- It's context only. It never makes something a zero-day, and a mention doesn't mean that CVE was exploited with the tool.
+
+---
+
 ## Example output
 
 ```
@@ -211,6 +221,7 @@ zero-day-pulse/
 │   ├── intel.py             # CISA KEV catalog lookup + FIRST EPSS scores
 │   ├── filter.py            # Zero-day signal detection, dedup & sort
 │   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
+│   ├── campaigns.py         # Threat context: blurbs + headlines for tracked tools/actors
 │   ├── enrich.py            # Optional Parallel AI enrichment (off without a key)
 │   ├── report.py            # HTML dashboard + MD/JSON generation
 │   ├── state.py             # Watchlist state + "what changed" diff
@@ -222,7 +233,7 @@ zero-day-pulse/
 │   └── scoreboard.json      # Beat KEV numbers (auto-generated)
 ├── reports/
 │   ├── latest.md            # Latest report (Markdown)
-│   ├── latest.json          # Latest report (JSON, includes `changes` and `breaches`)
+│   ├── latest.json          # Latest report (JSON, includes `changes`, `breaches`, `campaigns`)
 │   └── changes.json         # This run's change list, stamped with run_id
 ├── state/
 │   ├── last_run.json        # Rolling 14-day CVE watchlist (created by the first run)
