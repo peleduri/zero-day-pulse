@@ -369,3 +369,18 @@ def test_out_of_range_date_does_not_lose_the_feed(monkeypatch):
             b"<item><title>fine</title></item></channel></rss>")
     monkeypatch.setattr(feeds.fetch, "get", lambda url, **kw: mock.Mock(content=body))
     assert [e["title"] for e in feeds.fetch_feed("X", "https://x.test", [], 24)] == ["odd", "fine"]
+
+
+def test_advisories_use_a_token_when_there_is_one(monkeypatch):
+    import pulse.feeds as feeds
+    calls = []
+
+    def get(url, **kw):
+        calls.append((url, kw["headers"].get("Authorization")))
+        return type("R", (), {"json": staticmethod(lambda: [])})
+    monkeypatch.setattr("pulse.fetch.get", get)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    feeds.fetch_github_advisories(24)
+    monkeypatch.setenv("GITHUB_TOKEN", "t0ken")
+    feeds.fetch_github_advisories(24)
+    assert calls == [("https://api.github.com/advisories", None), ("https://api.github.com/advisories", "Bearer t0ken")]

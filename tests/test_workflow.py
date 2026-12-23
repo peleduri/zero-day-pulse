@@ -89,6 +89,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("github.event_name == 'schedule'", cond)
         self.assertIn("github.ref_name == github.event.repository.default_branch", cond)
 
+    def test_the_job_that_reads_feeds_only_ever_gets_a_read_only_token(self):
+        collect = self.wf["jobs"]["collect"]
+        self.assertEqual(collect["permissions"], {"contents": "read"})
+        holders = [s["name"] for s in collect["steps"] if "github.token" in str(s)]
+        self.assertEqual(holders, ["Restore state from the data branch", "Run Zero Day Pulse"])
+
     def test_state_is_restored_before_collecting(self):
         names = [s["name"] for s in self.wf["jobs"]["collect"]["steps"]]
         self.assertLess(names.index("Restore state from the data branch"), names.index("Run Zero Day Pulse"))
