@@ -9,6 +9,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from pulse import private_stack
 from pulse.exploited import is_exploited_now
 from pulse.urls import clean_text, link_host, replace_surrogates, safe_url
 
@@ -845,7 +846,7 @@ def _finding_card(f: Dict, stack_on: bool = False, cve_pages=None) -> str:
     cve_html = " ".join(_cve_html(c, cve_pages) for c in cves) if cves else '<span class="no-cve">No CVE</span>'
 
     return textwrap.dedent(f"""\
-        <article class="card {card_cls}">
+        <article class="card {card_cls}"{private_stack.card_attrs(f)}>
           <div class="card-top">
             <div class="badges">{_card_badges_html(f, badge_html, stack_on)}</div>
             <h2 class="card-title">{title_html}</h2>
@@ -1004,11 +1005,11 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
 /* ── misc ── */
 .empty { text-align: center; color: var(--muted); padding: 3rem; font-size: .9rem; }
 footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.5rem; border-top: 1px solid var(--border); }
-"""
+""" + private_stack.CSS
 
 STALE_AFTER_HOURS = 13  # runs are 6 hours apart: two were missed
 
-# Only un-hides a banner; without JavaScript the page is complete, minus the warning.
+# Without JavaScript the page is complete, minus this warning and the private stack panel.
 _STALE_JS = """
 (function () {
   var made = document.getElementById("generated");
@@ -1016,13 +1017,14 @@ _STALE_JS = """
   if (Date.now() - Date.parse(made.dateTime) > %d * 3600000) banner.hidden = false;
 })();
 """ % STALE_AFTER_HOURS
+_PAGE_JS = _STALE_JS + private_stack.JS
 
 
 def _csp_hash(text: str) -> str:
     return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii") + "'"
 
 
-_CSP = (f"default-src 'none'; script-src {_csp_hash(_STALE_JS)}; style-src {_csp_hash(_CSS)}; "
+_CSP = (f"default-src 'none'; script-src {_csp_hash(_PAGE_JS)}; style-src {_csp_hash(_CSS)}; "
         "base-uri 'none'; form-action 'none'")
 
 # Kept out of the dedented page template: the hashes cover every space.
@@ -1041,7 +1043,7 @@ _HTML_HEAD = f"""<!DOCTYPE html>
   <style>{_CSS}</style>
 </head>
 """
-_HTML_TAIL = f"""<script id="stale-check">{_STALE_JS}</script>
+_HTML_TAIL = f"""<script id="page-script">{_PAGE_JS}</script>
 </body>
 </html>
 """
@@ -1095,7 +1097,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                 + cards_html + '</section>'
             )
 
-    cards_html = (_scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
+    cards_html = (private_stack.panel(stack_on) + _scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
                   + _campaigns_html(campaigns) + cards_html)
 
     if left_out:
