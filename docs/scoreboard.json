@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:59:05.076472+00:00",
+  "generated_at": "2026-12-23T17:11:03.696855+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -40,26 +40,26 @@
       "fair": {
         "all": {
           "counted": 47,
-          "beatable": 37,
+          "beatable": 31,
           "earlier": 5,
-          "not_beatable": 10,
+          "not_beatable": 16,
           "same_run": 0,
-          "same_day_or_late": 2,
-          "missed": 30,
-          "earlier_pct": 13.5,
-          "unknown_date": 22,
+          "same_day_or_late": 1,
+          "missed": 25,
+          "earlier_pct": 16.1,
+          "unknown_date": 2,
           "collecting": false
         },
         "edge": {
           "counted": 8,
-          "beatable": 8,
+          "beatable": 4,
           "earlier": 0,
-          "not_beatable": 0,
+          "not_beatable": 4,
           "same_run": 0,
           "same_day_or_late": 0,
-          "missed": 8,
+          "missed": 4,
           "earlier_pct": 0.0,
-          "unknown_date": 8,
+          "unknown_date": 0,
           "collecting": true
         }
       },
@@ -92,26 +92,26 @@
       "fair": {
         "all": {
           "counted": 47,
-          "beatable": 37,
+          "beatable": 31,
           "earlier": 5,
-          "not_beatable": 10,
+          "not_beatable": 16,
           "same_run": 0,
-          "same_day_or_late": 2,
-          "missed": 30,
-          "earlier_pct": 13.5,
-          "unknown_date": 22,
+          "same_day_or_late": 1,
+          "missed": 25,
+          "earlier_pct": 16.1,
+          "unknown_date": 2,
           "collecting": false
         },
         "edge": {
           "counted": 8,
-          "beatable": 8,
+          "beatable": 4,
           "earlier": 0,
-          "not_beatable": 0,
+          "not_beatable": 4,
           "same_run": 0,
           "same_day_or_late": 0,
-          "missed": 8,
+          "missed": 4,
           "earlier_pct": 0.0,
-          "unknown_date": 8,
+          "unknown_date": 0,
           "collecting": true
         }
       },
@@ -1216,15 +1216,15 @@
     "CVE-2026-139934": "missed",
     "CVE-2026-80325": "missed",
     "CVE-2026-80326": "missed",
-    "CVE-2026-145693": "same_day_or_late",
-    "CVE-2026-131530": "missed",
+    "CVE-2026-145693": "not_beatable",
+    "CVE-2026-131530": "not_beatable",
     "CVE-2026-142748": "missed",
-    "CVE-2026-144435": "missed",
-    "CVE-2026-145717": "missed",
+    "CVE-2026-144435": "not_beatable",
+    "CVE-2026-145717": "not_beatable",
     "CVE-2026-23871": "earlier",
     "CVE-2026-52910": "missed",
     "CVE-2026-0342": "missed",
-    "CVE-2026-105519": "missed",
+    "CVE-2026-105519": "not_beatable",
     "CVE-2026-136858": "earlier",
     "CVE-2026-147577": "missed",
     "CVE-2026-140097": "missed",
@@ -1245,7 +1245,7 @@
     "CVE-2025-46337": "missed",
     "CVE-2025-54249": "missed",
     "CVE-2026-120017": "missed",
-    "CVE-2026-131524": "missed",
+    "CVE-2026-131524": "not_beatable",
     "CVE-2026-142383": "missed",
     "CVE-2026-41225": "missed",
     "CVE-2026-58072": "earlier",
@@ -1269,6 +1269,34 @@
     "CVE-2026-145459": "same_day_or_late"
   },
   "annotations": {
+    "CVE-2025-29927": {
+      "cve_published": "2025-03-21",
+      "tries": 0
+    },
+    "CVE-2025-4123": {
+      "cve_published": "2025-05-22",
+      "tries": 0
+    },
+    "CVE-2025-4388": {
+      "cve_published": "2025-05-06",
+      "tries": 0
+    },
+    "CVE-2025-4576": {
+      "cve_published": "2025-08-08",
+      "tries": 0
+    },
+    "CVE-2025-46337": {
+      "cve_published": "2025-05-01",
+      "tries": 0
+    },
+    "CVE-2025-54249": {
+      "cve_published": "2025-09-09",
+      "tries": 0
+    },
+    "CVE-2026-133146": {
+      "cve_published": "2026-12-17",
+      "tries": 0
+    },
     "CVE-2026-145459": {
       "cve_published": "2026-12-21",
       "tries": 0
@@ -1293,11 +1321,19 @@
       "cve_published": "2026-12-18",
       "tries": 0
     },
+    "CVE-2026-151754": {
+      "cve_published": "2026-12-16",
+      "tries": 0
+    },
     "CVE-2026-152070": {
       "cve_published": "2026-12-17",
       "tries": 0
     },
     "CVE-2026-152079": {
+      "cve_published": "2026-12-17",
+      "tries": 0
+    },
+    "CVE-2026-154269": {
       "cve_published": "2026-12-17",
       "tries": 0
     },
@@ -1313,40 +1349,84 @@
       "cve_published": "2026-12-18",
       "tries": 0
     },
-    "CVE-2026-133146": {
-      "cve_published": "2026-12-17",
+    "CVE-2026-120017": {
+      "cve_published": "2026-11-10",
       "tries": 0
     },
-    "CVE-2026-151754": {
+    "CVE-2026-131524": {
       "cve_published": "2026-12-16",
       "tries": 0
     },
-    "CVE-2026-154269": {
-      "cve_published": "2026-12-17",
+    "CVE-2026-142383": {
+      "cve_published": "2026-12-09",
       "tries": 0
     },
-    "CVE-2025-29927": {
-      "cve_published": "2025-03-21",
+    "CVE-2026-41225": {
+      "cve_published": "2026-05-13",
       "tries": 0
     },
-    "CVE-2025-4123": {
-      "cve_published": "2025-05-22",
+    "CVE-2026-58073": {
+      "cve_published": "2026-08-04",
       "tries": 0
     },
-    "CVE-2025-4388": {
-      "cve_published": "2025-05-06",
+    "CVE-2026-86934": {
+      "cve_published": "2026-09-23",
       "tries": 0
     },
-    "CVE-2025-4576": {
-      "cve_published": "2025-08-08",
+    "CVE-2026-123903": {
+      "cve_published": "2026-11-26",
       "tries": 0
     },
-    "CVE-2025-46337": {
-      "cve_published": "2025-05-01",
+    "CVE-2026-142119": {
+      "cve_published": "2026-12-07",
       "tries": 0
     },
-    "CVE-2025-54249": {
-      "cve_published": "2025-09-09",
+    "CVE-2026-140097": {
+      "cve_published": "2026-11-30",
+      "tries": 0
+    },
+    "CVE-2026-0342": {
+      "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-105519": {
+      "cve_published": "2026-12-10",
+      "tries": 0
+    },
+    "CVE-2026-147577": {
+      "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-131530": {
+      "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-142748": {
+      "cve_published": "2026-12-08",
+      "tries": 0
+    },
+    "CVE-2026-144435": {
+      "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-145717": {
+      "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-52910": {
+      "cve_published": "2026-06-19",
+      "tries": 0
+    },
+    "CVE-2026-145693": {
+      "cve_published": "2026-12-07",
+      "tries": 0
+    },
+    "CVE-2026-139934": {
+      "cve_published": "2026-12-03",
+      "tries": 0
+    },
+    "CVE-2026-80325": {
+      "cve_published": "2026-12-02",
       "tries": 0
     }
   },
