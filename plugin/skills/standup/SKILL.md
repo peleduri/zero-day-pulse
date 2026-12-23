@@ -26,7 +26,7 @@ This is for defenders deciding what to patch first. Report status, affected and 
    - **EPSS:** `epss_crossed`, with old and new score.
    - **Ransomware flag:** `ransomware_flag`.
    - **Due:** rows in `kev_lead_times.json` with a `kev_due_date` in the next 7 days, soonest first, then those overdue by up to 7 days.
-   - **Fixes:** for the CVEs above, `packages` and `products` in `findings.json` give affected and fixed versions, when known.
+   - **Fixes:** for the CVEs above, `packages` and `products` in `findings.json` give affected and fixed versions, when known. Each names its `cve`: use only those of the CVE you report.
    - **Breaches:** entries in `breaches.json` published in the period.
 
 ## Answer

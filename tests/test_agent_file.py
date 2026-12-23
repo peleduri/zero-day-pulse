@@ -27,7 +27,8 @@ def inputs():
             "kev_date_added": "2026-12-20", "kev_due_date": "2026-12-23", "kev_vendor": "V", "kev_product": "P",
             "kev_ransomware": True, "epss": 0.5, "epss_percentile": 0.9, "campaigns": ["ARTEX"],
             "sources": [{"source": "Bleeping Computer", "link": "https://x.example/a", "cve_ids": ["CVE-2026-1000"]}],
-            "packages": [{"ecosystem": "npm", "name": "@scope/pkg", "affected": ">= 1.0.0, < 1.2.3", "fixed": "1.2.3"},
+            "packages": [{"ecosystem": "npm", "name": "@scope/pkg", "affected": ">= 1.0.0, < 1.2.3", "fixed": "1.2.3",
+                          "cve": "CVE-2026-1000", "branch_fixes": True},
                          {"ecosystem": "", "name": "Acme Gateway", "affected": "7.4.1; >= 8.0, < 8.2-h7",
                           "fixed": "8.2-h7"}],
             "ssvc": {"exploitation": "active", "automatable": "yes", "technical_impact": "total"},
@@ -224,7 +225,8 @@ def test_content():
                             "vendor": "Palo Alto Networks", "product": "PAN-OS"}
     # The second CVE keeps its own facts, not the finding's maximum
     assert f["cves"][1] == {"id": "CVE-2026-1001", "in_kev": False, "epss": 0.1, "first_seen": "2026-12-22T00:00:00Z"}
-    assert f["packages"] == [{"ecosystem": "npm", "name": "@scope/pkg", "affected": ">= 1.0.0, < 1.2.3", "fixed": "1.2.3"}]
+    assert f["packages"] == [{"ecosystem": "npm", "name": "@scope/pkg", "affected": ">= 1.0.0, < 1.2.3", "fixed": "1.2.3",
+                              "cve": "CVE-2026-1000", "branch_fixes": True}]
     assert f["products"] == [{"name": "Acme Gateway", "affected": "7.4.1; >= 8.0, < 8.2-h7", "fixed": "8.2-h7"}]
     assert f["sources"] == ["Bleeping Computer", "GitHub Security Advisories"]
     assert f["links"][-1] == "https://github.com/advisories/GHSA-2345-6789-cfgh"
@@ -297,6 +299,17 @@ def test_a_huge_advisory_does_not_block_the_file(monkeypatch):
     assert 0 < listed < 5 and files["findings.json"]["left_out"] == 5 - listed
 
 
+def test_last_known_kev_and_what_was_not_checked():
+    data = {**inputs(), "kev_lookup": None}
+    data["findings"][0].update(in_kev=False, kev_last_known=True, exploited_now=True, ssvc_unchecked=True)
+    data["state"]["cves"]["CVE-2026-1000"] = {"in_kev": True}
+    files = build(data)
+    strings(files)
+    f = files["findings.json"]["findings"][0]
+    assert f["cves"][0]["in_kev"] is True and f["exploited_now"] is True and f["ssvc_unchecked"] is True
+    assert files["status.json"]["available"]["kev_catalog"] is False
+
+
 def test_a_guess_is_left_out():
     data = inputs()
     for f in ({"title": "t", "exploited_now": True}, dict(data["findings"][0])):
@@ -308,7 +321,8 @@ def test_a_guess_is_left_out():
     ("package", "org.apache.logging.log4j:log4j-core", True), ("package", "github.com/a/b/v2", True),
     ("package", "@babel/traverse", True), ("package", "https://evil.example", False), ("package", "a b", False),
     ("affected", "= 1.0", True), ("affected", ">=1.0.0-rc.1,<2", True), ("affected", "< 1 || > 2", False),
-    ("affected", "all versions", True), ("affected", "all versions; run x", False), ("affected", "< 1; 2.0; …", False),
+    ("affected", "all versions", True), ("affected", "all versions; run x", False),
+    ("affected", "all versions except the fixed ones", True), ("affected", "all versions except yours", False), ("affected", "< 1; 2.0; …", False),
     ("affected", "< Zurich Patch 12", False), ("fixed", "2.0.0.RELEASE", True), ("fixed", "latest", False),
     ("fixed", "1.2; 2.3", True),
     ("product", "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense "

@@ -31,7 +31,7 @@ Then start a new session, or run `/reload-plugins`, and try `/zero-day-pulse:sta
 ## What it reads and sends
 
 - It reads `https://peleduri.github.io/zero-day-pulse/agent/v1/`: ids, dates, numbers and flags, without article titles or summaries. Names and versions there come from outside sources, so the skills treat them as data.
-- `triage-repo` reads only `package-lock.json` and `requirements*.txt` in the current repo. The comparison runs on your machine, and nothing about the repo is sent by the script. What it prints goes to the model you use, like any command output.
+- `triage-repo` reads only `package-lock.json`, pip requirements files and what those include, in the current repo. The comparison runs on your machine, and nothing about the repo is sent by the script. What it prints goes to the model you use, like any command output.
 - No hooks, no MCP server, nothing that runs at install, no API key.
 
 ## Limits

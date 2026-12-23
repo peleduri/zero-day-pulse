@@ -9,7 +9,7 @@ For AI agents and scripts: the same results without any text from a feed.
 
 ### Added
 - **Agent file** (`pulse/agent_file.py`): `agent/v1/` on Pages holds findings, changes, KEV lead times and breaches as JSON with schemas. Only ids, dates, numbers, flags and values from fixed lists. Names and versions are the one exception: they must fit a strict pattern and are marked `x-external`.
-- **Plugin** (`plugin/`, experimental) with three read-only skills: `standup`, `cve-status` and `triage-repo`. This repo is its marketplace. No hooks, no MCP server, no API key.
+- **Plugin** (`plugin/`, experimental) with three read-only skills: `standup`, `cve-status` and `triage-repo`. This repo is its marketplace. No hooks, no MCP server, no API key. `triage-repo` names every folder and included file it did not read.
 
 ## [0.7.0.0] - 2026-12-23
 

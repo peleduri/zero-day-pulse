@@ -71,7 +71,7 @@ EXTERNAL = {
     "package":  (r"@?[A-Za-z0-9](?:[A-Za-z0-9._:~-]|/(?!/))*", 128),
     # In both, "; " separates alternatives and ", " joins bounds that hold together
     "fixed":    (rf"{_VERSION}(?:; {_VERSION}){{0,6}}", 200),
-    "affected": (rf"all versions|{_RANGE}(?:; {_RANGE}){{0,6}}", 200),
+    "affected": (rf"all versions(?: except the fixed ones)?|{_RANGE}(?:; {_RANGE}){{0,6}}", 200),
 }
 
 _GHSA = r"GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}"
@@ -170,7 +170,8 @@ def _kev_fields(record) -> Dict:
 def _package(p: Dict) -> Optional[Dict]:
     """An installable package, or without an ecosystem a vendor's product."""
     eco = str(p.get("ecosystem") or "").strip().lower()
-    versions = _known(affected=_external("affected", p.get("affected")), fixed=_external("fixed", p.get("fixed")))
+    versions = _known(affected=_external("affected", p.get("affected")), fixed=_external("fixed", p.get("fixed")),
+                      cve=_match(_CVE, p.get("cve")), branch_fixes=True if p.get("branch_fixes") is True else None)
     if not eco:
         name = _external("vendor", p.get("name"))      # vendor and product, the shorter limit
         return {"name": name, **versions} if name else None
@@ -215,7 +216,8 @@ def _finding(f: Dict, kev_lookup, epss, watched: Dict, sources) -> Optional[Dict
         "links": [f"https://nvd.nist.gov/vuln/detail/{c}" for c in cves[:MAX_CVES]]
                  + ([f"https://github.com/advisories/{ghsa}"] if ghsa else []),
         **_known(ghsa=ghsa, exploited_now=flag("exploited_now"),
-                 kev_forensic_triage=flag("kev_forensic_triage")),
+                 kev_forensic_triage=flag("kev_forensic_triage"),
+                 ssvc_unchecked=True if f.get("ssvc_unchecked") is True else None),
     }
     if len(cves) > MAX_CVES:
         out["cves_left_out"] = len(cves) - MAX_CVES
@@ -421,13 +423,16 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
     }
     cve_item = _obj({
         "id": cve,
-        "in_kev": _t("boolean", "In CISA's Known Exploited Vulnerabilities catalog; null if it could not be read.", True),
+        "in_kev": _t("boolean", "In CISA's Known Exploited Vulnerabilities catalog. If available.kev_catalog "
+                                      "is false, the last known value, or null.", True),
         "epss": _t("number", "FIRST's estimate of exploitation in the next 30 days; null if unknown.", True,
                    minimum=0, maximum=1),
         "epss_percentile": score,
         "first_seen": {**stamp, "description": "When this project first listed the CVE."}, **kev,
     }, ("epss_percentile", "first_seen", *kev))
-    versions = {"affected": _ext("affected", "the advisory"), "fixed": _ext("fixed", "the advisory")}
+    versions = {"affected": _ext("affected", "the advisory"), "fixed": _ext("fixed", "the advisory"),
+                "cve": {**cve, "description": "The CVE these versions belong to. A finding can hold several."},
+                "branch_fixes": _t("boolean", "true: some branches have earlier fixes than \"fixed\", see the advisory.")}
     package = _obj({"ecosystem": _enum(ECOSYSTEMS), "name": _ext("package", "the advisory"), **versions}, versions)
     product = _obj({"name": _ext("vendor", "the CVE record (vendor and product)"), **versions}, versions)
     finding = _obj({
@@ -439,6 +444,7 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
         "exploited_now": _t("boolean", "In KEV, reported as exploited, active in CISA's SSVC, or on the EU list. "
                                        "false: no such report found, which is not proof of none."),
         "kev_forensic_triage": _t("boolean", "CISA asks agencies to check for signs of compromise."),
+        "ssvc_unchecked": _t("boolean", "true: CISA's SSVC data could not be checked for every CVE in this run."),
         "cves_left_out": count,
         "packages": _list(package, "Missing means no version data, not \"no package affected\"."),
         "products": _list(product, "Vendor products, which no package manager installs."),
@@ -447,7 +453,7 @@ def schemas(sources, base_url: str = BASE_URL) -> Dict[str, Dict]:
         "ssvc": _obj({k: _enum(v) for k, v in SSVC.items()}, tuple(SSVC), "CISA's SSVC decision points."),
         "exploited_claims": _list(_obj({"by": _enum(CLAIM_SOURCES), "date": day}, ("date",)),
                                   "Who lists it as exploited, and since when."),
-    }, ("ghsa", "exploited_now", "kev_forensic_triage", "cves_left_out", "packages", "products",
+    }, ("ghsa", "exploited_now", "kev_forensic_triage", "ssvc_unchecked", "cves_left_out", "packages", "products",
         "packages_left_out", "ssvc", "exploited_claims"))
     change = _obj({
         "date": stamp, "kind": _enum(("entered_kev", "epss_crossed", "ransomware_flag")), "cve": cve, **kev,

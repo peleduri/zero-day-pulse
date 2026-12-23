@@ -134,7 +134,8 @@ def test_requirement_that_cannot_be_compared(tmp_path, line, reason):
 def test_lines_without_a_package_are_counted(tmp_path):
     text = "-r other.txt\n-e .\nhttps://x.example/foo-1.0.whl\n./local\n--index-url https://x.example\n\n# foo==1.0\n"
     out = run(tmp_path, {"requirements.txt": text}, published(pkg("foo", eco="pip"), pkg("https", eco="pip")))
-    assert out["counts"]["locked_packages_without_exact_version"] == 4
+    assert out["counts"]["locked_packages_without_exact_version"] == 3
+    assert "Included but not read: other.txt (-r in requirements.txt)." in out["warnings"]
     assert out["check"] == out["could_not_compare"] == []
 
 
@@ -354,3 +355,84 @@ def test_packages_the_feed_left_out_are_reported(tmp_path):
     assert out["counts"]["packages_left_out_by_the_feed"] == 12
     assert any("left out 12 packages" in w for w in out["warnings"])
     assert not any("left out" in w for w in run(tmp_path, {}, published(pkg("a")))["warnings"])
+
+
+# ── nothing is skipped in silence ─────────────────────────────────────────────
+
+FOO = "foo==1.0\n"
+
+
+def pip_run(tmp_path, files):
+    return run(tmp_path, files, published(pkg("foo", eco="pip")))
+
+
+@pytest.mark.parametrize("name", ["dev-requirements.txt", "requirements/base.txt", "Requirements-Test.TXT",
+                                  "api/requirements/prod.txt", "requirements_dev.txt"])
+def test_common_requirements_names_are_read(tmp_path, name):
+    out = pip_run(tmp_path, {"requirements.txt": "bar==1.0\n", name: FOO})
+    assert out["check"][0]["files"] == [name] and out["warnings"] == []
+
+
+def test_included_files_are_read_or_named(tmp_path):
+    (tmp_path / "outside.txt").write_text(FOO)
+    out = pip_run(tmp_path, {
+        "requirements.txt": "-r deps/a.in\n-c pins.txt\n--requirement=gone.txt\n-r ../outside.txt\n-r https://x.example/r.txt\n",
+        "deps/a.in": FOO + "-r ../requirements.txt\n", "pins.txt": "foo==0.9\n"})
+    assert out["files_read"] == ["requirements.txt", "deps/a.in"] and out["check"][0]["files"] == ["deps/a.in"]
+    assert out["warnings"][0] == "gone.txt could not be opened: not checked."
+    w = out["warnings"][1]
+    assert w.startswith("Included but not read: ")
+    for part in ("pins.txt (-c in requirements.txt)", "gone.txt (-r in requirements.txt)",
+                 "a file or address outside the repo (-r in requirements.txt)"):
+        assert part in w
+    assert "outside.txt" not in json.dumps(out)
+
+
+def test_an_include_through_a_link_is_not_read(tmp_path):
+    (tmp_path / "secret").mkdir()
+    (tmp_path / "secret" / "x.txt").write_text(FOO)
+    (tmp_path / "repo").mkdir()
+    (tmp_path / "repo" / "sub").symlink_to(tmp_path / "secret")
+    out = pip_run(tmp_path, {"requirements.txt": "-r sub/x.txt\n"})
+    assert out["check"] == [] and "outside the repo" in out["warnings"][-1]
+    assert "1 linked folders were not followed: sub." in out["warnings"]
+
+
+def test_folders_too_deep_are_named(tmp_path):
+    deep = "/".join("abcdefghijklm")
+    out = pip_run(tmp_path, {"requirements.txt": "bar==1.0", deep + "/requirements.txt": FOO, "a/b/c/d/e/f/g/requirements.txt": FOO})
+    assert out["check"][0]["files"] == ["a/b/c/d/e/f/g/requirements.txt"]
+    assert any(w.startswith("1 folders below level 10 were not searched: ") for w in out["warnings"])
+
+
+def test_an_empty_result_always_says_what_was_not_checked(tmp_path):
+    for n, files in enumerate(({}, {"package-lock.json": '{"lockfileVersion": 3, "packages": {"": {}}}'},
+                               {"requirements.txt": "# nothing\n"}, {"requirements.txt": "-r x.txt\n"}, {"yarn.lock": "x"})):
+        out = run(tmp_path / str(n), files, published(pkg("foo", eco="pip"))) if (tmp_path / str(n)).mkdir() is None else None
+        assert out["check"] == [] and out["warnings"], files
+        assert "node_modules" in out["folders_never_searched"]
+
+
+def test_empty_packages_with_dependencies_is_read(tmp_path):
+    lock = {"lockfileVersion": 2, "packages": {}, "dependencies": {"a": {"version": "1.0.0"}}}
+    for n, packages in enumerate(({}, {"": {"name": "app"}})):
+        (tmp_path / str(n)).mkdir()
+        out = run(tmp_path / str(n), {"package-lock.json": json.dumps({**lock, "packages": packages})}, published(pkg("a")))
+        assert names(out["check"]) == [("a", "1.0.0")]
+
+
+@pytest.mark.parametrize("installed,affected,expected", [
+    ("1.2.5", "<= 1.2", None), ("1.2.5", "= 1.2", None), ("10.4.0", "<= 10", None), ("1.2.5", "> 1.2", None),
+    ("1.3.0", "<= 1.2", False), ("1.1.9", "<= 1.2", True), ("1.2.5", "<= 1.2.4", False), ("1.2.5", "< 1.2", False),
+    ("1.2.5", "<= 1.2; >= 1.2.4", True), ("1.2.5", "all versions except the fixed ones", None)])
+def test_short_npm_bounds_are_not_guessed(installed, affected, expected):
+    assert tr.in_range("npm", installed, affected) is expected
+    assert tr.in_range("pip", "1.2.5", "<= 1.2") is False       # PEP 440 is exact
+
+
+def test_a_row_names_only_the_cve_its_versions_belong_to(tmp_path):
+    a, b = "CVE-2026-1000", "CVE-2026-1001"
+    f = {"cves": [{"id": a, "in_kev": True, "epss": 0.9}, {"id": b, "in_kev": False, "epss": 0.1}],
+         "packages": [{**pkg("x"), "cve": a}, {**pkg("y"), "cve": b}]}
+    out = run(tmp_path, {"package-lock.json": npm_lock({"x": "1.0.0", "y": "1.0.0"})}, published(findings=[f]))
+    assert [(r["name"], [c["id"] for c in r["cves"]]) for r in out["check"]] == [("x", [a]), ("y", [b])]

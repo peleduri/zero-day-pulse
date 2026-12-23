@@ -5,8 +5,8 @@
 
 For defenders deciding what to patch first. Standard library only, Python 3.8+.
 
-* Reads package-lock.json (npm) and requirements*.txt (pip) inside REPO_FOLDER and
-  nothing else in it. Runs no package manager and writes nothing.
+* Reads package-lock.json (npm), *requirements*.txt, .txt files in a requirements folder
+  and the files they include with -r (pip), all inside REPO_FOLDER, and nothing else in it. Runs no package manager and writes nothing.
 * Makes one request, to the fixed URL below, with nothing about the repo in it. The
   comparison happens on this machine.
 * Treats lockfiles and the download as hostile: sizes are capped, links are not
@@ -30,7 +30,8 @@ MAX_DOWNLOAD = 5_000_000
 MAX_LOCKFILE = 50_000_000
 MAX_FILES = 100
 MAX_FOLDERS = 20_000
-MAX_DEPTH = 6
+MAX_DEPTH = 10
+MAX_NAMED = 10              # paths named in one warning
 MAX_ROWS = 200              # per list in the output
 STALE_AFTER_HOURS = 13
 NOTE = ("A package that is not in this result was not matched. That never means it is safe: "
@@ -41,14 +42,15 @@ OTHER_LOCKFILES = {"npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lo
                    "poetry.lock", "Pipfile.lock", "pdm.lock", "pylock.toml", "go.sum", "Cargo.lock", "Gemfile.lock",
                    "composer.lock", "packages.lock.json", "gradle.lockfile", "mix.lock", "pubspec.lock",
                    "Package.resolved"}
-_REQUIREMENTS_RE = re.compile(r"requirements[A-Za-z0-9_.-]{0,60}\.txt")
+_REQUIREMENTS_RE = re.compile(r"(?=.{1,100}\Z)[^/\\]*requirements[^/\\]*\.txt", re.IGNORECASE)
+_INCLUDE_RE = re.compile(r"(-r|--requirement|-c|--constraint)(?:\s*=\s*|\s+|(?<=-[rc]))(.+)")
 _PLAIN_PATH_RE = re.compile(r"[A-Za-z0-9@_.-]{1,60}(?:/[A-Za-z0-9@_.-]{1,60}){0,7}")
 
 # The same patterns as the published schema
 _VERSION = r"v?[0-9][0-9A-Za-z.+_~-]{0,47}"
 _BOUND = r"(?:(?:<=|>=|<|>|=) ?)?" + _VERSION
 _RANGE = _BOUND + r"(?:, ?" + _BOUND + r"){0,3}"
-_AFFECTED_RE = re.compile(r"all versions|" + _RANGE + r"(?:; " + _RANGE + r"){0,6}")
+_AFFECTED_RE = re.compile(r"all versions(?: except the fixed ones)?|" + _RANGE + r"(?:; " + _RANGE + r"){0,6}")
 _FIXED_RE = re.compile(_VERSION + r"(?:; " + _VERSION + r"){0,6}")
 _NAME_RE = re.compile(r"@?[A-Za-z0-9](?:[A-Za-z0-9._~-]|/(?!/)){0,127}")
 _CVE_RE = re.compile(r"CVE-[0-9]{4}-[0-9]{4,19}")
@@ -126,6 +128,13 @@ def _inside(key, bounds):
     return all(tests[op](b) for op, b in bounds)
 
 
+def _same_start(installed, bound):
+    """npm reads "<= 1.2" as "up to every 1.2.x", other tools as "up to 1.2.0". For a version
+    that begins with such a shorter bound, the published range does not say which."""
+    a, b = re.findall(r"[0-9]+", installed)[:3], re.findall(r"[0-9]+", bound.partition("-")[0])
+    return len(b) < 3 and [int(n) for n in a[:len(b)]] == [int(n) for n in b]
+
+
 def in_range(ecosystem, installed, affected):
     """True, False, or None when that cannot be said with confidence."""
     parse = PARSERS[ecosystem]
@@ -137,15 +146,17 @@ def in_range(ecosystem, installed, affected):
     key, final, is_pre = version
     unsure = False
     for part in affected.split("; "):
-        bounds = []
+        bounds, short = [], False
         for bound in part.split(","):
             m = re.fullmatch(r" ?(<=|>=|<|>|=)? ?(.+)", bound)
             limit = parse(m.group(2)) if m else None
             if limit is None:
                 bounds = None
                 break
-            bounds.append((m.group(1) or "=", limit[0]))
-        if bounds is None:
+            op = m.group(1) or "="
+            bounds.append((op, limit[0]))
+            short = short or (ecosystem == "npm" and op in ("<=", "=", ">") and _same_start(installed, m.group(2)))
+        if bounds is None or short:
             unsure = True
         elif _inside(key, bounds):
             return True
@@ -160,22 +171,46 @@ def pip_name(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
+def named(paths, root):
+    """"a, b and 3 more", for a warning."""
+    names = sorted({shown(p, root) for p in paths})
+    more = len(paths) - min(len(names), MAX_NAMED)
+    return ", ".join(names[:MAX_NAMED]) + (" and %d more" % more if more > 0 else "")
+
+
 def find_files(root):
-    """(lockfiles, other lockfile names seen, problems). Never follows a link."""
+    """(lockfiles, other lockfile names seen, problems). Never follows a link. Whatever is
+    not searched is a problem to report, except SKIP_FOLDERS."""
     found, others, problems, folders = [], set(), [], 0
-    for folder, subfolders, names in os.walk(root, followlinks=False):
+    deep, linked, closed = [], [], []
+    for folder, subfolders, names in os.walk(root, followlinks=False, onerror=lambda e: closed.append(e.filename)):
         folders += 1
         rel = os.path.relpath(folder, root)
         depth = 0 if rel == "." else rel.count(os.sep) + 1
-        subfolders[:] = [] if depth >= MAX_DEPTH else sorted(d for d in subfolders if d not in SKIP_FOLDERS)
+        inside = sorted(d for d in subfolders if d not in SKIP_FOLDERS)
+        linked += [os.path.join(folder, d) for d in inside if os.path.islink(os.path.join(folder, d))]
+        if depth >= MAX_DEPTH:
+            deep += [os.path.join(folder, d) for d in inside if not os.path.islink(os.path.join(folder, d))]
+            inside = []
+        subfolders[:] = inside
         if folders > MAX_FOLDERS or len(found) >= MAX_FILES:
             problems.append("Too many folders or files: the rest of the repo was not searched.")
             break
+        in_requirements = os.path.basename(folder).lower() == "requirements" and rel != "."
         for name in sorted(names):
             if name in OTHER_LOCKFILES:
                 others.add(name)
-            elif name == "package-lock.json" or _REQUIREMENTS_RE.fullmatch(name):
+            elif (name == "package-lock.json" or _REQUIREMENTS_RE.fullmatch(name)
+                    or (in_requirements and name.lower().endswith(".txt"))):
                 found.append(os.path.join(folder, name))
+    if len(found) > MAX_FILES:
+        problems.append("%d lockfiles over the limit of %d were not read." % (len(found) - MAX_FILES, MAX_FILES))
+    if deep:
+        problems.append("%d folders below level %d were not searched: %s." % (len(deep), MAX_DEPTH, named(deep, root)))
+    if linked:
+        problems.append("%d linked folders were not followed: %s." % (len(linked), named(linked, root)))
+    if closed:
+        problems.append("%d folders could not be opened: %s." % (len(closed), named(closed, root)))
     return found[:MAX_FILES], sorted(others), problems
 
 
@@ -223,12 +258,17 @@ def read_npm(text):
         else:
             out.append((name, None, "no readable version in the lockfile"))
 
-    if isinstance(lock.get("packages"), dict):
-        for place, p in lock["packages"].items():
+    if not isinstance(lock.get("packages", {}), dict):
+        raise Problem("has no package list")
+    # Some tools leave "packages" empty and fill "dependencies"
+    if any("node_modules/" in place for place in lock.get("packages", {})) or not lock.get("dependencies"):
+        for place, p in lock.get("packages", {}).items():
             # Paths outside node_modules are the repo's own packages; a link points to one
             if isinstance(p, dict) and "node_modules/" in place and not p.get("link"):
                 add(p.get("name") or place.rpartition("node_modules/")[2], p.get("version"), p.get("resolved"))
         return out
+    if not isinstance(lock["dependencies"], dict):
+        raise Problem("has no package list")
     todo = [lock["dependencies"]]
     while todo:
         for name, p in todo.pop().items():
@@ -252,7 +292,7 @@ def read_pip(text):
         if not line:
             continue
         if line.startswith("-"):
-            if re.match(r"(?:-r|-c|--requirement|--constraint|-e|--editable)", line):
+            if re.match(r"(?:-e|--editable)", line):      # -r and -c: see included()
                 out.append(("", None, "line that points elsewhere"))
             continue
         m = None if re.match(r"[A-Za-z+]+:", line) else _REQUIREMENT_RE.fullmatch(line)
@@ -309,7 +349,8 @@ def load_findings(data):
                     cve["kev_due_date"] = due
                 cves.append(cve)
         packages = [{"ecosystem": p["ecosystem"], "name": p["name"],
-                     "affected": fits(_AFFECTED_RE, p.get("affected")), "fixed": fits(_FIXED_RE, p.get("fixed"))}
+                     "affected": fits(_AFFECTED_RE, p.get("affected")), "fixed": fits(_FIXED_RE, p.get("fixed")),
+                     "cve": fits(_CVE_RE, p.get("cve"))}
                     for p in dicts(f.get("packages"))
                     if p.get("ecosystem") in tuple(PARSERS) and fits(_NAME_RE, p.get("name"))]
         left = f.get("packages_left_out")
@@ -328,13 +369,16 @@ def compare(findings, installed):
         by_package = {}
         for p in f["packages"]:
             name = pip_name(p["name"]) if p["ecosystem"] == "pip" else p["name"]
-            by_package.setdefault((p["ecosystem"], name), []).append(p)
-        for key, published in by_package.items():
+            by_package.setdefault((p["ecosystem"], name, p["cve"]), []).append(p)
+        for (ecosystem, name, cve), published in by_package.items():
+            key = (ecosystem, name)
+            # The versions belong to this CVE. Without one, to the finding as a whole
+            cves = [c for c in f["cves"] if c["id"] == cve] or f["cves"]
             for (version, reason), files in sorted(installed.get(key, {}).items(), key=str):
                 row = {"ecosystem": key[0], "name": published[0]["name"], "installed": version,
                        "affected": [p["affected"] for p in published if p["affected"]],
                        "fixed": [p["fixed"] for p in published if p["fixed"]],
-                       "cves": f["cves"], "ghsa": f["ghsa"], "files": sorted(files)}
+                       "cves": cves, "ghsa": f["ghsa"], "files": sorted(files)}
                 results = [None if version is None or not p["affected"] else in_range(key[0], version, p["affected"])
                            for p in published]
                 if True in results:
@@ -353,17 +397,45 @@ def compare(findings, installed):
     return sorted(check, key=urgency), sorted(unsure, key=urgency), outside
 
 
+def included(text, path, root):
+    """[(kind, file inside the repo or None)] for every -r and -c line."""
+    out = []
+    for line in re.sub(r"\\\r?\n", "", text).splitlines():
+        m = _INCLUDE_RE.match(re.sub(r"(?:^|\s)#.*", "", line[:20_000]).strip())
+        if not m:
+            continue
+        kind, name = ("-r" if m.group(1) in ("-r", "--requirement") else "-c"), m.group(2).strip().strip("\"'")
+        target = None
+        if "\0" not in name and len(name) < 1000 and not re.match(r"[A-Za-z][A-Za-z0-9+.-]+:", name):
+            place = os.path.normpath(os.path.join(os.path.dirname(path), name))
+            rel = os.path.relpath(place, root) if os.path.splitdrive(place)[0] == os.path.splitdrive(root)[0] else ".."
+            if rel.split(os.sep)[0] != os.pardir and os.path.realpath(place) == os.path.join(os.path.realpath(root), rel):
+                target = place
+        out.append((kind, target))
+    return out
+
+
 def triage(root, data, now=None):
     now = now or datetime.now(timezone.utc)
     if not os.path.isdir(root):
         raise Problem("The repo folder does not exist.")
+    root = os.path.abspath(root)
     generated, findings = load_findings(data)
-    paths, others, warnings = find_files(root)
+    todo, others, warnings = find_files(root)
     installed, read, count, loose = {}, [], 0, 0
-    for path in paths:
+    done, includes = set(), []
+    while todo:
+        path = todo.pop(0)
+        if path in done:
+            continue
+        done.add(path)
+        if len(done) > MAX_FILES:
+            warnings.append("Too many included files: %s and others were not read." % shown(path, root))
+            break
         npm = os.path.basename(path) == "package-lock.json"
         try:
-            entries = (read_npm if npm else read_pip)(read_file(path))
+            text = read_file(path)
+            entries = (read_npm if npm else read_pip)(text)
         except Problem as e:
             warnings.append("%s %s: not checked." % (shown(path, root), e))
             continue
@@ -371,12 +443,30 @@ def triage(root, data, now=None):
             warnings.append("%s could not be opened: not checked." % shown(path, root))
             continue
         read.append(shown(path, root))
+        if not npm:
+            for kind, target in included(text, path, root):
+                includes.append((read[-1], kind, target))
+                if kind == "-r" and target:
+                    todo.append(target)
+            if not entries and text.strip() and not any(source == read[-1] for source, _, _ in includes):
+                warnings.append("%s names no package." % read[-1])
+        elif not entries:
+            warnings.append("%s lists no installed package." % read[-1])
         for name, version, reason in entries:
             count += 1
             loose += version is None
             installed.setdefault(("npm" if npm else "pip", name), {}).setdefault((version, reason), set()).add(read[-1])
+    unread = {}
+    for source, kind, target in includes:
+        if target is None or shown(target, root) not in read:
+            name = "a file or address outside the repo" if target is None else shown(target, root)
+            unread.setdefault("%s (%s in %s)" % (name, kind, source), None)
+    if unread:
+        lines = list(unread)
+        warnings.append("Included but not read: %s%s." % (
+            ", ".join(lines[:MAX_NAMED]), " and %d more" % (len(lines) - MAX_NAMED) if len(lines) > MAX_NAMED else ""))
     if not read:
-        warnings.append("No package-lock.json or requirements*.txt was read, so nothing was compared.")
+        warnings.append("No package-lock.json or requirements .txt file was read, so nothing was compared.")
     if others:
         warnings.append("Not supported, so not checked: %s." % ", ".join(others))
     left_out = sum(f["left_out"] for f in findings)
@@ -392,7 +482,7 @@ def triage(root, data, now=None):
         warnings.append("Only the first %d rows of a list are shown." % MAX_ROWS)
     return {
         "note": NOTE, "data_generated_at": generated.strftime("%Y-%m-%dT%H:%M:%SZ"), "data_age_hours": age,
-        "warnings": warnings, "files_read": read,
+        "warnings": warnings, "files_read": read, "folders_never_searched": sorted(SKIP_FOLDERS),
         "counts": {"check": len(check), "could_not_compare": len(unsure),
                    "matched_outside_the_affected_range": outside,
                    "locked_packages": count, "locked_packages_without_exact_version": loose,
