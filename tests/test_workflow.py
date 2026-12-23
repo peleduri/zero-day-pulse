@@ -1,4 +1,7 @@
+import os
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -40,6 +43,7 @@ class WorkflowTests(unittest.TestCase):
     def test_least_privilege_per_job(self):
         self.assertEqual(self.wf["permissions"], {})
         self.assertEqual({n: j["permissions"] for n, j in self.wf["jobs"].items()}, {
+            "guard": {"contents": "read"},
             "test": {"contents": "read"},
             "collect": {"contents": "read"},
             "publish": {"contents": "write", "actions": "read"},
@@ -107,6 +111,39 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("${{", script)  # nothing interpolated into JS source
         self.assertIn("issues.update", script)
         self.assertIn("🚨 Zero Day Pulse — Active Vulnerability Tracker", script)
+
+    def test_schedule_and_guard(self):
+        on = self.wf[True]  # YAML 1.1 reads the key `on` as a boolean
+        self.assertEqual(on["schedule"], [{"cron": "17 */3 * * *"}])
+        self.assertEqual(self.wf["jobs"]["test"]["needs"], "guard")
+        self.assertEqual(self.wf["jobs"]["test"]["if"], "${{ needs.guard.outputs.run == 'true' }}")
+
+    def _bash(self, step, env, **stubs):
+        """Run a step's script with python stubbed out: (exit code, output, $GITHUB_OUTPUT)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "out")
+            out.touch()
+            funcs = "".join(f"{name}() {{ {body}; }}\n" for name, body in stubs.items())
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", funcs + self.steps[step]["run"]], cwd=tmp,
+                               env={"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(out), **env},
+                               capture_output=True, text=True)
+            return r.returncode, r.stdout, out.read_text()
+
+    def test_guard_step_only_checks_scheduled_runs(self):
+        stub = {"python3": 'echo run=false'}
+        self.assertEqual(self._bash("guard", {"EVENT": "workflow_dispatch"}, **stub)[2], "run=true\n")
+        # The branch script does not exist in the temp dir, like a failed restore
+        code, _, out = self._bash("guard", {"EVENT": "schedule"}, **stub)
+        self.assertEqual((code, out), (0, "run=false\n"))
+
+    def test_lookback_passed_only_when_set(self):
+        self.assertEqual(self.wf[True]["workflow_dispatch"]["inputs"]["lookback_hours"]["default"], "")
+        stub = {"python": 'echo "$*"'}
+        run = lambda v: self._bash("pulse", {"LOOKBACK_HOURS": v}, **stub)[:2]
+        self.assertEqual(run(""), (0, "main.py --output-dir reports\n"))
+        self.assertEqual(run("48"), (0, "main.py --output-dir reports --lookback-hours 48\n"))
+        for bad in ("-1", "0", "1.5", "24 --state-file x", "$(id)", "1\n2", "99999", "x"):
+            self.assertEqual(run(bad), (1, ""), bad)
 
     def test_tests_run_before_pipeline(self):
         self.assertEqual(self.wf["jobs"]["collect"]["needs"], "test")

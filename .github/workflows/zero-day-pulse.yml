@@ -10,19 +10,51 @@ concurrency:
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    # Off the hour and more often than needed: GitHub starts scheduled runs late or drops
+    # them. The guard job skips one when the last report is under 4 hours old.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       lookback_hours:
-        description: 'Hours to look back for new vulnerabilities'
-        default: '24'
+        description: 'Hours to look back (empty = automatic)'
+        default: ''
         required: false
 
 # Trust boundary: `collect` parses untrusted feeds and runs third-party packages, so it
 # never holds a write token. `publish` holds one, installs nothing, and treats the
 # artifact from `collect` as hostile (scripts/validate_artifact.py).
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Check the age of the last report
+        id: guard
+        # Manual runs always go. If the data branch cannot be read, the run goes too.
+        env:
+          EVENT: ${{ github.event_name }}
+          GIT_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$EVENT" == schedule ]]; then
+            scripts/data_branch.sh restore _data || true
+            python3 -I scripts/schedule_guard.py _data/reports/latest.json | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: guard
+    if: ${{ needs.guard.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -86,11 +118,17 @@ jobs:
         id: pulse
         # C1: inputs passed via env vars, never interpolated into the shell command
         env:
-          LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours || '24' }}
+          LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours }}
         run: |
-          python main.py \
-            --lookback-hours "$LOOKBACK_HOURS" \
-            --output-dir reports
+          args=(--output-dir reports)
+          if [[ -n "$LOOKBACK_HOURS" ]]; then
+            if ! [[ "$LOOKBACK_HOURS" =~ ^[1-9][0-9]{0,3}$ ]]; then
+              echo "lookback_hours must be a whole number from 1 to 9999" >&2
+              exit 1
+            fi
+            args+=(--lookback-hours "$LOOKBACK_HOURS")
+          fi
+          python main.py "${args[@]}"
 
       - name: Pack the allowed files
         run: python scripts/validate_artifact.py pack . out --run-id "$GITHUB_RUN_ID"
