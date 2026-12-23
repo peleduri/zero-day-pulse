@@ -52,6 +52,7 @@ def main(argv=None) -> int:
     from pulse.intel  import load_kev_catalog, fetch_epss, annotate_kev, annotate_epss
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
+    from pulse.limits import cap_entries
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
     from pulse.state  import auto_lookback_hours, advance_coverage
@@ -80,9 +81,11 @@ def main(argv=None) -> int:
         failing_feeds = record_health(feed_results, args.output_dir, args.health_file)
     except Exception as e:
         logger.warning(f"[health] skipped: {e}")
+
     if not entries:
         logger.error("No entries collected — check network connectivity")
         return 1
+    entries = cap_entries(entries)
     covered = advance_coverage(state, started, datetime.now(timezone.utc), lookback, entries)
 
     # Pre-gate: CVE ids for every entry, then KEV lookup so old KEV CVEs pass the gate.

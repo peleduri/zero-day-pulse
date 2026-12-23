@@ -4,7 +4,8 @@
 tracked individually::
 
     {stack_terms_hash, generated_at, run_id, covered_until,
-     cves: {CVE: {first_seen, last_seen, in_kev, epss, stack_match, stack_terms_hash}}}
+     cves: {CVE: {first_seen, last_seen, in_kev, epss, stack_match, stack_terms_hash,
+                  sources}}}
 
 Each run re-checks the whole watchlist against the fresh KEV catalog and EPSS
 scores and emits only changes:
@@ -26,10 +27,12 @@ import logging
 import math
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from pulse.limits import MAX_NEW_CVES_PER_SOURCE, fair_keep
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
@@ -75,6 +78,7 @@ def _num(v) -> Optional[float]:
 def _clean_entry(raw: Dict) -> Dict:
     sm = raw.get("stack_match")
     in_kev = raw.get("in_kev")
+    src = raw.get("sources")     # absent in older state files
     return {
         "first_seen":       str(raw.get("first_seen") or ""),
         "last_seen":        str(raw.get("last_seen") or raw.get("first_seen") or ""),
@@ -82,6 +86,7 @@ def _clean_entry(raw: Dict) -> Dict:
         "epss":             _num(raw.get("epss")),
         "stack_match":      [str(t) for t in sm] if isinstance(sm, list) else [],
         "stack_terms_hash": raw.get("stack_terms_hash") if isinstance(raw.get("stack_terms_hash"), str) else None,
+        "sources":          sorted({str(s) for s in src}) if isinstance(src, list) else [],
     }
 
 
@@ -180,7 +185,8 @@ def watched_cves(state: Optional[Dict]) -> List[str]:
 # ── diff ──────────────────────────────────────────────────────────────────────
 
 def _current_by_cve(findings: List[Dict]) -> Dict[str, Dict]:
-    """Per-CVE view of this run: first (highest-sorted) citing finding + union of stack matches."""
+    """Per-CVE view of this run: first (highest-sorted) citing finding + union of stack matches
+    and of the names of the sources citing that CVE."""
     out: Dict[str, Dict] = {}
     for f in findings:
         sm = f.get("stack_match") if isinstance(f.get("stack_match"), list) else []
@@ -188,7 +194,10 @@ def _current_by_cve(findings: List[Dict]) -> Dict[str, Dict]:
             cve = str(cve).strip().upper()
             if not _CVE_ID_RE.match(cve):
                 continue
-            cur = out.setdefault(cve, {"finding": f, "stack_match": []})
+            cur = out.setdefault(cve, {"finding": f, "stack_match": [], "sources": set()})
+            cur["sources"].update(s["source"] for s in f.get("sources") or [] if cve in s["cve_ids"])
+            if not f.get("sources"):
+                cur["sources"].add(str(f.get("source") or ""))
             for t in sm:
                 if t not in cur["stack_match"]:
                     cur["stack_match"].append(str(t))
@@ -215,10 +224,31 @@ def _parse_ts(s: str) -> Optional[datetime]:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
+def _admit_new(current: Dict[str, Dict], stored: Dict[str, Dict]) -> Dict[str, Dict]:
+    """``current`` without the new CVEs of a source that already added
+    ``MAX_NEW_CVES_PER_SOURCE`` this run. A CVE also cited by a source with room
+    left is kept. Findings are untouched; the CVE is only not watched."""
+    added: Counter = Counter()
+    out = {}
+    for cve, cur in current.items():
+        if cve not in stored:
+            room = [s for s in cur["sources"] if added[s] < MAX_NEW_CVES_PER_SOURCE]
+            if not room:
+                continue
+            for s in room:
+                added[s] += 1
+        out[cve] = cur
+    if len(out) < len(current):
+        logger.warning(f"[state] {len(current) - len(out)} new CVE(s) not watched: their source "
+                       f"already added {MAX_NEW_CVES_PER_SOURCE} this run")
+    return out
+
+
 def prune(cves: Dict[str, Dict], now: datetime,
           days: int = WATCH_DAYS, cap: int = WATCH_CAP) -> Dict[str, Dict]:
-    """Drop CVEs not seen for ``days`` (or with unreadable dates), then keep the
-    ``cap`` with the newest ``first_seen`` (oldest pruned first)."""
+    """Drop CVEs not seen for ``days`` (or with unreadable dates), then keep
+    ``cap``, shared fairly between sources (each source's oldest ``first_seen``
+    pruned first). CVEs stored before sources were recorded count as one source."""
     cutoff = now - timedelta(days=days)
     kept = {}
     for cve, e in cves.items():
@@ -226,8 +256,9 @@ def prune(cves: Dict[str, Dict], now: datetime,
         if seen is not None and seen >= cutoff:
             kept[cve] = e
     if len(kept) > cap:
-        order = sorted(kept, key=lambda c: (_parse_ts(kept[c]["first_seen"]) or cutoff, c), reverse=True)
-        kept = {c: kept[c] for c in order[:cap]}
+        keep = fair_keep(kept, cap, lambda c: kept[c].get("sources") or [],
+                         lambda c: (_parse_ts(kept[c]["first_seen"]) or cutoff, c))
+        kept = {c: e for c, e in kept.items() if c in keep}
     return kept
 
 
@@ -249,7 +280,7 @@ def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional
     stored: Dict[str, Dict] = (state or {}).get("cves", {})
     # A my_stack edit re-baselines every stack match this run (no new_stack_hit at all).
     stack_alerts = bool(stack_terms) and not baseline and (state or {}).get("stack_terms_hash") == cur_hash
-    current = _current_by_cve(findings)
+    current = _admit_new(_current_by_cve(findings), stored)
 
     new_cves: Dict[str, Dict] = {}
     changes: List[Dict] = []
@@ -300,6 +331,7 @@ def diff_state(state: Optional[Dict], findings: List[Dict], kev_lookup: Optional
             "epss":             new_epss,
             "stack_match":      list(sm),
             "stack_terms_hash": sm_hash,
+            "sources":          sorted(set(old.get("sources") or [] if old else []) | (cur["sources"] if cur else set())),
         }
 
     changes.sort(key=lambda c: (KIND_ORDER[c["kind"]], c["cve"]))

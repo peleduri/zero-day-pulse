@@ -105,7 +105,7 @@ class SignalTests(unittest.TestCase):
         entries = [late, undated, early, late_kev]
         # no KEV lookup hit (catalog loaded but CVE not listed yet)
         found, _ = sbm.collect_signals(entries, {})
-        self.assertEqual(found["CVE-2026-1000"]["source"], "Early Blog")
+        self.assertEqual(found["CVE-2026-1000"][0]["source"], "Early Blog")
         # dedup would keep only one finding: the scoreboard must not depend on it
         with mock.patch("pulse.filter._load_keywords", return_value=(["zero-day"], [], [])):
             kept = filter_zero_days([dict(e) for e in entries])
@@ -179,11 +179,11 @@ class SignalFileTests(_TmpDir):
 
     def test_first_signal_is_never_overwritten(self):
         e1 = _entry("zero-day exploited in attacks", ["CVE-2026-1000"], source="First")
-        sig, added = sbm.update_signals({}, {"CVE-2026-1000": e1}, NOW)
+        sig, added = sbm.update_signals({}, {"CVE-2026-1000": [e1]}, NOW)
         self.assertEqual(added, 1)
         later = NOW + timedelta(days=2)
-        sig2, added2 = sbm.update_signals(sig, {"CVE-2026-1000": _entry("zero-day exploited in attacks", ["CVE-2026-1000"],
-                                                                        source="Second")}, later)
+        sig2, added2 = sbm.update_signals(sig, {"CVE-2026-1000": [_entry(
+            "zero-day exploited in attacks", ["CVE-2026-1000"], source="Second")]}, later)
         self.assertEqual(added2, 0)
         self.assertEqual(sig2["CVE-2026-1000"]["source"], "First")
         self.assertEqual(sig2["CVE-2026-1000"]["observed_at"], NOW.isoformat())
@@ -192,7 +192,7 @@ class SignalFileTests(_TmpDir):
 
     def test_link_and_published_sanitized(self):
         e = _entry("zero-day exploited in attacks", ["CVE-2026-1000"], link="javascript:alert(1)", published="garbage")
-        sig, _ = sbm.update_signals({}, {"CVE-2026-1000": e}, NOW)
+        sig, _ = sbm.update_signals({}, {"CVE-2026-1000": [e]}, NOW)
         self.assertIsNone(sig["CVE-2026-1000"]["link"])
         self.assertIsNone(sig["CVE-2026-1000"]["published"])
 
