@@ -1,0 +1,3 @@
+# Workflow linter, used only by the zizmor job in ci.yml. Rebuild with Python 3.11:
+#   pip-compile --generate-hashes --strip-extras requirements-zizmor.in
+zizmor==1.33.1
