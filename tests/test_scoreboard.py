@@ -44,6 +44,10 @@ class _TmpDir(unittest.TestCase):
         self.dir = Path(self._d.name)
         self.sig = str(self.dir / "first_signal.json")
         self.sb = str(self.dir / "kev_scoreboard.jsonl")
+        # never look a CVE record up on the network
+        p = mock.patch.object(sbm, "_fetch_cve_published", side_effect=RuntimeError("offline"))
+        self.lookup = p.start()
+        self.addCleanup(p.stop)
 
     def tearDown(self):
         self._d.cleanup()
@@ -234,7 +238,8 @@ class RowTests(unittest.TestCase):
         m = rows["CVE-2026-0004"]
         self.assertEqual((m["bucket"], m["lead_days"], m["observed_at"], m["source"]), ("missed", None, None, None))
         self.assertEqual(set(m), {"cve", "kev_date_added", "vendor", "product", "cve_year",
-                                  "observed_at", "source", "link", "lead_days", "bucket"})
+                                  "observed_at", "source", "link", "lead_days", "bucket",
+                                  "rule_version", "same_run", "cve_published"})
         self.assertEqual(m["cve_year"], 2026)
 
     def test_lead_days_across_utc_date_boundary(self):
@@ -512,6 +517,7 @@ class EndToEndTests(unittest.TestCase):
                 mock.patch.object(pfeeds, "load_config", return_value=cfg), \
                 mock.patch("pulse.intel.load_config", return_value=cfg), \
                 mock.patch.object(pfeeds.time, "sleep"), \
+                mock.patch.object(sbm, "_fetch_cve_published", side_effect=RuntimeError("offline")), \
                 mock.patch.object(sbm, "_utcnow", return_value=now):
             self.assertEqual(main_mod.main(args), 0)
 
