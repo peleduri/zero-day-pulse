@@ -259,7 +259,27 @@ def _breaches_md(breaches: Optional[List[Dict]]) -> List[str]:
         if link:
             line += f" <{link}>"
         lines.append(line)
+        lines += _also_md(b)
     return lines + ["", "---", ""]
+
+
+def _also_md(b: Dict) -> List[str]:
+    """Nested list of the other reports merged into this breach."""
+    out = []
+    for a in b.get("also") or []:
+        link = _safe_url(a.get("link"))
+        out.append(f"  - Also: {_md_text(_title(a))} — {_md_text(a.get('source') or '')}, "
+                   f"{_date_or_unknown(a)}" + (f" <{link}>" if link else ""))
+    return out
+
+
+def _also_html(b: Dict) -> str:
+    """Links to the other reports merged into this breach."""
+    out = []
+    for a in b.get("also") or []:
+        text = _headline_html(a.get("link"), _title(a))
+        out.append(f'<div class="sb-muted">Also: {text} · {_esc(a.get("source") or "")} · {_date_or_unknown(a)}</div>')
+    return "".join(out)
 
 
 def _breaches_html(breaches: Optional[List[Dict]]) -> str:
@@ -272,7 +292,7 @@ def _breaches_html(breaches: Optional[List[Dict]]) -> str:
         meta = " · ".join(_esc(p) for p in (_clip(_text(b.get("detail"))), b.get("source"),
                                             _date_or_unknown(b)) if p)
         items.append(f'<li><span class="badge badge-breach">{_esc(_BREACH_LABEL.get(b.get("kind"), ""))}</span> '
-                     f'{title}<div class="sb-muted">{meta}</div></li>')
+                     f'{title}<div class="sb-muted">{meta}</div>{_also_html(b)}</li>')
     return ('<section class="section breaches-section">'
             f'<h2 class="section-head breaches-head">🏴 Breach disclosures '
             f'<span class="section-count">{len(breaches)}</span></h2>'

@@ -2,16 +2,6 @@
 
 ## Feeds
 
-### Protect AI Blog feed is dead (404 on every run)
-
-- **Priority:** P2
-- **What:** `https://protectai.com/blog/rss.xml` returns 404 on every pipeline run. Either find a working replacement for AI/ML security coverage or drop the entry.
-- **Why:** The feed contributes zero findings and logs a `WARNING ... failed ... 404` every 6 hours, so real feed failures are harder to spot in the log. AI/ML security coverage is silently missing.
-- **Pros:** Removes recurring log noise; either restores the coverage or makes its absence explicit.
-- **Cons:** If dropped without a replacement, AI/ML supply-chain coverage narrows to Checkmarx, HuggingFace and Trail of Bits.
-- **Context:** Found by /qa on 2026-07-27. Probed 2026-07-27: `protectai.com/blog/rss.xml`, `/rss.xml`, `/blog/feed`, `/feed` all 404; `www.protectai.com/blog/rss.xml` returns 200 but serves HTML, not a feed. Protect AI was acquired, which likely moved the blog. Kept in `config/feeds.yaml` deliberately rather than deleted — dropping a feed is a coverage decision.
-- **Depends on / blocked by:** Nothing.
-
 ### VS Code Release Notes adds ~49 noisy entries per run
 
 - **Priority:** P2
@@ -20,16 +10,6 @@
 - **Pros:** Cleaner raw counts and logs; fewer accidental findings.
 - **Cons:** Dropping it loses the (rare) VS Code security fix that is only announced in release notes; filtering per feed adds config surface.
 - **Context:** Observed in pipeline logs. Options: drop the feed, replace it with a security-only source, or add a per-feed title filter in `config/feeds.yaml`.
-- **Depends on / blocked by:** Nothing.
-
-### Rapid7 feed XML malformed (parse error)
-
-- **Priority:** P3
-- **What:** The Rapid7 Blog feed returns XML that fails to parse (parse error in `fetch_feed`), so it contributes nothing.
-- **Why:** The parse failure is logged as a feed failure and silently drops Rapid7 coverage (Metasploit modules, Patch Tuesday analysis).
-- **Pros:** Restores a high-signal research source.
-- **Cons:** Working around malformed XML (beyond the existing namespace patch in `_patch_namespaces`) risks loosening parsing; any fix must keep `defusedxml`.
-- **Context:** Observed in pipeline logs. Check whether the feed URL moved, or whether a specific undeclared entity/namespace is the cause.
 - **Depends on / blocked by:** Nothing.
 
 ### Full Disclosure feed times out intermittently
@@ -43,6 +23,14 @@
 - **Depends on / blocked by:** Nothing.
 
 ## Completed
+
+### Protect AI Blog feed is dead (404 on every run)
+
+- **Completed:** 2026-12-23. Dropped: its newest post is from August 2025. AI/ML supply-chain coverage now rests on Checkmarx, HuggingFace and Trail of Bits. Feed health (`docs/health.json`) flags the next feed that dies.
+
+### Rapid7 feed XML malformed (parse error)
+
+- **Completed:** 2026-12-23. Now points at `https://www.rapid7.com/rss.xml`. Not yet tested live: check "Rapid7 Blog" in `docs/health.json` after the first run.
 
 ### Persistent seen-state across runs (snapshot → diff reports)
 
