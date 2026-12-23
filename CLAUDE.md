@@ -27,6 +27,8 @@ python -m pytest tests/        # everything
 python -m unittest -v          # unittest-style tests only
 ```
 
+`tests/test_critical_path.py` is the merge gate: it runs `main.py` with only the network faked and fails if the site would break, state would be lost, the publish gate would refuse the output, or feed text could run as script. Keep it to those; other tests go in the module's own file.
+
 Expectations when changing the pipeline:
 - New date format? Add a `_parse_date` test with a real sample from that feed. Unparseable dates bypass the lookback cutoff, so this class of bug is silent — the warning in `_parse_date_logged` exists to surface it.
 - New keyword class or gate change? Cover both the survive and drop paths, and assert severity flags aren't inflated.
