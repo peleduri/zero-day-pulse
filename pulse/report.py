@@ -1004,6 +1004,9 @@ _HTML_HEAD = f"""<!DOCTYPE html>
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
   <meta name="description" content="For defenders: vulnerabilities being exploited now, what changed since the last run, and who disclosed a breach.">
+  <link rel="alternate" type="application/atom+xml" title="Exploited vulnerabilities" href="feeds/findings.xml">
+  <link rel="alternate" type="application/atom+xml" title="Changes" href="feeds/changes.xml">
+  <link rel="alternate" type="application/atom+xml" title="Breaches" href="feeds/breaches.xml">
   <style>{_CSS}</style>
 </head>
 """
@@ -1088,6 +1091,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
+            <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
             {cards_html}
           </main>
           <footer>

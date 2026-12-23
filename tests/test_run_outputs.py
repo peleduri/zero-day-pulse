@@ -83,7 +83,8 @@ def test_two_runs_keep_the_numbers_and_every_file_passes_the_gate(tmp_path, monk
     wrote = {f for f in _files(d, "docs", "reports", "state") if not f.startswith("reports/pulse_")}
     assert _files(tmp_path / "out2", "docs", "reports", "state") == wrote
     assert {"state/kev_annotations.json", "state/feed_health.json", "state/catalogue_claims.json", "state/history.jsonl",
-            "docs/history.json", "docs/cve/CVE-2026-55501.html", "docs/cve/CVE-2026-55501.json"} <= wrote
+            "docs/history.json", "docs/cve/CVE-2026-55501.html", "docs/cve/CVE-2026-55501.json",
+            "docs/feeds/findings.xml", "docs/feeds/changes.xml", "docs/feeds/breaches.xml"} <= wrote
     va.check(va.read_tree(d), "2", previous=before)      # the stored rows survived
     assert "CVE-2026-55501" in json.loads((d / "state" / "first_signal.json").read_text())
     (finding,) = [f for f in json.loads((d / "docs" / "latest.json").read_text())["findings"]

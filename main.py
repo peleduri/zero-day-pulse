@@ -197,6 +197,14 @@ def main(argv=None) -> int:
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,
                          campaigns=campaigns, cve_pages=cve_pages)
+
+    # Atom feeds. Never fatal.
+    try:
+        from pulse.syndication import write_feeds
+        write_feeds(docs_dir, findings, breaches, history, kev_lookup, new_state["cves"])
+    except Exception as e:
+        logger.warning(f"[feeds] skipped: {e}")
+
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 

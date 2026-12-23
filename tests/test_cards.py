@@ -156,7 +156,9 @@ class SafetyTests(unittest.TestCase):
         html = generate_html_report([self.EVIL, _f(epss=0.7)], "now",
                                     repo_url="https://github.com/o/r", my_stack=["<x>"])
         self.assertEqual(len(re.findall(r"(?i)<script\b", html)), 1)  # ours: see CspTests
-        self.assertNotRegex(html, r"(?i)<link\b")
+        # the only links are our own feeds, by relative path
+        self.assertNotRegex(html, r'(?i)<link\b(?! rel="alternate" type="application/atom\+xml"'
+                                  r' title="[\w ]+" href="feeds/[a-z]+\.xml">)')
         self.assertNotRegex(html, r"(?i)\bsrc\s*=\s*[\"']?\s*(https?:)?//")
         self.assertNotRegex(html, r"(?i)@import|url\(")
 

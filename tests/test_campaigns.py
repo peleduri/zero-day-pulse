@@ -129,3 +129,5 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
     assert [(e["kind"], e["source"]) for e in events] == [("breach_listed", "news")]
     assert (tmp_path / "docs" / "cve" / "CVE-2025-3248.html").is_file()
     assert 'href="cve/CVE-2025-3248.html"' in (tmp_path / "docs" / "index.html").read_text()
+    assert sorted(p.name for p in (tmp_path / "docs" / "feeds").iterdir()) == [
+        "breaches.xml", "changes.xml", "findings.xml"]
