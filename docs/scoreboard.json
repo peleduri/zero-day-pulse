@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:35:18.799496+00:00",
+  "generated_at": "2026-12-23T03:51:57.158246+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -38,7 +38,7 @@
         "collecting": true
       },
       "excluded": {
-        "warm_up": 20,
+        "warm_up": 18,
         "old_cve": 8
       }
     },
@@ -1065,33 +1065,33 @@
       "vendor": "Mitel"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-138442",
-      "kev_date_added": "2026-12-22",
-      "vendor": "ServiceNow",
-      "product": "ServiceNow AI Platform",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-22",
       "lead_days": null,
-      "bucket": "missed"
+      "link": null,
+      "observed_at": null,
+      "product": "ServiceNow AI Platform",
+      "source": null,
+      "vendor": "ServiceNow"
     },
     {
+      "bucket": "same_day_or_late",
       "cve": "CVE-2026-145459",
-      "kev_date_added": "2026-12-22",
-      "vendor": "Apple",
-      "product": "iOS and iPadOS",
       "cve_year": 2026,
-      "observed_at": "2026-12-22T04:39:38.385492+00:00",
-      "source": "The Hacker News Security",
-      "link": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "kev_date_added": "2026-12-22",
       "lead_days": 0,
-      "bucket": "same_day_or_late"
+      "link": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "observed_at": "2026-12-22T04:39:38.385492+00:00",
+      "product": "iOS and iPadOS",
+      "source": "The Hacker News Security",
+      "vendor": "Apple"
     }
   ],
   "run": {
     "new_signals": 0,
-    "new_rows": 2,
+    "new_rows": 0,
     "capped_entries": 0
   }
 }

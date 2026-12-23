@@ -1,33 +1,60 @@
 {
-  "run_id": "51187669631",
-  "generated_at": "2026-12-22T22:35:35.068281+00:00",
+  "run_id": "51241419801",
+  "generated_at": "2026-12-23T03:52:10.830313+00:00",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-138442",
-      "title": "CVE-2026-138442 \u2014 ServiceNow AI Platform Unsafe Reflection Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
-      "kev_date_added": "2026-12-22",
-      "kev_due_date": "2026-12-25",
-      "kev_ransomware": false
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-102343",
+      "title": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
+      "link": "https://github.com/advisories/GHSA-x439-jhfh-v9x2",
+      "stack_match": [
+        "chrome"
+      ]
     },
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-145459",
-      "title": "CVE-2026-145459 \u2014 Apple iOS and iPadOS SQL Injection Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
-      "kev_date_added": "2026-12-22",
-      "kev_due_date": "2026-12-25",
-      "kev_ransomware": false
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-112307",
+      "title": "sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
+      "link": "https://github.com/advisories/GHSA-xmww-55xg-h3vc",
+      "stack_match": [
+        "python"
+      ]
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-127507",
-      "title": null,
-      "link": null,
-      "threshold": 0.5,
-      "old_epss": 0.07308,
-      "new_epss": 0.50645
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-139876",
+      "title": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
+      "link": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-144684",
+      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+      "link": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-154431",
+      "title": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
+      "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m",
+      "stack_match": [
+        "aws"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-93603",
+      "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function",
+      "link": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q",
+      "stack_match": [
+        "node.js"
+      ]
     }
   ]
 }
