@@ -87,6 +87,14 @@ def main(argv=None) -> int:
     except Exception as e:
         logger.warning(f"[scoreboard] skipped: {e}")
 
+    # Who got hacked: separate from findings (no CVEs). Never fatal.
+    breaches = []
+    try:
+        from pulse.breaches import collect_breaches
+        breaches = collect_breaches(entries)
+    except Exception as e:
+        logger.warning(f"[breaches] skipped: {e}")
+
     findings = filter_zero_days(entries)
     logger.info(f"Findings after filter: {len(findings)}")
 
@@ -107,7 +115,7 @@ def main(argv=None) -> int:
     new_state, changes = diff_state(state, findings, kev_lookup, epss, my_stack, run_id=run_id)
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
-                         scoreboard=scoreboard)
+                         scoreboard=scoreboard, breaches=breaches)
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 
@@ -120,6 +128,7 @@ def main(argv=None) -> int:
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
     print(f"  Enriched       : {en}")
+    print(f"  Breaches       : {len(breaches)}")
     if my_stack:
         print(f"  My Stack       : {sum(1 for f in findings if f.get('stack_match'))}")
     print(f"  Changes        : {len(changes)}{' (baseline run)' if state is None else ''}")

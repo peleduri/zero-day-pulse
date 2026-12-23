@@ -1,6 +1,7 @@
 import html as _html_mod
 import json
 import logging
+import re
 import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
@@ -255,10 +256,74 @@ def generate_changes_markdown(changes: Optional[List[Dict]]) -> str:
     return "\n".join(_changes_md(changes))
 
 
+# ── "Breach disclosures" (Markdown + HTML; data from pulse.breaches) ──────────
+
+_BREACH_LABEL = {"sec": "🏛 SEC filing", "hibp": "🔓 Leak", "news": "📰 News"}
+
+
+_MD_SPECIAL_RE = re.compile(r"([\\`*_\[\]()!~|])")
+
+
+def _md_text(text) -> str:
+    """External text for the tracker issue: no HTML, links, images, @mentions or
+    #123 / GH-123 / owner/repo#123 cross-references."""
+    text = _MD_SPECIAL_RE.sub(r"\\\1", _no_mention(" ".join(str(text).split())))
+    text = re.sub(r"#(?=\d)", "#\u200b", text)
+    text = re.sub(r"\b(GH)-(?=\d)", "\\1-\u200b", text, flags=re.IGNORECASE)
+    text = re.sub(r"://", ":\u200b//", text)  # bare URLs autolink
+    text = re.sub(r"\bwww\.", "www\u200b.", text, flags=re.IGNORECASE)
+    return _html_mod.escape(text, quote=False)
+
+
+def _breach_date(b: Dict) -> str:
+    day = str(b.get("published") or "")[:10]
+    return day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) else "unknown date"
+
+
+def _breaches_md(breaches: Optional[List[Dict]]) -> List[str]:
+    """Markdown "Breach disclosures" section; [] when there are none."""
+    if not breaches:
+        return []
+    lines = [f"## 🏴 Breach disclosures ({len(breaches)})", ""]
+    for b in breaches:
+        label = _BREACH_LABEL.get(b.get("kind"), "")
+        line = f"- **{label}** — {_md_text(b.get('title') or 'Untitled')}"
+        detail = _text(b.get("detail"))
+        if detail:
+            line += f" — {_md_text(detail)}"
+        line += f" — {_md_text(b.get('source') or '')}, {_breach_date(b)}"
+        link = _md_url(b.get("link"))
+        if link:
+            line += f" <{link}>"
+        lines.append(line)
+    return lines + ["", "---", ""]
+
+
+def _breaches_html(breaches: Optional[List[Dict]]) -> str:
+    """Dashboard "Breach disclosures" section; "" when there are none."""
+    if not breaches:
+        return ""
+    items = []
+    for b in breaches:
+        title = _esc(b.get("title") or "Untitled")
+        link = _safe_url(b.get("link"))
+        if link:
+            title = f'<a href="{_esc(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        meta = " · ".join(_esc(p) for p in (_text(b.get("detail")), b.get("source"),
+                                            _breach_date(b)) if p)
+        items.append(f'<li><span class="badge badge-breach">{_esc(_BREACH_LABEL.get(b.get("kind"), ""))}</span> '
+                     f'{title}<div class="sb-muted">{meta}</div></li>')
+    return ('<section class="section breaches-section">'
+            f'<h2 class="section-head breaches-head">🏴 Breach disclosures '
+            f'<span class="section-count">{len(breaches)}</span></h2>'
+            '<ul class="breaches">' + "".join(items) + '</ul></section>\n')
+
+
 def generate_markdown_report(findings: List[Dict], timestamp: str,
                              my_stack: Optional[List[str]] = None,
                              changes: Optional[List[Dict]] = None,
-                             scoreboard: Optional[Dict] = None) -> str:
+                             scoreboard: Optional[Dict] = None,
+                             breaches: Optional[List[Dict]] = None) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -279,6 +344,7 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         f"🟠 Zero-Day: {zd_n} &nbsp;|&nbsp; "
         f"🟡 High: {hs_n} &nbsp;|&nbsp; "
         f"{stack_stat}"
+        f"🏴 Breaches: {len(breaches or [])} &nbsp;|&nbsp; "
         f"✨ Enriched: {en_n}",
         "",
         "---",
@@ -286,6 +352,7 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     ]
     lines += _scoreboard_md(scoreboard)
     lines += _changes_md(changes)
+    lines += _breaches_md(breaches)
 
     if not findings:
         lines += ["_No actionable findings in this period._", ""]
@@ -577,7 +644,8 @@ def _finding_card(f: Dict, stack_on: bool = False) -> str:
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
                          my_stack: Optional[List[str]] = None,
                          changes: Optional[List[Dict]] = None,
-                         scoreboard: Optional[Dict] = None) -> str:
+                         scoreboard: Optional[Dict] = None,
+                         breaches: Optional[List[Dict]] = None) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -604,11 +672,15 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                 + cards_html + '</section>'
             )
 
-    cards_html = _scoreboard_html(scoreboard) + _changes_html(changes) + cards_html
+    cards_html = _scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches) + cards_html
 
     safe_repo = _safe_url(repo_url)
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
+
+    # Credit Parallel only when this report actually contains its enrichment
+    parallel_credit = (' · <a href="https://parallel.ai" target="_blank" rel="noopener noreferrer">Parallel AI</a>'
+                       if en_n else "")
 
     return textwrap.dedent(f"""\
         <!DOCTYPE html>
@@ -722,6 +794,12 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                         background: var(--surface); border: 1px solid var(--border);
                         border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem; }}
             .change-icon {{ display: inline-block; width: 1.4em; }}
+            .breaches-head {{ color: var(--red); border-bottom-color: var(--red); }}
+            .breaches {{ list-style: none; display: flex; flex-direction: column; gap: .7rem;
+                         background: var(--surface); border: 1px solid var(--border);
+                         border-radius: 8px; padding: .9rem 1.25rem; font-size: .88rem;
+                         overflow-wrap: anywhere; }}
+            .badge-breach {{ background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }}
             .scoreboard-head {{ color: var(--green); border-bottom-color: var(--green); }}
             .scoreboard {{ display: flex; flex-direction: column; gap: .6rem;
                            background: var(--surface); border: 1px solid var(--border);
@@ -771,6 +849,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
               <div class="stat"><span class="stat-value epss">{he_n}</span><span class="stat-label">High EPSS</span></div>
               <div class="stat"><span class="stat-value zeroday">{zd_n}</span><span class="stat-label">Zero-Days</span></div>
               {stack_stat}
+              <div class="stat"><span class="stat-value kev">{len(breaches or [])}</span><span class="stat-label">Breaches</span></div>
               <div class="stat"><span class="stat-value">{total}</span><span class="stat-label">Total</span></div>
               <div class="stat"><span class="stat-value enriched">{en_n}</span><span class="stat-label">Enriched</span></div>
             </div>
@@ -780,7 +859,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
             {cards_html}
           </main>
           <footer>
-            Powered by {source_link} · <a href="https://parallel.ai" target="_blank" rel="noopener noreferrer">Parallel AI</a>
+            Powered by {source_link}{parallel_credit}
             · refreshes every 30 min
           </footer>
         </body>
@@ -795,7 +874,8 @@ def save_reports(findings: List[Dict], output_dir: str,
                  my_stack: Optional[List[str]] = None,
                  changes: Optional[List[Dict]] = None,
                  run_id: Optional[str] = None,
-                 scoreboard: Optional[Dict] = None) -> Dict[str, str]:
+                 scoreboard: Optional[Dict] = None,
+                 breaches: Optional[List[Dict]] = None) -> Dict[str, str]:
     from pulse.state import current_run_id
 
     changes = list(changes or [])
@@ -819,12 +899,13 @@ def save_reports(findings: List[Dict], output_dir: str,
         payload["my_stack"] = sum(1 for f in findings if f.get("stack_match"))
     payload["run_id"] = run_id
     payload["changes"] = changes
+    payload["breaches"] = list(breaches or [])
     payload["findings"] = findings
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
     json_path.write_text(json.dumps(payload, indent=2, default=str))
-    md_path.write_text(generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard))
+    md_path.write_text(generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches))
 
     (out / "latest.json").write_text(json_path.read_text())
     (out / "latest.md").write_text(md_path.read_text())
@@ -838,7 +919,7 @@ def save_reports(findings: List[Dict], output_dir: str,
     # HTML dashboard → docs/index.html (served by GitHub Pages)
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
-    html = generate_html_report(findings, human_ts, repo_url, my_stack, changes, scoreboard)
+    html = generate_html_report(findings, human_ts, repo_url, my_stack, changes, scoreboard, breaches)
     (docs / "index.html").write_text(html)
     (docs / "latest.json").write_text(json_path.read_text())
     paths_extra = {}

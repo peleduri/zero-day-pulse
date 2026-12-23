@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 
-> Automated zero-day and actively-exploited vulnerability monitor — collects signals from 20+ public sources every 6 hours, enriches each finding with [Parallel AI](https://parallel.ai) deep research, and publishes a live dashboard to GitHub Pages.
+> Automated zero-day and actively-exploited vulnerability monitor — collects signals from 30+ public sources every 6 hours, lists which companies disclosed a breach, and publishes a live dashboard to GitHub Pages. No API keys needed.
 
 **[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](reports/latest.md)**
 
@@ -14,9 +14,9 @@
 
 Every 6 hours a GitHub Action:
 
-1. **Collects** vulnerability signals from 20+ public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API
+1. **Collects** vulnerability signals from 30+ public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API
 2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed
-3. **Enriches** the top findings using `parallel-cli enrich`: CVSS score, PoC availability, patch status, threat actors, and mitigations — all researched automatically
+3. **Lists breach disclosures**: which companies said they got hacked, from SEC filings, Have I Been Pwned and news headlines (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, or that is a **new My Stack hit** is listed under "Changed since last run"
 5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first time a zero-day article named that CVE, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
 6. **Publishes** a Markdown + JSON report committed to this repo, an HTML dashboard deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
@@ -25,15 +25,15 @@ Every 6 hours a GitHub Action:
 RSS feeds + CISA KEV
         │
         ▼ pulse/feeds.py
-  Feed collector (20+ sources)
+  Feed collector (30+ sources)
+        │
+        ├──► pulse/breaches.py
+        │    Breach disclosures
+        │    (SEC 8-K · HIBP · headlines)
         │
         ▼ pulse/filter.py
   Zero-day signal filter
   (keywords · CVE IDs · dedup)
-        │
-        ▼ pulse/enrich.py
-  Parallel AI enrichment
-  (CVSS · PoC · patch · actors)
         │
         ▼ pulse/report.py
   HTML dashboard + MD/JSON report
@@ -54,20 +54,27 @@ Measures one claim: *does Zero Day Pulse see exploitation before CISA KEV lists 
 
 ---
 
+## Breach disclosures
+
+Who got hacked, in its own section of the report and dashboard, and under `breaches` in `latest.json`.
+
+| Source | What gets listed |
+|---|---|
+| [SEC EDGAR](https://www.sec.gov/edgar/search/) | Every 8-K or 8-K/A with Item 1.05 (Material Cybersecurity Incidents) from the last 7 days. Written by the company itself |
+| [Have I Been Pwned](https://haveibeenpwned.com) | Verified breaches of 1M+ accounts added in the last 7 days. The hack itself can be older |
+| Feeds tagged `news` | Headlines like "Acme confirms data breach" within the lookback window |
+
+- Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it off.
+- **Forks:** set `sec_user_agent` to your own name and email. The SEC asks automated clients to identify themselves.
+- **Limits:** headline matching has no company-size filter, and two outlets covering one breach show up twice. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
+
+---
+
 ## Example output
 
 ```
 🔴 CISA KEV — CVE-2026-34926 — TrendAI Apex One Zero-Day Exploited in the Wild
    CVE: CVE-2026-34926 | Source: SecurityWeek | Published: 2026-05-22
-
-   ✨ Parallel AI Enrichment:
-   - Technical Details: Directory traversal in on-premise Apex One agent
-   - CVSS Score: 9.8
-   - Exploit Available: true — PoC published on GitHub
-   - Patch Available: true — Apex One SP1 Patch 1 (build 13088)
-   - Active Exploitation: true — confirmed by CISA KEV catalog
-   - Threat Actors: APT41
-   - Mitigation: Apply vendor patch immediately; restrict agent management port
 ```
 
 ---
@@ -138,25 +145,15 @@ To highlight what you actually run, list products, vendors or languages under `m
 
 ### 1. Fork this repository
 
-### 2. Add your Parallel AI API key
-
-**Settings → Secrets and variables → Actions → New repository secret**
-
-| Secret | Value |
-|---|---|
-| `PARALLEL_API_KEY` | Your key from [platform.parallel.ai](https://platform.parallel.ai) |
-
-Without this secret the pipeline still runs — it just skips the AI enrichment step.
-
-### 3. Enable GitHub Pages
+### 2. Enable GitHub Pages
 
 **Settings → Pages → Source → GitHub Actions**
 
-### 4. Create the tracking issue label
+### 3. Create the tracking issue label
 
 **Issues → Labels → New label** — name: `zero-day-pulse`, color: `#e11d48`
 
-### 5. Trigger the first run
+### 4. Trigger the first run
 
 **Actions → Zero Day Pulse → Run workflow**
 
@@ -171,12 +168,7 @@ git clone https://github.com/peleduri/zero-day-pulse
 cd zero-day-pulse
 pip install -r requirements.txt
 
-# No API key needed — skips enrichment
 python main.py --skip-enrichment --lookback-hours 48
-
-# With Parallel AI enrichment
-export PARALLEL_API_KEY=your_key_here
-python main.py --lookback-hours 24 --max-enrich 10
 ```
 
 Reports are written to `reports/latest.md` and `reports/latest.json`.
@@ -193,12 +185,16 @@ python -m pytest tests/
 | Flag | Default | Description |
 |---|---|---|
 | `--lookback-hours` | `24` | How far back to collect entries |
-| `--max-enrich` | `10` | Max findings to enrich with Parallel AI |
+| `--max-enrich` | `10` | Max findings to enrich (optional, see below) |
 | `--output-dir` | `reports` | Output directory for reports |
-| `--skip-enrichment` | off | Skip Parallel AI enrichment |
+| `--skip-enrichment` | off | Skip the optional enrichment step |
 | `--state-file` | `$PULSE_STATE_PATH` or `state/last_run.json` | Watchlist state for "what changed" (no file = baseline run, no changes) |
 | `--signals-file` | `$PULSE_SIGNALS_PATH` or `state/first_signal.json` | Beat KEV first signal per CVE |
 | `--scoreboard-file` | `$PULSE_SCOREBOARD_PATH` or `state/kev_scoreboard.jsonl` | Beat KEV rows (no file = go-live today) |
+
+### Optional: AI enrichment
+
+The live instance doesn't use this. The code can still add CVSS, PoC and patch details to the top findings through [Parallel AI](https://parallel.ai): set a `PARALLEL_API_KEY` Actions secret, or export it locally. Without the key the step is skipped.
 
 ---
 
@@ -214,7 +210,8 @@ zero-day-pulse/
 │   ├── feeds.py             # RSS/Atom + CISA KEV collection
 │   ├── intel.py             # CISA KEV catalog lookup + FIRST EPSS scores
 │   ├── filter.py            # Zero-day signal detection, dedup & sort
-│   ├── enrich.py            # Parallel AI CLI enrichment wrapper
+│   ├── breaches.py          # Breach disclosures: SEC 8-K, HIBP, headlines
+│   ├── enrich.py            # Optional Parallel AI enrichment (off without a key)
 │   ├── report.py            # HTML dashboard + MD/JSON generation
 │   ├── state.py             # Watchlist state + "what changed" diff
 │   ├── scoreboard.py        # Beat KEV lead-time scoreboard
@@ -225,7 +222,7 @@ zero-day-pulse/
 │   └── scoreboard.json      # Beat KEV numbers (auto-generated)
 ├── reports/
 │   ├── latest.md            # Latest report (Markdown)
-│   ├── latest.json          # Latest report (JSON, includes `changes`)
+│   ├── latest.json          # Latest report (JSON, includes `changes` and `breaches`)
 │   └── changes.json         # This run's change list, stamped with run_id
 ├── state/
 │   ├── last_run.json        # Rolling 14-day CVE watchlist (created by the first run)
@@ -244,7 +241,7 @@ This tool fetches content from external sources and renders it publicly. The fol
 - **XML bomb / XXE**: Feed parsing uses [`defusedxml`](https://github.com/tiran/defusedxml)
 - **Supply chain**: All GitHub Actions are pinned to immutable commit SHAs; Python dependencies are pinned with `==`
 - **Shell injection**: `workflow_dispatch` inputs are passed via environment variables, never interpolated into shell commands
-- **Secrets**: `PARALLEL_API_KEY` is handled exclusively via GitHub Actions secrets — never logged or committed
+- **Secrets**: none required. The optional `PARALLEL_API_KEY` is handled exclusively via GitHub Actions secrets — never logged or committed
 
 ---
 
