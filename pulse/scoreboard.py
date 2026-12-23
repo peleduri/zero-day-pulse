@@ -8,6 +8,7 @@ Two state files, both committed by the workflow:
 * ``state/first_signal.json`` -- CVE -> ``{observed_at, published, source, link}``,
   written only the FIRST time a CVE gets a signal (see :func:`is_signal_entry`).
   Kept for 180 days, capped at 5000 entries, oldest ``observed_at`` pruned first.
+  The cap is shared fairly between sources, so a flood evicts its own signals.
   A signal pruned before its CVE reaches KEV is gone: that CVE's row counts as
   **missed** (KEV usually lists within weeks, so this is rare by design).
 * ``state/kev_scoreboard.jsonl`` -- line 1 is a ``{"go_live": "YYYY-MM-DD"}``
@@ -25,6 +26,13 @@ Rows are never edited in place. Mistakes found by hand go in
 ``config/scoreboard_corrections.yaml`` with a reason and are applied when the
 numbers are computed, so the original row and the correction are both public.
 
+Guessed ids: rows are write-once, so a feed naming thousands of made-up CVE ids
+could turn a lucky guess into a fake lead. New signals are therefore limited per
+source, per run and per 30 days. This does not stop a guess, it makes a hit
+unlikely. The cost: a source above the limit gives no new signals until older
+ones leave the 30-day window; other sources still can. Signals are not checked
+against the CVE record, because real leads often come before it is published.
+
 Nothing here may crash the pipeline: every public entry point logs and returns.
 """
 import json
@@ -32,6 +40,7 @@ import logging
 import os
 import re
 import statistics
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -39,6 +48,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import yaml
 
 from pulse.claims import claims_exploitation
+from pulse.cve import norm_cve
+from pulse.limits import MAX_NEW_SIGNALS_PER_SOURCE, MAX_SIGNALS_PER_SOURCE_30D, fair_keep
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
@@ -73,8 +84,6 @@ _EDGE_PREFIXES = ("fortinet", "ivanti", "cisco", "paloalto", "citrix",
 
 CAVEAT = "Zero-days reported before a CVE ID exists can't be matched and count as missed."
 
-_CVE_ID_RE = re.compile(r"^CVE-(\d{4})-\d{4,}$")
-
 
 def _utcnow() -> datetime:
     """The run time (``observed_at``); a function so tests can move the clock."""
@@ -94,11 +103,6 @@ def scoreboard_path(path: Optional[str] = None) -> str:
 
 
 # ── small helpers ─────────────────────────────────────────────────────────────
-
-def _norm_cve(c) -> Optional[str]:
-    c = str(c or "").strip().upper()
-    return c if _CVE_ID_RE.match(c) else None
-
 
 def _parse_ts(s) -> Optional[datetime]:
     if not isinstance(s, str) or not s:
@@ -146,23 +150,23 @@ def is_signal_entry(entry: Dict) -> bool:
     """
     if entry.get("is_kev"):
         return False
-    cves = [c for c in (_norm_cve(x) for x in entry.get("cve_ids") or []) if c]
+    cves = [c for c in (norm_cve(x) for x in entry.get("cve_ids") or []) if c]
     if not cves or len(set(cves)) > MAX_SIGNAL_CVES:
         return False
     return claims_exploitation(entry.get("title", ""), entry.get("summary", ""))
 
 
-def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict]) -> Tuple[Dict[str, Dict], int]:
-    """Qualifying signals in this run's entries: ``({cve: entry}, capped_count)``.
+def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict]) -> Tuple[Dict[str, List[Dict]], int]:
+    """Qualifying signals in this run's entries: ``({cve: [entry, ...]}, capped_count)``.
 
     Run on EVERY collected entry (after ``attach_cve_ids``/``annotate_kev``,
-    before ``filter_zero_days`` dedup). Per CVE, the entry with the earliest
-    ``published`` wins (missing dates lose). A CVE already in this run's KEV
+    before ``filter_zero_days`` dedup). Per CVE there is one entry
+    per source, earliest ``published`` first (missing dates last). A CVE already in this run's KEV
     lookup gets no signal; with ``kev_lookup=None`` (catalog failed) signals are
     recorded anyway -- such a CVE can only land in same_day_or_late later.
     ``capped_count`` = entries claiming exploitation dropped for citing > 2 CVEs.
     """
-    best: Dict[str, Tuple[Tuple, Dict]] = {}
+    best: Dict[str, Dict[str, Tuple[Tuple, Dict]]] = {}
     capped = 0
     for i, e in enumerate(entries):
         if not is_signal_entry(e):
@@ -172,12 +176,14 @@ def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict]) -> Tupl
             continue
         pub = _parse_ts(e.get("published"))
         key = (pub is None, pub or datetime.max.replace(tzinfo=timezone.utc), i)
-        for cve in {c for c in (_norm_cve(x) for x in e.get("cve_ids") or []) if c}:
+        for cve in {c for c in (norm_cve(x) for x in e.get("cve_ids") or []) if c}:
             if kev_lookup is not None and cve in kev_lookup:
                 continue
-            if cve not in best or key < best[cve][0]:
-                best[cve] = (key, e)
-    return {c: v[1] for c, v in best.items()}, capped
+            by_source = best.setdefault(cve, {})
+            src = str(e.get("source") or "")
+            if src not in by_source or key < by_source[src][0]:
+                by_source[src] = (key, e)
+    return {c: [e for _, e in sorted(v.values(), key=lambda x: x[0])] for c, v in best.items()}, capped
 
 
 def load_signals(path: Optional[str] = None) -> Dict[str, Dict]:
@@ -194,7 +200,7 @@ def load_signals(path: Optional[str] = None) -> Dict[str, Dict]:
         return {}
     out = {}
     for cve, raw in data.items():
-        cve = _norm_cve(cve)
+        cve = norm_cve(cve)
         if cve and isinstance(raw, dict) and _parse_ts(raw.get("observed_at")):
             out[cve] = {
                 "observed_at": str(raw["observed_at"]),
@@ -207,25 +213,41 @@ def load_signals(path: Optional[str] = None) -> Dict[str, Dict]:
 
 def prune_signals(signals: Dict[str, Dict], now: datetime,
                   days: int = SIGNAL_DAYS, cap: int = SIGNAL_CAP) -> Dict[str, Dict]:
-    """Drop signals older than ``days``, then keep the ``cap`` newest ``observed_at``.
+    """Drop signals older than ``days``, then keep ``cap``, shared fairly between
+    sources (each source's oldest ``observed_at`` pruned first).
     A pruned signal whose CVE later reaches KEV makes that row ``missed``."""
     cutoff = now - timedelta(days=days)
     kept = {c: s for c, s in signals.items()
             if (_parse_ts(s.get("observed_at")) or cutoff - timedelta(1)) >= cutoff}
     if len(kept) > cap:
-        order = sorted(kept, key=lambda c: (_parse_ts(kept[c]["observed_at"]), c), reverse=True)
-        kept = {c: kept[c] for c in order[:cap]}
+        keep = fair_keep(kept, cap, lambda c: [kept[c].get("source") or ""],
+                         lambda c: (_parse_ts(kept[c]["observed_at"]), c))
+        kept = {c: s for c, s in kept.items() if c in keep}
     return kept
 
 
-def update_signals(signals: Dict[str, Dict], new: Dict[str, Dict], now: datetime) -> Tuple[Dict[str, Dict], int]:
+def update_signals(signals: Dict[str, Dict], new: Dict[str, List[Dict]],
+                   now: datetime) -> Tuple[Dict[str, Dict], int]:
     """Add first-time signals (existing CVEs are never overwritten), then prune.
-    Returns ``(signals, added_count)``."""
+    A signal is credited to the earliest source still within its limits; with none
+    it is not recorded. Returns ``(signals, added_count)``."""
     out = dict(signals)
-    added = 0
-    for cve, e in sorted(new.items()):
+    added = refused = 0
+    month = now - timedelta(days=30)
+    recent = Counter(s.get("source") or "" for s in signals.values()
+                     if (_parse_ts(s.get("observed_at")) or month) > month)
+    this_run: Counter = Counter()
+    for cve, candidates in sorted(new.items()):
         if cve in out:
             continue
+        e = next((c for c in candidates
+                  if this_run[str(c.get("source") or "")] < MAX_NEW_SIGNALS_PER_SOURCE
+                  and recent[str(c.get("source") or "")] < MAX_SIGNALS_PER_SOURCE_30D), None)
+        if e is None:
+            refused += 1
+            continue
+        this_run[str(e.get("source") or "")] += 1
+        recent[str(e.get("source") or "")] += 1
         pub = _parse_ts(e.get("published"))
         out[cve] = {
             "observed_at": now.isoformat(),
@@ -234,6 +256,8 @@ def update_signals(signals: Dict[str, Dict], new: Dict[str, Dict], now: datetime
             "link":        safe_url(e.get("link")) or None,
         }
         added += 1
+    if refused:
+        logger.warning(f"[scoreboard] {refused} signal(s) not recorded: source over its limit")
     return prune_signals(out, now), added
 
 
@@ -262,7 +286,7 @@ def load_corrections(path=None) -> Dict[str, Dict]:
         return {}
     out: Dict[str, Dict] = {}
     for c in items if isinstance(items, list) else []:
-        cve = _norm_cve(c.get("cve")) if isinstance(c, dict) else None
+        cve = norm_cve(c.get("cve")) if isinstance(c, dict) else None
         ok = (cve and cve not in out and c.get("reason") and safe_url(c.get("link"))
               and (c.get("action") == "void"
                    or (c.get("action") == "credit" and _parse_ts(c.get("observed_at")))))
@@ -302,7 +326,7 @@ def corrected_rows(rows: List[Dict], corrections: Dict[str, Dict]) -> List[Dict]
 # ── scoreboard file ───────────────────────────────────────────────────────────
 
 def _valid_row(r) -> bool:
-    return (isinstance(r, dict) and _norm_cve(r.get("cve")) is not None
+    return (isinstance(r, dict) and norm_cve(r.get("cve")) is not None
             and _parse_day(r.get("kev_date_added")) is not None
             and r.get("bucket") in BUCKETS)
 
@@ -339,7 +363,7 @@ def load_scoreboard(path: Optional[str] = None) -> Tuple[Optional[date], List[Di
             logger.warning(f"[scoreboard] {p}:{n} skipped (unparseable or not a valid row)")
             dirty = True
             continue
-        cve = _norm_cve(obj["cve"])
+        cve = norm_cve(obj["cve"])
         if cve in seen:
             logger.warning(f"[scoreboard] {p}:{n} duplicate row for {cve} skipped (first wins)")
             dirty = True
@@ -380,7 +404,7 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
     for r in kev_records:
         if not isinstance(r, dict):
             continue
-        cve = _norm_cve(r.get("cveID"))
+        cve = norm_cve(r.get("cveID"))
         added = _parse_day(r.get("dateAdded"))
         if not cve or added is None or added < go_live or cve in have:
             continue
@@ -397,7 +421,7 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
             "kev_date_added": added.isoformat(),
             "vendor":         str(r.get("vendorProject") or ""),
             "product":        str(r.get("product") or ""),
-            "cve_year":       int(_CVE_ID_RE.match(cve).group(1)),
+            "cve_year":       int(cve.split("-")[1]),
             "observed_at":    sig["observed_at"] if sig else None,
             "source":         sig["source"] if sig else None,
             "link":           (safe_url(sig.get("link")) or None) if sig else None,
@@ -420,8 +444,8 @@ def exclusion(row: Dict, go_live: date) -> Optional[str]:
         return "warm_up"
     year = row.get("cve_year")
     if not isinstance(year, int):
-        m = _CVE_ID_RE.match(str(row.get("cve") or ""))
-        year = int(m.group(1)) if m else added.year
+        cve = norm_cve(row.get("cve"))
+        year = int(cve.split("-")[1]) if cve else added.year
     if year < added.year - 1:
         return "old_cve"
     return None

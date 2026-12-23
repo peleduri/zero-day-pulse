@@ -5,11 +5,12 @@ from pathlib import Path
 from typing import Dict, List
 
 from pulse.claims import claims_exploitation
+from pulse.cve import CVE_RE, valid_cves
+from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
 
 CONFIG_PATH = Path(__file__).parent.parent / "config" / "feeds.yaml"
-CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
 
 
 def _load_keywords() -> tuple[List[str], List[str], List[str]]:
@@ -84,10 +85,11 @@ def attach_cve_ids(entries: List[Dict]) -> List[Dict]:
     """Pre-gate step: give EVERY raw entry (RSS/Atom included) its ``cve_ids``.
 
     Entries that already carry ids from a structured source (KEV, GHSA) keep
-    them; all others get the CVEs cited in their title + summary.
+    the valid ones; all others get the CVEs cited in their title + summary.
     """
     for entry in entries:
-        if not entry.get("cve_ids"):
+        entry["cve_ids"] = valid_cves(entry.get("cve_ids"))
+        if not entry["cve_ids"]:
             text = f"{entry.get('title', '')} {entry.get('summary', '')}"
             entry["cve_ids"] = extract_cve_ids(text)
     return entries
@@ -111,17 +113,38 @@ def _score_entry(
     return is_zd, is_hs, is_pp
 
 
+# An entry citing more CVEs than this is a round-up: it cannot make a narrower
+# entry a duplicate, only another entry citing at least as many CVEs.
+MAX_CLAIM_CVES = 2
+
+
+def _add_source(finding: Dict, entry: Dict, cves: List[str]) -> None:
+    """Record ``entry``'s source on ``finding["sources"]``, once per source name."""
+    name = str(entry.get("source") or "")
+    for s in finding["sources"]:
+        if s["source"] == name:
+            s["cve_ids"] += [c for c in cves if c not in s["cve_ids"]]
+            return
+    finding["sources"].append({"source": name, "link": safe_url(entry.get("link")) or None,
+                               "cve_ids": list(cves)})
+
+
 def _is_kev(entry: Dict) -> bool:
     return bool(entry.get("in_kev") or entry.get("is_kev"))
 
 
 def filter_zero_days(entries: List[Dict]) -> List[Dict]:
-    """Gate + dedup. Expects ``attach_cve_ids`` and KEV annotation to have run. No sort."""
+    """Gate + dedup. Expects ``attach_cve_ids`` and KEV annotation to have run. No sort.
+
+    Every finding gets ``sources``: ``[{source, link, cve_ids}]``, itself first,
+    then each other source whose entry was merged into it as a duplicate.
+    """
     zd_keywords, hs_keywords, pp_keywords = _load_keywords()
     filtered: List[Dict] = []
-    seen_cves: set[str] = set()     # CVEs claimed by any kept entry
-    seen_zd_cves: set[str] = set()  # CVEs claimed by a kept zero-day / KEV entry
-    seen_ids: set[str] = set()
+    # CVE -> (number of CVEs it cites, finding) for the narrowest kept entry citing it
+    seen_cves: Dict[str, tuple] = {}     # any kept entry
+    seen_zd_cves: Dict[str, tuple] = {}  # kept zero-day / KEV entries only
+    seen_ids: Dict[str, Dict] = {}
 
     # KEV-feed entries (is_kev) are appended LAST during collection; process them
     # first so the CVE dedup below actually prefers them (stable sort keeps feed
@@ -150,20 +173,29 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
         # (processed first, above). A zero-day entry is only a duplicate of an
         # earlier zero-day/KEV entry: a non-zero-day multi-CVE roll-up must not
         # swallow an "exploited in the wild" article about one of its CVEs, but
-        # ten news copies of the same zero-day still collapse to one.
+        # ten news copies of the same zero-day still collapse to one. For the same
+        # reason a round-up of any kind never swallows a narrower entry. The
+        # dropped copy's source is kept on the finding(s) it duplicates.
         primary_key = cve_ids[0] if cve_ids else entry.get("id", "")
         if cve_ids:
             claimed = seen_zd_cves if is_zd else seen_cves
-            if not entry.get("is_kev") and all(c in claimed for c in cve_ids):
+            width = max(MAX_CLAIM_CVES, len(cve_ids))
+            if not entry.get("is_kev") and all(c in claimed and claimed[c][0] <= width for c in cve_ids):
+                for c in cve_ids:
+                    _add_source(claimed[c][1], entry, [c])
                 continue
-            seen_cves.update(cve_ids)
-            if is_zd:
-                seen_zd_cves.update(cve_ids)
+            for claims in (seen_cves, seen_zd_cves) if is_zd else (seen_cves,):
+                for c in cve_ids:
+                    if c not in claims or len(cve_ids) < claims[c][0]:
+                        claims[c] = (len(cve_ids), entry)
         else:
             if primary_key in seen_ids:
+                _add_source(seen_ids[primary_key], entry, [])
                 continue
-            seen_ids.add(primary_key)
+            seen_ids[primary_key] = entry
 
+        entry["sources"] = []
+        _add_source(entry, entry, cve_ids)
         filtered.append(entry)
 
     logger.info(f"Filtered to {len(filtered)} actionable findings ({sum(1 for e in filtered if _is_kev(e))} KEV)")

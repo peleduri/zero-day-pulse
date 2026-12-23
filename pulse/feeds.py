@@ -35,7 +35,7 @@ def _patch_namespaces(raw: bytes) -> bytes:
 import yaml
 from pathlib import Path
 
-# fetch.py and filter.py import nothing from pulse.*, so this cannot form an import cycle.
+# fetch.py, cve.py and filter.py only import leaf modules of pulse: no import cycle.
 from pulse import fetch
 from pulse.filter import extract_cve_ids
 
