@@ -55,7 +55,7 @@ def main(argv=None) -> int:
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
     from pulse.cve_record import CveRecords, annotate_records
-    from pulse.exploited import annotate_exploited_now, link_headlines
+    from pulse.exploited import annotate_exploited_now, annotate_last_known_kev, link_headlines
     from pulse.limits import cap_entries
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
@@ -102,6 +102,8 @@ def main(argv=None) -> int:
     # Pre-gate: CVE ids for every entry, then KEV lookup so old KEV CVEs pass the gate.
     attach_cve_ids(entries)
     annotate_kev(entries, kev_lookup)
+    if kev_lookup is None:
+        annotate_last_known_kev(entries, (state or {}).get("cves") or {})
     annotate_claims(entries, claims)
 
     # Shared by Beat KEV and the findings: one limit on CVE record lookups per run.
@@ -173,7 +175,7 @@ def main(argv=None) -> int:
 
     paths = save_reports(findings, args.output_dir, my_stack=my_stack, changes=changes, run_id=run_id,
                          scoreboard=scoreboard, breaches=breaches,
-                         campaigns=campaigns)
+                         campaigns=campaigns, kev_read=kev_lookup is not None)
     # State last: if anything above failed, the next run still diffs against the previous state.
     state_file = save_state(new_state, args.state_file)
 

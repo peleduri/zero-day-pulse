@@ -135,15 +135,32 @@ SECTIONS = (
     ("🔥 Exploited now",
      "In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.",
      is_exploited_now),
-    ("📋 New advisories", "No report of exploitation found in our sources. That is not proof of none.",
+    ("📋 New advisories", "We did not recognise a report of exploitation in our sources. There may still be one.",
      lambda f: not is_exploited_now(f)),
 )
 
 
 def _by_section(findings: List[Dict]) -> List[tuple]:
     """[(heading, note, findings)], order kept, empty sections left out."""
-    groups = [(head, note, [f for f in findings if belongs(f)]) for head, note, belongs in SECTIONS]
-    return [g for g in groups if g[2]]
+    groups = []
+    for head, note, belongs in SECTIONS:
+        group = [f for f in findings if belongs(f)]
+        unchecked = _unchecked(group)
+        if unchecked:
+            note += (f" CISA's exploitation data (SSVC) could not be checked for {unchecked} of "
+                     f"{sum(1 for f in group if f.get('cve_ids'))} with a CVE in this run.")
+        if group:
+            groups.append((head, note, group))
+    return groups
+
+
+def _unchecked(findings: List[Dict]) -> int:
+    return sum(1 for f in findings if f.get("ssvc_unchecked") and not is_exploited_now(f))
+
+
+KEV_UNREAD = ("The CISA KEV catalog could not be read in this run. KEV status is from the last run that "
+              "could, and new KEV additions are missing.")
+KEV_LAST_KNOWN = "In KEV when last checked"
 
 
 POSSIBLE_NOTE = "matched by vendor and product name, not confirmed"
@@ -185,6 +202,7 @@ LISTS_NOTE = "Exploited-vulnerabilities list: ENISA and the EU CSIRTs network, v
 LISTS_URL = "https://vulnerability.circl.lu/kev-catalogs"
 PACKAGES_LABEL = "Affected / Fixed (check your version)"
 PACKAGES_SHOWN = 3
+BRANCH_FIXES = "some branches have earlier fixes, see the advisory"
 
 
 def _packages(f: Dict) -> List[str]:
@@ -194,9 +212,12 @@ def _packages(f: Dict) -> List[str]:
     out = []
     for p in pkgs[:PACKAGES_SHOWN]:
         name = " ".join(t for t in (_clip(p.get("ecosystem")), _clip(p.get("name"))) if t)
+        if p.get("cve") and len(f.get("cve_ids") or []) > 1:
+            name = f"{_clip(p['cve'])}, {name}"     # the versions belong to this CVE only
         fixed = _clip(p.get("fixed"))
         out.append(f"{name}: {_clip(p.get('affected')) or 'versions not listed'} → "
-                   + (f"fixed in {fixed}" if fixed else "no fixed version listed"))
+                   + (f"fixed in {fixed}" + (" (by branch)" if ";" in fixed else "") if fixed else "no fixed version listed")
+                   + (f" ({BRANCH_FIXES})" if p.get("branch_fixes") else ""))
     left_out = f.get("packages_left_out") if type(f.get("packages_left_out")) is int else 0
     if pkgs and (more := max(0, len(pkgs) - PACKAGES_SHOWN) + left_out):
         out.append(f"{more} more in the advisory")
@@ -244,6 +265,8 @@ def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
         out.append("**Also reported by:** " + ", ".join(names + ([f"{more} more"] if more else [])))
     if _possible_kev(f):
         out.append(f"**{_md_text(_possible_kev(f))}** ({POSSIBLE_NOTE})")
+    if f.get("kev_last_known"):
+        out.append(f"**KEV:** {KEV_LAST_KNOWN[0].lower()}{KEV_LAST_KNOWN[1:]}")
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
         due, countdown, overdue = _due(f)
@@ -483,7 +506,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
                              changes: Optional[List[Dict]] = None,
                              scoreboard: Optional[Dict] = None,
                              breaches: Optional[List[Dict]] = None,
-                             campaigns: Optional[List[Dict]] = None) -> str:
+                             campaigns: Optional[List[Dict]] = None,
+                             kev_read: bool = True) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -510,6 +534,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
         "---",
         "",
     ]
+    if not kev_read:
+        lines += [f"> ⚠️ {KEV_UNREAD}", ""]
     lines += _scoreboard_md(scoreboard)
     lines += _changes_md(changes)
     lines += _breaches_md(breaches)
@@ -608,6 +634,8 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
             parts.append('<span class="badge badge-ransom">☠ Ransomware</span>')
         if f.get("kev_forensic_triage"):
             parts.append(f'<span class="badge badge-kevdue">🔎 {_esc(FORENSIC_TRIAGE)}</span>')
+    if f.get("kev_last_known"):
+        parts.append(f'<span class="badge badge-kevdue">{KEV_LAST_KNOWN}</span>')
     for c in _claims(f):
         parts.append(f'<span class="badge badge-kevdue">Exploited per {_esc(c)}</span>')
     if _possible_kev(f):
@@ -1024,7 +1052,8 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
                          changes: Optional[List[Dict]] = None,
                          scoreboard: Optional[Dict] = None,
                          breaches: Optional[List[Dict]] = None,
-                         campaigns: Optional[List[Dict]] = None) -> str:
+                         campaigns: Optional[List[Dict]] = None,
+                         kev_read: bool = True) -> str:
     stack_on = bool(my_stack)
     kev_n = sum(1 for f in findings if _is_kev(f))
     zd_n  = sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f))
@@ -1055,6 +1084,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
 
     credit = (f'<br><a href="{LISTS_URL}" target="_blank" rel="noopener noreferrer">{LISTS_NOTE}</a>'
               if _uses_list(findings, scoreboard) else "")
+    kev_warning = "" if kev_read else f'<div class="stale" role="status">⚠️ {_esc(KEV_UNREAD)}</div>'
     safe_repo = _safe_url(repo_url)
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
@@ -1078,6 +1108,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over {STALE_AFTER_HOURS} hours old. Recent runs may have failed.</div>
+            {kev_warning}
             {cards_html}
           </main>
           <footer>
@@ -1120,7 +1151,8 @@ def save_reports(findings: List[Dict], output_dir: str,
                  run_id: Optional[str] = None,
                  scoreboard: Optional[Dict] = None,
                  breaches: Optional[List[Dict]] = None,
-                 campaigns: Optional[List[Dict]] = None) -> Dict[str, str]:
+                 campaigns: Optional[List[Dict]] = None,
+                 kev_read: bool = True) -> Dict[str, str]:
     from pulse.state import current_run_id
 
     changes = list(changes or [])
@@ -1137,6 +1169,8 @@ def save_reports(findings: List[Dict], output_dir: str,
         "total":     len(findings),
         "exploited_now": sum(1 for f in findings if is_exploited_now(f)),
         "kev":       sum(1 for f in findings if _is_kev(f)),
+        "kev_catalog_read": kev_read,
+        "ssvc_unchecked": _unchecked(findings),
         "zero_day":  sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f)),
         "high_epss": sum(1 for f in findings if _is_high_epss(f)),
     }
@@ -1150,7 +1184,8 @@ def save_reports(findings: List[Dict], output_dir: str,
 
     json_path = out / f"pulse_{stamp}.json"
     md_path   = out / f"pulse_{stamp}.md"
-    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns)
+    md = generate_markdown_report(findings, human_ts, my_stack, changes, scoreboard, breaches, campaigns,
+                                  kev_read)
     for path in (json_path, out / "latest.json"):
         _write_json(path, payload)
     for path in (md_path, out / "latest.md"):
@@ -1165,7 +1200,7 @@ def save_reports(findings: List[Dict], output_dir: str,
     docs = Path(output_dir).parent / "docs"
     docs.mkdir(exist_ok=True)
     _write(docs / "index.html", generate_html_report(findings, human_ts, repo_url, my_stack, changes,
-                                                     scoreboard, breaches, campaigns))
+                                                     scoreboard, breaches, campaigns, kev_read))
     _write_json(docs / "latest.json", payload)
     paths_extra = {}
     if scoreboard:
