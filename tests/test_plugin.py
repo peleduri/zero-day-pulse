@@ -56,4 +56,4 @@ def test_skill_states_its_limits(name):
 
 
 def test_skills_shipped():
-    assert SKILLS == ["standup"]
+    assert SKILLS == ["cve-status", "standup"]
