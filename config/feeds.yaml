@@ -379,6 +379,7 @@ breach_disclosures:
     - security incident
     - ransomware attack
     - data theft
+    - hack began        # "Acme hack began with ..."; bare "hack" is too broad
   disclosure_terms:
     - confirm
     - confirms
@@ -414,6 +415,9 @@ breach_disclosures:
     - offline
     - halts
     - shuts down
+    - hackers breach    # "Hackers breach ... at Acme" has no other disclosure word
+    - hackers breached
+    - hack began
   exclude_terms:
     # Round-ups and studies
     - recap

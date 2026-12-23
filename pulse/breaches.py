@@ -36,6 +36,7 @@ HIBP_URL = "https://haveibeenpwned.com/api/v3/breaches"
 DEFAULT_WINDOW_DAYS = 7
 DEFAULT_MIN_ACCOUNTS = 1_000_000
 MAX_NEWS = 25
+MERGE_DAYS = 3
 
 _KIND_ORDER = {"sec": 0, "hibp": 1, "news": 2}
 _ADSH_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
@@ -231,9 +232,149 @@ def match_news(entries: List[Dict], cfg: Dict) -> List[Dict]:
     return out[:MAX_NEWS]
 
 
+# ── Merging reports about the same company ─────────────────────────────────────
+#
+# A wrong merge hides an incident, a missed one only repeats it. So a headline gets a
+# company name only when its wording makes the victim clear; anything else stays alone.
+# Known limit: two incidents at one company inside the window do merge.
+
+def _words(text: str) -> frozenset:
+    return frozenset(text.split())
+
+
+_LEGAL_SUFFIXES = _words("inc corp corporation ltd limited llc plc co company sa ag nv")
+# The word right after the victim: it speaks for itself / it might name someone else later
+_OWN_VERBS = _words("confirm confirms confirmed disclose discloses disclosed suffers suffered admits "
+                    "acknowledges notifies notifying shuts halts")
+_OTHER_CUES = _words("says warns reports reveals breach breaches breached hacked hit")
+_CUE_FILLER = _words("data customer security cyber user member")
+_ACTORS = _words("hackers attackers criminals cybercriminals")
+_ACTOR_VERBS = _words("breach breached hacked hit")
+_EVENTS = _words("breach cyberattack attack incident hack")
+_PEOPLE = _words("users customers accounts employees patients members")
+_AFTER_OBJECT = _words("in after via through using with systems network networks servers data")
+# "Bank of America confirms", "Acme and Foo disclose": the run is not the whole story
+_JOINERS = _words("of and & , for by via from with at in to")
+# Often the subject of a breach headline without being the victim
+_NOT_VICTIMS = _words("shinyhunters cisa fbi nsa ncsc sec europol interpol us u.s uk eu australia "
+                      "canada china france germany india iran israel japan russia ukraine")
+# Capitalised in title-case headlines or at the start, but not part of a name
+_COMMON = _OWN_VERBS | _OTHER_CUES | _CUE_FILLER | _ACTORS | _EVENTS | _PEOPLE | _AFTER_OBJECT | _words(
+    "a an the its it he she they their this that these those of on at by for from to and or as is are was "
+    "were be been has have had not no new over than more up down out into during before while amid "
+    "accessed access affect affecting affects affected stole stolen steal steals steal exposes exposed "
+    "exposing impact impacts impacted impacting disrupts disrupted leak leaks leaked linked claims offline "
+    "cyberattacks attacks incidents ransomware phishing malware theft extortion unauthorized "
+    "personal private sensitive info information records files details credentials emails "
+    "passwords email password names card payment thousands hundreds dozens millions million billion people "
+    "individuals clients staff workers students researcher researchers employee owner source advisors residents victims major massive recent third-party "
+    "third party vendor supplier provider partner contractor subsidiary giant firm maker operator company "
+    "companies business retailer retail bank insurer hospital hospitals clinic university college school "
+    "schools airline airport hotel city county state government ministry agency police court service services "
+    "platform website site app cloud software tech technology telecom crypto exchange healthcare online "
+    "report warning update exclusive breaking ai")
+
+_NAME_TOKEN_RE = re.compile(r"[^\W_][\w.&'’$-]*|[^\w\s]")
+_POSSESSIVE_RE = re.compile(r"['’]s?$")
+
+
+def _company_key(name: str) -> tuple:
+    """"Voya Financial, Inc. (VOYA)" -> ("voya", "financial")."""
+    name = re.sub(r"\([^()]*\)|/\w+/?\s*$", " ", name)
+    words = [w.rstrip(".").lower() for w in _NAME_TOKEN_RE.findall(name) if w[0].isalnum()]
+    while len(words) > 1 and words[-1] in _LEGAL_SUFFIXES:
+        words.pop()
+    return tuple(words)
+
+
+def _headline_company(title: str) -> tuple:
+    """The one company a headline says was breached, or () when that is not clear."""
+    raw = _NAME_TOKEN_RE.findall(title[:300])
+    tokens = [_POSSESSIVE_RE.sub("", t).rstrip(".-") or t for t in raw]
+    low = [t.lower() for t in tokens]
+    size = len(tokens)
+
+    def is_name(i: int) -> bool:
+        return 0 <= i < size and low[i] not in _COMMON and any(c.isupper() for c in tokens[i])
+
+    def run_back(i: int) -> tuple:
+        """The name ending at ``i`` and the word before it."""
+        start = i + 1
+        while is_name(start - 1):
+            start -= 1
+        return tokens[start:i + 1], low[start - 1] if start > 0 else ""
+
+    found = set()
+    cue = next((i for i, w in enumerate(low) if w in _OWN_VERBS or w in _OTHER_CUES), None)
+    if cue is not None and (low[cue] in _OWN_VERBS or not any(map(is_name, range(cue + 1, size)))):
+        i = cue - 1
+        while i >= 0 and low[i] in _CUE_FILLER:
+            i -= 1
+        name, before = run_back(i)
+        if name and before not in _JOINERS:
+            found.add(_company_key(" ".join(name)))
+
+    for i in range(1, size):
+        # "Hackers breach Acme, ..." and "Cyberattack on Acme"
+        if (low[i] in _ACTOR_VERBS and low[i - 1] in _ACTORS) or (
+                low[i] in ("at", "on") and low[i - 1] in _EVENTS):
+            end = i + 1
+            while is_name(end):
+                end += 1
+            if end > i + 1 and raw[end - 1] == tokens[end - 1] and (
+                    end == size or low[end] in _AFTER_OBJECT or not low[end][0].isalnum()):
+                found.add(_company_key(" ".join(tokens[i + 1:end])))
+        # "Hackers accessed data of 26 million Acme users"
+        if low[i] in _PEOPLE and _ACTORS & set(low[:i]):
+            name, _ = run_back(i - 1)
+            if name:
+                found.add(_company_key(" ".join(name)))
+
+    company = found.pop() if len(found) == 1 else ()
+    return () if len(company) == 1 and company[0] in _NOT_VICTIMS else company
+
+
+def _same_company(a: Dict, b: Dict) -> bool:
+    """Equal names, or one name continues the other with words the shorter one's own
+    title uses ("financial services giant Voya" / "Voya Financial"). Never on a shared
+    first word alone: Delta Dental is not Delta Air Lines."""
+    (short, title), (long, _) = sorted(
+        ((x["key"], x["item"]["title"]) for x in (a, b)), key=lambda p: len(p[0]))
+    if not short or long[:len(short)] != short:
+        return False
+    return set(long[len(short):]) <= {w.lower() for w in _NAME_TOKEN_RE.findall(title)}
+
+
+def merge_duplicates(found: List[Dict]) -> List[Dict]:
+    """Fold reports about one company within MERGE_DAYS into the first one listed.
+
+    ``found`` must be sorted strongest source first. Every returned item has an
+    ``also`` list of ``{title, link, source, published}``. Two SEC filings, or two
+    HIBP entries, are separate records and never fold into each other."""
+    groups: List[Dict] = []
+    for item in found:
+        date = _recency(item)
+        this = {
+            "item": {**item, "also": []},
+            "key":  _company_key(item["company"]) if item.get("company") else _headline_company(item["title"]),
+            "date": datetime.fromisoformat(date) if date else None,
+        }
+        for lead in groups:
+            if (this["date"] and lead["date"]
+                    and abs(this["date"] - lead["date"]) <= timedelta(days=MERGE_DAYS)
+                    and (item["kind"] == "news" or item["kind"] != lead["item"]["kind"])
+                    and _same_company(lead, this)):
+                lead["item"]["also"].append({k: item[k] for k in ("title", "link", "source", "published")})
+                logger.info(f"[breaches] merged {item['title']!r} into {lead['item']['title']!r}")
+                break
+        else:
+            groups.append(this)
+    return [g["item"] for g in groups]
+
+
 def collect_breaches(entries: List[Dict], now: Optional[datetime] = None) -> List[Dict]:
     """All disclosures: company filings first, then big leaks, then headlines;
-    newest first within each. [] when ``breach_disclosures`` is not configured."""
+    newest first within each, duplicates merged. [] when ``breach_disclosures`` is not configured."""
     cfg = (load_config() or {}).get("breach_disclosures")
     if not isinstance(cfg, dict):
         return []
@@ -250,4 +391,4 @@ def collect_breaches(entries: List[Dict], now: Optional[datetime] = None) -> Lis
     found += match_news(entries, cfg)
     found.sort(key=_recency, reverse=True)
     found.sort(key=lambda b: _KIND_ORDER[b["kind"]])
-    return found
+    return merge_duplicates(found)

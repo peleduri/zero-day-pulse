@@ -144,7 +144,7 @@ def test_one_source_down_keeps_the_others(monkeypatch):
             raise RuntimeError("down")
         return _Resp([_pwn()])
     monkeypatch.setattr(br.fetch, "get", get)
-    got = br.collect_breaches([_news("Acme confirms data breach")], now=NOW)
+    got = br.collect_breaches([_news("Globex confirms data breach")], now=NOW)
     assert [b["kind"] for b in got] == ["hibp", "news"]
 
 
@@ -241,3 +241,111 @@ def test_sec_can_be_turned_off(monkeypatch):
 def test_configured_sec_agent_names_the_project_without_an_email():
     assert CFG["sec_user_agent"] == "zero-day-pulse (+https://github.com/peleduri/zero-day-pulse)"
     assert CFG["sec_enabled"] is True
+
+
+# ── merging duplicates ───────────────────────────────────────────────────────
+
+VOYA = ("Financial services giant Voya discloses data breach affecting advisors",
+        "Voya Financial Discloses Data Breach Impacting Thousands")
+
+
+def _item(title, kind="news", company=None, published="2026-12-22T10:00:00+00:00"):
+    b = {"kind": kind, "title": title, "detail": "", "link": f"https://x.test/{kind}",
+         "published": published, "source": f"{kind} source"}
+    return {**b, "company": company} if company else b
+
+
+@pytest.mark.parametrize("a, b", [
+    VOYA,
+    ("Yazio data breach exposes personal data of 26.5 million users",
+     "Hackers Accessed Data of 26.5 Million Yazio Users"),
+    ("Hackers breach Acme, steal customer data", "Acme Corp confirms data breach"),
+    ("Cyberattack on 1Password", "1Password says hackers stole customer data"),
+])
+def test_same_company_headlines_merge(a, b):
+    for first, second in ((a, b), (b, a)):
+        got = br.merge_duplicates([_item(first), _item(second)])
+        assert [x["title"] for x in got] == [first]
+        assert got[0]["also"] == [{"title": second, "link": "https://x.test/news",
+                                   "source": "news source", "published": "2026-12-22T10:00:00+00:00"}]
+
+
+@pytest.mark.parametrize("a, b", [
+    # Names that share a word
+    ("Delta Dental discloses data breach", "Delta Air Lines discloses data breach"),
+    ("Delta discloses data breach", "Delta Dental discloses data breach"),
+    ("Guitar Center confirms data breach", "Tufts Medical Center confirms data breach"),
+    ("First Financial confirms data breach", "First Group confirms data breach"),
+    ("Bank of America confirms data breach", "Voice of America confirms data breach"),
+    # Same product, attacker, vendor or reporter; different victims
+    ("Acme confirms breach through Oracle EBS flaw", "Foo confirms breach through Oracle EBS flaw"),
+    ("Salesloft breach impacts Cloudflare", "Salesloft breach impacts Zscaler"),
+    ("ShinyHunters hackers breach Acme", "ShinyHunters hackers breach Foo"),
+    ("ShinyHunters says it breached a bank", "ShinyHunters says it breached an airline"),
+    ("LockBit ransomware attack disrupts Acme", "LockBit ransomware attack disrupts Foo"),
+    ("Microsoft says hackers breached Acme", "Microsoft says hackers breached Foo"),
+    ("Hackers breach Acme's supplier", "Acme confirms data breach"),
+    ("CISA confirms cyberattack on a utility", "CISA confirms cyberattack on a dam"),
+    # Two victims in one headline
+    ("Acme and Foo disclose data breaches", "Foo discloses data breach"),
+    # No company at all, sentence and title case
+    ("Retailer confirms data breach", "Retailer says customer data stolen"),
+    ("Major Hospital Confirms Data Breach Impacting Thousands", "Hospital Discloses Data Breach"),
+    ("Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+     "Microsoft confirms data breach"),
+])
+def test_different_stories_stay_apart(a, b):
+    for pair in ((a, b), (b, a)):
+        got = br.merge_duplicates([_item(t) for t in pair])
+        assert [(x["title"], x["also"]) for x in got] == [(t, []) for t in pair]
+
+
+def test_merge_needs_known_dates_within_three_days():
+    def count(p1, p2):
+        return len(br.merge_duplicates([_item(VOYA[0], published=p1), _item(VOYA[1], published=p2)]))
+    assert count("2026-12-22T10:00:00+00:00", "2026-12-19T10:00:00+00:00") == 1
+    assert count("2026-12-22T10:00:00+00:00", "2026-12-19T09:59:00+00:00") == 2
+    assert count("", "") == 2
+
+
+def test_strongest_source_leads(monkeypatch):
+    sec = _hit()
+    sec["_source"].update(display_names=["Voya Financial, Inc.  (VOYA)  (CIK 0000723603)"],
+                          file_date="2026-12-21")
+
+    def get(url, **kw):
+        if url == br.SEC_SEARCH_URL:
+            return _Resp({"hits": {"hits": [sec]}})
+        return _Resp([_pwn(Title="Voya Financial")])
+    monkeypatch.setattr(br.fetch, "get", get)
+    got = br.collect_breaches([_news(t) for t in VOYA] + [_news("Acme confirms data breach")], now=NOW)
+    assert [b["kind"] for b in got] == ["sec", "news"]
+    assert [a["source"] for a in got[0]["also"]] == ["Have I Been Pwned", "S", "S"]
+    assert got[1]["also"] == []
+
+
+def test_two_filings_or_two_leaks_stay_separate():
+    for kind in ("sec", "hibp"):
+        assert len(br.merge_duplicates([_item("a", kind, "Acme"), _item("b", kind, "Acme")])) == 2
+
+
+@pytest.mark.parametrize("title", [
+    "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+    "1Password Hack Began With a Fake Job Interview",
+])
+def test_headlines_missed_in_december_2026_now_match(title):
+    assert len(br.match_news([_news(title)], CFG)) == 1
+
+
+def test_also_links_are_rendered_and_escaped():
+    also = [{"title": "<script>x</script> @bob [a](https://evil.test)", "link": "javascript:alert(1)",
+             "source": "S2", "published": "2026-12-21"},
+            {"title": "Second", "link": "https://two.test/a", "source": "S3", "published": ""}]
+    b = [{**_item("Acme confirms data breach"), "also": also}]
+    md = generate_markdown_report([], "now", breaches=b)
+    html = generate_html_report([], "now", breaches=b)
+    for out in (md, html):
+        assert "Also: " in out and "https://two.test/a" in out and "S2" in out
+        assert "<script>x" not in out and "javascript:" not in out
+    assert "@bob" not in md and "](" not in md
+    assert "Also: " not in generate_html_report([], "now", breaches=[_item("Acme confirms data breach")])
