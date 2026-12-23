@@ -3,6 +3,15 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.5.1.0] - 2026-12-23
+
+### Fixed
+- **Beat KEV counted the wrong things.** It reused the zero-day keyword list, which has topics like "prompt injection" and "unpatched" and lacked wording like "Exploited in Attacks". It now needs the text to say the bug is being exploited (`pulse/claims.py`).
+- The same check marks a finding as a zero-day signal, so "Exploited in Attacks" headlines rank with the other exploited items.
+
+### Added
+- `config/scoreboard_corrections.yaml`: public hand corrections with reasons. It voids the false 21-day vCenter lead, credits four reports the old rules missed, and drops 14 stored signals that never mentioned exploitation. Original rows are unchanged.
+
 ## [0.5.0.0] - 2026-12-23
 
 ### Removed

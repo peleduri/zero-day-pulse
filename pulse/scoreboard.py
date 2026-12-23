@@ -21,6 +21,10 @@ Buckets: ``earlier`` (lead_days >= 1), ``same_day_or_late`` (a signal exists,
 lead_days <= 0) and ``missed`` (no signal). A zero-day reported before a CVE ID
 exists can never be matched, so it counts as missed.
 
+Rows are never edited in place. Mistakes found by hand go in
+``config/scoreboard_corrections.yaml`` with a reason and are applied when the
+numbers are computed, so the original row and the correction are both public.
+
 Nothing here may crash the pipeline: every public entry point logs and returns.
 """
 import json
@@ -32,7 +36,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from pulse.filter import _load_keywords, _matches_any
+import yaml
+
+from pulse.claims import claims_exploitation
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
@@ -41,6 +47,8 @@ DEFAULT_SIGNALS_PATH = "state/first_signal.json"
 SIGNALS_PATH_ENV = "PULSE_SIGNALS_PATH"
 DEFAULT_SCOREBOARD_PATH = "state/kev_scoreboard.jsonl"
 SCOREBOARD_PATH_ENV = "PULSE_SCOREBOARD_PATH"
+
+CORRECTIONS_PATH = Path(__file__).parent.parent / "config" / "scoreboard_corrections.yaml"
 
 SIGNAL_DAYS = 180
 SIGNAL_CAP = 5000
@@ -127,11 +135,12 @@ def is_edge_vendor(vendor) -> bool:
 
 # ── signals ───────────────────────────────────────────────────────────────────
 
-def is_signal_entry(entry: Dict, zd_keywords: List[str]) -> bool:
+def is_signal_entry(entry: Dict) -> bool:
     """Entry-level part of the signal test (design decision 1).
 
-    Uses ONLY the zero-day keyword match on the entry's own title + summary and
-    the CVE count. Never ``in_kev`` / ``is_zero_day`` (``is_zero_day`` is true
+    Uses ONLY :func:`claims_exploitation` on the entry's own title + summary and
+    the CVE count. Not the zero-day keywords: those include topics ("prompt
+    injection", "unpatched") that don't say anyone is being attacked. Never ``in_kev`` / ``is_zero_day`` (``is_zero_day`` is true
     for any KEV CVE, which would make KEV its own early warning). KEV-feed
     entries (``is_kev``) never qualify.
     """
@@ -140,11 +149,10 @@ def is_signal_entry(entry: Dict, zd_keywords: List[str]) -> bool:
     cves = [c for c in (_norm_cve(x) for x in entry.get("cve_ids") or []) if c]
     if not cves or len(set(cves)) > MAX_SIGNAL_CVES:
         return False
-    return _matches_any(f"{entry.get('title', '')} {entry.get('summary', '')}", zd_keywords)
+    return claims_exploitation(entry.get("title", ""), entry.get("summary", ""))
 
 
-def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict],
-                    zd_keywords: Optional[List[str]] = None) -> Tuple[Dict[str, Dict], int]:
+def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict]) -> Tuple[Dict[str, Dict], int]:
     """Qualifying signals in this run's entries: ``({cve: entry}, capped_count)``.
 
     Run on EVERY collected entry (after ``attach_cve_ids``/``annotate_kev``,
@@ -152,16 +160,14 @@ def collect_signals(entries: Iterable[Dict], kev_lookup: Optional[Dict],
     ``published`` wins (missing dates lose). A CVE already in this run's KEV
     lookup gets no signal; with ``kev_lookup=None`` (catalog failed) signals are
     recorded anyway -- such a CVE can only land in same_day_or_late later.
-    ``capped_count`` = keyword-matching entries dropped for citing > 2 CVEs.
+    ``capped_count`` = entries claiming exploitation dropped for citing > 2 CVEs.
     """
-    if zd_keywords is None:
-        zd_keywords = _load_keywords()[0]
     best: Dict[str, Tuple[Tuple, Dict]] = {}
     capped = 0
     for i, e in enumerate(entries):
-        if not is_signal_entry(e, zd_keywords):
+        if not is_signal_entry(e):
             if (not e.get("is_kev") and len(e.get("cve_ids") or []) > MAX_SIGNAL_CVES
-                    and _matches_any(f"{e.get('title', '')} {e.get('summary', '')}", zd_keywords)):
+                    and claims_exploitation(e.get("title", ""), e.get("summary", ""))):
                 capped += 1
             continue
         pub = _parse_ts(e.get("published"))
@@ -235,6 +241,62 @@ def save_signals(signals: Dict[str, Dict], path: Optional[str] = None) -> str:
     p = Path(signals_path(path))
     _atomic_write(p, json.dumps(signals, indent=2, sort_keys=True) + "\n")
     return str(p)
+
+
+# ── corrections ───────────────────────────────────────────────────────────────
+
+def load_corrections(path=None) -> Dict[str, Dict]:
+    """CVE -> correction from ``config/scoreboard_corrections.yaml``.
+
+    ``action: void`` drops the signal with exactly this ``link`` (a later, real
+    signal still counts). ``action: credit`` supplies a signal the old rules
+    missed. Entries without a reason, link or valid time are ignored with a warning.
+    """
+    p = Path(path or CORRECTIONS_PATH)
+    if not p.exists():
+        return {}
+    try:
+        items = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("corrections") or []
+    except Exception as e:
+        logger.warning(f"[scoreboard] unreadable corrections file {p} ({e}) -- none applied")
+        return {}
+    out: Dict[str, Dict] = {}
+    for c in items if isinstance(items, list) else []:
+        cve = _norm_cve(c.get("cve")) if isinstance(c, dict) else None
+        ok = (cve and cve not in out and c.get("reason") and safe_url(c.get("link"))
+              and (c.get("action") == "void"
+                   or (c.get("action") == "credit" and _parse_ts(c.get("observed_at")))))
+        if not ok:
+            logger.warning(f"[scoreboard] correction ignored (incomplete or duplicate): {c!r}")
+            continue
+        out[cve] = c
+    return out
+
+
+def void_signals(signals: Dict[str, Dict], corrections: Dict[str, Dict]) -> Dict[str, Dict]:
+    """Signals without the ones voided by hand."""
+    return {c: s for c, s in signals.items()
+            if not (corrections.get(c, {}).get("action") == "void"
+                    and s.get("link") == corrections[c]["link"])}
+
+
+def corrected_rows(rows: List[Dict], corrections: Dict[str, Dict]) -> List[Dict]:
+    """Copies of ``rows`` with corrections applied; a changed row gets ``correction``."""
+    out = []
+    for r in rows:
+        c = corrections.get(r["cve"])
+        if c and c["action"] == "void" and r.get("link") == c["link"]:
+            r = {**r, "observed_at": None, "source": None, "link": None, "lead_days": None,
+                 "bucket": "missed", "correction": str(c["reason"])}
+        elif c and c["action"] == "credit" and r["bucket"] == "missed":
+            seen = _parse_ts(c["observed_at"]).astimezone(timezone.utc)
+            lead = (_parse_day(r["kev_date_added"]) - seen.date()).days
+            r = {**r, "observed_at": seen.isoformat(), "source": str(c.get("source") or ""),
+                 "link": safe_url(c["link"]), "lead_days": lead,
+                 "bucket": "earlier" if lead >= 1 else "same_day_or_late",
+                 "correction": str(c["reason"])}
+        out.append(r)
+    return out
 
 
 # ── scoreboard file ───────────────────────────────────────────────────────────
@@ -437,12 +499,14 @@ def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
     run_info = {"new_signals": 0, "new_rows": 0, "capped_entries": 0}
 
     signals: Dict[str, Dict] = {}
+    corrections = load_corrections()
     try:
         found, run_info["capped_entries"] = collect_signals(entries, kev_lookup)
-        signals, run_info["new_signals"] = update_signals(load_signals(signals_file), found, now)
+        signals, run_info["new_signals"] = update_signals(
+            void_signals(load_signals(signals_file), corrections), found, now)
         p = save_signals(signals, signals_file)
         logger.info(f"[scoreboard] {run_info['new_signals']} new signal(s), {len(signals)} kept -> {p}"
-                    f" ({run_info['capped_entries']} keyword entr(ies) skipped: > {MAX_SIGNAL_CVES} CVEs)")
+                    f" ({run_info['capped_entries']} exploitation claim(s) skipped: > {MAX_SIGNAL_CVES} CVEs)")
     except Exception as e:
         logger.warning(f"[scoreboard] signal update failed: {e}")
 
@@ -459,7 +523,7 @@ def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
         run_info["new_rows"] = len(new_rows)
         if dirty or new_rows:
             save_scoreboard(go_live, rows, scoreboard_file)
-        sb = compute_scoreboard(rows, go_live, now.astimezone(timezone.utc).date())
+        sb = compute_scoreboard(corrected_rows(rows, corrections), go_live, now.astimezone(timezone.utc).date())
         sb["run"] = run_info
         logger.info(f"[scoreboard] {len(new_rows)} new row(s), {len(rows)} total")
         return sb
