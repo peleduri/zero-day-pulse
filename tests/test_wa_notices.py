@@ -222,7 +222,7 @@ def _run(site, monkeypatch, tmp_path, rows=None, **section):
     files = {re.sub(r"_\d{8}_\d{6}", "", p.relative_to(site.root).as_posix()):
              re.sub(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?(\.\d+)?", "TIME", p.read_text())
              for p in site.root.rglob("*") if p.is_file()}
-    return files, [u for u in asked if "wa.gov" in u]
+    return files, [u for u in asked if u.startswith("https://data.wa.gov/")]
 
 
 def test_switched_off_changes_nothing(site, monkeypatch, tmp_path):
