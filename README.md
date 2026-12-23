@@ -16,7 +16,7 @@ Every 6 hours a GitHub Action:
 
 1. **Collects** vulnerability signals from 30+ public RSS/Atom feeds and the [CISA Known Exploited Vulnerabilities (KEV)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) catalog, including [GitHub Security Advisories](https://github.com/advisories) via the REST API
 2. **Filters** for zero-day keywords, actively-exploited indicators, and CVE references — deduplicating across sources. Any CVE cited by any feed is checked against the full CISA KEV catalog (`in_kev`) and scored with [FIRST EPSS](https://www.first.org/epss/), no API key needed
-3. **Lists breach disclosures**: which companies said they got hacked, from SEC filings, Have I Been Pwned and news headlines (see [Breach disclosures](#breach-disclosures))
+3. **Lists breach disclosures**: which companies said they got hacked, from Have I Been Pwned and news headlines, plus SEC filings if you turn them on (see [Breach disclosures](#breach-disclosures))
 4. **Tracks what changed** since the last run: a rolling 14-day watchlist (`state/last_run.json`) is re-checked every run, and a CVE you already saw that **entered KEV**, whose **EPSS crossed 10% or 50%**, or that is a **new My Stack hit** is listed under "Changed since last run"
 5. **Keeps score against CISA KEV** ("Beat KEV"): every KEV addition since go-live is checked against the first report here that said the CVE was being exploited, and the panel at the top of the report and dashboard says how often, and by how many days, Zero Day Pulse saw it first (see [Beat KEV scoreboard](#beat-kev-scoreboard))
 6. **Publishes** a Markdown + JSON report committed to this repo, an HTML dashboard deployed to GitHub Pages, and updates the body of one tracking issue in place, commenting only when something changed
@@ -61,12 +61,12 @@ Who got hacked, in its own section of the report and dashboard, and under `breac
 
 | Source | What gets listed |
 |---|---|
-| [SEC EDGAR](https://www.sec.gov/edgar/search/) | Every 8-K or 8-K/A with Item 1.05 (Material Cybersecurity Incidents) from the last 7 days. Written by the company itself |
+| [SEC EDGAR](https://www.sec.gov/edgar/search/) | Every 8-K or 8-K/A with Item 1.05 (Material Cybersecurity Incidents) from the last 7 days. Written by the company itself. **Off by default:** needs a contact email, see below |
 | [Have I Been Pwned](https://haveibeenpwned.com) | Verified breaches of 1M+ accounts added in the last 7 days. The hack itself can be older |
 | Feeds tagged `news` | Headlines like "Acme confirms data breach" within the lookback window |
 
 - Tune it under `breach_disclosures` in [`config/feeds.yaml`](config/feeds.yaml): window, minimum accounts, headline terms. Delete the section to turn it off.
-- **Forks:** set `sec_user_agent` to your own name and email. The SEC asks automated clients to identify themselves.
+- **SEC filings are off.** The SEC refuses automated clients that don't give a name and a contact email. To turn them on, set `sec_user_agent` to yours and `sec_enabled` to `true`. The config file is public, so use an address you don't mind sharing.
 - **Limits:** headline matching has no company-size filter, and two outlets covering one breach show up twice. Companies that call an incident not material file under Item 8.01 instead, which isn't tracked.
 
 ---

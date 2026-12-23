@@ -3,6 +3,14 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.5.1.1] - 2026-12-23
+
+### Fixed
+- Google Security Blog: use its https feed address. The old one redirects to plain http, which the new fetch rules refuse.
+
+### Changed
+- SEC filings are off until a contact email is set. The SEC refused every request as an "Undeclared Automated Tool", so the section never received filings on the live site. The README now says so.
+
 ## [0.5.1.0] - 2026-12-23
 
 ### Fixed
