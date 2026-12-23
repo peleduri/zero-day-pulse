@@ -7,7 +7,8 @@ One JSON object per line, oldest first::
 
 Kinds and their extra fields:
 
-* ``entered_kev``     -- ``kev_date_added``, ``kev_due_date``, ``kev_ransomware``
+* ``entered_kev``     -- ``kev_date_added``, ``kev_due_date``, ``kev_ransomware``; also for a CVE
+  that is new here and was just added to KEV (:func:`straight_to_kev`)
 * ``epss_crossed``    -- ``threshold``, ``old_epss``, ``new_epss``
 * ``ransomware_flag`` -- ``kev_ransomware`` (the new value)
 * ``new_stack_hit``   -- none; the matching My Stack terms are never stored
@@ -36,6 +37,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_HISTORY_PATH = "state/history.jsonl"
 HISTORY_PATH_ENV = "PULSE_HISTORY_PATH"
 HISTORY_DAYS = 30
+NEW_KEV_DAYS = 7        # the longest lookback: an older KEV date is not news
 HISTORY_CAP = 2000        # lines
 MAX_ALSO = 20
 
@@ -177,6 +179,20 @@ def add_events(events: List[Dict], new: List[Dict], now: datetime) -> List[Dict]
     if len(out) > HISTORY_CAP:
         logger.warning(f"[history] {len(out) - HISTORY_CAP} oldest event(s) dropped: over {HISTORY_CAP} lines")
     return out[-HISTORY_CAP:]
+
+
+def straight_to_kev(state: Optional[Dict], new_state: Dict, kev_lookup: Optional[Dict[str, Dict]],
+                    now: Optional[datetime] = None) -> List[Dict]:
+    """``entered_kev`` events for CVEs this run lists for the first time and CISA added in
+    the last days. ``diff_state`` reports only CVEs that were already watched, so without
+    these the history would miss most KEV additions. None on a baseline run."""
+    if state is None or not kev_lookup:
+        return []
+    since = ((now or datetime.now(timezone.utc)) - timedelta(days=NEW_KEV_DAYS)).date().isoformat()
+    return [{"kind": "entered_kev", "cve": cve, "kev_date_added": k.get("date_added"),
+             "kev_due_date": k.get("due_date"), "kev_ransomware": bool(k.get("ransomware"))}
+            for cve, k in ((c, kev_lookup.get(c)) for c in sorted(set(new_state["cves"]) - set(state.get("cves", {}))))
+            if k and _day(k.get("date_added")) >= since]
 
 
 def record_history(changes: List[Dict], breaches: List[Dict], run_id: str, docs_dir,

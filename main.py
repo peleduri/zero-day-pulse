@@ -183,8 +183,8 @@ def main(argv=None) -> int:
     # 30-day change history. Never fatal.
     history = None
     try:
-        from pulse.history import record_history
-        history = record_history(changes, breaches, run_id, docs_dir, args.history_file)
+        from pulse.history import record_history, straight_to_kev
+        history = record_history(changes + straight_to_kev(state, new_state, kev_lookup), breaches, run_id, docs_dir, args.history_file)
     except Exception as e:
         logger.warning(f"[history] skipped: {e}")
 
