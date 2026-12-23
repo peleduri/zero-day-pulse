@@ -9,6 +9,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from pulse.exploited import is_exploited_now
 from pulse.urls import clean_text, link_host, replace_surrogates, safe_url
 
 logger = logging.getLogger(__name__)
@@ -129,6 +130,45 @@ def _stack_sorted(findings: List[Dict]) -> List[Dict]:
     return hits
 
 
+# (heading, what it means, whether a finding belongs there)
+SECTIONS = (
+    ("🔥 Exploited now",
+     "In CISA KEV, reported as exploited, or marked as actively exploited by CISA.",
+     is_exploited_now),
+    ("📋 New advisories", "No report of exploitation found in our sources. That is not proof of none.",
+     lambda f: not is_exploited_now(f)),
+)
+
+
+def _by_section(findings: List[Dict]) -> List[tuple]:
+    """[(heading, note, findings)], order kept, empty sections left out."""
+    groups = [(head, note, [f for f in findings if belongs(f)]) for head, note, belongs in SECTIONS]
+    return [g for g in groups if g[2]]
+
+
+POSSIBLE_NOTE = "matched by vendor and product name, not confirmed"
+
+
+def _possible_kev(f: Dict) -> str:
+    """"CVE-... (KEV date)" for a headline without a CVE; "" if there is no guess."""
+    p = f.get("possible_kev")
+    if not isinstance(p, dict) or not p.get("cve") or f.get("cve_ids"):
+        return ""
+    day = _day(p.get("date_added"))
+    return f"Possibly {_clip(p['cve'])}" + (f", in KEV since {day}" if day else "")
+
+
+SOURCES_SHOWN = 8
+
+
+def _other_sources(f: Dict) -> tuple[List[Dict], int]:
+    """(the other sources merged into this finding, how many more are not listed)."""
+    others = f.get("sources")
+    others = [s for s in others if isinstance(s, dict) and s.get("source") and s["source"] != f.get("source")] \
+        if isinstance(others, list) else []
+    return others[:SOURCES_SHOWN], max(0, len(others) - SOURCES_SHOWN)
+
+
 PACKAGES_LABEL = "Affected / Fixed (check your version)"
 PACKAGES_SHOWN = 3
 
@@ -181,8 +221,15 @@ def _ssvc(f: Dict) -> str:
 
 
 def _card_lines_md(f: Dict, stack_on: bool) -> List[str]:
-    """KEV due, stack terms and threat-context mentions as Markdown lines."""
+    """Other sources, KEV, SSVC, versions, stack terms and mentions as Markdown lines."""
     out: List[str] = []
+    others, more = _other_sources(f)
+    if others:
+        names = [_md_text(s["source"]) + (f" <{_safe_url(s.get('link'))}>" if _safe_url(s.get("link")) else "")
+                 for s in others]
+        out.append("**Also reported by:** " + ", ".join(names + ([f"{more} more"] if more else [])))
+    if _possible_kev(f):
+        out.append(f"**{_md_text(_possible_kev(f))}** ({POSSIBLE_NOTE})")
     if f.get("in_kev"):
         kev = "**KEV:** in catalog"
         due, countdown, overdue = _due(f)
@@ -459,29 +506,36 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     if stack_on:
         lines += _stack_highlights_md(findings)
 
-    for i, f in enumerate(findings, 1):
-        badge   = _severity_badge(f)
-        title   = _md_text(_title(f))
-        cves    = f.get("cve_ids", [])
-        cve_str = " | ".join(_md_code(c) for c in cves) if cves else "_No CVE_"
-        source  = _md_text(f.get("source") or "Unknown")
-        pub     = _date_or_unknown(f)
-        link    = _safe_url(f.get("link", ""))
-        summary = _summary(f)
-
-        lines += [f"## {i}. {badge} — {title}", ""]
-        lines += [f"**CVE:** {cve_str} &nbsp;|&nbsp; **Source:** {source} &nbsp;|&nbsp; **Published:** {pub}"]
-        if isinstance(f.get("epss"), (int, float)):
-            lines += [f"**EPSS:** {f['epss']:.1%} (percentile {f.get('epss_percentile') or 0:.0%})"]
-        for extra in _card_lines_md(f, stack_on):
-            lines += [extra]
-        if link:
-            lines += [f"**Reference:** <{link}>"]
-        if summary:
-            lines += ["", f"> {_md_text(summary)}"]
-        lines += ["", "---", ""]
-
+    i = 0
+    for head, note, group in _by_section(findings):
+        lines += [f"## {head} ({len(group)})", "", f"_{note}_", ""]
+        for f in group:
+            i += 1
+            lines += _finding_md(i, f, stack_on)
     return "\n".join(lines)
+
+
+def _finding_md(i: int, f: Dict, stack_on: bool) -> List[str]:
+    badge   = _severity_badge(f)
+    title   = _md_text(_title(f))
+    cves    = f.get("cve_ids", [])
+    cve_str = " | ".join(_md_code(c) for c in cves) if cves else "_No CVE_"
+    source  = _md_text(f.get("source") or "Unknown")
+    pub     = _date_or_unknown(f)
+    link    = _safe_url(f.get("link", ""))
+    summary = _summary(f)
+
+    lines = [f"### {i}. {badge} — {title}", ""]
+    lines += [f"**CVE:** {cve_str} &nbsp;|&nbsp; **Source:** {source} &nbsp;|&nbsp; **Published:** {pub}"]
+    if isinstance(f.get("epss"), (int, float)):
+        lines += [f"**EPSS:** {f['epss']:.1%} (percentile {f.get('epss_percentile') or 0:.0%})"]
+    for extra in _card_lines_md(f, stack_on):
+        lines += [extra]
+    if link:
+        lines += [f"**Reference:** <{link}>"]
+    if summary:
+        lines += ["", f"> {_md_text(summary)}"]
+    return lines + ["", "---", ""]
 
 
 # ── HTML report ───────────────────────────────────────────────────────────────
@@ -536,6 +590,8 @@ def _card_badges_html(f: Dict, badge_html: str, stack_on: bool) -> str:
             parts.append('<span class="badge badge-ransom">☠ Ransomware</span>')
         if f.get("kev_forensic_triage"):
             parts.append(f'<span class="badge badge-kevdue">🔎 {_esc(FORENSIC_TRIAGE)}</span>')
+    if _possible_kev(f):
+        parts.append(f'<span class="badge badge-possible" title="{_esc(POSSIBLE_NOTE)}">{_esc(_possible_kev(f))}</span>')
     for term in _stack_terms(f, stack_on):
         parts.append(f'<span class="badge badge-stack">{_esc(term)}</span>')
     for name in _mentions(f):
@@ -684,8 +740,13 @@ def _facts_html(f: Dict) -> str:
     """Label and value lines between the card's meta line and its summary."""
     facts = [(SSVC_LABEL, _ssvc(f))] if _ssvc(f) else []
     facts += [(PACKAGES_LABEL, p) for p in _packages(f)]
-    return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {_esc(v)}</div>'
-                   for k, v in facts)
+    rows = [(k, _esc(v)) for k, v in facts]
+    others, more = _other_sources(f)
+    if others:
+        links = [f'<a href="{_esc(_safe_url(s.get("link")))}" target="_blank" rel="noopener noreferrer">'
+                 f'{_esc(s["source"])}</a>' if _safe_url(s.get("link")) else _esc(s["source"]) for s in others]
+        rows.insert(0, ("Also reported by", ", ".join(links + ([f"{more} more"] if more else []))))
+    return "".join(f'<div class="fact"><span class="fact-label">{_esc(k)}:</span> {v}</div>' for k, v in rows)
 
 
 def _finding_card(f: Dict, stack_on: bool = False) -> str:
@@ -804,6 +865,9 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; display: f
 .epss-yellow   { background: var(--yellow); color: #fff; }
 .epss-grey     { background: var(--grey);   color: #fff; }
 .badge-kevdue  { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+.badge-possible { background: var(--surface2); color: var(--muted); border: 1px dashed var(--grey); }
+.section-note { color: var(--muted); font-size: .8rem; }
+.section-head.exploited-head { color: var(--red); border-bottom-color: var(--red); }
 .badge-overdue { background: var(--red); color: #fff; }
 .badge-ransom  { background: #8e1519; color: #fff; }
 .badge-stack   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
@@ -907,6 +971,14 @@ def _generated_html(timestamp: str) -> str:
     return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
 
 
+def _sections_html(findings: List[Dict], stack_on: bool) -> str:
+    return "\n".join(
+        f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
+        f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
+        + "\n".join(_finding_card(f, stack_on) for f in group) + "</section>"
+        for head, note, group in _by_section(findings))
+
+
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
                          my_stack: Optional[List[str]] = None,
                          changes: Optional[List[Dict]] = None,
@@ -919,7 +991,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    cards_html = "\n".join(_finding_card(f, stack_on) for f in findings) if findings else (
+    cards_html = _sections_html(findings, stack_on) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
@@ -1021,6 +1093,7 @@ def save_reports(findings: List[Dict], output_dir: str,
     payload = {
         "generated": ts.isoformat(),
         "total":     len(findings),
+        "exploited_now": sum(1 for f in findings if is_exploited_now(f)),
         "kev":       sum(1 for f in findings if _is_kev(f)),
         "zero_day":  sum(1 for f in findings if f.get("is_zero_day") and not _is_kev(f)),
         "high_epss": sum(1 for f in findings if _is_high_epss(f)),

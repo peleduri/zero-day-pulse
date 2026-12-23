@@ -53,6 +53,7 @@ def main(argv=None) -> int:
     from pulse.filter import (attach_cve_ids, filter_zero_days, sort_findings,
                               load_my_stack, annotate_stack)
     from pulse.cve_record import CveRecords, annotate_records
+    from pulse.exploited import annotate_exploited_now, link_headlines
     from pulse.limits import cap_entries
     from pulse.report import save_reports
     from pulse.state  import load_state, save_state, diff_state, watched_cves, current_run_id
@@ -136,6 +137,12 @@ def main(argv=None) -> int:
         annotate_records(findings, records)
     except Exception as e:
         logger.warning(f"[cve record] skipped: {e}")
+    # Sort again: CISA's SSVC can move a finding into "exploited now".
+    findings = sort_findings(annotate_exploited_now(findings))
+    try:
+        link_headlines(findings, kev_records)
+    except Exception as e:
+        logger.warning(f"[possible KEV] skipped: {e}")
 
     my_stack = load_my_stack()
     annotate_stack(findings, my_stack)
@@ -151,10 +158,12 @@ def main(argv=None) -> int:
     state_file = save_state(new_state, args.state_file)
 
     kev = sum(1 for f in findings if f.get("in_kev") or f.get("is_kev"))
+    exploited = sum(1 for f in findings if f.get("exploited_now"))
     zd  = sum(1 for f in findings if f.get("is_zero_day") and not (f.get("in_kev") or f.get("is_kev")))
 
     print(f"\nZero Day Pulse complete")
     print(f"  Total findings : {len(findings)}")
+    print(f"  Exploited now  : {exploited}")
     print(f"  CISA KEV       : {kev}")
     print(f"  Zero-days      : {zd}")
     print(f"  Breaches       : {len(breaches)}")

@@ -6,6 +6,7 @@ from typing import Dict, List
 
 from pulse.claims import claims_exploitation
 from pulse.cve import CVE_RE, valid_cves
+from pulse.exploited import is_exploited_now, says_exploited
 from pulse.urls import safe_url
 
 logger = logging.getLogger(__name__)
@@ -120,7 +121,10 @@ MAX_CLAIM_CVES = 2
 
 def _add_source(finding: Dict, entry: Dict, cves: List[str]) -> None:
     """Record ``entry``'s source on ``finding["sources"]``, once per source name."""
-    # Version data is the one thing a merged copy can add (news copy + GitHub advisory)
+    # What a merged copy can add: a report of exploitation, and version data
+    # (not from a round-up: which of its CVEs is exploited is unknown)
+    if len(entry.get("cve_ids") or []) <= MAX_CLAIM_CVES and says_exploited(entry):
+        finding["exploited_now"] = True
     if entry.get("packages") and not finding.get("packages"):
         finding["packages"] = entry["packages"]
         if entry.get("packages_left_out"):
@@ -208,12 +212,13 @@ def filter_zero_days(entries: List[Dict]) -> List[Dict]:
 
 
 def sort_findings(findings: List[Dict]) -> List[Dict]:
-    """Sort: KEV (catalog or feed) → zero-day → high-severity → priority-product,
-    then recency descending. ``is_priority_product`` is ordering only — it never
+    """Sort: exploited now (see pulse.exploited) → KEV (catalog or feed) → zero-day →
+    high-severity → priority-product, then recency descending. ``is_priority_product`` is ordering only — it never
     claims severity."""
     return sorted(
         findings,
         key=lambda e: (
+            is_exploited_now(e),
             _is_kev(e),
             e.get("is_zero_day", False),
             e.get("is_high_severity", False),
