@@ -58,6 +58,13 @@ def tree(tmp_path_factory):
         if url.startswith("https://api.first.org/"):
             rows = [{"cve": c, "epss": "0.9", "percentile": "0.9"} for c in url.split("cve=")[1].split(",")]
             return mock.Mock(json=lambda: {"data": rows})
+        if k.get("params", {}).get("type") == "malware":
+            page = int(k["params"].get("after", 0))
+            ids = [f"GHSA-2222-22{a}{b}-222{c}" for a in "23456" for b in "2345" for c in "23456"]
+            advisories = [{"type": "malware", "ghsa_id": ghsa, "published_at": NOW.isoformat(), "vulnerabilities": [
+                {"package": {"ecosystem": "npm", "name": f"{page}-{i}" + '"' * 300},
+                 "vulnerable_version_range": '"' * 300} for i in range(50)]} for ghsa in ids]
+            return mock.Mock(json=lambda: advisories, links={"next": {"url": f"https://x.test/?after={page + 1}"}})
         raise RuntimeError("offline")
 
     with pytest.MonkeyPatch.context() as mp:
@@ -101,6 +108,9 @@ def test_what_is_left_out_is_said(tree):
     for page in ("reports/latest.md", "docs/index.html"):
         assert "more findings are not shown here" in (tree / page).read_text()
     assert json.loads((tree / "docs" / "scoreboard.json").read_text())["rows_left_out"] > 0
+    malware = json.loads((tree / "docs" / "malware.json").read_text())
+    assert malware["reports"] and malware["reports_left_out"] + len(malware["reports"]) == malware["total"]
+    assert malware["complete"] is False
     row = json.loads((tree / "state" / "kev_scoreboard.jsonl").read_text().splitlines()[-1])
     assert len(json.dumps(row["vendor"])) <= 202
 

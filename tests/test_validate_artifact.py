@@ -54,7 +54,7 @@ def written(tmp_path):
 
 def test_good_artifact_is_written(tmp_path):
     files = good(**{"docs/health.json": "{}", "state/feed_health.json": "{}", "state/kev_annotations.json": "{}",
-                    "state/catalogue_claims.json": "{}", "docs/history.json": "{}",
+                    "state/catalogue_claims.json": "{}", "docs/history.json": "{}", "docs/malware.json": "{}",
                     "state/history.jsonl": '{"a": 1}\n', "docs/feeds/all.xml": "<?xml version='1.0'?><rss/>",
                     "docs/cve/CVE-2026-1000.json": "{}", "docs/agent/v1/index.json": "[]"})
     assert apply(tmp_path, files) == 0
@@ -175,3 +175,9 @@ def test_link_in_the_destination_is_not_followed(tmp_path):
 def test_rejection_message_cannot_forge_a_workflow_command(tmp_path, capsys):
     assert apply(tmp_path, good(**{"x\n::error::boo": "x"})) == 1
     assert all(not l.startswith("::") for l in capsys.readouterr().err.splitlines())
+
+
+def test_malware_list_has_its_own_size_cap(tmp_path):
+    assert va.FILES["docs/malware.json"] == (False, "object", 3 * va.MB)
+    assert apply(tmp_path, good(**{"docs/malware.json": json.dumps({"a": "x" * 3 * va.MB})})) == 1
+    assert apply(tmp_path, good(**{"docs/malware.json": "[]"})) == 1
