@@ -137,3 +137,32 @@ def test_ransomware_change_is_rendered():
     c = {"kind": "ransomware_flag", "cve": CVE, "kev_ransomware": True}
     for out in (generate_changes_markdown([c]), generate_html_report([], "now", changes=[c])):
         assert f"{CVE} KEV ransomware flag changed: known ransomware use" in out
+
+
+def test_a_cve_that_is_new_here_and_new_in_kev_is_in_the_history():
+    """Run 775: four KEV additions, none of them watched before, and an empty change list."""
+    from pulse.history import straight_to_kev
+    now = datetime(2026, 12, 23, 18, 39, tzinfo=timezone.utc)
+    kev = {"CVE-2026-156441": {"date_added": "2026-12-23", "due_date": "2026-12-26", "ransomware": False},
+           "CVE-2026-111497": {"date_added": "2026-10-20", "due_date": "2026-11-10", "ransomware": False},
+           "CVE-2026-138442": {"date_added": "2026-12-22", "due_date": "2026-12-25", "ransomware": True},
+           "CVE-2026-1": {"date_added": None}}
+    old = {"cves": {"CVE-2026-138442": {}}}
+    new = {"cves": {c: {} for c in (*kev, "CVE-2026-99999")}}
+    assert straight_to_kev(old, new, kev, now) == [
+        {"kind": "entered_kev", "cve": "CVE-2026-156441", "kev_date_added": "2026-12-23",
+         "kev_due_date": "2026-12-26", "kev_ransomware": False}]
+    assert straight_to_kev(None, new, kev, now) == [] == straight_to_kev(old, new, None, now)
+
+
+from tests.test_critical_path import NOW as RUN_TIME, _kev, site  # noqa: E402,F401  (fixture)
+
+
+def test_a_full_run_records_a_new_kev_entry_without_a_tracker_comment(site):
+    new = f"CVE-{RUN_TIME.year}-44444"
+    assert site.run() == 0
+    site.net.kev.append(_kev(new))
+    assert site.run() == 0
+    assert [e["cve"] for e in site.load("docs/history.json")["events"] if e["kind"] == "entered_kev"] == [new]
+    assert new in (site.root / "docs/feeds/changes.xml").read_text()
+    assert new not in [c["cve"] for c in site.load("reports/changes.json")["changes"]]
