@@ -1,68 +1,13 @@
 {
-  "generated": "2026-12-23T03:52:10.830313+00:00",
-  "total": 31,
-  "kev": 3,
-  "zero_day": 1,
+  "generated": "2026-12-23T12:48:41.318012+00:00",
+  "total": 32,
+  "kev": 2,
+  "zero_day": 3,
   "enriched": 0,
   "high_epss": 2,
   "my_stack": 6,
-  "run_id": "51241419801",
-  "changes": [
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-102343",
-      "title": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
-      "link": "https://github.com/advisories/GHSA-x439-jhfh-v9x2",
-      "stack_match": [
-        "chrome"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-112307",
-      "title": "sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
-      "link": "https://github.com/advisories/GHSA-xmww-55xg-h3vc",
-      "stack_match": [
-        "python"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-139876",
-      "title": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
-      "link": "https://github.com/advisories/GHSA-6746-99mh-37fc",
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-144684",
-      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
-      "link": "https://github.com/advisories/GHSA-67xj-gfww-g738",
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-154431",
-      "title": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
-      "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m",
-      "stack_match": [
-        "aws"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-93603",
-      "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function",
-      "link": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q",
-      "stack_match": [
-        "node.js"
-      ]
-    }
-  ],
+  "run_id": "51335952771",
+  "changes": [],
   "findings": [
     {
       "id": "https://security.paloaltonetworks.com/CVE-2026-111497",
@@ -124,42 +69,65 @@
       "stack_match": []
     },
     {
-      "id": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
-      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
-      "summary": "OpenAI\u2019s new GPT-6.2 Cyber model assisted the investigation into CVE-2026-145459, a flaw that can lead to arbitrary code execution. The post Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
-      "published": "2026-12-22T07:06:58+00:00",
+      "id": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "published": "2026-12-23T09:34:17+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+      "summary": "The cybersecurity firm has patched three HX appliance flaws, but it\u2019s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "published": "2026-12-23T06:47:22+00:00",
       "source": "SecurityWeek",
       "tags": [
         "news",
         "research"
       ],
-      "cve_ids": [
-        "CVE-2026-145459"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-22",
-      "kev_due_date": "2026-12-25",
-      "kev_vendor": "Apple",
-      "kev_product": "iOS and iPadOS",
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
       "kev_ransomware": false,
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
-      "epss": 0.00355,
-      "epss_percentile": 0.30893,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
-      "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-      "published": "2026-12-22T10:05:05+00:00",
-      "source": "Bleeping Computer",
+      "id": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+      "summary": "The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "published": "2026-12-23T09:22:29+00:00",
+      "source": "SecurityWeek",
       "tags": [
         "news",
-        "malware"
+        "research"
       ],
       "cve_ids": [],
       "in_kev": false,

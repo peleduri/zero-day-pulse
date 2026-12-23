@@ -1,6 +1,6 @@
 # Zero Day Pulse
 
-> **Generated:** 2026-12-23 03:52 UTC &nbsp;|&nbsp; **Total:** 31 &nbsp;|&nbsp; 🔴 KEV: 3 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 27 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; ✨ Enriched: 0
+> **Generated:** 2026-12-23 12:48 UTC &nbsp;|&nbsp; **Total:** 32 &nbsp;|&nbsp; 🔴 KEV: 2 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 27 &nbsp;|&nbsp; 🎯 My Stack: 6 &nbsp;|&nbsp; ✨ Enriched: 0
 
 ---
 
@@ -22,17 +22,6 @@
 - CVE-2026-58072 Veeam +11d ← The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html>
 
 _Zero-days reported before a CVE ID exists can't be matched and count as missed._
-
----
-
-## ⚡ Changed since last run (6)
-
-- 🎯 New My Stack hit: CVE-2026-102343 [chrome] — chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands <https://github.com/advisories/GHSA-x439-jhfh-v9x2>
-- 🎯 New My Stack hit: CVE-2026-112307 [python] — sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation <https://github.com/advisories/GHSA-xmww-55xg-h3vc>
-- 🎯 New My Stack hit: CVE-2026-139876 [node.js] — axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup <https://github.com/advisories/GHSA-6746-99mh-37fc>
-- 🎯 New My Stack hit: CVE-2026-144684 [node.js] — postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion <https://github.com/advisories/GHSA-67xj-gfww-g738>
-- 🎯 New My Stack hit: CVE-2026-154431 [aws] — Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer <https://github.com/advisories/GHSA-fchq-xxfc-3c5m>
-- 🎯 New My Stack hit: CVE-2026-93603 [node.js] — vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function <https://github.com/advisories/GHSA-j89j-5m6r-cr2q>
 
 ---
 
@@ -65,27 +54,34 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 3. 🔴 CISA KEV — Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack
+## 3. 🟠 Zero-Day — ServiceNow warns of AI Platform zero-day exploited in attacks
 
-**CVE:** `CVE-2026-145459` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.4% (percentile 31%)
-**KEV:** in catalog, due 2026-12-25
-**Reference:** <https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-23
+**Reference:** <https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/>
 
-> OpenAI’s new GPT-6.2 Cyber model assisted the investigation into CVE-2026-145459, a flaw that can lead to arbitrary code execution. The post Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack appeared first on SecurityWeek .
+> ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]
 
 ---
 
-## 4. 🟠 Zero-Day — Apple patches MobileBackup zero-day flaw exploited in attacks
+## 4. 🟠 Zero-Day — Critical Trellix Vulnerabilities Linked to Zero-Day Attacks
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-22
-**Reference:** <https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-23
+**Reference:** <https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/>
 
-> Apple has released security updates to fix a high-severity zero-day flaw exploited in &quot;extremely sophisticated&quot; targeted attacks against iOS devices. [...]
+> The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .
 
 ---
 
-## 5. 🟡 High Severity — OpenClaw : message.action could trust spoofed requester provenance
+## 5. 🟠 Zero-Day — CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-23
+**Reference:** <https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/>
+
+> The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .
+
+---
+
+## 6. 🟡 High Severity — OpenClaw : message.action could trust spoofed requester provenance
 
 **CVE:** `CVE-2026-100579` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.2% (percentile 14%)
@@ -99,7 +95,7 @@ This advisory is scoped to Gateway authentication modes that honor caller identi
 
 ---
 
-## 6. 🟡 High Severity — OpenClaw: Trusted-host DNS checks could admit unspecified addresses
+## 7. 🟡 High Severity — OpenClaw: Trusted-host DNS checks could admit unspecified addresses
 
 **CVE:** `CVE-2026-100574` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.2% (percentile 14%)
@@ -113,7 +109,7 @@ This advisory is scoped to fetches that use the trusted-host DNS recheck. It doe
 
 ---
 
-## 7. 🟡 High Severity — OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)
+## 8. 🟡 High Severity — OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)
 
 **CVE:** `CVE-2026-102689` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.4% (percentile 36%)
@@ -127,7 +123,7 @@ The address check in that validat…
 
 ---
 
-## 8. 🟡 High Severity — OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints
+## 9. 🟡 High Severity — OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints
 
 **CVE:** `CVE-2026-104878` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.3% (percentile 18%)
@@ -139,7 +135,7 @@ OpenAM&#x27;s legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints �
 
 ---
 
-## 9. 🟡 High Severity — Snowflake drivers: Workload identity attestation generated before login host validation
+## 10. 🟡 High Severity — Snowflake drivers: Workload identity attestation generated before login host validation
 
 **CVE:** `CVE-2026-86600` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.3% (percentile 25%)
@@ -149,7 +145,7 @@ OpenAM&#x27;s legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints �
 
 ---
 
-## 10. 🟡 High Severity — NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket
+## 11. 🟡 High Severity — NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket
 
 **CVE:** `CVE-2026-149154` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.3% (percentile 22%)
@@ -163,7 +159,7 @@ The daemon socket at `/var/run/netbird.sock` accepts unauthenticated local reque
 
 ---
 
-## 11. 🟡 High Severity — chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands
+## 12. 🟡 High Severity — chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands
 
 **CVE:** `CVE-2026-102343` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.5% (percentile 44%)
@@ -176,7 +172,7 @@ The daemon socket at `/var/run/netbird.sock` accepts unauthenticated local reque
 
 ---
 
-## 12. 🟡 High Severity — fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive
+## 13. 🟡 High Severity — fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive
 
 **CVE:** `CVE-2026-102288` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.6% (percentile 50%)
@@ -194,7 +190,7 @@ On a deployment that had API keys configured, these three routes were still reac
 
 ---
 
-## 13. 🟡 High Severity — AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer
+## 14. 🟡 High Severity — AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer
 
 **CVE:** `CVE-2026-97386` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 1.0% (percentile 64%)
@@ -211,7 +207,7 @@ This is a real pr…
 
 ---
 
-## 14. 🟡 High Severity — AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer
+## 15. 🟡 High Severity — AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer
 
 **CVE:** `CVE-2026-97385` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.9% (percentile 61%)
@@ -229,7 +225,7 @@ the condition short-circuits to False → return True…
 
 ---
 
-## 15. 🟡 High Severity — mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)
+## 16. 🟡 High Severity — mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)
 
 **CVE:** `CVE-2026-85735` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 1.2% (percentile 69%)
@@ -240,7 +236,7 @@ mcp-shell-server runs shell commands for MCP clients and relies on a command all
 
 ---
 
-## 16. 🟡 High Severity — OpenAM: Pre-authentication LDAP injection (certificate authentication)
+## 17. 🟡 High Severity — OpenAM: Pre-authentication LDAP injection (certificate authentication)
 
 **CVE:** `CVE-2026-63488` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.5% (percentile 44%)
@@ -252,7 +248,7 @@ The certificate authentication module builds LDAP search filters from certificat
 
 ---
 
-## 17. 🟡 High Severity — OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)
+## 18. 🟡 High Severity — OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)
 
 **CVE:** `CVE-2026-63485` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.4% (percentile 32%)
@@ -264,7 +260,7 @@ When CRL checking is enabled in the certificate authentication module, OpenAM fe
 
 ---
 
-## 18. 🟡 High Severity — OpenAM has stored SSRF via entitlement listener registration
+## 19. 🟡 High Severity — OpenAM has stored SSRF via entitlement listener registration
 
 **CVE:** `CVE-2026-63484` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.4% (percentile 39%)
@@ -276,7 +272,7 @@ The entitlement listener REST endpoint (`POST /openam/ws/1/entitlement/listener`
 
 ---
 
-## 19. 🟡 High Severity — OpenAM has remote code execution via XACML policy import
+## 20. 🟡 High Severity — OpenAM has remote code execution via XACML policy import
 
 **CVE:** `CVE-2026-63468` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **Reference:** <https://github.com/advisories/GHSA-f4gj-9m66-8rcx>
@@ -287,7 +283,7 @@ The XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary clas
 
 ---
 
-## 20. 🟡 High Severity — OpenAM has SSRF in OIDC dynamic client registration
+## 21. 🟡 High Severity — OpenAM has SSRF in OIDC dynamic client registration
 
 **CVE:** `CVE-2026-63467` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.5% (percentile 42%)
@@ -299,7 +295,7 @@ The OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/r
 
 ---
 
-## 21. 🟡 High Severity — OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)
+## 22. 🟡 High Severity — OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)
 
 **CVE:** `CVE-2026-63463` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.6% (percentile 49%)
@@ -311,7 +307,7 @@ An unauthenticated attacker can register an arbitrary callback URL via the legac
 
 ---
 
-## 22. 🟡 High Severity — suricata-update: rule archive path traversal allows arbitrary file write
+## 23. 🟡 High Severity — suricata-update: rule archive path traversal allows arbitrary file write
 
 **CVE:** `CVE-2026-63347` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 1.5% (percentile 76%)
@@ -326,7 +322,7 @@ suricata-update&#x27;s embedded-file handling for downloaded rule archives did n
 
 ---
 
-## 23. 🟡 High Severity — KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens
+## 24. 🟡 High Severity — KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens
 
 **CVE:** `CVE-2026-81874` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.7% (percentile 55%)
@@ -336,7 +332,7 @@ suricata-update&#x27;s embedded-file handling for downloaded rule archives did n
 
 ---
 
-## 24. 🟡 High Severity — DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)
+## 25. 🟡 High Severity — DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)
 
 **CVE:** `CVE-2026-63479` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.8% (percentile 58%)
@@ -348,7 +344,7 @@ DevGuard&#x27;s multi-tenant backend exposes several **read** (`GET`) endpoints 
 
 ---
 
-## 25. 🟡 High Severity — Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer
+## 26. 🟡 High Severity — Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer
 
 **CVE:** `CVE-2026-154431` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.7% (percentile 56%)
@@ -365,7 +361,7 @@ When the event has no `requestContext.domainName`, the adapter takes the host fr
 
 ---
 
-## 26. 🟡 High Severity — pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store
+## 27. 🟡 High Severity — pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store
 
 **CVE:** `CVE-2026-145650` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 1.4% (percentile 74%)
@@ -377,7 +373,7 @@ On the Rust pnpm v12 install path, a dependency&#x27;s `package.json` `version` 
 
 ---
 
-## 27. 🟡 High Severity — postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion
+## 28. 🟡 High Severity — postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion
 
 **CVE:** `CVE-2026-144684` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 1.1% (percentile 68%)
@@ -394,7 +390,7 @@ Each of these paths does work proportional to accumulated state for every elemen
 
 ---
 
-## 28. 🟡 High Severity — axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup
+## 29. 🟡 High Severity — axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup
 
 **CVE:** `CVE-2026-139876` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.5% (percentile 46%)
@@ -409,7 +405,7 @@ A truthy non-callable value causes an asynchronous, uncaught TypeError; in Node.
 
 ---
 
-## 29. 🟡 High Severity — sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation
+## 30. 🟡 High Severity — sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation
 
 **CVE:** `CVE-2026-112307` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.2% (percentile 10%)
@@ -424,7 +420,7 @@ A Python single-quoted string can only be escaped from via `&#x27;` or a raw new
 
 ---
 
-## 30. 🟡 High Severity — vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function
+## 31. 🟡 High Severity — vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function
 
 **CVE:** `CVE-2026-93603` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
 **EPSS:** 0.5% (percentile 46%)
@@ -441,7 +437,7 @@ If the host exposes an ordinary function into the sandbox and sandboxed code cal
 
 ---
 
-## 31. 🟡 High Severity — CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs
+## 32. 🟡 High Severity — CVE-2026-113805, CVE-2026-113806, CVE-2026-113807: Cloud Inventory / ScanWorkX / Multiple CVEs
 
 **CVE:** `CVE-2026-113805` | `CVE-2026-113806` | `CVE-2026-113807` &nbsp;|&nbsp; **Source:** Rapid7 Blog &nbsp;|&nbsp; **Published:** 2026-12-22
 **Reference:** <https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx>
