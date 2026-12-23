@@ -1228,13 +1228,6 @@ _HTML_TAIL = f"""<script id="page-script">{_PAGE_JS}</script>
 """
 
 
-def _generated_html(timestamp: str) -> str:
-    """The "Updated" time, machine-readable for the stale-data check when it can be."""
-    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", timestamp)
-    attr = f' datetime="{m[1]}T{m[2]}Z"' if m else ""
-    return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
-
-
 def _subscribe_html() -> str:
     """Ways to follow the feeds. Links and text to copy only: nobody's address is collected."""
     from pulse.syndication import load_site     # imports this module
@@ -1248,14 +1241,19 @@ def _subscribe_html() -> str:
 </dl></details>"""
 
 
-def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None, exploited: Optional[bool] = None) -> str:
-    """The finding sections; ``exploited`` True or False gives only that half."""
+def _generated_html(timestamp: str) -> str:
+    """The "Updated" time, machine-readable for the stale-data check when it can be."""
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", timestamp)
+    attr = f' datetime="{m[1]}T{m[2]}Z"' if m else ""
+    return f'Updated <time id="generated"{attr}>{_esc(timestamp)}</time>'
+
+
+def _sections_html(findings: List[Dict], stack_on: bool, cve_pages=None) -> str:
     return "\n".join(
         f'<section class="section"><h2 class="section-head{" exploited-head" if any(map(is_exploited_now, group)) else ""}">'
         f'{head} <span class="section-count">{len(group)}</span></h2><p class="section-note">{_esc(note)}</p>'
         + "\n".join(_finding_card(f, stack_on, cve_pages) for f in group) + "</section>"
-        for head, note, group in _by_section(findings)
-        if exploited is None or is_exploited_now(group[0]) == exploited)
+        for head, note, group in _by_section(findings))
 
 
 def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "",
@@ -1273,28 +1271,27 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     he_n  = sum(1 for f in findings if _is_high_epss(f))
     total = len(findings)
 
-    # What to patch first comes first; how well this project does comes after it.
-    exploited_html = _sections_html(findings, stack_on, cve_pages, True) if findings else (
+    cards_html = _sections_html(findings, stack_on, cve_pages) if findings else (
         '<div class="empty">No actionable findings in this period.</div>'
     )
 
-    stack_html = ""
     stack_stat = ""
     if stack_on:
         stack_hits = _stack_sorted(findings)
         stack_stat = (f'<div class="stat"><span class="stat-value stack">{len(stack_hits)}</span>'
                       f'<span class="stat-label">My Stack</span></div>')
         if stack_hits:
-            stack_html = (
+            cards_html = (
                 '<section class="section stack-section">'
                 f'<h2 class="section-head stack-head">🎯 My Stack <span class="section-count">{len(stack_hits)}</span></h2>'
                 + "\n".join(_finding_card(f, stack_on, cve_pages) for f in stack_hits)
-                + '</section>'
+                + '</section>\n<section class="section">'
+                f'<h2 class="section-head">All Findings <span class="section-count">{total}</span></h2>'
+                + cards_html + '</section>'
             )
 
-    cards_html = (_subscribe_html() + private_stack.panel(stack_on) + _changes_html(changes) + exploited_html + stack_html
-                  + _breaches_html(breaches) + _campaigns_html(campaigns) + _scoreboard_html(scoreboard)
-                  + _sections_html(findings, stack_on, cve_pages, False))
+    cards_html = (private_stack.panel(stack_on) + _scoreboard_html(scoreboard) + _changes_html(changes) + _breaches_html(breaches)
+                  + _campaigns_html(campaigns) + cards_html)
 
     if left_out:
         cards_html += f'<p class="sb-muted">{_esc(LEFT_OUT.format(left_out))}</p>'
@@ -1306,6 +1303,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
     source_link = (f'<a href="{_esc(safe_repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>'
                    if safe_repo else "GitHub")
 
+    cards_html = _subscribe_html() + cards_html
     return _HTML_HEAD + textwrap.dedent(f"""\
         <body>
           <header>

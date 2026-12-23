@@ -3,14 +3,6 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
-## [0.9.1.0] - 2026-12-23
-
-### Changed
-- The dashboard opens with what to patch: changes, then **Exploited now**, My Stack, breaches, threat context, Beat KEV and new advisories. The "All Findings" heading is gone. The Markdown report keeps its order.
-
-### Added
-- **Get alerts** box at the top of the dashboard with Slack, RSS and email steps. It has no form and collects nothing.
-
 ## [0.9.0.0] - 2026-12-23
 
 ### Added
