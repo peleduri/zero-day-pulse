@@ -13,6 +13,10 @@ CLAIMS = [
     "Newly Patched VMware vCenter Flaw Exploited as Zero-Day by Chinese APT",
     "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
     "The flaw may have been exploited in sophisticated attacks.",
+    "The high-severity use-after-free in Chrome\u2019s XML component is already exploited in attacks.",
+    "A use after free flaw is being exploited by hackers",
+    "The bug is known to be exploited",
+    "The flaw may be exploited in the wild, Google said",
 ]
 NOT_CLAIMS = [
     # the false 21-day "win": the zero-day was a different, earlier bug
@@ -25,6 +29,11 @@ NOT_CLAIMS = [
     "Mitigating prompt injection attacks with a layered defense strategy",
     "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
     "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+    "None of the vulnerabilities are labeled as already exploited.",
+    "To actively exploit this issue, an attacker would need an authenticated backend account.",
+    "It is unclear whether the bug is being exploited",
+    "The bug may be exploited by hackers",
+    "The bug is not known to be exploited",
 ]
 
 

@@ -24,6 +24,7 @@ _CLAIM_RE = re.compile("|".join((
     r"\b" + _ACTORS + r"\s+(?:(?:are|have|now|been|actively|also)\s+)*exploit(?:s|ed|ing)?\b",
     r"\battacks?\s+(?:that\s+)?exploit(?:s|ing)?\b",
     r"\b(?:detected|observed|confirmed|suspected|evidence of|reports of|reported)\s+(?:in-the-wild\s+)?exploitation\b",
+    r"\bknown\s+to\s+be\s+(?:actively\s+)?exploited\b",
     r"\bsuspected\s+of\s+(?:active\s+)?exploitation\b",
     r"\b(?:0-?day|zero[- ]day)\s+(?:exploitation|attacks?)\b",
 )), re.IGNORECASE)
@@ -32,14 +33,19 @@ _CLAIM_RE = re.compile("|".join((
 
 # Cancels a claim in the same sentence.
 _NOT_RE = re.compile("|".join((
-    r"\b(?:no|not|without|never|nor|unaware|isn't|aren't|wasn't|weren't|hasn't|haven't)\b[^.;]{0,90}\bexploit",
+    r"\b(?:no|not|none|without|never|nor|unaware|isn't|aren't|wasn't|weren't|hasn't|haven't)\b[^.;]{0,90}\bexploit",
     r"\bexploit\w*[^.;]{0,40}\b(?:is|was|has)\s+not\b",
     r"\b(?:if|when|once|unless|until|before)\s+(?:\w+\s+){0,3}exploit",
     r"\b(?:could|can|might|would|likely to)\s+(?:\w+\s+){0,3}(?:be\s+)?exploit",
+    # "may HAVE BEEN exploited" counts, and so does "may be exploited in the wild"
+    r"\bmay\s+(?:also\s+|potentially\s+)?be\s+exploited\b(?!\s+in\s+the\s+wild)",
+    r"\b(?:whether|unclear if|unknown if)\b[^.;]{0,90}\bexploit",
+    r"^\W*to\s+(?:\w+\s+){0,2}exploit",     # "To actively exploit this issue, an attacker needs ..."
 )), re.IGNORECASE)
 
 # "Another critical flaw AFTER zero-day exploitation" is about the earlier bug.
-_BACKGROUND_RE = re.compile(r"\b(?:after|following|since)\b[^.;,]*", re.IGNORECASE)
+# The lookahead keeps "use-after-free", which would otherwise hide the rest of its clause.
+_BACKGROUND_RE = re.compile(r"\b(?:after(?![- ]free\b)|following|since)\b[^.;,]*", re.IGNORECASE)
 _SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'(\[])|\n+")
 
 

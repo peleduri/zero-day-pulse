@@ -18,9 +18,20 @@ Two state files, both committed by the workflow:
       {cve, kev_date_added, vendor, product, cve_year, observed_at, source,
        link, lead_days, bucket}
 
-Buckets: ``earlier`` (lead_days >= 1), ``same_day_or_late`` (a signal exists,
-lead_days <= 0) and ``missed`` (no signal). A zero-day reported before a CVE ID
-exists can never be matched, so it counts as missed.
+      + ``{rule_version: 2, same_run, cve_published}`` on rows written since rule 2
+
+* ``state/kev_annotations.json`` -- facts learned later about any row, so rows are
+  never rewritten: CVE -> ``{cve_published, tries}``.
+
+Main buckets (``bucket``): ``earlier`` (lead_days >= 1), ``same_day_or_late`` (a signal
+exists, lead_days <= 0) and ``missed`` (no signal). A zero-day reported before a CVE ID
+exists can never be matched, so it counts as missed. The design's
+go/no-go check uses these numbers, so their definitions do not change.
+
+Fair buckets (rule 2, worked out from the row and its annotation, see
+:func:`fair_bucket`) split the last two further: ``not_beatable`` (the CVE was
+published on or after the KEV date) and ``same_run`` (the first signal arrived in
+the very run that first saw the KEV entry). Hand corrections apply to both counts.
 
 Rows are never edited in place. Mistakes found by hand go in
 ``config/scoreboard_corrections.yaml`` with a reason and are applied when the
@@ -35,6 +46,7 @@ against the CVE record, because real leads often come before it is published.
 
 Nothing here may crash the pipeline: every public entry point logs and returns.
 """
+import importlib
 import json
 import logging
 import os
@@ -71,6 +83,24 @@ TOP_LEADS = 5
 TOP_LEADS_WINDOW = 90
 
 BUCKETS = ("earlier", "same_day_or_late", "missed")
+
+RULE_VERSION = 2
+FAIR_BUCKETS = ("earlier", "not_beatable", "same_run", "same_day_or_late", "missed")
+FAIR_DEFINITIONS = {
+    "earlier":          "signal at least 1 day before the KEV date (same as the main count)",
+    "not_beatable":     "no earlier signal, and the CVE was published on or after the KEV date",
+    "same_run":         "first signal arrived in the run that first saw the KEV entry (new rows only)",
+    "same_day_or_late": "signal on or after the KEV date",
+    "missed":           "no signal",
+    "beatable":         "counted minus not_beatable; fair percentages use this",
+    "unknown_date":     "CVE publication date not known yet, so the row may still turn out not beatable",
+}
+ANNOTATIONS_NAME = "kev_annotations.json"     # next to the scoreboard file
+CVE_RECORD_URL = "https://cveawg.mitre.org/api/cve/"
+CVE_LOOKUPS_PER_RUN = 20
+CVE_LOOKUP_TIMEOUT = 10
+CVE_LOOKUP_MAX_TRIES = 10       # then the date stays unknown
+CVE_LOOKUP_STOP_AFTER = 3       # failures in a row: the service is down, try next run
 
 # Edge population: KEV ``vendorProject`` is matched case-insensitively, ignoring
 # spaces and punctuation, as a PREFIX of these names -- so "Juniper Networks",
@@ -391,15 +421,17 @@ def save_scoreboard(go_live: date, rows: List[Dict], path: Optional[str] = None)
 
 
 def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Iterable[str],
-               signals: Dict[str, Dict]) -> List[Dict]:
+               signals: Dict[str, Dict], same_run: Iterable[str] = ()) -> List[Dict]:
     """One new row per catalog CVE with ``dateAdded >= go_live`` that has no row yet.
 
     Walks the WHOLE catalog (not the lookback window) so additions missed by
     earlier runs are caught up. ``kev_records=None`` (catalog failed) -> no rows.
+    ``same_run``: CVEs with a qualifying signal in this run's entries.
     """
     if kev_records is None:
         return []
     have = set(existing)
+    same_run = set(same_run)
     new: List[Dict] = []
     for r in kev_records:
         if not isinstance(r, dict):
@@ -427,9 +459,88 @@ def build_rows(kev_records: Optional[List[Dict]], go_live: date, existing: Itera
             "link":           (safe_url(sig.get("link")) or None) if sig else None,
             "lead_days":      lead,
             "bucket":         bucket,
+            "rule_version":   RULE_VERSION,
+            "same_run":       bucket == "missed" and cve in same_run,
+            "cve_published":  None,
         })
     new.sort(key=lambda x: (x["kev_date_added"], x["cve"]))
     return new
+
+
+# ── CVE publication dates (annotations) ───────────────────────────────────────
+
+def annotations_path(scoreboard_file: Optional[str] = None) -> str:
+    return str(Path(scoreboard_path(scoreboard_file)).with_name(ANNOTATIONS_NAME))
+
+
+def load_annotations(path: str) -> Dict[str, Dict]:
+    """CVE -> ``{cve_published, tries}``; missing or corrupt -> ``{}`` (it is only a cache)."""
+    p = Path(path)
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("expected a JSON object")
+    except Exception as e:
+        logger.warning(f"[scoreboard] corrupt annotations {p} ({e}) -- looking dates up again")
+        return {}
+    out = {}
+    for cve, raw in data.items():
+        cve = norm_cve(cve)
+        if cve and isinstance(raw, dict):
+            day = _parse_day(raw.get("cve_published"))
+            tries = raw.get("tries")
+            out[cve] = {"cve_published": day.isoformat() if day else None,
+                        "tries": tries if type(tries) is int and tries >= 0 else 0}
+    return out
+
+
+def _fetch_cve_published(cve: str) -> date:
+    """UTC publication date from the CVE record. Raises on any failure, including a
+    record that is reserved or has no date."""
+    get = importlib.import_module("pulse.fetch").get
+    data = get(CVE_RECORD_URL + cve, max_bytes=5_000_000, total_timeout=CVE_LOOKUP_TIMEOUT).json()
+    published = _parse_ts(data["cveMetadata"]["datePublished"])
+    if published is None:
+        raise ValueError("record has no usable datePublished")
+    return published.astimezone(timezone.utc).date()
+
+
+def update_annotations(rows: List[Dict], go_live: date, annotations: Dict[str, Dict]) -> Dict[str, Dict]:
+    """Look up missing publication dates, a few per run. Only rows whose fair bucket
+    could change are looked up: counted, and not already ``earlier``. Least-tried
+    first, then newest. A failure just leaves the date unknown."""
+    out = dict(annotations)
+    todo = []
+    for r in rows:
+        a = out.get(r["cve"]) or {}
+        if (r["bucket"] != "earlier" and exclusion(r, go_live) is None and not r.get("cve_published")
+                and not a.get("cve_published") and a.get("tries", 0) < CVE_LOOKUP_MAX_TRIES):
+            todo.append(r)
+    todo.sort(key=lambda r: r["kev_date_added"], reverse=True)
+    todo.sort(key=lambda r: (out.get(r["cve"]) or {}).get("tries", 0))
+    failed_in_a_row = found = 0
+    for r in todo[:CVE_LOOKUPS_PER_RUN]:
+        cve = r["cve"]
+        try:
+            day = _fetch_cve_published(cve)
+        except ImportError:
+            logger.info("[scoreboard] pulse.fetch not available -- CVE dates not looked up")
+            break
+        except Exception as e:
+            logger.warning(f"[scoreboard] no publication date for {cve}: {e}")
+            out[cve] = {"cve_published": None, "tries": (out.get(cve) or {}).get("tries", 0) + 1}
+            failed_in_a_row += 1
+            if failed_in_a_row >= CVE_LOOKUP_STOP_AFTER:
+                break
+            continue
+        failed_in_a_row = 0
+        found += 1
+        out[cve] = {"cve_published": day.isoformat(), "tries": 0}
+    if todo:
+        logger.info(f"[scoreboard] CVE publication dates: {found} found, {len(todo) - found} still unknown")
+    return out
 
 
 # ── numbers ───────────────────────────────────────────────────────────────────
@@ -470,13 +581,47 @@ def _population(rows: List[Dict]) -> Dict:
     }
 
 
+def cve_published(row: Dict, annotations: Dict[str, Dict]) -> Optional[date]:
+    return _parse_day(row.get("cve_published")
+                      or (annotations.get(row.get("cve")) or {}).get("cve_published"))
+
+
+def fair_bucket(row: Dict, annotations: Dict[str, Dict]) -> str:
+    """The rule 2 bucket of any row, old or new. A real lead always stays
+    ``earlier``; an unknown publication date never makes a row ``not_beatable``."""
+    if row["bucket"] == "earlier":
+        return "earlier"
+    published, added = cve_published(row, annotations), _parse_day(row.get("kev_date_added"))
+    if published and added and published >= added:
+        return "not_beatable"
+    if row["bucket"] == "missed" and row.get("same_run") is True:
+        return "same_run"
+    return row["bucket"]
+
+
+def _fair_population(rows: List[Dict], annotations: Dict[str, Dict]) -> Dict:
+    buckets = Counter(fair_bucket(r, annotations) for r in rows)
+    beatable = len(rows) - buckets["not_beatable"]
+    return {
+        "counted":      len(rows),
+        "beatable":     beatable,
+        **{b: buckets[b] for b in FAIR_BUCKETS},
+        "earlier_pct":  round(100.0 * buckets["earlier"] / beatable, 1) if beatable else None,
+        "unknown_date": sum(1 for r in rows if r["bucket"] != "earlier" and not cve_published(r, annotations)),
+        "collecting":   beatable < MIN_COUNTED,
+    }
+
+
 def _in_window(row: Dict, today: date, days: int) -> bool:
     d = _parse_day(row.get("kev_date_added"))
     return d is not None and today - timedelta(days=days) < d <= today
 
 
-def compute_scoreboard(rows: List[Dict], go_live: date, today: date) -> Dict:
-    """The panel / ``scoreboard.json`` numbers for windows of 30 and 90 days."""
+def compute_scoreboard(rows: List[Dict], go_live: date, today: date,
+                       annotations: Optional[Dict[str, Dict]] = None) -> Dict:
+    """The panel / ``scoreboard.json`` numbers for windows of 30 and 90 days. ``all``
+    and ``edge`` are the main count; ``fair`` holds the same rows in the fair buckets."""
+    annotations = annotations or {}
     windows = {}
     for days in WINDOWS:
         in_win = [r for r in rows if _in_window(r, today, days)]
@@ -485,6 +630,10 @@ def compute_scoreboard(rows: List[Dict], go_live: date, today: date) -> Dict:
         windows[str(days)] = {
             "all":      _population(counted),
             "edge":     _population([r for r in counted if is_edge_vendor(r.get("vendor"))]),
+            "fair": {
+                "all":  _fair_population(counted, annotations),
+                "edge": _fair_population([r for r in counted if is_edge_vendor(r.get("vendor"))], annotations),
+            },
             "excluded": {"warm_up": reasons.count("warm_up"), "old_cve": reasons.count("old_cve")},
         }
     earlier = [r for r in rows if r["bucket"] == "earlier" and _in_window(r, today, TOP_LEADS_WINDOW)
@@ -504,6 +653,10 @@ def compute_scoreboard(rows: List[Dict], go_live: date, today: date) -> Dict:
                       for r in earlier[:TOP_LEADS]],
         "total_rows":       len(rows),
         "rows":             rows,
+        "rule_version":     RULE_VERSION,
+        "fair_definitions": FAIR_DEFINITIONS,
+        "fair_buckets":     {r["cve"]: fair_bucket(r, annotations) for r in rows},
+        "annotations":      annotations,
     }
 
 
@@ -524,10 +677,14 @@ def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
 
     signals: Dict[str, Dict] = {}
     corrections = load_corrections()
+    same_run: set = set()
     try:
         found, run_info["capped_entries"] = collect_signals(entries, kev_lookup)
         signals, run_info["new_signals"] = update_signals(
             void_signals(load_signals(signals_file), corrections), found, now)
+        # Signals in this run whatever KEV says: matters for rows created below.
+        same_run = {c for c, es in collect_signals(entries, None)[0].items()
+                    if any(void_signals({c: e}, corrections) for e in es)}
         p = save_signals(signals, signals_file)
         logger.info(f"[scoreboard] {run_info['new_signals']} new signal(s), {len(signals)} kept -> {p}"
                     f" ({run_info['capped_entries']} exploitation claim(s) skipped: > {MAX_SIGNAL_CVES} CVEs)")
@@ -540,14 +697,26 @@ def run_scoreboard(entries: List[Dict], kev_records: Optional[List[Dict]],
             go_live = now.astimezone(timezone.utc).date()
             dirty = True
             logger.info(f"[scoreboard] new scoreboard, go-live {go_live}")
-        new_rows = build_rows(kev_records, go_live, (r["cve"] for r in rows), signals)
+        new_rows = build_rows(kev_records, go_live, (r["cve"] for r in rows), signals, same_run)
         if kev_records is None:
             logger.warning("[scoreboard] KEV catalog unavailable -- no rows written this run")
+        annotations = {}
+        try:
+            old = load_annotations(annotations_path(scoreboard_file))
+            annotations = update_annotations(corrected_rows(rows + new_rows, corrections), go_live, old)
+            for r in new_rows:     # not written yet, so the date can go in the row
+                r["cve_published"] = (annotations.get(r["cve"]) or {}).get("cve_published")
+            if annotations != old:
+                _atomic_write(Path(annotations_path(scoreboard_file)),
+                              json.dumps(annotations, indent=2, sort_keys=True) + "\n")
+        except Exception as e:
+            logger.warning(f"[scoreboard] CVE dates not updated: {e}")
         rows += new_rows
         run_info["new_rows"] = len(new_rows)
         if dirty or new_rows:
             save_scoreboard(go_live, rows, scoreboard_file)
-        sb = compute_scoreboard(corrected_rows(rows, corrections), go_live, now.astimezone(timezone.utc).date())
+        sb = compute_scoreboard(corrected_rows(rows, corrections), go_live,
+                                now.astimezone(timezone.utc).date(), annotations)
         sb["run"] = run_info
         logger.info(f"[scoreboard] {len(new_rows)} new row(s), {len(rows)} total")
         return sb

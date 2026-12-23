@@ -518,6 +518,27 @@ def _sb_line(label: str, pop: Dict, go_live: str) -> str:
             f" · Same day/late {pop.get('same_day_or_late', 0)} · Missed {pop.get('missed', 0)}")
 
 
+def _sb_fair_line(label: str, pop: Dict) -> str:
+    """One population in the fairer count, NOT escaped (all values are numbers)."""
+    pct = pop.get("earlier_pct")
+    pct_s = f" ({pct:.0f}%)" if isinstance(pct, (int, float)) and not pop.get("collecting") else ""
+    unknown = pop.get("unknown_date", 0)
+    return (f"{label}, fairer count: Beatable {pop.get('beatable', 0)} · Earlier {pop.get('earlier', 0)}{pct_s}"
+            f" · Same run as KEV {pop.get('same_run', 0)} · Same day/late {pop.get('same_day_or_late', 0)}"
+            f" · Missed {pop.get('missed', 0)} · Not beatable {pop.get('not_beatable', 0)}"
+            + (f" · CVE date unknown {unknown}" if unknown else ""))
+
+
+def _sb_fair_lines(w: Dict) -> List[str]:
+    fair = w.get("fair") or {}
+    return [_sb_fair_line(label, fair[key]) for label, key in (("All", "all"), ("Edge devices", "edge"))
+            if fair.get(key)]
+
+
+SB_FAIR_NOTE = ("Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could "
+                "have beaten. The first lines count them.")
+
+
 def _sb_windows(sb: Dict):
     """[(days, window)] for each window present, in order."""
     wins = sb.get("windows") or {}
@@ -542,6 +563,7 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
         lines.append(f"**Last {_html_mod.escape(str(days))} days**  ")
         lines.append(f"- {_sb_line('All', w.get('all') or {}, go_live)}")
         lines.append(f"- {_sb_line('Edge devices', w.get('edge') or {}, go_live)}")
+        lines += [f"- {line}" for line in _sb_fair_lines(w)]
         lines.append(f"- Excluded: {ex.get('warm_up', 0)} warm-up, {ex.get('old_cve', 0)} old CVEs")
         lines.append("")
     leads = sb.get("top_leads") or []
@@ -555,6 +577,8 @@ def _scoreboard_md(sb: Optional[Dict]) -> List[str]:
                 line += f" <{link}>"
             lines.append(line)
         lines.append("")
+    if sb.get("fair_buckets"):
+        lines += [f"_{SB_FAIR_NOTE}_", ""]
     lines += [f"_{_md_text(sb.get('caveat'))}_", "", "---", ""]
     return lines
 
@@ -571,6 +595,7 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
             f'<div class="sb-window"><div class="sb-title">Last {_esc(days)} days</div>'
             f'<div class="sb-line">{_esc(_sb_line("All", w.get("all") or {}, go_live))}</div>'
             f'<div class="sb-line">{_esc(_sb_line("Edge devices", w.get("edge") or {}, go_live))}</div>'
+            + "".join(f'<div class="sb-line">{_esc(line)}</div>' for line in _sb_fair_lines(w)) +
             f'<div class="sb-muted">Excluded: {_esc(ex.get("warm_up", 0))} warm-up, '
             f'{_esc(ex.get("old_cve", 0))} old CVEs</div></div>')
     leads = sb.get("top_leads") or []
@@ -585,6 +610,8 @@ def _scoreboard_html(sb: Optional[Dict]) -> str:
         parts.append(f'<div class="sb-window"><div class="sb-title">Biggest leads '
                      f'({_esc(sb.get("top_leads_window", ""))} days)</div>'
                      f'<ul class="sb-leads">{"".join(items)}</ul></div>')
+    if sb.get("fair_buckets"):
+        parts.append(f'<div class="sb-muted">{_esc(SB_FAIR_NOTE)}</div>')
     parts.append(f'<div class="sb-muted">{_esc(sb.get("caveat") or "")}</div>')
     return ('<section class="section scoreboard-section">'
             '<h2 class="section-head scoreboard-head">🏁 Beat KEV</h2>'
