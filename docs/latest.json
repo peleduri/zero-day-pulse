@@ -1,12 +1,11 @@
 {
-  "generated": "2026-12-23T15:47:16.280210+00:00",
-  "total": 32,
-  "kev": 2,
+  "generated": "2026-12-23T16:59:06.113481+00:00",
+  "total": 35,
+  "kev": 4,
   "zero_day": 3,
-  "enriched": 0,
   "high_epss": 2,
   "my_stack": 6,
-  "run_id": "51372836980",
+  "run_id": "51388155629",
   "changes": [],
   "breaches": [
     {
@@ -17,7 +16,8 @@
       "link": "https://haveibeenpwned.com/Breach/Nestle",
       "published": "2026-12-20T07:18:08+00:00",
       "source": "Have I Been Pwned",
-      "accounts": 1048287
+      "accounts": 1048287,
+      "also": []
     },
     {
       "kind": "news",
@@ -25,7 +25,8 @@
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
       "published": "2026-12-23T13:54:39+00:00",
-      "source": "Bleeping Computer"
+      "source": "Bleeping Computer",
+      "also": []
     },
     {
       "kind": "news",
@@ -33,7 +34,8 @@
       "detail": "",
       "link": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
       "published": "2026-12-23T12:09:21+00:00",
-      "source": "The Hacker News Security"
+      "source": "The Hacker News Security",
+      "also": []
     },
     {
       "kind": "news",
@@ -41,15 +43,15 @@
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
       "published": "2026-12-23T10:40:05+00:00",
-      "source": "Bleeping Computer"
-    },
-    {
-      "kind": "news",
-      "title": "Voya Financial Discloses Data Breach Impacting Thousands",
-      "detail": "",
-      "link": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
-      "published": "2026-12-23T09:15:10+00:00",
-      "source": "SecurityWeek"
+      "source": "Bleeping Computer",
+      "also": [
+        {
+          "title": "Voya Financial Discloses Data Breach Impacting Thousands",
+          "link": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+          "source": "SecurityWeek",
+          "published": "2026-12-23T09:15:10+00:00"
+        }
+      ]
     },
     {
       "kind": "news",
@@ -57,7 +59,17 @@
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
       "published": "2026-12-22T22:32:06+00:00",
-      "source": "Bleeping Computer"
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "published": "2026-12-22T21:25:12+00:00",
+      "source": "Bleeping Computer",
+      "also": []
     },
     {
       "kind": "news",
@@ -65,7 +77,8 @@
       "detail": "",
       "link": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
       "published": "2026-12-22T18:51:00+00:00",
-      "source": "The Record by Recorded Future"
+      "source": "The Record by Recorded Future",
+      "also": []
     },
     {
       "kind": "news",
@@ -73,23 +86,8 @@
       "detail": "",
       "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "published": "2026-12-22T17:42:41+00:00",
-      "source": "The Hacker News Security"
-    },
-    {
-      "kind": "news",
-      "title": "UK Labour Party confirms member data \u2018accessed\u2019 in cyber incident",
-      "detail": "",
-      "link": "https://therecord.media/uk-labor-party-data-breach",
-      "published": "2026-12-22T17:39:00+00:00",
-      "source": "The Record by Recorded Future"
-    },
-    {
-      "kind": "news",
-      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
-      "detail": "",
-      "link": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
-      "published": "2026-12-22T16:33:51+00:00",
-      "source": "SecurityWeek"
+      "source": "The Hacker News Security",
+      "also": []
     }
   ],
   "campaigns": [
@@ -116,35 +114,6 @@
   ],
   "findings": [
     {
-      "id": "https://security.paloaltonetworks.com/CVE-2026-111497",
-      "title": "CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)",
-      "summary": "",
-      "link": "https://security.paloaltonetworks.com/CVE-2026-111497",
-      "published": "2026-12-23T00:00:00+00:00",
-      "source": "Palo Alto Security Advisories",
-      "tags": [
-        "network",
-        "paloalto",
-        "psirt",
-        "advisory"
-      ],
-      "cve_ids": [
-        "CVE-2026-111497"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-10-27",
-      "kev_due_date": "2026-11-10",
-      "kev_vendor": "Google",
-      "kev_product": "Brotli",
-      "kev_ransomware": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "epss": 0.99999,
-      "epss_percentile": 0.99991,
-      "stack_match": []
-    },
-    {
       "id": "https://security.paloaltonetworks.com/CVE-2026-109618",
       "title": "CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products  (Severity: CRITICAL)",
       "summary": "",
@@ -170,8 +139,132 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Palo Alto Security Advisories",
+          "link": "https://security.paloaltonetworks.com/CVE-2026-109618",
+          "cve_ids": [
+            "CVE-2026-109618",
+            "CVE-2026-109619"
+          ]
+        }
+      ],
       "epss": 0.99999,
       "epss_percentile": 0.99999,
+      "stack_match": []
+    },
+    {
+      "id": "https://security.paloaltonetworks.com/CVE-2026-111497",
+      "title": "CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)",
+      "summary": "",
+      "link": "https://security.paloaltonetworks.com/CVE-2026-111497",
+      "published": "2026-12-23T00:00:00+00:00",
+      "source": "Palo Alto Security Advisories",
+      "tags": [
+        "network",
+        "paloalto",
+        "psirt",
+        "advisory"
+      ],
+      "cve_ids": [
+        "CVE-2026-111497"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-10-27",
+      "kev_due_date": "2026-11-10",
+      "kev_vendor": "Google",
+      "kev_product": "Brotli",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Palo Alto Security Advisories",
+          "link": "https://security.paloaltonetworks.com/CVE-2026-111497",
+          "cve_ids": [
+            "CVE-2026-111497"
+          ]
+        }
+      ],
+      "epss": 0.99999,
+      "epss_percentile": 0.99991,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-145459",
+      "title": "CVE-2026-145459 \u2014 Apple iOS and iPadOS SQL Injection Vulnerability",
+      "summary": "Vendor: Apple | Product: iOS and iPadOS. Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-25)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+      "published": "2026-12-22",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-145459"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_vendor": "Apple",
+      "kev_product": "iOS and iPadOS",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+          "cve_ids": [
+            "CVE-2026-145459"
+          ]
+        }
+      ],
+      "epss": 0.00574,
+      "epss_percentile": 0.48994,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-138442",
+      "title": "CVE-2026-138442 \u2014 ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "summary": "Vendor: ServiceNow | Product: ServiceNow AI Platform. ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (\u201cunsafe reflection\u201d) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-25)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "published": "2026-12-22",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-138442"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_vendor": "ServiceNow",
+      "kev_product": "ServiceNow AI Platform",
+      "kev_ransomware": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+          "cve_ids": [
+            "CVE-2026-138442"
+          ]
+        }
+      ],
+      "epss": 0.02836,
+      "epss_percentile": 0.87443,
       "stack_match": []
     },
     {
@@ -195,6 +288,13 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Bleeping Computer",
+          "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+          "cve_ids": []
+        }
+      ],
       "epss": null,
       "epss_percentile": null,
       "stack_match": []
@@ -220,6 +320,13 @@
       "is_zero_day": true,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+          "cve_ids": []
+        }
+      ],
       "epss": null,
       "epss_percentile": null,
       "stack_match": []
@@ -245,8 +352,51 @@
       "is_zero_day": true,
       "is_high_severity": false,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+          "cve_ids": []
+        }
+      ],
       "epss": null,
       "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "summary": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account.\n\nMongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.\n\nOps Manager is",
+      "link": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "published": "2026-12-23T16:09:00+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-155101"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+          "cve_ids": [
+            "CVE-2026-155101"
+          ]
+        }
+      ],
+      "epss": 0.00496,
+      "epss_percentile": 0.44138,
       "stack_match": []
     },
     {
@@ -273,6 +423,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
+          "cve_ids": [
+            "CVE-2026-100579"
+          ]
+        }
+      ],
       "epss": 0.00228,
       "epss_percentile": 0.1406,
       "stack_match": []
@@ -301,6 +460,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-72p2-79fg-pvph",
+          "cve_ids": [
+            "CVE-2026-100574"
+          ]
+        }
+      ],
       "epss": 0.0023,
       "epss_percentile": 0.1446,
       "stack_match": []
@@ -329,6 +497,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-xq25-2x9w-94w9",
+          "cve_ids": [
+            "CVE-2026-102689"
+          ]
+        }
+      ],
       "epss": 0.004,
       "epss_percentile": 0.36154,
       "stack_match": []
@@ -357,6 +534,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-qcqm-7432-wg7r",
+          "cve_ids": [
+            "CVE-2026-104878"
+          ]
+        }
+      ],
       "epss": 0.00257,
       "epss_percentile": 0.18111,
       "stack_match": []
@@ -385,6 +571,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-q57w-g8rw-8595",
+          "cve_ids": [
+            "CVE-2026-86600"
+          ]
+        }
+      ],
       "epss": 0.00309,
       "epss_percentile": 0.25183,
       "stack_match": []
@@ -413,6 +608,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-28q5-j9qm-gx35",
+          "cve_ids": [
+            "CVE-2026-149154"
+          ]
+        }
+      ],
       "epss": 0.00282,
       "epss_percentile": 0.21727,
       "stack_match": []
@@ -441,6 +645,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-x439-jhfh-v9x2",
+          "cve_ids": [
+            "CVE-2026-102343"
+          ]
+        }
+      ],
       "epss": 0.00489,
       "epss_percentile": 0.43631,
       "stack_match": [
@@ -471,6 +684,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-qq8c-fch4-cxq7",
+          "cve_ids": [
+            "CVE-2026-102288"
+          ]
+        }
+      ],
       "epss": 0.00587,
       "epss_percentile": 0.49696,
       "stack_match": []
@@ -499,6 +721,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-cj6c-8r52-wgg4",
+          "cve_ids": [
+            "CVE-2026-97386"
+          ]
+        }
+      ],
       "epss": 0.00989,
       "epss_percentile": 0.64382,
       "stack_match": []
@@ -527,6 +758,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-38q3-4r84-crr8",
+          "cve_ids": [
+            "CVE-2026-97385"
+          ]
+        }
+      ],
       "epss": 0.00897,
       "epss_percentile": 0.61542,
       "stack_match": []
@@ -555,6 +795,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
+          "cve_ids": [
+            "CVE-2026-85735"
+          ]
+        }
+      ],
       "epss": 0.01182,
       "epss_percentile": 0.69521,
       "stack_match": []
@@ -583,6 +832,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-q49f-qmq2-hgc9",
+          "cve_ids": [
+            "CVE-2026-63488"
+          ]
+        }
+      ],
       "epss": 0.00502,
       "epss_percentile": 0.44549,
       "stack_match": []
@@ -611,6 +869,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-4cw7-9wf6-5536",
+          "cve_ids": [
+            "CVE-2026-63485"
+          ]
+        }
+      ],
       "epss": 0.00365,
       "epss_percentile": 0.32159,
       "stack_match": []
@@ -639,6 +906,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-g499-5qm8-4grm",
+          "cve_ids": [
+            "CVE-2026-63484"
+          ]
+        }
+      ],
       "epss": 0.00433,
       "epss_percentile": 0.392,
       "stack_match": []
@@ -667,6 +943,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx",
+          "cve_ids": [
+            "CVE-2026-63468"
+          ]
+        }
+      ],
       "epss": null,
       "epss_percentile": null,
       "stack_match": []
@@ -695,6 +980,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-7c7p-4mff-c9vg",
+          "cve_ids": [
+            "CVE-2026-63467"
+          ]
+        }
+      ],
       "epss": 0.00474,
       "epss_percentile": 0.42533,
       "stack_match": []
@@ -723,6 +1017,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-w858-46wv-v45w",
+          "cve_ids": [
+            "CVE-2026-63463"
+          ]
+        }
+      ],
       "epss": 0.00567,
       "epss_percentile": 0.48583,
       "stack_match": []
@@ -751,6 +1054,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-6v4p-4w5x-9fp2",
+          "cve_ids": [
+            "CVE-2026-63347"
+          ]
+        }
+      ],
       "epss": 0.01491,
       "epss_percentile": 0.75629,
       "stack_match": []
@@ -779,6 +1091,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2",
+          "cve_ids": [
+            "CVE-2026-81874"
+          ]
+        }
+      ],
       "epss": 0.00701,
       "epss_percentile": 0.55089,
       "stack_match": []
@@ -807,6 +1128,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-rc2h-3q45-5h55",
+          "cve_ids": [
+            "CVE-2026-63479"
+          ]
+        }
+      ],
       "epss": 0.00774,
       "epss_percentile": 0.57696,
       "stack_match": []
@@ -835,6 +1165,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m",
+          "cve_ids": [
+            "CVE-2026-154431"
+          ]
+        }
+      ],
       "epss": 0.00729,
       "epss_percentile": 0.561,
       "stack_match": [
@@ -865,6 +1204,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
+          "cve_ids": [
+            "CVE-2026-145650"
+          ]
+        }
+      ],
       "epss": 0.01372,
       "epss_percentile": 0.73586,
       "stack_match": []
@@ -893,6 +1241,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+          "cve_ids": [
+            "CVE-2026-144684"
+          ]
+        }
+      ],
       "epss": 0.01124,
       "epss_percentile": 0.68086,
       "stack_match": [
@@ -923,6 +1280,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-6746-99mh-37fc",
+          "cve_ids": [
+            "CVE-2026-139876"
+          ]
+        }
+      ],
       "epss": 0.00533,
       "epss_percentile": 0.46575,
       "stack_match": [
@@ -953,6 +1319,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-xmww-55xg-h3vc",
+          "cve_ids": [
+            "CVE-2026-112307"
+          ]
+        }
+      ],
       "epss": 0.00198,
       "epss_percentile": 0.09595,
       "stack_match": [
@@ -983,6 +1358,15 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q",
+          "cve_ids": [
+            "CVE-2026-93603"
+          ]
+        }
+      ],
       "epss": 0.00528,
       "epss_percentile": 0.46284,
       "stack_match": [
@@ -1014,6 +1398,17 @@
       "is_zero_day": false,
       "is_high_severity": true,
       "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Rapid7 Blog",
+          "link": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
+          "cve_ids": [
+            "CVE-2026-113805",
+            "CVE-2026-113806",
+            "CVE-2026-113807"
+          ]
+        }
+      ],
       "epss": 0.00756,
       "epss_percentile": 0.57072,
       "stack_match": []
