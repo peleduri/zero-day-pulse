@@ -55,7 +55,7 @@ def tree(tmp_path_factory):
                                 "link": exploited_lists.ENTRY_URL + "d3c1ab18-d881-4e6a-95b3-9538aa6be790"} for i in range(10000, 16000)}
 
     def get(url, **k):
-        if "api.first.org" in url:
+        if url.startswith("https://api.first.org/"):
             rows = [{"cve": c, "epss": "0.9", "percentile": "0.9"} for c in url.split("cve=")[1].split(",")]
             return mock.Mock(json=lambda: {"data": rows})
         raise RuntimeError("offline")
