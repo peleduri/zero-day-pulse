@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import re
 import unittest
 
@@ -151,7 +153,7 @@ class SafetyTests(unittest.TestCase):
     def test_no_external_assets(self):
         html = generate_html_report([self.EVIL, _f(epss=0.7)], "now",
                                     repo_url="https://github.com/o/r", my_stack=["<x>"])
-        self.assertNotRegex(html, r"(?i)<script\b")
+        self.assertEqual(len(re.findall(r"(?i)<script\b", html)), 1)  # ours: see CspTests
         self.assertNotRegex(html, r"(?i)<link\b")
         self.assertNotRegex(html, r"(?i)\bsrc\s*=\s*[\"']?\s*(https?:)?//")
         self.assertNotRegex(html, r"(?i)@import|url\(")
@@ -159,6 +161,37 @@ class SafetyTests(unittest.TestCase):
     def test_unsafe_repo_url_not_linked(self):
         html = generate_html_report([], "now", repo_url="javascript:alert(1)")
         self.assertNotIn("javascript:", html)
+
+
+class CspTests(unittest.TestCase):
+    def _pages(self):
+        # with and without findings: the page template is built differently
+        yield generate_html_report([], "now")
+        yield generate_html_report([SafetyTests.EVIL, _f(epss=0.7)], "2026-12-23 15:47 UTC", my_stack=["<x>"],
+                                   repo_url="https://github.com/o/r")
+
+    def test_only_our_script_and_style_and_their_hashes_match(self):
+        for html in self._pages():
+            csp = re.findall(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', html)
+            self.assertEqual(len(csp), 1)
+            policy = dict(d.strip().split(" ", 1) for d in csp[0].split(";"))
+            for tag, directive in (("script", "script-src"), ("style", "style-src")):
+                found = re.findall(rf"(?is)<{tag}\b[^>]*>(.*?)</{tag}>", html)
+                self.assertEqual(len(found), 1)
+                self.assertEqual(len(re.findall(rf"(?i)<{tag}\b", html)), 1)
+                digest = base64.b64encode(hashlib.sha256(found[0].encode()).digest()).decode()
+                self.assertEqual(policy[directive], f"'sha256-{digest}'")
+            self.assertEqual(policy["default-src"], "'none'")
+            self.assertNotIn("unsafe", csp[0])
+            # the policy must come before anything it governs, and would block these
+            self.assertLess(html.index("Content-Security-Policy"), html.index("<style"))
+            self.assertNotRegex(html, r"(?i)<[a-z][^>]*\s(style|on[a-z]+)\s*=")
+
+    def test_stale_banner_is_hidden_until_the_script_shows_it(self):
+        html = generate_html_report([], "2026-12-23 15:47 UTC")
+        self.assertRegex(html, r'<div id="stale"[^>]* hidden>')
+        self.assertIn('<time id="generated" datetime="2026-12-23T15:47Z">2026-12-23 15:47 UTC</time>', html)
+        self.assertIn("13 * 3600000", html)
 
 
 if __name__ == "__main__":
