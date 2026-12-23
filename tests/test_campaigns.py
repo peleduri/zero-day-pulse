@@ -107,7 +107,7 @@ def test_main_writes_breaches_and_campaigns(monkeypatch, tmp_path):
     """End to end with every network call stubbed."""
     def offline(*a, **kw):
         raise RuntimeError("offline")
-    monkeypatch.setattr("requests.get", offline)
+    monkeypatch.setattr("pulse.fetch.get", offline)
     monkeypatch.setattr(breaches.time, "sleep", lambda s: None)
     monkeypatch.setattr("pulse.feeds.collect_all_feeds", lambda **kw: [
         _e("Acme confirms data breach"), _e("FBI warns about ARTEX"),

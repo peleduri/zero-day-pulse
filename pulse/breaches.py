@@ -18,9 +18,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import quote
 
-import requests
-
-from pulse.feeds import REQUEST_HEADERS, REQUEST_TIMEOUT, _parse_date, load_config
+from pulse import fetch
+from pulse.feeds import REQUEST_HEADERS, _parse_date, load_config
 
 logger = logging.getLogger(__name__)
 
@@ -74,9 +73,7 @@ def _positive_int(value, default: int) -> int:
 def _sec_get(params: Dict, headers: Dict) -> Dict:
     for attempt in range(1, SEC_ATTEMPTS + 1):
         try:
-            resp = requests.get(SEC_SEARCH_URL, params=params, headers=headers, timeout=REQUEST_TIMEOUT)
-            resp.raise_for_status()
-            return resp.json()
+            return fetch.get(SEC_SEARCH_URL, params=params, headers=headers).json()
         except Exception:
             if attempt == SEC_ATTEMPTS:
                 raise
@@ -170,8 +167,7 @@ def fetch_hibp_breaches(window_days: int, min_accounts: int, now: datetime) -> L
     cutoff = now - timedelta(days=window_days)
     out = []
     try:
-        resp = requests.get(HIBP_URL, headers=REQUEST_HEADERS, timeout=REQUEST_TIMEOUT)
-        resp.raise_for_status()
+        resp = fetch.get(HIBP_URL, headers=REQUEST_HEADERS)
         for b in resp.json():
             try:
                 item = _hibp_item(b, cutoff, min_accounts)

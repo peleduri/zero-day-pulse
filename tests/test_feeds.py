@@ -296,8 +296,7 @@ def test_vendor_feed_end_to_end_via_fetch_feed(monkeypatch):
         "</description></item></channel></rss>"
     ).encode()
     resp = mock.Mock(content=body)
-    resp.raise_for_status.return_value = None
-    monkeypatch.setattr(feeds.requests, "get", mock.Mock(return_value=resp))
+    monkeypatch.setattr(feeds.fetch, "get", mock.Mock(return_value=resp))
     entries = feeds.fetch_feed("Cisco", "https://example.invalid/rss", ["cisco"], 24)
     assert len(entries) == 1
     assert entries[0]["cve_ids"] == ["CVE-2026-20198"]

@@ -25,10 +25,8 @@ KEV_RECORDS = [
 def _resp(payload=None, status=200, exc=None):
     r = mock.Mock()
     r.status_code = status
-    if status >= 400:
-        r.raise_for_status.side_effect = requests.HTTPError(f"{status}")
-    else:
-        r.raise_for_status.return_value = None
+    if status >= 400:  # fetch.get raises these itself; the tests assign, so raise on use
+        exc = requests.HTTPError(f"{status}")
     if exc is not None:
         r.json.side_effect = exc
     else:
@@ -43,7 +41,7 @@ def _epss_payload(cves, score=0.5):
 
 
 class KevCatalogTests(unittest.TestCase):
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_load_success_builds_lookup(self, get):
         get.return_value = _resp({"vulnerabilities": KEV_RECORDS})
         raw, lookup = intel.load_kev_catalog()
@@ -55,12 +53,12 @@ class KevCatalogTests(unittest.TestCase):
         })
         self.assertFalse(lookup["CVE-2021-45046"]["ransomware"])
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_load_failure_returns_none(self, get):
         get.side_effect = requests.ConnectionError("blocked")
         self.assertIsNone(intel.load_kev_catalog())
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_load_http_error_and_bad_shape_return_none(self, get):
         get.return_value = _resp(status=503)
         self.assertIsNone(intel.load_kev_catalog())
@@ -83,7 +81,7 @@ class KevCatalogTests(unittest.TestCase):
 
 class KevGateTests(unittest.TestCase):
     def _lookup(self):
-        with mock.patch("pulse.intel.requests.get",
+        with mock.patch("pulse.fetch.get",
                         return_value=_resp({"vulnerabilities": KEV_RECORDS})):
             return intel.load_kev_catalog()[1]
 
@@ -166,7 +164,7 @@ class AnnotateTests(unittest.TestCase):
 class EpssTests(unittest.TestCase):
     CVES = [f"CVE-2026-{i:05d}" for i in range(250)]
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_batches_of_100(self, get):
         get.side_effect = lambda url, **kw: _resp(_epss_payload(url.split("cve=", 1)[1].split(",")))
         scores = intel.fetch_epss(self.CVES + self.CVES[:10] + ["not-a-cve"])
@@ -175,16 +173,15 @@ class EpssTests(unittest.TestCase):
         self.assertEqual(sizes, [100, 100, 50])
         for c in get.call_args_list:
             self.assertTrue(c.args[0].startswith("https://api.first.org/data/v1/epss?cve="))
-            self.assertEqual(c.kwargs["timeout"], 30)
         self.assertEqual(len(scores), 250)
         self.assertEqual(scores["CVE-2026-00007"], {"epss": 0.5, "percentile": 0.9, "date": "2026-11-17"})
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_total_failure_returns_none(self, get):
         get.side_effect = requests.Timeout("timeout")
         self.assertIsNone(intel.fetch_epss(self.CVES))
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_partial_failure_returns_none(self, get):
         get.side_effect = [
             _resp(_epss_payload(self.CVES[:100])),
@@ -193,7 +190,7 @@ class EpssTests(unittest.TestCase):
         ]
         self.assertIsNone(intel.fetch_epss(self.CVES))
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_bad_shape_returns_none(self, get):
         for payload in ({"status": "OK"}, [], {"data": [{"cve": "CVE-2026-00001", "epss": "x", "percentile": "1"}]},
                         {"data": [{"cve": "CVE-2026-00001", "epss": "7", "percentile": "0.1"}]}):
@@ -203,7 +200,7 @@ class EpssTests(unittest.TestCase):
         get.return_value = _resp(exc=ValueError("not json"))
         self.assertIsNone(intel.fetch_epss(["CVE-2026-00001"]))
 
-    @mock.patch("pulse.intel.requests.get")
+    @mock.patch("pulse.fetch.get")
     def test_no_cves_makes_no_request(self, get):
         self.assertEqual(intel.fetch_epss([]), {})
         get.assert_not_called()
