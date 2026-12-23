@@ -8,8 +8,8 @@ Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 What to patch first: what is exploited now, and which versions are affected.
 
 ### Added
-- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough.
-- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON). Check your own version: distributions backport fixes.
+- **Exploited now / New advisories:** the report and the dashboard are split in two. The definition is in `pulse/exploited.py`. A zero-day keyword alone is not enough. New advisories says how many CVEs were not checked against CISA's SSVC data. When the KEV catalog can't be read, the last known status stays and the page says so.
+- **Affected and fixed versions** from GitHub advisories and the CVE record (`packages` in the JSON, each with its CVE). "Fixed in" is only ever the end of an affected range. Check your own version: distributions backport fixes.
 - **CISA decision data:** the KEV forensic-triage flag, a countdown to the due date, and CISA's SSVC values.
 - **EU exploited list** (ENISA and the EU CSIRTs network, read through CIRCL). Listed CVEs stay in the report with their source named. A separate count shows what the list named before CISA. It never changes the Beat KEV numbers. Turn it off with `eu_exploited_list.enabled`.
 - **Possible CVE** for an exploitation headline without one, when its vendor and product fit exactly one recent KEV entry. Labelled "possibly", and kept out of the watchlist and Beat KEV.

@@ -38,7 +38,8 @@ from pathlib import Path
 
 # fetch.py, cve.py, cve_record.py and filter.py only import leaf modules of pulse: no import cycle.
 from pulse import fetch
-from pulse.cve_record import package, set_packages
+from pulse.cve import norm_cve
+from pulse.cve_record import fixes_only, package, set_packages
 from pulse.filter import extract_cve_ids
 
 
@@ -313,7 +314,7 @@ def fetch_cisa_kev(lookback_hours: int, raw_records: List[Dict] | None) -> List[
 def _ghsa_packages(adv: Dict) -> List[Dict]:
     """``packages`` from an advisory's ``vulnerabilities``. Fields as documented at
     https://docs.github.com/en/rest/security-advisories/global-advisories"""
-    out = []
+    found: Dict[tuple, List] = {}
     vulns = adv.get("vulnerabilities")
     for v in vulns if isinstance(vulns, list) else []:
         pkg = v.get("package") if isinstance(v, dict) else None
@@ -322,8 +323,10 @@ def _ghsa_packages(adv: Dict) -> List[Dict]:
         p = package(pkg.get("ecosystem"), pkg["name"], v.get("vulnerable_version_range"),
                     v.get("first_patched_version"))
         if p["name"]:
-            out.append(p)
-    return out
+            found.setdefault((p["ecosystem"], p["name"]), []).append((p["affected"], p["fixed"], False))
+    cve = norm_cve(adv.get("cve_id")) or ""
+    return [package(eco, name, affected, fixed, cve) for (eco, name), parts in found.items()
+            for affected, fixed, _ in fixes_only(parts)]
 
 
 def fetch_github_advisories(lookback_hours: int, results: Dict | None = None) -> List[Dict]:
