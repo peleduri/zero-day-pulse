@@ -4,7 +4,8 @@ from pathlib import Path
 
 import yaml
 
-WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "zero-day-pulse.yml"
+ROOT = Path(__file__).resolve().parent.parent
+WORKFLOW = ROOT / ".github" / "workflows" / "zero-day-pulse.yml"
 
 
 def _steps(wf):
@@ -31,12 +32,54 @@ class WorkflowTests(unittest.TestCase):
         for u in uses:
             self.assertRegex(u, r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$", u)
 
-    def test_tracker_gated_on_step_outcomes(self):
+    def test_every_job_has_a_timeout(self):
+        for name, job in self.wf["jobs"].items():
+            self.assertLessEqual(job["timeout-minutes"], 15, name)
+        self.assertEqual(self.wf["jobs"]["collect"]["timeout-minutes"], 15)
+
+    def test_least_privilege_per_job(self):
+        self.assertEqual(self.wf["permissions"], {})
+        self.assertEqual({n: j["permissions"] for n, j in self.wf["jobs"].items()}, {
+            "test": {"contents": "read"},
+            "collect": {"contents": "read"},
+            "publish": {"contents": "write", "actions": "read"},
+            "tracker": {"issues": "write", "actions": "read"},
+            "deploy-pages": {"pages": "write", "id-token": "write"},
+        })
+
+    def test_checkouts_store_no_credentials(self):
+        checkouts = [s for s in _steps(self.wf) if s.get("uses", "").startswith("actions/checkout@")]
+        self.assertTrue(checkouts)
+        for s in checkouts:
+            self.assertIs(s["with"]["persist-credentials"], False)
+
+    def test_writing_jobs_run_no_third_party_code(self):
+        for name in ("publish", "tracker", "deploy-pages"):
+            text = yaml.safe_dump(self.wf["jobs"][name])
+            for bad in ("pip", "setup-python", "main.py", "pytest"):
+                self.assertNotIn(bad, text, name)
+
+    def test_expressions_never_reach_a_shell(self):
+        for s in _steps(self.wf):
+            self.assertNotIn("${{", s.get("run", ""), s["name"])
+
+    def test_publish_validates_before_it_writes(self):
+        runs = [s.get("run", "") for s in self.wf["jobs"]["publish"]["steps"]]
+        order = [next(i for i, r in enumerate(runs) if text in r) for text in
+                 ("sha256sum --check --strict", "python3 -I scripts/validate_artifact.py apply", "git add")]
+        self.assertEqual(order, sorted(set(order)))
+
+    def test_tracker_gated_on_publish(self):
+        job = self.wf["jobs"]["tracker"]
+        self.assertEqual(job["needs"], "publish")
+        self.assertEqual(job["if"], "${{ !cancelled() && needs.publish.outputs.published == 'true' }}")
+        # `published` needs every step up to the tracker upload, so it implies the push worked
+        publish = self.wf["jobs"]["publish"]
+        self.assertEqual(publish["outputs"]["published"], "${{ steps.reports.outcome == 'success' }}")
+        ids = [s.get("id") for s in publish["steps"]]
+        self.assertLess(ids.index("commit"), ids.index("reports"))
+        self.assertFalse([s for s in publish["steps"] if "if" in s or "continue-on-error" in s])
         tracker = self.steps["Update tracking issue"]
-        cond = tracker["if"]
-        self.assertNotIn("always()", cond)
-        self.assertIn("steps.pulse.outcome == 'success'", cond)
-        self.assertIn("steps.commit.outcome == 'success'", cond)
         self.assertEqual(tracker["env"]["RUN_ID"], "${{ github.run_id }}")
         script = tracker["with"]["script"]
         self.assertIn("process.env.RUN_ID", script)
@@ -44,33 +87,84 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("issues.update", script)
         self.assertIn("🚨 Zero Day Pulse — Active Vulnerability Tracker", script)
 
-    def test_commit_stages_state_and_changes(self):
-        run = self.steps["commit"]["run"]
-        add = next(l for l in run.splitlines() if l.strip().startswith("git add"))
-        self.assertIn("state/", add.split())
-        self.assertIn("reports/changes.json", add.split())
-
     def test_tests_run_before_pipeline(self):
-        names = [s.get("id") or s["name"] for s in _steps(self.wf)]
-        self.assertIn("Run tests", names)
-        self.assertLess(names.index("Run tests"), names.index("pulse"))
+        self.assertEqual(self.wf["jobs"]["collect"]["needs"], "test")
         self.assertEqual(self.steps["Run tests"]["run"].strip(), "python -m pytest tests/")
-        install = self.steps["Install dependencies"]["run"]
-        self.assertIn("-r requirements-dev.txt", install)
-        self.assertLess(names.index("Install dependencies"), names.index("Run tests"))
 
-    def test_dev_requirements_pinned(self):
-        req = WORKFLOW.parent.parent.parent / "requirements-dev.txt"
-        lines = [l.strip() for l in req.read_text().splitlines() if l.strip() and not l.startswith("#")]
-        self.assertTrue(lines)
-        for l in lines:
-            self.assertRegex(l, r"^[A-Za-z0-9_.\[\]-]+==[\w.]+$", l)
+    def test_lock_files_pinned_and_hashed(self):
+        for name in ("requirements", "requirements-dev", "requirements-zizmor"):
+            text = (ROOT / f"{name}.txt").read_text().replace("\\\n", " ")
+            reqs = [l.split() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
+            self.assertTrue(reqs)
+            locked = set()
+            for spec, *hashes in reqs:
+                self.assertRegex(spec, r"^[a-z0-9_.-]+==[\w.]+$")
+                self.assertTrue(hashes, f"{spec} has no hash")
+                for h in hashes:
+                    self.assertRegex(h, r"^--hash=sha256:[0-9a-f]{64}$")
+                locked.add(spec)
+            # The lock must be rebuilt whenever the .in file changes
+            direct = [l.strip() for l in (ROOT / f"{name}.in").read_text().splitlines()
+                      if l.strip() and l[0] not in "#-"]
+            self.assertTrue(direct)
+            self.assertLessEqual(set(direct), locked)
+
+    def test_requests_is_a_fixed_release(self):
+        ver = re.search(r"^requests==(\d+)\.(\d+)\.(\d+)", (ROOT / "requirements.txt").read_text(), re.M)
+        self.assertGreaterEqual(tuple(map(int, ver.groups())), (2, 33, 0))
+
+    def test_installs_only_hashed_wheels_and_no_cache(self):
+        for s in _steps(self.wf):
+            for line in s.get("run", "").splitlines():
+                if "pip install" in line:
+                    self.assertIn("--require-hashes --only-binary :all:", line)
+            self.assertNotIn("cache", s.get("with", {}))
 
     def test_state_not_gitignored(self):
-        ignore = (WORKFLOW.parent.parent.parent / ".gitignore").read_text().splitlines()
+        ignore = (ROOT / ".gitignore").read_text().splitlines()
         rules = [l.strip() for l in ignore if l.strip() and not l.startswith("#")]
         self.assertFalse(any(re.match(r"^/?state/?$", r) or r in ("state/last_run.json", "reports/changes.json")
                              for r in rules))
+
+
+class CiWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (WORKFLOW.parent / "ci.yml").read_text()
+        cls.wf = yaml.safe_load(cls.text)
+
+    def test_triggers(self):
+        on = self.wf[True]  # YAML 1.1 reads the key `on` as a boolean
+        self.assertEqual(set(on), {"pull_request", "push"})
+        self.assertEqual(on["push"], {"branches": ["main"]})
+
+    def test_read_only_and_no_secrets(self):
+        self.assertNotIn("secrets.", self.text)
+        self.assertNotIn("github.token", self.text)
+        self.assertEqual(self.wf["permissions"], {})
+        for job in self.wf["jobs"].values():
+            self.assertEqual(job["permissions"], {"contents": "read"})
+            self.assertIn("timeout-minutes", job)
+
+    def test_steps_pinned_hashed_and_without_stored_credentials(self):
+        for s in _steps(self.wf):
+            if "uses" in s:
+                self.assertRegex(s["uses"], r"@[0-9a-f]{40}$")
+            if s.get("uses", "").startswith("actions/checkout@"):
+                self.assertIs(s["with"]["persist-credentials"], False)
+            if "pip install" in s.get("run", ""):
+                self.assertIn("--require-hashes --only-binary :all:", s["run"])
+
+    def test_required_check_names(self):
+        self.assertEqual({j["name"] for j in self.wf["jobs"].values()}, {"tests", "zizmor"})
+
+    def test_dependabot_cooldown_and_groups(self):
+        cfg = yaml.safe_load((WORKFLOW.parent.parent / "dependabot.yml").read_text())
+        self.assertEqual({u["package-ecosystem"] for u in cfg["updates"]}, {"pip", "github-actions"})
+        for u in cfg["updates"]:
+            self.assertEqual(u["schedule"]["interval"], "monthly")
+            self.assertEqual(u["cooldown"]["default-days"], 7)
+            self.assertTrue(u["groups"])
 
 
 if __name__ == "__main__":
