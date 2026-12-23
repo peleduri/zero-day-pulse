@@ -7,6 +7,9 @@
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
   <meta name="description" content="For defenders: vulnerabilities being exploited now, what changed since the last run, and who disclosed a breach.">
+  <link rel="alternate" type="application/atom+xml" title="Exploited vulnerabilities" href="feeds/findings.xml">
+  <link rel="alternate" type="application/atom+xml" title="Changes" href="feeds/changes.xml">
+  <link rel="alternate" type="application/atom+xml" title="Breaches" href="feeds/breaches.xml">
   <style>
 :root {
   --bg: #0d1117; --surface: #161b22; --surface2: #1c2128;
@@ -158,57 +161,26 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
               <div class="stat"><span class="stat-value kev">8</span><span class="stat-label">In KEV</span></div>
               <div class="stat"><span class="stat-value epss">2</span><span class="stat-label">High EPSS</span></div>
               <div class="stat"><span class="stat-value zeroday">3</span><span class="stat-label">Zero-Days</span></div>
-              <div class="stat"><span class="stat-value stack">4</span><span class="stat-label">My Stack</span></div>
-              <div class="stat"><span class="stat-value kev">9</span><span class="stat-label">Breaches</span></div>
-              <div class="stat"><span class="stat-value">36</span><span class="stat-label">Total</span></div>
+              <div class="stat"><span class="stat-value stack">2</span><span class="stat-label">My Stack</span></div>
+              <div class="stat"><span class="stat-value kev">8</span><span class="stat-label">Breaches</span></div>
+              <div class="stat"><span class="stat-value">33</span><span class="stat-label">Total</span></div>
             </div>
-            <div class="generated">Updated <time id="generated" datetime="2026-12-23T18:39Z">2026-12-23 18:39 UTC</time></div>
+            <div class="generated">Updated <time id="generated" datetime="2026-12-23T18:54Z">2026-12-23 18:54 UTC</time></div>
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over 13 hours old. Recent runs may have failed.</div>
 
+            <p class="sb-muted">Subscribe (Atom): <a href="feeds/findings.xml">Exploited</a> · <a href="feeds/changes.xml">Changes</a> · <a href="feeds/breaches.xml">Breaches</a></p>
             <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 18 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">CVE-2026-138442 ServiceNow +4d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">CVE-2026-145705 Microsoft +2d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
-<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">9</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener noreferrer">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener noreferrer">Financial services giant Voya discloses data breach affecting advisors</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div><div class="sb-muted">Also: <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener noreferrer">Voya Financial Discloses Data Breach Impacting Thousands</a> <span class="host">(securityweek.com)</span> · SecurityWeek · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener noreferrer">Insurance giant Sompo warns of breach exposing 27.6 million records</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener noreferrer">Hackers breach Microsoft Cloud Partner environments at Dicker Data</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener noreferrer">Guitar Center says 4.3 million had payment card info stolen during Black Friday breach</a> <span class="host">(therecord.media)</span><div class="sb-muted">The Record by Recorded Future · 2026-12-22</div></li></ul></section>
+<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">8</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener noreferrer">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener noreferrer">Financial services giant Voya discloses data breach affecting advisors</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div><div class="sb-muted">Also: <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener noreferrer">Voya Financial Discloses Data Breach Impacting Thousands</a> <span class="host">(securityweek.com)</span> · SecurityWeek · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener noreferrer">Insurance giant Sompo warns of breach exposing 27.6 million records</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener noreferrer">Hackers breach Microsoft Cloud Partner environments at Dicker Data</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-22</div></li></ul></section>
 <section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div></div></section>
-<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">4</span></h2><article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-67xj-gfww-g738" target="_blank" rel="noopener noreferrer">postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-144684</code>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-22</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm postcss-selector-parser: &gt;= 4.0.0-rc.0, &lt; 6.1.6 → fixed in 6.1.6</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm postcss-selector-parser: &gt;= 7.0.0, &lt; 7.1.8 → fixed in 7.1.8</div>
-  <p class='summary'>Summary Four code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds (a 48 KB selector takes about 21 s). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected. Details Each of these paths does work proportional to accumulated state for every element of the selector. Lin…</p>
-</article>
-
-<article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">aws</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-fchq-xxfc-3c5m" target="_blank" rel="noopener noreferrer">Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-154431</code>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-22</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm @hono/aws-lambda: &lt;= 1.0.2 → fixed in 1.0.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm @hono/lambda-edge: &lt;= 1.0.2 → fixed in 1.0.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm hono: &lt; 4.13.26 → fixed in 4.13.26</div>
-  <p class='summary'>Summary The AWS Lambda adapter joined the `Host` header and the path as text to build the request URL, and did not check the `Host` value. A value such as `x/admin#` changed the path that Hono routes on. Details When the event has no `requestContext.domainName`, the adapter takes the host from the `Host` header. Events from an Application Load Balancer are like this. With `Host: x/admin#`, a reque…</p>
-</article>
-
-<article class="card card-high">
+<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">2</span></h2><article class="card card-high">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">chrome</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x439-jhfh-v9x2" target="_blank" rel="noopener noreferrer">chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-102343</code>
+    <a href="cve/CVE-2026-102343.html"><code class="cve">CVE-2026-102343</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -234,13 +206,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section"><h2 class="section-head">All Findings <span class="section-count">36</span></h2><section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">12</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev">
+<section class="section"><h2 class="section-head">All Findings <span class="section-count">33</span></h2><section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">12</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev">
   <div class="card-top">
     <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 100%</span><span class="badge badge-overdue">KEV due 2026-11-10 · overdue by 43 days</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
     <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-111497" target="_blank" rel="noopener noreferrer">CVE-2026-111497 Portfolio Status: Impact of Brotli Vulnerability (CVE-2026-111497) on Palo Alto Networks Products (Severity: CRITICAL)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-111497</code>
+    <a href="cve/CVE-2026-111497.html"><code class="cve">CVE-2026-111497</code></a>
     <span class="meta-sep">·</span>
     <span>Palo Alto Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -256,7 +228,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://security.paloaltonetworks.com/CVE-2026-109618" target="_blank" rel="noopener noreferrer">CVE-2026-109618 Impact of Critical Vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619) on Palo Alto Networks Products (Severity: CRITICAL)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-109618</code> <code class="cve">CVE-2026-109619</code>
+    <a href="cve/CVE-2026-109618.html"><code class="cve">CVE-2026-109618</code></a> <a href="cve/CVE-2026-109619.html"><code class="cve">CVE-2026-109619</code></a>
     <span class="meta-sep">·</span>
     <span>Palo Alto Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -272,13 +244,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156441" target="_blank" rel="noopener noreferrer">CVE-2026-156441 — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-156441</code>
+    <a href="cve/CVE-2026-156441.html"><code class="cve">CVE-2026-156441</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
     <span>2026-12-23</span>
   </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
   <p class='summary'>Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance w…</p>
 </article>
 
@@ -288,13 +260,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank" rel="noopener noreferrer">CVE-2026-125615 — Six Apart Movable Type OS Command Injection Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-125615</code>
+    <a href="cve/CVE-2026-125615.html"><code class="cve">CVE-2026-125615</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
     <span>2026-12-23</span>
   </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Alfasado Inc. PowerCMS: &gt;= 7.00, &lt;= 7.2; &gt;= 6.00, &lt;= 6.84; &gt;= 5.00, &lt;= 5.44 → no fixed version listed</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Alfasado Inc. PowerCMS: &gt;= 7.00, &lt;= 7.2; &gt;= 6.00, &lt;= 6.84; &gt;= 5.00, &lt;= 5.44 → no fixed version listed</div>
   <p class='summary'>Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Securi…</p>
 </article>
 
@@ -304,7 +276,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener noreferrer">CVE-2026-145459 — Apple iOS and iPadOS SQL Injection Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-145459</code>
+    <a href="cve/CVE-2026-145459.html"><code class="cve">CVE-2026-145459</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
@@ -320,13 +292,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156442" target="_blank" rel="noopener noreferrer">CVE-2026-156442 — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-156442</code>
+    <a href="cve/CVE-2026-156442.html"><code class="cve">CVE-2026-156442</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
     <span>2026-12-23</span>
   </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
   <p class='summary'>Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing S…</p>
 </article>
 
@@ -336,13 +308,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener noreferrer">CVE-2026-144980 — Six Apart Movable Type Observable Discrepancy Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-144980</code>
+    <a href="cve/CVE-2026-144980.html"><code class="cve">CVE-2026-144980</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
     <span>2026-12-23</span>
   </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 (by branch)</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 (by branch)</div>
   <p class='summary'>Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see…</p>
 </article>
 
@@ -352,7 +324,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442" target="_blank" rel="noopener noreferrer">CVE-2026-138442 — ServiceNow AI Platform Unsafe Reflection Vulnerability</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-138442</code>
+    <a href="cve/CVE-2026-138442.html"><code class="cve">CVE-2026-138442</code></a>
     <span class="meta-sep">·</span>
     <span>CISA KEV</span>
     <span class="meta-sep">·</span>
@@ -426,13 +398,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">24</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-high">
+<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">21</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-high">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener noreferrer">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-155101</code>
+    <a href="cve/CVE-2026-155101.html"><code class="cve">CVE-2026-155101</code></a>
     <span class="meta-sep">·</span>
     <span>The Hacker News Security</span>
     <span class="meta-sep">·</span>
@@ -448,7 +420,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-4wvr-f35r-f8w4" target="_blank" rel="noopener noreferrer">OpenClaw : message.action could trust spoofed requester provenance</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-100579</code>
+    <a href="cve/CVE-2026-100579.html"><code class="cve">CVE-2026-100579</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -464,7 +436,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-72p2-79fg-pvph" target="_blank" rel="noopener noreferrer">OpenClaw: Trusted-host DNS checks could admit unspecified addresses</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-100574</code>
+    <a href="cve/CVE-2026-100574.html"><code class="cve">CVE-2026-100574</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -480,7 +452,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-xq25-2x9w-94w9" target="_blank" rel="noopener noreferrer">OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-102689</code>
+    <a href="cve/CVE-2026-102689.html"><code class="cve">CVE-2026-102689</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -496,7 +468,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-qcqm-7432-wg7r" target="_blank" rel="noopener noreferrer">OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-104878</code>
+    <a href="cve/CVE-2026-104878.html"><code class="cve">CVE-2026-104878</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -512,7 +484,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q57w-g8rw-8595" target="_blank" rel="noopener noreferrer">Snowflake drivers: Workload identity attestation generated before login host validation</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-86600</code>
+    <a href="cve/CVE-2026-86600.html"><code class="cve">CVE-2026-86600</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -528,7 +500,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-28q5-j9qm-gx35" target="_blank" rel="noopener noreferrer">NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-149154</code>
+    <a href="cve/CVE-2026-149154.html"><code class="cve">CVE-2026-149154</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -544,7 +516,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x439-jhfh-v9x2" target="_blank" rel="noopener noreferrer">chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user&#x27;s Chrome session via arbitrary CDP commands</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-102343</code>
+    <a href="cve/CVE-2026-102343.html"><code class="cve">CVE-2026-102343</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -560,7 +532,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-qq8c-fch4-cxq7" target="_blank" rel="noopener noreferrer">fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-102288</code>
+    <a href="cve/CVE-2026-102288.html"><code class="cve">CVE-2026-102288</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -576,7 +548,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-cj6c-8r52-wgg4" target="_blank" rel="noopener noreferrer">AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-97386</code>
+    <a href="cve/CVE-2026-97386.html"><code class="cve">CVE-2026-97386</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -592,7 +564,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-38q3-4r84-crr8" target="_blank" rel="noopener noreferrer">AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-97385</code>
+    <a href="cve/CVE-2026-97385.html"><code class="cve">CVE-2026-97385</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -608,7 +580,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-56qh-7rgp-wfgr" target="_blank" rel="noopener noreferrer">mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-85735</code>
+    <a href="cve/CVE-2026-85735.html"><code class="cve">CVE-2026-85735</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -624,7 +596,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q49f-qmq2-hgc9" target="_blank" rel="noopener noreferrer">OpenAM: Pre-authentication LDAP injection (certificate authentication)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63488</code>
+    <a href="cve/CVE-2026-63488.html"><code class="cve">CVE-2026-63488</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -640,7 +612,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-4cw7-9wf6-5536" target="_blank" rel="noopener noreferrer">OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63485</code>
+    <a href="cve/CVE-2026-63485.html"><code class="cve">CVE-2026-63485</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -656,7 +628,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-g499-5qm8-4grm" target="_blank" rel="noopener noreferrer">OpenAM has stored SSRF via entitlement listener registration</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63484</code>
+    <a href="cve/CVE-2026-63484.html"><code class="cve">CVE-2026-63484</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -672,7 +644,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-f4gj-9m66-8rcx" target="_blank" rel="noopener noreferrer">OpenAM has remote code execution via XACML policy import</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63468</code>
+    <a href="cve/CVE-2026-63468.html"><code class="cve">CVE-2026-63468</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -688,7 +660,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-7c7p-4mff-c9vg" target="_blank" rel="noopener noreferrer">OpenAM has SSRF in OIDC dynamic client registration</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63467</code>
+    <a href="cve/CVE-2026-63467.html"><code class="cve">CVE-2026-63467</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -704,7 +676,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-w858-46wv-v45w" target="_blank" rel="noopener noreferrer">OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63463</code>
+    <a href="cve/CVE-2026-63463.html"><code class="cve">CVE-2026-63463</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -720,7 +692,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-6v4p-4w5x-9fp2" target="_blank" rel="noopener noreferrer">suricata-update: rule archive path traversal allows arbitrary file write</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63347</code>
+    <a href="cve/CVE-2026-63347.html"><code class="cve">CVE-2026-63347</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -736,7 +708,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-f3h5-h6ch-chp2" target="_blank" rel="noopener noreferrer">KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-81874</code>
+    <a href="cve/CVE-2026-81874.html"><code class="cve">CVE-2026-81874</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -752,7 +724,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-rc2h-3q45-5h55" target="_blank" rel="noopener noreferrer">DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)</a></h2>
   </div>
   <div class="card-meta">
-    <code class="cve">CVE-2026-63479</code>
+    <a href="cve/CVE-2026-63479.html"><code class="cve">CVE-2026-63479</code></a>
     <span class="meta-sep">·</span>
     <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
@@ -760,54 +732,6 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   </div>
   <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> go github.com/l3montree-dev/devguard: &lt;= 1.7.3 → fixed in 1.8.0</div>
   <p class='summary'>Summary DevGuard&#x27;s multi-tenant backend exposes several **read** (`GET`) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to the authenticated user. Route-level RBAC only authorizes the *carrier* path (org/project/asset slugs); it d…</p>
-</article>
-
-<article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">aws</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-fchq-xxfc-3c5m" target="_blank" rel="noopener noreferrer">Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-154431</code>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-22</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm @hono/aws-lambda: &lt;= 1.0.2 → fixed in 1.0.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm @hono/lambda-edge: &lt;= 1.0.2 → fixed in 1.0.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm hono: &lt; 4.13.26 → fixed in 4.13.26</div>
-  <p class='summary'>Summary The AWS Lambda adapter joined the `Host` header and the path as text to build the request URL, and did not check the `Host` value. A value such as `x/admin#` changed the path that Hono routes on. Details When the event has no `requestContext.domainName`, the adapter takes the host from the `Host` header. Events from an Application Load Balancer are like this. With `Host: x/admin#`, a reque…</p>
-</article>
-
-<article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-jg5c-8mvg-5wph" target="_blank" rel="noopener noreferrer">pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-145650</code>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-22</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm pnpm: &gt;= 12.0.0, &lt; 12.10.0 → fixed in 12.10.0</div>
-  <p class='summary'>Summary On the Rust pnpm v12 install path, a dependency&#x27;s `package.json` `version` string is copied verbatim into the global-virtual-store slot directory and never checked for path traversal. When a project runs with `enable-global-virtual-store=true`, a fresh or resolving install (`pnpm install` with no or a stale lockfile, `pnpm add`, `pnpm update`) of an attacker-published tarball or git depend…</p>
-</article>
-
-<article class="card card-high">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-67xj-gfww-g738" target="_blank" rel="noopener noreferrer">postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion</a></h2>
-  </div>
-  <div class="card-meta">
-    <code class="cve">CVE-2026-144684</code>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-22</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm postcss-selector-parser: &gt;= 4.0.0-rc.0, &lt; 6.1.6 → fixed in 6.1.6</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm postcss-selector-parser: &gt;= 7.0.0, &lt; 7.1.8 → fixed in 7.1.8</div>
-  <p class='summary'>Summary Four code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds (a 48 KB selector takes about 21 s). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected. Details Each of these paths does work proportional to accumulated state for every element of the selector. Lin…</p>
 </article>
 </section></section>
           </main>

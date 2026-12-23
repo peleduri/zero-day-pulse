@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:39:24.693229+00:00",
+  "generated_at": "2026-12-23T18:54:18.868767+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -1173,64 +1173,64 @@
       "vendor": "Apple"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-125615",
-      "kev_date_added": "2026-12-23",
-      "vendor": "Six Apart",
-      "product": "Movable Type",
+      "cve_published": "2026-12-01",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-23",
       "lead_days": null,
-      "bucket": "missed",
+      "link": null,
+      "observed_at": null,
+      "product": "Movable Type",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-01"
+      "source": null,
+      "vendor": "Six Apart"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-144980",
+      "cve_published": "2026-12-23",
+      "cve_year": 2026,
       "kev_date_added": "2026-12-23",
-      "vendor": "Six Apart",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "Movable Type",
-      "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
-      "lead_days": null,
-      "bucket": "missed",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-23"
+      "source": null,
+      "vendor": "Six Apart"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-156441",
-      "kev_date_added": "2026-12-23",
-      "vendor": "Quantum",
-      "product": "CatDV",
+      "cve_published": "2026-12-21",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-23",
       "lead_days": null,
-      "bucket": "missed",
+      "link": null,
+      "observed_at": null,
+      "product": "CatDV",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-21"
+      "source": null,
+      "vendor": "Quantum"
     },
     {
-      "cve": "CVE-2026-156442",
-      "kev_date_added": "2026-12-23",
-      "vendor": "Quantum",
-      "product": "CatDV",
-      "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
-      "lead_days": null,
       "bucket": "missed",
+      "cve": "CVE-2026-156442",
+      "cve_published": "2026-12-21",
+      "cve_year": 2026,
+      "kev_date_added": "2026-12-23",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
+      "product": "CatDV",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-21"
+      "source": null,
+      "vendor": "Quantum"
     }
   ],
   "rule_version": 2,
@@ -1373,6 +1373,10 @@
       "cve_published": "2026-11-26",
       "tries": 0
     },
+    "CVE-2026-125615": {
+      "cve_published": "2026-12-01",
+      "tries": 0
+    },
     "CVE-2026-131524": {
       "cve_published": "2026-12-16",
       "tries": 0
@@ -1407,6 +1411,10 @@
     },
     "CVE-2026-144435": {
       "cve_published": "2026-12-09",
+      "tries": 0
+    },
+    "CVE-2026-144980": {
+      "cve_published": "2026-12-23",
       "tries": 0
     },
     "CVE-2026-145459": {
@@ -1473,6 +1481,14 @@
       "cve_published": "2026-12-18",
       "tries": 0
     },
+    "CVE-2026-156441": {
+      "cve_published": "2026-12-21",
+      "tries": 0
+    },
+    "CVE-2026-156442": {
+      "cve_published": "2026-12-21",
+      "tries": 0
+    },
     "CVE-2026-41225": {
       "cve_published": "2026-05-13",
       "tries": 0
@@ -1489,28 +1505,12 @@
       "cve_published": "2026-12-02",
       "tries": 0
     },
-    "CVE-2026-86934": {
-      "cve_published": "2026-09-23",
-      "tries": 0
-    },
-    "CVE-2026-125615": {
-      "cve_published": "2026-12-01",
-      "tries": 0
-    },
-    "CVE-2026-144980": {
-      "cve_published": "2026-12-23",
-      "tries": 0
-    },
-    "CVE-2026-156441": {
-      "cve_published": "2026-12-21",
-      "tries": 0
-    },
-    "CVE-2026-156442": {
-      "cve_published": "2026-12-21",
-      "tries": 0
-    },
     "CVE-2026-80326": {
       "cve_published": "2026-12-02",
+      "tries": 0
+    },
+    "CVE-2026-86934": {
+      "cve_published": "2026-09-23",
       "tries": 0
     },
     "CVE-2026-87887": {
@@ -1520,7 +1520,7 @@
   },
   "run": {
     "new_signals": 0,
-    "new_rows": 4,
+    "new_rows": 0,
     "capped_entries": 0
   },
   "catalogue_claims": {

@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-23 18:39 UTC &nbsp;|&nbsp; **Total:** 36 &nbsp;|&nbsp; 🔴 KEV: 8 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 25 &nbsp;|&nbsp; 🎯 My Stack: 4 &nbsp;|&nbsp; 🏴 Breaches: 9
+> **Generated:** 2026-12-23 18:54 UTC &nbsp;|&nbsp; **Total:** 33 &nbsp;|&nbsp; 🔴 KEV: 8 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 22 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 8
 
 ---
 
@@ -40,7 +40,7 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
 
 ---
 
-## 🏴 Breach disclosures (9)
+## 🏴 Breach disclosures (8)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -51,7 +51,6 @@ _Zero-days reported before a CVE ID exists can't be matched and count as missed.
   - Also: Voya Financial Discloses Data Breach Impacting Thousands — SecurityWeek, 2026-12-23 <https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/>
 - **📰 News** — Insurance giant Sompo warns of breach exposing 27.6 million records — Bleeping Computer, 2026-12-22 <https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/>
 - **📰 News** — Hackers breach Microsoft Cloud Partner environments at Dicker Data — Bleeping Computer, 2026-12-22 <https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/>
-- **📰 News** — Guitar Center says 4.3 million had payment card info stolen during Black Friday breach — The Record by Recorded Future, 2026-12-22 <https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach>
 
 ---
 
@@ -69,8 +68,6 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ## 🎯 My Stack Highlights
 
-- 🟡 High Severity — postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion — `CVE-2026-144684` — EPSS 1% — `node.js`
-- 🟡 High Severity — Hono: AWS Lambda adapters put the \`Host\` header into the request URL without a check, leading to path confusion behind an Application Load Balancer — `CVE-2026-154431` — EPSS 1% — `aws`
 - 🟡 High Severity — chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands — `CVE-2026-102343` — EPSS <1% — `chrome`
 - 🟡 High Severity — InfraTrust warns of exploited network device flaws, AI-powered attacks — _No CVE_ — EPSS n/a — `fortinet`
 
@@ -109,7 +106,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **CVE:** `CVE-2026-156441` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 0.8% (percentile 59%)
 **KEV:** in catalog, due 2026-12-26 (3 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-156441>
 
@@ -122,7 +119,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **CVE:** `CVE-2026-125615` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 26.4% (percentile 98%)
 **KEV:** in catalog, due 2026-12-26 (3 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 \(by branch\) · Alfasado Inc. PowerCMS: &gt;= 7.00, &lt;= 7.2; &gt;= 6.00, &lt;= 6.84; &gt;= 5.00, &lt;= 5.44 → no fixed version listed
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-125615>
 
@@ -148,7 +145,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **CVE:** `CVE-2026-156442` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 0.5% (percentile 41%)
 **KEV:** in catalog, due 2026-12-26 (3 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation none · automatable no · technical impact total
+**CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-156442>
 
@@ -161,7 +158,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **CVE:** `CVE-2026-144980` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 0.8% (percentile 57%)
 **KEV:** in catalog, due 2026-12-26 (3 days left)
-**CISA SSVC:** exploitation none · automatable yes · technical impact partial
+**CISA SSVC:** exploitation active · automatable yes · technical impact partial
 **Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\)
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-144980>
 
@@ -221,7 +218,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 📋 New advisories (24)
+## 📋 New advisories (21)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
@@ -473,44 +470,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 **Reference:** <https://github.com/advisories/GHSA-rc2h-3q45-5h55>
 
 > Summary DevGuard's multi-tenant backend exposes several \*\*read\*\* \(\`GET\`\) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to the authenticated user. Route-level RBAC only authorizes the \*carrier\* path \(org/project/asset slugs\); it d…
-
----
-
-### 34. 🟡 High Severity — Hono: AWS Lambda adapters put the \`Host\` header into the request URL without a check, leading to path confusion behind an Application Load Balancer
-
-**CVE:** `CVE-2026-154431` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 0.7% (percentile 56%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact partial
-**My Stack:** `aws`
-**Affected / Fixed (check your version):** npm @​hono/aws-lambda: &lt;= 1.0.2 → fixed in 1.0.3 · npm @​hono/lambda-edge: &lt;= 1.0.2 → fixed in 1.0.3 · npm hono: &lt; 4.13.26 → fixed in 4.13.26
-**Reference:** <https://github.com/advisories/GHSA-fchq-xxfc-3c5m>
-
-> Summary The AWS Lambda adapter joined the \`Host\` header and the path as text to build the request URL, and did not check the \`Host\` value. A value such as \`x/admin#\` changed the path that Hono routes on. Details When the event has no \`requestContext.domainName\`, the adapter takes the host from the \`Host\` header. Events from an Application Load Balancer are like this. With \`Host: x/admin#\`, a reque…
-
----
-
-### 35. 🟡 High Severity — pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store
-
-**CVE:** `CVE-2026-145650` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 1.4% (percentile 74%)
-**CISA SSVC:** exploitation poc · automatable yes · technical impact total
-**Affected / Fixed (check your version):** npm pnpm: &gt;= 12.0.0, &lt; 12.10.0 → fixed in 12.10.0
-**Reference:** <https://github.com/advisories/GHSA-jg5c-8mvg-5wph>
-
-> Summary On the Rust pnpm v12 install path, a dependency's \`package.json\` \`version\` string is copied verbatim into the global-virtual-store slot directory and never checked for path traversal. When a project runs with \`enable-global-virtual-store=true\`, a fresh or resolving install \(\`pnpm install\` with no or a stale lockfile, \`pnpm add\`, \`pnpm update\`\) of an attacker-published tarball or git depend…
-
----
-
-### 36. 🟡 High Severity — postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion
-
-**CVE:** `CVE-2026-144684` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-22
-**EPSS:** 1.1% (percentile 68%)
-**CISA SSVC:** exploitation none · automatable no · technical impact partial
-**My Stack:** `node.js`
-**Affected / Fixed (check your version):** npm postcss-selector-parser: &gt;= 4.0.0-rc.0, &lt; 6.1.6 → fixed in 6.1.6 · npm postcss-selector-parser: &gt;= 7.0.0, &lt; 7.1.8 → fixed in 7.1.8
-**Reference:** <https://github.com/advisories/GHSA-67xj-gfww-g738>
-
-> Summary Four code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds \(a 48 KB selector takes about 21 s\). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected. Details Each of these paths does work proportional to accumulated state for every element of the selector. Lin…
 
 ---
 

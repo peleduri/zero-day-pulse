@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-23T18:39:30.757700+00:00",
-  "total": 36,
+  "generated": "2026-12-23T18:54:26.705587+00:00",
+  "total": 33,
   "exploited_now": 12,
   "kev": 8,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
   "zero_day": 3,
   "high_epss": 2,
-  "my_stack": 4,
-  "run_id": "51408955491",
+  "my_stack": 2,
+  "run_id": "51411827818",
   "changes": [],
   "breaches": [
     {
@@ -92,15 +92,6 @@
       "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
       "published": "2026-12-22T21:25:12+00:00",
       "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
-      "detail": "",
-      "link": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
-      "published": "2026-12-22T18:51:00+00:00",
-      "source": "The Record by Recorded Future",
       "also": []
     }
   ],
@@ -303,7 +294,7 @@
         }
       ],
       "ssvc": {
-        "exploitation": "none",
+        "exploitation": "active",
         "automatable": "yes",
         "technical_impact": "total"
       },
@@ -371,7 +362,7 @@
         }
       ],
       "ssvc": {
-        "exploitation": "none",
+        "exploitation": "active",
         "automatable": "yes",
         "technical_impact": "total"
       },
@@ -479,7 +470,7 @@
         }
       ],
       "ssvc": {
-        "exploitation": "none",
+        "exploitation": "active",
         "automatable": "no",
         "technical_impact": "total"
       },
@@ -540,7 +531,7 @@
         }
       ],
       "ssvc": {
-        "exploitation": "none",
+        "exploitation": "active",
         "automatable": "yes",
         "technical_impact": "partial"
       },
@@ -1913,190 +1904,6 @@
       },
       "exploited_now": false,
       "stack_match": []
-    },
-    {
-      "id": "CVE-2026-154431",
-      "title": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
-      "summary": "### Summary\n\nThe AWS Lambda adapter joined the `Host` header and the path as text to build the request URL, and did not check the `Host` value. A value such as `x/admin#` changed the path that Hono routes on.\n\n### Details\n\nWhen the event has no `requestContext.domainName`, the adapter takes the host from the `Host` header. Events from an Application Load Balancer are like this. With `Host: x/admin#`, a request to `/public` got the URL `https://x/admin#/public` and was handled as `/admin`.\n\nThe adapters now answer `400` for such a host. The Lambda@Edge adapter had the same code and gets the same fix. Applications behind API Gateway are not affected.\n\nFor Hono v4, the fix is in `hono` 4.13.26. `@hono/aws-lambda` and `@hono/lambda-edge` also work with Hono v4.13.9 or later.\n\n### Impact\n\nA client may make Hono route a request with a different path from the one in the request line. This matters when a component in front of the application, such as a path rule of the load balancer, restricts access by path. Middleware inside Hono runs for the changed path, so routes protected by it stay protected.",
-      "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m",
-      "published": "2026-12-22T18:47:27Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-154431"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "@hono/aws-lambda",
-          "affected": "<= 1.0.2",
-          "fixed": "1.0.3",
-          "cve": "CVE-2026-154431"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@hono/lambda-edge",
-          "affected": "<= 1.0.2",
-          "fixed": "1.0.3",
-          "cve": "CVE-2026-154431"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "hono",
-          "affected": "< 4.13.26",
-          "fixed": "4.13.26",
-          "cve": "CVE-2026-154431"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m",
-          "cve_ids": [
-            "CVE-2026-154431"
-          ]
-        }
-      ],
-      "epss": 0.00729,
-      "epss_percentile": 0.561,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "aws"
-      ]
-    },
-    {
-      "id": "CVE-2026-145650",
-      "title": "pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store",
-      "summary": "## Summary\n\nOn the Rust pnpm v12 install path, a dependency's `package.json` `version` string is copied verbatim into the global-virtual-store slot directory and never checked for path traversal. When a project runs with `enable-global-virtual-store=true`, a fresh or resolving install (`pnpm install` with no or a stale lockfile, `pnpm add`, `pnpm update`) of an attacker-published tarball or git dependency whose manifest carries a traversal `version` such as `\"../../../../../../tmp/PWNED\"` builds a store-relative path that escapes the store. The escaped directory is created, and the dependency's content-addressed files are then imported into it, giving an attacker who controls a resolved dependency an arbitrary-path file write and overwrite at install time. The fresh/resolution install path lacks the store-containment guard that the frozen-lockfile path runs before materialization.\n\n## Root Cause\n\nThe global-virtual-store (GVS) slot path is `{prefix}{name}/{version}/{hash}`. The `version` segment is taken directly from the resolved package's manifest with no validation, and the routine that turns the slot string into a filesystem path expands each `/`-separated segment into a native path component without normalizing or rejecting `..`. A dependency manifest is attacker-controlled for a published tarball or git dependency, so the attacker controls the `version` segment. The store-containment invariant (a materialized slot must stay inside the virtual-store root) is enforced only on the frozen-lockfile path; the fresh/resolution path both computes the slot from freshly resolved metadata and materializes it before any containment check runs.\n\n```text\nAffected components (repository-relative, Rust pnpm v12 workspace under pnpm/):\n- pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/packages.rs:236  explicit_version reads manifest \"version\" raw for non-registry packages\n- pnpm/crates/lockfile/src/package_metadata.rs:19                                  version:",
-      "link": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
-      "published": "2026-12-22T18:44:10Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-145650"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "pnpm",
-          "affected": ">= 12.0.0, < 12.10.0",
-          "fixed": "12.10.0",
-          "cve": "CVE-2026-145650"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
-          "cve_ids": [
-            "CVE-2026-145650"
-          ]
-        }
-      ],
-      "epss": 0.01372,
-      "epss_percentile": 0.73586,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-144684",
-      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
-      "summary": "### Summary\n\nFour code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds (a 48 KB selector takes about 21 s). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected.\n\n### Details\n\nEach of these paths does work proportional to accumulated state for every element of the selector. Links point to the code as of 7.1.7.\n\n1. **Whole-word regex run once per `.` index, in `splitWord()`** ([src/parser.js#L1005](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L1005)). `/^\\d+\\.\\d+%$/` is tested against the whole word for every `.`, and it backtracks across a leading run of digits.\n2. **Comment-only check in `space()`** ([src/parser.js#L936](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L936)). `every()` scans all nodes of the selector for each space token and never short-circuits when the selector only holds comments.\n3. **Parenthesis groups appended one at a time** ([src/parser.js#L872](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/parser.js#L872), [src/selectors/node.js#L95](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/selectors/node.js#L95)). Each group after a node reassigns its growing value, and the value setter of class and attribute nodes escapes the whole value every time.\n4. **Backtracking in `cssesc` on runs of backslashes** ([src/selectors/namespace.js#L18](https://github.com/postcss/postcss-selector-parser/blob/7.1.7/src/selectors/namespace.js#L18)). Namespaces are escaped while parsing, and the regular expression `cssesc` uses to remove redundant spaces is quadratic on long runs of backslashes.\n\nThe nesting depth of these selectors is 0, so `maxNestingDepth` does not apply. Paths 1 and 2 were reported by Zachariah Mithani. Paths 3 and 4 were found while fixing them.\n\nThe fix makes all four paths linear. The `cssesc` dependency is replaced b",
-      "link": "https://github.com/advisories/GHSA-67xj-gfww-g738",
-      "published": "2026-12-22T18:42:51Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-144684"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "postcss-selector-parser",
-          "affected": ">= 4.0.0-rc.0, < 6.1.6",
-          "fixed": "6.1.6",
-          "cve": "CVE-2026-144684"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "postcss-selector-parser",
-          "affected": ">= 7.0.0, < 7.1.8",
-          "fixed": "7.1.8",
-          "cve": "CVE-2026-144684"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-67xj-gfww-g738",
-          "cve_ids": [
-            "CVE-2026-144684"
-          ]
-        }
-      ],
-      "epss": 0.01124,
-      "epss_percentile": 0.68086,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
     }
   ]
 }
