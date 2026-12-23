@@ -3,6 +3,13 @@
 All notable changes to Zero Day Pulse are documented in this file.
 Format: [X.Y.Z.W] - YYYY-MM-DD, newest first.
 
+## [0.7.1.0] - 2026-12-23
+
+### Added
+- CVEs on the Beat KEV scoreboard keep their page after they leave the watchlist, so links and search results don't break.
+- CVE pages have the product in the title, a description, a canonical address and link-preview text.
+- `docs/sitemap.xml` lists the dashboard and the pages that stay.
+
 ## [0.7.0.0] - 2026-12-23
 
 What to patch first: what is exploited now, and which versions are affected.
