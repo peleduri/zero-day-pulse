@@ -4,9 +4,21 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 
-> Automated zero-day and actively-exploited vulnerability monitor — collects signals from 30+ public sources every 6 hours, lists which companies disclosed a breach, and publishes a live dashboard to GitHub Pages. No API keys needed.
+> **For defenders deciding what to patch first.** Zero Day Pulse watches 30+ public sources for vulnerabilities that attackers are already using, lists which companies disclosed a breach, and publishes a live dashboard to GitHub Pages. No API keys needed.
 
 **[Live Dashboard →](https://peleduri.github.io/zero-day-pulse/)** &nbsp;|&nbsp; **[Latest Report →](reports/latest.md)**
+
+---
+
+## Who it's for
+
+Security engineers, IT teams and MSPs who need to know which bugs are being exploited, whether that touches their stack, and what changed since the last run.
+
+- It reads public reports only. It doesn't scan or test anyone's systems.
+- It doesn't write or host exploit code. Exploit-DB is one of the sources, because a public exploit is a reason to patch sooner, so some reference links lead there.
+- Breach entries link to the filing, the leak record or the news story behind them. Claims from ransomware gangs' leak sites aren't used as a source.
+
+Found a security problem in this project? See [SECURITY.md](SECURITY.md).
 
 ---
 

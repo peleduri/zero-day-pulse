@@ -375,6 +375,8 @@ def generate_markdown_report(findings: List[Dict], timestamp: str,
     lines = [
         "# Zero Day Pulse",
         "",
+        "_For defenders: what's being exploited, so you know what to patch first._",
+        "",
         f"> **Generated:** {timestamp} &nbsp;|&nbsp; "
         f"**Total:** {len(findings)} &nbsp;|&nbsp; "
         f"🔴 KEV: {kev_n} &nbsp;|&nbsp; "
@@ -681,7 +683,7 @@ header {
 }
 .brand { display: flex; align-items: center; gap: .6rem; }
 .pulse-dot {
-  width: 12px; height: 12px; border-radius: 50%;
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
   background: var(--red);
   box-shadow: 0 0 0 0 var(--red);
   animation: pulse 2s infinite;
@@ -691,6 +693,7 @@ header {
   70%  { box-shadow: 0 0 0 8px rgba(248,81,73,0); }
   100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); }
 }
+.tagline { font-size: .8rem; color: var(--muted); }
 .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.5px; }
 .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .stat { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
@@ -815,6 +818,7 @@ _HTML_HEAD = f"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="refresh" content="1800">
   <title>Zero Day Pulse</title>
+  <meta name="description" content="For defenders: vulnerabilities being exploited now, what changed since the last run, and who disclosed a breach.">
   <style>{_CSS}</style>
 </head>
 """
@@ -874,7 +878,7 @@ def generate_html_report(findings: List[Dict], timestamp: str, repo_url: str = "
           <header>
             <div class="brand">
               <span class="pulse-dot"></span>
-              <h1>Zero Day Pulse</h1>
+              <div><h1>Zero Day Pulse</h1><p class="tagline">For defenders: what's being exploited, so you know what to patch first</p></div>
             </div>
             <div class="stats">
               <div class="stat"><span class="stat-value kev">{kev_n}</span><span class="stat-label">In KEV</span></div>
