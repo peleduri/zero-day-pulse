@@ -3,7 +3,7 @@
   "$id": "https://peleduri.github.io/zero-day-pulse/agent/v1/breaches-schema.json",
   "title": "Zero Day Pulse breaches.json",
   "type": "object",
-  "description": "Companies that filed a breach with the SEC or were added to Have I Been Pwned.",
+  "description": "Companies that filed a breach with the SEC, were added to Have I Been Pwned, or sent a breach notice to Washington State.",
   "properties": {
     "schema_version": {
       "type": "integer",
@@ -32,7 +32,8 @@
             "type": "string",
             "enum": [
               "sec",
-              "hibp"
+              "hibp",
+              "wa"
             ]
           },
           "published": {
@@ -47,7 +48,8 @@
             "type": "string",
             "enum": [
               "SEC EDGAR",
-              "Have I Been Pwned"
+              "Have I Been Pwned",
+              "Washington State Attorney General's Office"
             ]
           },
           "other_reports": {
@@ -68,8 +70,16 @@
           },
           "link": {
             "type": "string",
-            "description": "The SEC filing.",
-            "pattern": "^(?:https://www\\.sec\\.gov/Archives/edgar/data/[0-9]{1,10}/[0-9]{18}/[0-9]{10}-[0-9]{2}-[0-9]{6}-index\\.htm)$"
+            "description": "The SEC filing, or Washington's list of notices.",
+            "pattern": "^(?:https://www\\.sec\\.gov/Archives/edgar/data/[0-9]{1,10}/[0-9]{18}/[0-9]{10}-[0-9]{2}-[0-9]{6}-index\\.htm|https://www\\.atg\\.wa\\.gov/data-breach-notifications)$"
+          },
+          "washington_residents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Kind wa only: residents of Washington State affected. Not the total number of people, so never compare it with accounts. null: not known.",
+            "minimum": 0
           }
         },
         "additionalProperties": false,
