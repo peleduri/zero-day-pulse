@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-24 06:00 UTC &nbsp;|&nbsp; **Total:** 9 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 1 &nbsp;|&nbsp; 🏴 Breaches: 17
+> **Generated:** 2026-12-24 13:48 UTC &nbsp;|&nbsp; **Total:** 13 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 7 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 16
 
 ---
 
@@ -14,6 +14,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-156441` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 0.8% (percentile 59%)
+**Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html>
 **KEV:** in catalog, due 2026-12-26 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1
@@ -62,32 +63,34 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 5. 🟠 Zero-Day — ServiceNow warns of AI Platform zero-day exploited in attacks
+### 5. 🟠 Zero-Day — Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-23
-**Possibly CVE-2026-138442, in KEV since 2026-12-22** (matched by vendor and product name, not confirmed)
-**Reference:** <https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/>
+**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
+**EPSS:** 0.7% (percentile 55%)
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
+**CISA SSVC:** exploitation none · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
+**Reference:** <https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html>
 
-> ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. \[...\]
-
----
-
-### 6. 🟠 Zero-Day — Critical Trellix Vulnerabilities Linked to Zero-Day Attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-23
-**Reference:** <https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/>
-
-> The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .
+> Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 \(CVSS score: 9.2\) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.
 
 ---
 
-### 7. 🟠 Zero-Day — CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day
+### 6. 🟠 Zero-Day — PaperCut NG, MF servers targeted in AI-assisted zero-day attacks
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-23
-**Possibly CVE-2026-138442, in KEV since 2026-12-22** (matched by vendor and product name, not confirmed)
-**Reference:** <https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/>
 
-> The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .
+> Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. \[...\]
+
+---
+
+### 7. 🟠 Zero-Day — Three Movable Type Vulnerabilities Exploited in Attacks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/>
+
+> The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .
 
 ---
 
@@ -103,15 +106,55 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ## 🎯 My Stack Highlights
 
+- 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw — _No CVE_ — EPSS n/a — `windows`
+- 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server — _No CVE_ — EPSS n/a — `windows`
 - 🟡 High Severity — InfraTrust warns of exploited network device flaws, AI-powered attacks — _No CVE_ — EPSS n/a — `fortinet`
 
 ---
 
-## 📋 New advisories (1)
+## 📋 New advisories (5)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 9. 🟡 High Severity — Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords
+### 9. 🟠 Zero-Day — CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/>
+
+> The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .
+
+---
+
+### 10. 🟠 Zero-Day — ScyllaDB Cloud Breach Exposes Customer Data and Source Code
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
+
+> A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .
+
+---
+
+### 11. 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
+**My Stack:** `windows`
+**Reference:** <https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/>
+
+> Microsoft warned customers of an unpatched flaw in the Server Message Block \(SMB\) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. \[...\]
+
+---
+
+### 12. 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
+**My Stack:** `windows`
+**Reference:** <https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html>
+
+> Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.
+
+---
+
+### 13. 🟡 High Severity — Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords
 
 **CVE:** `CVE-2026-155101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-23
 **EPSS:** 0.5% (percentile 44%)
@@ -123,7 +166,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-## 🏴 Breach disclosures (17)
+## 🏴 Breach disclosures (16)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -136,13 +179,11 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — GoFundMe, Inc.: 7,045 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-10 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-25 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — ScyllaDB Cloud Breach Exposes Customer Data and Source Code — SecurityWeek, 2026-12-24 <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
 - **📰 News** — Casio says Yotpo breach exposed 1.35 million customer records — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/>
 - **📰 News** — City of Omaha confirms ransomware attack as states declare cyber emergencies — The Record by Recorded Future, 2026-12-23 <https://therecord.media/omaha-cyberattack-ransomware-nebraska>
 - **📰 News** — W3C resets all account passwords after hackers breach its systems — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/>
 - **📰 News** — Game marketplace itch.io discloses data breach affecting early users — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/>
-- **📰 News** — Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach — The Hacker News Security, 2026-12-23 <https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html>
-- **📰 News** — Financial services giant Voya discloses data breach affecting advisors — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/>
-  - Also: Voya Financial Discloses Data Breach Impacting Thousands — SecurityWeek, 2026-12-23 <https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/>
 
 ---
 
@@ -158,9 +199,45 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages
+## 📦 Malicious packages (361 reports in 7 days)
 
-_GitHub's list of malicious packages could not be read in this run. That does not mean there are none._
+_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
+
+**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
+
+| Day (UTC) | npm | pip | rust | other | all |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | 2 | 9 | 0 | 3 | 14 |
+| 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
+| 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
+| 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
+| 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
+| 2026-12-19 | 8 | 26 | 0 | 0 | 34 |
+| 2026-12-18 | 29 | 33 | 0 | 2 | 64 |
+
+- rubygems `newrelic_nsq_plugin` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-gv39-x2v4-573g>
+- pip, 8 similar names, such as `tg-flash-cloud-97`, `tg-flash-cloud-99`, `tg-flash-cloud-94` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-fc2g-9w8f-h7q4>
+- rubygems `awsma_rails` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-jx4h-jr5x-5736>
+- rubygems `chemtrails` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-g7ph-x62r-933q>
+- pip `tg-cyber-sync-2` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-frp7-3g4r-794h>
+- npm `mzazibaileys` — \= 2.3.0; = 2.3.2; = 2.3.1 · 2026-12-24 · <https://github.com/advisories/GHSA-pqpg-737m-7q87>
+- npm `@invulnerabile/baileys` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-gw7q-q6vp-4mpx>
+- npm `tiny-redwood-ae19c5` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-rf83-2f8x-62v5>
+- npm, 6 similar names, such as `lane-m-ws-be8706`, `lane-m-snackager-clean2`, `lane-m-snackager-probe` — 2026-12-23 · newest: <https://github.com/advisories/GHSA-5hcg-vc96-fxcf>
+- npm, 5 similar names, such as `quiet-lantern-ae19c5`, `quiet-lantern-e9db`, `quiet-lantern-b4f6` — 2026-12-23 · newest: <https://github.com/advisories/GHSA-49x2-mxjf-856f>
+- pip `claudeeyes` — \= 1.0.4; = 1.0.5; = 1.1.0; = 1.2.0 · 2026-12-23 · <https://github.com/advisories/GHSA-9wfr-68rm-xr48>
+- npm `supunfernando-baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-vjxg-5m5g-7rq5>
+- npm `test-forge-utils-helper` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-v384-jxxm-qj8c>
+- npm `@xzipss/baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-97vc-v8xc-g89f>
+- npm `@dcdavidev/thehouse-win32-x64` — \= 2.9.1 · 2026-12-23 · <https://github.com/advisories/GHSA-rf2j-px52-5wjx>
+- npm `agent-free` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-jx33-532g-92jj>
+- npm `prime-coding-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-8rc7-cm2r-2xgp>
+- npm `codebuff-cli` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-x82r-vw2x-767r>
+- npm `replit-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-4g63-ffv8-j9xh>
+- npm `orbitron-tui` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-cx4f-xhjc-wpv6>
+
+_325 more reports are counted but not listed here._  
+_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
 

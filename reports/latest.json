@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-24T06:00:27.135876+00:00",
-  "total": 9,
+  "generated": "2026-12-24T13:48:07.780574+00:00",
+  "total": 13,
   "exploited_now": 8,
   "kev": 4,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 3,
+  "zero_day": 7,
   "high_epss": 0,
-  "my_stack": 1,
-  "run_id": "51522292687",
+  "my_stack": 3,
+  "run_id": "51597717240",
   "changes": [],
   "breaches": [
     {
@@ -143,6 +143,15 @@
     },
     {
       "kind": "news",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "detail": "",
+      "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "published": "2026-12-24T12:19:04+00:00",
+      "source": "SecurityWeek",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "Casio says Yotpo breach exposed 1.35 million customer records",
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
@@ -176,31 +185,6 @@
       "published": "2026-12-23T13:54:39+00:00",
       "source": "Bleeping Computer",
       "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
-      "published": "2026-12-23T12:09:21+00:00",
-      "source": "The Hacker News Security",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Financial services giant Voya discloses data breach affecting advisors",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
-      "published": "2026-12-23T10:40:05+00:00",
-      "source": "Bleeping Computer",
-      "also": [
-        {
-          "title": "Voya Financial Discloses Data Breach Impacting Thousands",
-          "link": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
-          "source": "SecurityWeek",
-          "published": "2026-12-23T09:15:10+00:00"
-        }
-      ]
     }
   ],
   "campaigns": [
@@ -259,8 +243,16 @@
           "cve_ids": [
             "CVE-2026-156441"
           ]
+        },
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+          "cve_ids": [
+            "CVE-2026-156441"
+          ]
         }
       ],
+      "exploited_now": true,
       "epss": 0.00817,
       "epss_percentile": 0.59096,
       "packages": [
@@ -277,7 +269,6 @@
         "automatable": "yes",
         "technical_impact": "total"
       },
-      "exploited_now": true,
       "stack_match": []
     },
     {
@@ -464,11 +455,69 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
-      "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-      "published": "2026-12-23T09:34:17+00:00",
+      "id": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.\n\nThe three critical-severity security flaws are listed below -\n\n\n  CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+      "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "published": "2026-12-24T09:24:16+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-107101"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-12-16"
+        }
+      ],
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+          "cve_ids": [
+            "CVE-2026-107101"
+          ]
+        }
+      ],
+      "exploited_now": true,
+      "epss": 0.00699,
+      "epss_percentile": 0.54968,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Trellix HX Console",
+          "affected": "10.0.5 and all prior versions",
+          "fixed": "",
+          "cve": "CVE-2026-107101"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "published": "2026-12-24T13:02:50+00:00",
       "source": "Bleeping Computer",
       "tags": [
         "news",
@@ -483,51 +532,12 @@
       "kev_ransomware": false,
       "kev_forensic_triage": false,
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "sources": [
         {
           "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "possible_kev": {
-        "cve": "CVE-2026-138442",
-        "date_added": "2026-12-22",
-        "due_date": "2026-12-25"
-      },
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
-      "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
-      "summary": "The cybersecurity firm has patched three HX appliance flaws, but it\u2019s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
-      "published": "2026-12-23T06:47:22+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+          "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
           "cve_ids": []
         }
       ],
@@ -537,11 +547,11 @@
       "stack_match": []
     },
     {
-      "id": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
-      "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
-      "summary": "The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
-      "published": "2026-12-23T09:22:29+00:00",
+      "id": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+      "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
+      "summary": "The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+      "published": "2026-12-24T12:25:47+00:00",
       "source": "SecurityWeek",
       "tags": [
         "news",
@@ -561,18 +571,13 @@
       "sources": [
         {
           "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+          "link": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
           "cve_ids": []
         }
       ],
       "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
-      "possible_kev": {
-        "cve": "CVE-2026-138442",
-        "date_added": "2026-12-22",
-        "due_date": "2026-12-25"
-      },
       "stack_match": []
     },
     {
@@ -609,6 +614,146 @@
       "epss_percentile": null,
       "stack_match": [
         "fortinet"
+      ]
+    },
+    {
+      "id": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+      "title": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+      "summary": "The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+      "published": "2026-12-24T12:34:14+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "summary": "A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB\u2019s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "published": "2026-12-24T12:19:04+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "summary": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "published": "2026-12-24T10:50:25+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Bleeping Computer",
+          "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "windows"
+      ]
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "summary": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.\n\nAn attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
+      "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "published": "2026-12-24T06:32:03+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "windows"
       ]
     },
     {

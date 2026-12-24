@@ -197,12 +197,12 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
             <div class="stats">
               <div class="stat"><span class="stat-value kev">4</span><span class="stat-label">In KEV</span></div>
               <div class="stat"><span class="stat-value epss">0</span><span class="stat-label">High EPSS</span></div>
-              <div class="stat"><span class="stat-value zeroday">3</span><span class="stat-label">Zero-Days</span></div>
-              <div class="stat"><span class="stat-value stack">1</span><span class="stat-label">My Stack</span></div>
-              <div class="stat"><span class="stat-value kev">17</span><span class="stat-label">Breaches</span></div>
-              <div class="stat"><span class="stat-value">9</span><span class="stat-label">Total</span></div>
+              <div class="stat"><span class="stat-value zeroday">7</span><span class="stat-label">Zero-Days</span></div>
+              <div class="stat"><span class="stat-value stack">3</span><span class="stat-label">My Stack</span></div>
+              <div class="stat"><span class="stat-value kev">16</span><span class="stat-label">Breaches</span></div>
+              <div class="stat"><span class="stat-value">13</span><span class="stat-label">Total</span></div>
             </div>
-            <div class="generated">Updated <time id="generated" datetime="2026-12-24T06:00Z">2026-12-24 06:00 UTC</time></div>
+            <div class="generated">Updated <time id="generated" datetime="2026-12-24T13:48Z">2026-12-24 13:48 UTC</time></div>
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over 13 hours old. Recent runs may have failed.</div>
@@ -247,7 +247,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-23</span>
   </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
+  <div class="fact"><span class="fact-label">Also reported by:</span> <a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener noreferrer">The Hacker News Security</a></div><div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1</div>
   <p class='summary'>Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance w…</p>
 </article>
 
@@ -299,52 +299,52 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see…</p>
 </article>
 
+<article class="card card-zeroday" data-names="Trellix HX Console" data-tags="news&#10;zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
+    <h2 class="card-title"><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener noreferrer">Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-107101.html"><code class="cve">CVE-2026-107101</code></a>
+    <span class="meta-sep">·</span>
+    <span>The Hacker News Security</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed</div>
+  <p class='summary'>Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.</p>
+</article>
+
 <article class="card card-zeroday" data-tags="news&#10;malware">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-possible" title="matched by vendor and product name, not confirmed">Possibly CVE-2026-138442, in KEV since 2026-12-22</span></div>
-    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">ServiceNow warns of AI Platform zero-day exploited in attacks</a></h2>
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer">PaperCut NG, MF servers targeted in AI-assisted zero-day attacks</a></h2>
   </div>
   <div class="card-meta">
     <span class="no-cve">No CVE</span>
     <span class="meta-sep">·</span>
     <span>Bleeping Computer</span>
     <span class="meta-sep">·</span>
-    <span>2026-12-23</span>
+    <span>2026-12-24</span>
   </div>
 
-  <p class='summary'>ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]</p>
+  <p class='summary'>Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]</p>
 </article>
 
 <article class="card card-zeroday" data-tags="news&#10;research">
   <div class="card-top">
     <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener noreferrer">Critical Trellix Vulnerabilities Linked to Zero-Day Attacks</a></h2>
+    <h2 class="card-title"><a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Three Movable Type Vulnerabilities Exploited in Attacks</a></h2>
   </div>
   <div class="card-meta">
     <span class="no-cve">No CVE</span>
     <span class="meta-sep">·</span>
     <span>SecurityWeek</span>
     <span class="meta-sep">·</span>
-    <span>2026-12-23</span>
+    <span>2026-12-24</span>
   </div>
 
-  <p class='summary'>The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .</p>
-</article>
-
-<article class="card card-zeroday" data-tags="news&#10;research">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-possible" title="matched by vendor and product name, not confirmed">Possibly CVE-2026-138442, in KEV since 2026-12-22</span></div>
-    <h2 class="card-title"><a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener noreferrer">CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day</a></h2>
-  </div>
-  <div class="card-meta">
-    <span class="no-cve">No CVE</span>
-    <span class="meta-sep">·</span>
-    <span>SecurityWeek</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-23</span>
-  </div>
-
-  <p class='summary'>The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .</p>
+  <p class='summary'>The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .</p>
 </article>
 
 <article class="card card-high" data-tags="news&#10;malware">
@@ -363,7 +363,39 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">1</span></h2><article class="card card-high" data-tags="news&#10;malware">
+<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">3</span></h2><article class="card card-zeroday" data-tags="news&#10;malware">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">windows</span></div>
+    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener noreferrer">Microsoft shares mitigations for unpatched Windows SMB flaw</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Bleeping Computer</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]</p>
+</article>
+
+<article class="card card-zeroday" data-tags="news&#10;zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">windows</span></div>
+    <h2 class="card-title"><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener noreferrer">Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>The Hacker News Security</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.</p>
+</article>
+
+<article class="card card-high" data-tags="news&#10;malware">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">fortinet</span></div>
     <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener noreferrer">InfraTrust warns of exploited network device flaws, AI-powered attacks</a></h2>
@@ -379,7 +411,71 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]</p>
 </article>
 </section>
-<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">1</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-high" data-names="MongoDB Ops Manager" data-tags="news&#10;zeroday">
+<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">5</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-zeroday" data-tags="news&#10;research">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener noreferrer">CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>SecurityWeek</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .</p>
+</article>
+
+<article class="card card-zeroday" data-tags="news&#10;research">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener noreferrer">ScyllaDB Cloud Breach Exposes Customer Data and Source Code</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>SecurityWeek</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .</p>
+</article>
+
+<article class="card card-zeroday" data-tags="news&#10;malware">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">windows</span></div>
+    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener noreferrer">Microsoft shares mitigations for unpatched Windows SMB flaw</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>Bleeping Computer</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]</p>
+</article>
+
+<article class="card card-zeroday" data-tags="news&#10;zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">windows</span></div>
+    <h2 class="card-title"><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener noreferrer">Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</a></h2>
+  </div>
+  <div class="card-meta">
+    <span class="no-cve">No CVE</span>
+    <span class="meta-sep">·</span>
+    <span>The Hacker News Security</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-24</span>
+  </div>
+
+  <p class='summary'>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.</p>
+</article>
+
+<article class="card card-high" data-names="MongoDB Ops Manager" data-tags="news&#10;zeroday">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener noreferrer">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a></h2>
@@ -395,9 +491,9 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console&#x27;s most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is</p>
 </article>
 </section>
-<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">17</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Vagaro: 71,910 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 · Washington State Attorney General&#x27;s Office · 2026-12-21</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Consumer Portfolio Services, Inc.: 71,185 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 · Washington State Attorney General&#x27;s Office · 2026-12-18</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Guitar Center, Inc.: 117,924 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 · Washington State Attorney General&#x27;s Office · 2026-12-15</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Avant, LLC: 596,917 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 · Washington State Attorney General&#x27;s Office · 2026-12-07</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Proliance Surgeons, Inc.: 1,689,801 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 · Washington State Attorney General&#x27;s Office · 2026-12-01</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Osaic Wealth, Inc.: 55,131 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 · Washington State Attorney General&#x27;s Office · 2026-11-30</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Giftly Inc.: 2,139 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 · Washington State Attorney General&#x27;s Office · 2026-11-30</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Northwest Montessori School: 698 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 · Washington State Attorney General&#x27;s Office · 2026-11-28</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">GoFundMe, Inc.: 7,045 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-10 to 2026-11-09 · Washington State Attorney General&#x27;s Office · 2026-11-25</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/" target="_blank" rel="noopener noreferrer">Casio says Yotpo breach exposed 1.35 million customer records</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener noreferrer">City of Omaha confirms ransomware attack as states declare cyber emergencies</a> <span class="host">(therecord.media)</span><div class="sb-muted">The Record by Recorded Future · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener noreferrer">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener noreferrer">Financial services giant Voya discloses data breach affecting advisors</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div><div class="sb-muted">Also: <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener noreferrer">Voya Financial Discloses Data Breach Impacting Thousands</a> <span class="host">(securityweek.com)</span> · SecurityWeek · 2026-12-23</div></li></ul></section>
+<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">16</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Nestle" target="_blank" rel="noopener noreferrer">Nestlé: 1,048,287 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more · Have I Been Pwned · 2026-12-20</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Vagaro: 71,910 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 · Washington State Attorney General&#x27;s Office · 2026-12-21</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Consumer Portfolio Services, Inc.: 71,185 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 · Washington State Attorney General&#x27;s Office · 2026-12-18</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Guitar Center, Inc.: 117,924 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 · Washington State Attorney General&#x27;s Office · 2026-12-15</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Avant, LLC: 596,917 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 · Washington State Attorney General&#x27;s Office · 2026-12-07</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Proliance Surgeons, Inc.: 1,689,801 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 · Washington State Attorney General&#x27;s Office · 2026-12-01</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Osaic Wealth, Inc.: 55,131 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 · Washington State Attorney General&#x27;s Office · 2026-11-30</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Giftly Inc.: 2,139 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 · Washington State Attorney General&#x27;s Office · 2026-11-30</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Northwest Montessori School: 698 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 · Washington State Attorney General&#x27;s Office · 2026-11-28</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">GoFundMe, Inc.: 7,045 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-10 to 2026-11-09 · Washington State Attorney General&#x27;s Office · 2026-11-25</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener noreferrer">ScyllaDB Cloud Breach Exposes Customer Data and Source Code</a> <span class="host">(securityweek.com)</span><div class="sb-muted">SecurityWeek · 2026-12-24</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/" target="_blank" rel="noopener noreferrer">Casio says Yotpo breach exposed 1.35 million customer records</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener noreferrer">City of Omaha confirms ransomware attack as states declare cyber emergencies</a> <span class="host">(therecord.media)</span><div class="sb-muted">The Record by Recorded Future · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener noreferrer">Game marketplace itch.io discloses data breach affecting early users</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-23</div></li></ul></section>
 <section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div></div></section>
-<section class="section malware-section"><h2 class="section-head">📦 Malicious packages</h2><p class="section-note">GitHub&#x27;s list of malicious packages could not be read in this run. That does not mean there are none.</p></section>
+<section class="section malware-section"><h2 class="section-head">📦 Malicious packages <span class="section-count">361 reports in 7 days</span></h2><p class="section-note">Packages that GitHub&#x27;s advisory database lists as malware. There is usually no CVE. A package that isn&#x27;t listed here is not known to be safe.</p><div class="mal"><p><strong>If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.</strong></p><div class="mal-scroll"><table class="mal-counts"><thead><tr><th scope="col">UTC</th><th scope="col">npm</th><th scope="col">pip</th><th scope="col">rust</th><th scope="col">other</th><th scope="col">all</th></tr></thead><tbody><tr><th scope="row">12-24</th><td>2</td><td>9</td><td>0</td><td>3</td><td>14</td></tr><tr><th scope="row">12-23</th><td>27</td><td>7</td><td>0</td><td>0</td><td>34</td></tr><tr><th scope="row">12-22</th><td>82</td><td>4</td><td>3</td><td>0</td><td>89</td></tr><tr><th scope="row">12-21</th><td>68</td><td>6</td><td>1</td><td>0</td><td>75</td></tr><tr><th scope="row">12-20</th><td>35</td><td>12</td><td>3</td><td>1</td><td>51</td></tr><tr><th scope="row">12-19</th><td>8</td><td>26</td><td>0</td><td>0</td><td>34</td></tr><tr><th scope="row">12-18</th><td>29</td><td>33</td><td>0</td><td>2</td><td>64</td></tr></tbody></table></div><details><summary>Latest reports (20 lines)</summary><ul class="mal-list"><li>rubygems <code>newrelic_nsq_plugin</code><div class="sb-muted">= 9.9.9 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-gv39-x2v4-573g" target="_blank" rel="noopener noreferrer">GHSA-gv39-x2v4-573g</a></div></li><li>pip, 8 similar names, such as <code>tg-flash-cloud-97</code>, <code>tg-flash-cloud-99</code>, <code>tg-flash-cloud-94</code><div class="sb-muted">2026-12-24 · newest: <a href="https://github.com/advisories/GHSA-fc2g-9w8f-h7q4" target="_blank" rel="noopener noreferrer">GHSA-fc2g-9w8f-h7q4</a></div></li><li>rubygems <code>awsma_rails</code><div class="sb-muted">= 9.9.9 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-jx4h-jr5x-5736" target="_blank" rel="noopener noreferrer">GHSA-jx4h-jr5x-5736</a></div></li><li>rubygems <code>chemtrails</code><div class="sb-muted">= 9.9.9 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-g7ph-x62r-933q" target="_blank" rel="noopener noreferrer">GHSA-g7ph-x62r-933q</a></div></li><li>pip <code>tg-cyber-sync-2</code><div class="sb-muted">= 0.1.0 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-frp7-3g4r-794h" target="_blank" rel="noopener noreferrer">GHSA-frp7-3g4r-794h</a></div></li><li>npm <code>mzazibaileys</code><div class="sb-muted">= 2.3.0; = 2.3.2; = 2.3.1 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-pqpg-737m-7q87" target="_blank" rel="noopener noreferrer">GHSA-pqpg-737m-7q87</a></div></li><li>npm <code>@invulnerabile/baileys</code><div class="sb-muted">= 1.0.0 · 2026-12-24 · <a href="https://github.com/advisories/GHSA-gw7q-q6vp-4mpx" target="_blank" rel="noopener noreferrer">GHSA-gw7q-q6vp-4mpx</a></div></li><li>npm <code>tiny-redwood-ae19c5</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-rf83-2f8x-62v5" target="_blank" rel="noopener noreferrer">GHSA-rf83-2f8x-62v5</a></div></li><li>npm, 6 similar names, such as <code>lane-m-ws-be8706</code>, <code>lane-m-snackager-clean2</code>, <code>lane-m-snackager-probe</code><div class="sb-muted">2026-12-23 · newest: <a href="https://github.com/advisories/GHSA-5hcg-vc96-fxcf" target="_blank" rel="noopener noreferrer">GHSA-5hcg-vc96-fxcf</a></div></li><li>npm, 5 similar names, such as <code>quiet-lantern-ae19c5</code>, <code>quiet-lantern-e9db</code>, <code>quiet-lantern-b4f6</code><div class="sb-muted">2026-12-23 · newest: <a href="https://github.com/advisories/GHSA-49x2-mxjf-856f" target="_blank" rel="noopener noreferrer">GHSA-49x2-mxjf-856f</a></div></li><li>pip <code>claudeeyes</code><div class="sb-muted">= 1.0.4; = 1.0.5; = 1.1.0; = 1.2.0 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-9wfr-68rm-xr48" target="_blank" rel="noopener noreferrer">GHSA-9wfr-68rm-xr48</a></div></li><li>npm <code>supunfernando-baileys</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-vjxg-5m5g-7rq5" target="_blank" rel="noopener noreferrer">GHSA-vjxg-5m5g-7rq5</a></div></li><li>npm <code>test-forge-utils-helper</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-v384-jxxm-qj8c" target="_blank" rel="noopener noreferrer">GHSA-v384-jxxm-qj8c</a></div></li><li>npm <code>@xzipss/baileys</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-97vc-v8xc-g89f" target="_blank" rel="noopener noreferrer">GHSA-97vc-v8xc-g89f</a></div></li><li>npm <code>@dcdavidev/thehouse-win32-x64</code><div class="sb-muted">= 2.9.1 · 2026-12-23 · <a href="https://github.com/advisories/GHSA-rf2j-px52-5wjx" target="_blank" rel="noopener noreferrer">GHSA-rf2j-px52-5wjx</a></div></li><li>npm <code>agent-free</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-jx33-532g-92jj" target="_blank" rel="noopener noreferrer">GHSA-jx33-532g-92jj</a></div></li><li>npm <code>prime-coding-agent</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-8rc7-cm2r-2xgp" target="_blank" rel="noopener noreferrer">GHSA-8rc7-cm2r-2xgp</a></div></li><li>npm <code>codebuff-cli</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-x82r-vw2x-767r" target="_blank" rel="noopener noreferrer">GHSA-x82r-vw2x-767r</a></div></li><li>npm <code>replit-agent</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-4g63-ffv8-j9xh" target="_blank" rel="noopener noreferrer">GHSA-4g63-ffv8-j9xh</a></div></li><li>npm <code>orbitron-tui</code><div class="sb-muted">all versions · 2026-12-23 · <a href="https://github.com/advisories/GHSA-cx4f-xhjc-wpv6" target="_blank" rel="noopener noreferrer">GHSA-cx4f-xhjc-wpv6</a></div></li></ul></details><p class="sb-muted">325 more reports are counted but not listed here.</p><p class="sb-muted"><a href="malware.json">Full list (JSON)</a> · <a href="https://github.com/advisories?query=type%3Amalware" target="_blank" rel="noopener noreferrer">GitHub Advisory Database, CC BY 4.0</a></p></div></section>
 <section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 15 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18</div><div class="sb-line">Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 8 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">CVE-2026-138442 ServiceNow +4d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">CVE-2026-145705 Microsoft +2d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
 
           </main>
