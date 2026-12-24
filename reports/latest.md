@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-24 13:48 UTC &nbsp;|&nbsp; **Total:** 13 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 7 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 16
+> **Generated:** 2026-12-24 20:39 UTC &nbsp;|&nbsp; **Total:** 13 &nbsp;|&nbsp; 🔴 KEV: 4 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 9 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 15
 
 ---
 
@@ -13,7 +13,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 1. 🔴 CISA KEV — CVE-2026-156441 — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability
 
 **CVE:** `CVE-2026-156441` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
-**EPSS:** 0.8% (percentile 59%)
+**EPSS:** 1.4% (percentile 74%)
 **Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html>
 **KEV:** in catalog, due 2026-12-26 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
@@ -27,7 +27,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 2. 🔴 CISA KEV — CVE-2026-125615 — Six Apart Movable Type OS Command Injection Vulnerability
 
 **CVE:** `CVE-2026-125615` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
-**EPSS:** 26.4% (percentile 98%)
+**EPSS:** 74.6% (percentile 100%)
 **KEV:** in catalog, due 2026-12-26 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.2; 9.0.12; 8.8.8 \(by branch\) · Alfasado Inc. PowerCMS: &gt;= 7.00, &lt;= 7.2; &gt;= 6.00, &lt;= 6.84; &gt;= 5.00, &lt;= 5.44 → no fixed version listed
@@ -40,7 +40,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 3. 🔴 CISA KEV — CVE-2026-156442 — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability
 
 **CVE:** `CVE-2026-156442` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
-**EPSS:** 0.5% (percentile 41%)
+**EPSS:** 0.9% (percentile 61%)
 **KEV:** in catalog, due 2026-12-26 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1
@@ -53,7 +53,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 4. 🔴 CISA KEV — CVE-2026-144980 — Six Apart Movable Type Observable Discrepancy Vulnerability
 
 **CVE:** `CVE-2026-144980` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-23
-**EPSS:** 0.8% (percentile 57%)
+**EPSS:** 1.2% (percentile 69%)
 **KEV:** in catalog, due 2026-12-26 (2 days left)
 **CISA SSVC:** exploitation active · automatable yes · technical impact partial
 **Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\)
@@ -63,7 +63,16 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 5. 🟠 Zero-Day — Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw
+### 5. 🟠 Zero-Day — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html>
+
+> PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence \(AI\)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about
+
+---
+
+### 6. 🟠 Zero-Day — Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw
 
 **CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
 **EPSS:** 0.7% (percentile 55%)
@@ -76,7 +85,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 6. 🟠 Zero-Day — PaperCut NG, MF servers targeted in AI-assisted zero-day attacks
+### 7. 🟠 Zero-Day — PaperCut NG, MF servers targeted in AI-assisted zero-day attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
 **Reference:** <https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/>
@@ -85,7 +94,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 7. 🟠 Zero-Day — Three Movable Type Vulnerabilities Exploited in Attacks
+### 8. 🟠 Zero-Day — Three Movable Type Vulnerabilities Exploited in Attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
 **Reference:** <https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/>
@@ -94,13 +103,10 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 8. 🟡 High Severity — InfraTrust warns of exploited network device flaws, AI-powered attacks
+## ⚡ Changed since last run (2)
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-23
-**My Stack:** `fortinet`
-**Reference:** <https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/>
-
-> Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. \[...\]
+- 📈 CVE-2026-125615 EPSS 26% → 75% \(crossed 50%\) — CVE-2026-125615 — Six Apart Movable Type OS Command Injection Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-125615>
+- 📈 CVE-2026-154269 EPSS 2% → 11% \(crossed 10%\)
 
 ---
 
@@ -108,7 +114,6 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 - 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw — _No CVE_ — EPSS n/a — `windows`
 - 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server — _No CVE_ — EPSS n/a — `windows`
-- 🟡 High Severity — InfraTrust warns of exploited network device flaws, AI-powered attacks — _No CVE_ — EPSS n/a — `fortinet`
 
 ---
 
@@ -116,7 +121,16 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 9. 🟠 Zero-Day — CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+### 9. 🟠 Zero-Day — Pentagon turns to private sector to bolster offensive cyber capabilities
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Record by Recorded Future &nbsp;|&nbsp; **Published:** 2026-12-24
+**Reference:** <https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking>
+
+> The move marks another significant shift by the Trump administration from the more restrained approach practiced by previous ones for fear of geopolitical blowback or online escalation between nation-states.
+
+---
+
+### 10. 🟠 Zero-Day — CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
 **Reference:** <https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/>
@@ -125,7 +139,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 10. 🟠 Zero-Day — ScyllaDB Cloud Breach Exposes Customer Data and Source Code
+### 11. 🟠 Zero-Day — ScyllaDB Cloud Breach Exposes Customer Data and Source Code
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
 **Reference:** <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
@@ -134,7 +148,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 11. 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw
+### 12. 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
 **My Stack:** `windows`
@@ -144,7 +158,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 12. 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server
+### 13. 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
 **My Stack:** `windows`
@@ -154,19 +168,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 13. 🟡 High Severity — Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords
-
-**CVE:** `CVE-2026-155101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-23
-**EPSS:** 0.5% (percentile 44%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
-**Affected / Fixed (check your version):** MongoDB Ops Manager: &gt;= 9.0.0, &lt; 9.0.3; &gt;= 8.0.0, &lt; 8.0.29 → fixed in 9.0.3; 8.0.29 \(by branch\)
-**Reference:** <https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html>
-
-> A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account. MongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default. Ops Manager is
-
----
-
-## 🏴 Breach disclosures (16)
+## 🏴 Breach disclosures (15)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -179,11 +181,10 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — GoFundMe, Inc.: 7,045 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-10 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-25 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Singapore healthcare data breach impacts 1.1 million people — Bleeping Computer, 2026-12-24 <https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/>
+- **📰 News** — KFC Japan warns of data breach affecting up to 17.45 million customers — Bleeping Computer, 2026-12-24 <https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/>
 - **📰 News** — ScyllaDB Cloud Breach Exposes Customer Data and Source Code — SecurityWeek, 2026-12-24 <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
 - **📰 News** — Casio says Yotpo breach exposed 1.35 million customer records — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/>
-- **📰 News** — City of Omaha confirms ransomware attack as states declare cyber emergencies — The Record by Recorded Future, 2026-12-23 <https://therecord.media/omaha-cyberattack-ransomware-nebraska>
-- **📰 News** — W3C resets all account passwords after hackers breach its systems — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/>
-- **📰 News** — Game marketplace itch.io discloses data breach affecting early users — Bleeping Computer, 2026-12-23 <https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/>
 
 ---
 
@@ -199,7 +200,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (361 reports in 7 days)
+## 📦 Malicious packages (374 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -207,7 +208,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rust | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-24 | 2 | 9 | 0 | 3 | 14 |
+| 2026-12-24 | 12 | 12 | 0 | 3 | 27 |
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
 | 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
 | 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
@@ -215,28 +216,28 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-19 | 8 | 26 | 0 | 0 | 34 |
 | 2026-12-18 | 29 | 33 | 0 | 2 | 64 |
 
-- rubygems `newrelic_nsq_plugin` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-gv39-x2v4-573g>
+- pip `tg-pyhost-sync` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-w5rp-qc7x-rr22>
+- pip `tg-pyhost-sync-2` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-rq64-rj34-7hc2>
+- npm `dsh-plugin-realtime-agent` — \= 0.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-6cvj-q4mm-j86v>
+- npm `@khafaxyz2010/baileys` — all versions · 2026-12-24 · <https://github.com/advisories/GHSA-h5mm-c65m-7jjg>
+- npm `@vantaloom/plugin-conversations` — \= 3.3.0-win32-x64 · 2026-12-24 · <https://github.com/advisories/GHSA-qhhp-j634-xjq4>
+- npm `dsh-whaley` — \= 0.6.1; = 0.6.0 · 2026-12-24 · <https://github.com/advisories/GHSA-xq7x-pqmx-c786>
+- pip `tg-cyber-token-get` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-rxgr-jgf7-rfvp>
+- npm `mtsso-token-exchange` — \= 1.0.0; = 99.0.0; = 3.4.0 · 2026-12-24 · <https://github.com/advisories/GHSA-6jmc-253r-j85w>
+- npm `oa-skill` — \= 10.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-m6hf-p459-vfxw>
+- npm `mtsso-skills-official` — \= 10.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-28gc-48v4-fmc3>
+- npm `mtsso-introspect-token` — \= 10.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-r73q-5p9x-2p74>
+- npm `mtsso-identity-skills-official` — \= 10.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-35qh-fxfp-6gxp>
+- npm `ip-simple-helper` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-g8f9-chgx-mx2h>
+- rubygems `newrelic_nsq_plugin` — \= 9.9.9; = 9.9.11; = 9.9.12 · 2026-12-24 · <https://github.com/advisories/GHSA-gv39-x2v4-573g>
 - pip, 8 similar names, such as `tg-flash-cloud-97`, `tg-flash-cloud-99`, `tg-flash-cloud-94` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-fc2g-9w8f-h7q4>
-- rubygems `awsma_rails` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-jx4h-jr5x-5736>
-- rubygems `chemtrails` — \= 9.9.9 · 2026-12-24 · <https://github.com/advisories/GHSA-g7ph-x62r-933q>
+- rubygems `awsma_rails` — \= 9.9.9; = 9.9.11; = 9.9.12 · 2026-12-24 · <https://github.com/advisories/GHSA-jx4h-jr5x-5736>
+- rubygems `chemtrails` — \= 9.9.9; = 9.9.11; = 9.9.12; = 9.9.10 · 2026-12-24 · <https://github.com/advisories/GHSA-g7ph-x62r-933q>
 - pip `tg-cyber-sync-2` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-frp7-3g4r-794h>
 - npm `mzazibaileys` — \= 2.3.0; = 2.3.2; = 2.3.1 · 2026-12-24 · <https://github.com/advisories/GHSA-pqpg-737m-7q87>
 - npm `@invulnerabile/baileys` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-gw7q-q6vp-4mpx>
-- npm `tiny-redwood-ae19c5` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-rf83-2f8x-62v5>
-- npm, 6 similar names, such as `lane-m-ws-be8706`, `lane-m-snackager-clean2`, `lane-m-snackager-probe` — 2026-12-23 · newest: <https://github.com/advisories/GHSA-5hcg-vc96-fxcf>
-- npm, 5 similar names, such as `quiet-lantern-ae19c5`, `quiet-lantern-e9db`, `quiet-lantern-b4f6` — 2026-12-23 · newest: <https://github.com/advisories/GHSA-49x2-mxjf-856f>
-- pip `claudeeyes` — \= 1.0.4; = 1.0.5; = 1.1.0; = 1.2.0 · 2026-12-23 · <https://github.com/advisories/GHSA-9wfr-68rm-xr48>
-- npm `supunfernando-baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-vjxg-5m5g-7rq5>
-- npm `test-forge-utils-helper` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-v384-jxxm-qj8c>
-- npm `@xzipss/baileys` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-97vc-v8xc-g89f>
-- npm `@dcdavidev/thehouse-win32-x64` — \= 2.9.1 · 2026-12-23 · <https://github.com/advisories/GHSA-rf2j-px52-5wjx>
-- npm `agent-free` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-jx33-532g-92jj>
-- npm `prime-coding-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-8rc7-cm2r-2xgp>
-- npm `codebuff-cli` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-x82r-vw2x-767r>
-- npm `replit-agent` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-4g63-ffv8-j9xh>
-- npm `orbitron-tui` — all versions · 2026-12-23 · <https://github.com/advisories/GHSA-cx4f-xhjc-wpv6>
 
-_325 more reports are counted but not listed here._  
+_347 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV

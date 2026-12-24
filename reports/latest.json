@@ -1,15 +1,34 @@
 {
-  "generated": "2026-12-24T13:48:07.780574+00:00",
+  "generated": "2026-12-24T20:39:50.744676+00:00",
   "total": 13,
   "exploited_now": 8,
   "kev": 4,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 7,
-  "high_epss": 0,
-  "my_stack": 3,
-  "run_id": "51597717240",
-  "changes": [],
+  "zero_day": 9,
+  "high_epss": 1,
+  "my_stack": 2,
+  "run_id": "51662998594",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-125615",
+      "title": "CVE-2026-125615 \u2014 Six Apart Movable Type OS Command Injection Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+      "threshold": 0.5,
+      "old_epss": 0.26413,
+      "new_epss": 0.74634
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-154269",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.01687,
+      "new_epss": 0.11303
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
@@ -143,6 +162,24 @@
     },
     {
       "kind": "news",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "published": "2026-12-24T20:35:45+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "published": "2026-12-24T14:00:43+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
       "detail": "",
       "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
@@ -156,33 +193,6 @@
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
       "published": "2026-12-23T20:56:29+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
-      "detail": "",
-      "link": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
-      "published": "2026-12-23T20:00:00+00:00",
-      "source": "The Record by Recorded Future",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "published": "2026-12-23T18:33:14+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Game marketplace itch.io discloses data breach affecting early users",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
-      "published": "2026-12-23T13:54:39+00:00",
       "source": "Bleeping Computer",
       "also": []
     }
@@ -253,8 +263,8 @@
         }
       ],
       "exploited_now": true,
-      "epss": 0.00817,
-      "epss_percentile": 0.59096,
+      "epss": 0.01404,
+      "epss_percentile": 0.74183,
       "packages": [
         {
           "ecosystem": "",
@@ -306,8 +316,8 @@
           ]
         }
       ],
-      "epss": 0.26413,
-      "epss_percentile": 0.98109,
+      "epss": 0.74634,
+      "epss_percentile": 0.99518,
       "packages": [
         {
           "ecosystem": "",
@@ -374,8 +384,8 @@
           ]
         }
       ],
-      "epss": 0.00457,
-      "epss_percentile": 0.41259,
+      "epss": 0.00868,
+      "epss_percentile": 0.60734,
       "packages": [
         {
           "ecosystem": "",
@@ -428,8 +438,8 @@
           ]
         }
       ],
-      "epss": 0.00759,
-      "epss_percentile": 0.5719,
+      "epss": 0.01172,
+      "epss_percentile": 0.69279,
       "packages": [
         {
           "ecosystem": "",
@@ -452,6 +462,40 @@
         "technical_impact": "partial"
       },
       "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "summary": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.\n\nThe software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about",
+      "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "published": "2026-12-24T16:02:30+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
       "stack_match": []
     },
     {
@@ -495,7 +539,7 @@
       ],
       "exploited_now": true,
       "epss": 0.00699,
-      "epss_percentile": 0.54968,
+      "epss_percentile": 0.5501,
       "packages": [
         {
           "ecosystem": "",
@@ -581,15 +625,15 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-      "published": "2026-12-23T15:00:10+00:00",
-      "source": "Bleeping Computer",
+      "id": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
+      "title": "Pentagon turns to private sector to bolster offensive cyber capabilities",
+      "summary": "The move marks another significant shift by the Trump administration from the more restrained approach practiced by previous ones for fear of geopolitical blowback or online escalation between nation-states.",
+      "link": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
+      "published": "2026-12-24T15:00:00+00:00",
+      "source": "The Record by Recorded Future",
       "tags": [
         "news",
-        "malware"
+        "threat-intel"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -599,22 +643,20 @@
       "kev_product": null,
       "kev_ransomware": false,
       "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
+      "is_zero_day": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "sources": [
         {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+          "source": "The Record by Recorded Future",
+          "link": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
           "cve_ids": []
         }
       ],
-      "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
-      "stack_match": [
-        "fortinet"
-      ]
+      "exploited_now": false,
+      "stack_match": []
     },
     {
       "id": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
@@ -755,58 +797,6 @@
       "stack_match": [
         "windows"
       ]
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
-      "summary": "A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console's most privileged account.\n\nMongoDB disclosed the flaw, tracked as CVE-2026-155101, yesterday and says it affects installations that let new users register themselves, a setting the company calls the default.\n\nOps Manager is",
-      "link": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-      "published": "2026-12-23T16:09:00+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-155101"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-          "cve_ids": [
-            "CVE-2026-155101"
-          ]
-        }
-      ],
-      "epss": 0.00496,
-      "epss_percentile": 0.44138,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "MongoDB Ops Manager",
-          "affected": ">= 9.0.0, < 9.0.3; >= 8.0.0, < 8.0.29",
-          "fixed": "9.0.3; 8.0.29",
-          "cve": "CVE-2026-155101"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": false,
-      "stack_match": []
     }
   ]
 }
