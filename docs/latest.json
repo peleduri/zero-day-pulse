@@ -1,15 +1,36 @@
 {
-  "generated": "2026-12-25T01:19:33.624159+00:00",
-  "total": 10,
+  "generated": "2026-12-25T10:26:29.354356+00:00",
+  "total": 9,
   "exploited_now": 5,
   "kev": 1,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 9,
-  "high_epss": 0,
+  "zero_day": 8,
+  "high_epss": 2,
   "my_stack": 2,
-  "run_id": "51700491413",
-  "changes": [],
+  "run_id": "51770112901",
+  "changes": [
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2024-3094",
+      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
+      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "stack_match": [
+        "linux",
+        "ubuntu"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-159651",
+      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
+      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "stack_match": [
+        "linux",
+        "ubuntu"
+      ]
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
@@ -181,48 +202,76 @@
   ],
   "findings": [
     {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "published": "2026-12-24T05:48:28+00:00",
-      "source": "The Hacker News Security",
+      "id": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
+      "title": "Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities",
+      "summary": "Zero-day vulnerabilities in PaperCut NG/MF are being exploited in targeted attacks on internet-facing servers. Fixes are scheduled for December 28, and PaperCut advises customers to block internet access to these servers until then. Key takeaways PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. It has not published CVE identifiers or technical details. The fixes have not been released yet. Versions 26.0.8 and 25.0.15 are scheduled for Monday, December 28, 2026 at 3 PM PT (23:00 UTC), and PaperCut says it is not feasible to bring the fixes to version 24 and earlier. Block internet access to these servers now and check them for signs of compromise. Servers that are not exposed to the internet will also need the update. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the zero-day vulnerabilities in PaperCut NG/MF, PaperCut's print management software. PaperCut published an advance notice on December 24, 2026 (AEDT) about an upcoming security release. The notice gives the release time as Tuesday, December 29 at 10 AM AEDT, which is 3 PM PT on Monday, December 28. Current status Question Answer As of Have these vulnerabilities been exploited? Yes. PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. December 24, 2026 Have CVEs been published? Not yet. PaperCut says it will publish them with the fixed versions. December 24, 2026 Is a fix available? No. Versions 26.0.8 and 25.0.15 are scheduled for December 28 at 3 PM PT (23:00 UTC). PaperCut says it is not feasible to bring the fixes to version 24 and earlier. December 24, 2026 Which systems should I check? Any PaperCut NG/MF server, including those on 26.0.7 or 25.0.14. Start with internet-facing servers. December 24, 2026 What should I do now? Block internet access to these servers and check them for signs of compromise. Prepare to upgrade on December 28. December 24, 2026 FAQ What is PaperCut NG/MF? PaperCut NG/M",
+      "link": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
+      "published": "2026-12-25T04:49:21+00:00",
+      "source": "Tenable Security Research",
       "tags": [
-        "news",
-        "zeroday"
+        "cloud",
+        "research",
+        "vuln"
       ],
       "cve_ids": [
-        "CVE-2026-156441"
+        "CVE-2026-82078",
+        "CVE-2026-81578",
+        "CVE-2023-27351",
+        "CVE-2023-2533",
+        "CVE-2023-27350"
       ],
       "in_kev": true,
-      "kev_date_added": "2026-12-23",
-      "kev_due_date": "2026-12-26",
-      "kev_vendor": "Quantum",
-      "kev_product": "CatDV",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
+      "kev_date_added": "2023-04-21",
+      "kev_due_date": "2023-05-12",
+      "kev_vendor": "PaperCut",
+      "kev_product": "MF/NG",
+      "kev_ransomware": true,
+      "kev_forensic_triage": false,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-08-27"
+        }
+      ],
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "sources": [
         {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+          "source": "Tenable Security Research",
+          "link": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
           "cve_ids": [
-            "CVE-2026-156441"
+            "CVE-2026-82078",
+            "CVE-2026-81578",
+            "CVE-2023-27351",
+            "CVE-2023-2533",
+            "CVE-2023-27350"
           ]
         }
       ],
-      "exploited_now": true,
-      "epss": 0.01404,
-      "epss_percentile": 0.74183,
+      "epss": 0.99999,
+      "epss_percentile": 0.99994,
       "packages": [
         {
           "ecosystem": "",
-          "name": "Quantum CatDV",
-          "affected": "< 10.8.1",
-          "fixed": "10.8.1",
-          "cve": "CVE-2026-156441"
+          "name": "PaperCut MF/NG",
+          "affected": "< 24.1.10; >= 25.0.0, < 25.0.13; >= 26.0.0, < 26.0.5",
+          "fixed": "24.1.10; 25.0.13; 26.0.5",
+          "cve": "CVE-2026-82078"
+        },
+        {
+          "ecosystem": "",
+          "name": "PaperCut MF/NG",
+          "affected": "< 24.1.10; >= 25.0.0, < 25.0.13; >= 26.0.0, < 26.0.5",
+          "fixed": "24.1.10; 25.0.13; 26.0.5",
+          "cve": "CVE-2026-81578"
+        },
+        {
+          "ecosystem": "",
+          "name": "PaperCut NG",
+          "affected": "22.0.5 (Build 63914)",
+          "fixed": "",
+          "cve": "CVE-2023-27351"
         }
       ],
       "ssvc": {
@@ -230,7 +279,66 @@
         "automatable": "yes",
         "technical_impact": "total"
       },
+      "exploited_now": true,
       "stack_match": []
+    },
+    {
+      "id": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
+      "summary": "Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian's stable releases and Ubuntu's LTS releases are not affected. Key takeaways CVE-2026-159651 is a backdoor added to Debian's anacron package in December 2025. It can run one specific payload as root. Google says that payload is unknown. The affected package shipped with Ubuntu 26.10 Desktop when it was released on October 15, 2026, 10 weeks before the backdoor was publicly disclosed. Affected versions also reached Debian testing and Kali Linux. Debian 12 and 13 are not affected, and neither are Ubuntu 24.04 LTS and 26.04 LTS. To use the backdoor, someone has to put that specific payload on an affected system. Google's post does not report any exploitation. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the backdoor that Google Security disclosed in the anacron package on December 24, 2026 (UTC). Current status Question Answer As of Has the backdoor been exploited? Google's post does not report any exploitation. That does not mean it was never used. December 25, 2026 Is there a CVE? Yes, CVE-2026-159651 , with a CVSSv3.1 score of 7.0. December 25, 2026 Is a fix available? Partly. Debian testing and unstable have a fixed package, 2.3-53.1. Kali's rolling index still lists 2.3-53, which is affected. A fix for Ubuntu 26.10 is in progress . December 25, 2026 Which systems should I check? Any system running anacron 2.3-46 through 2.3-53. See the distribution table below. December 25, 2026 How has Tenable Research classified the anacron backdoor in Vulnerability Watch ? Vulnerability Being Monitored (VBM) . December 25, 2026 FAQ What is anacron? Anacron is a job scheduling utility for Linux and Unix-like operating systems. It is designed to run recurring tasks on systems that are not continuously powered ",
+      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "published": "2026-12-25T08:58:32+00:00",
+      "source": "Tenable Security Research",
+      "tags": [
+        "cloud",
+        "research",
+        "vuln"
+      ],
+      "cve_ids": [
+        "CVE-2026-159651",
+        "CVE-2024-3094"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Tenable Security Research",
+          "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+          "cve_ids": [
+            "CVE-2026-159651",
+            "CVE-2024-3094"
+          ]
+        }
+      ],
+      "exploited_now": true,
+      "epss": 0.909,
+      "epss_percentile": 0.99811,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "itzur Anacron",
+          "affected": ">= 2.3-46, < 2.3-53.1",
+          "fixed": "2.3-53.1",
+          "cve": "CVE-2026-159651"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "stack_match": [
+        "linux",
+        "ubuntu"
+      ]
     },
     {
       "id": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
@@ -264,64 +372,6 @@
       "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-      "summary": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned.\n\nThe three critical-severity security flaws are listed below -\n\n\n  CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
-      "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "published": "2026-12-24T09:24:16+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-107101"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "exploited_claims": [
-        {
-          "by": "ENISA / EU CSIRTs network",
-          "date": "2026-12-16"
-        }
-      ],
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-          "cve_ids": [
-            "CVE-2026-107101"
-          ]
-        }
-      ],
-      "exploited_now": true,
-      "epss": 0.00699,
-      "epss_percentile": 0.5501,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Trellix HX Console",
-          "affected": "10.0.5 and all prior versions",
-          "fixed": "",
-          "cve": "CVE-2026-107101"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
       "stack_match": []
     },
     {
@@ -520,42 +570,6 @@
         {
           "source": "Bleeping Computer",
           "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": [
-        "windows"
-      ]
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-      "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-      "summary": "Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday.\n\nAn attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.",
-      "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-      "published": "2026-12-24T06:32:03+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
           "cve_ids": []
         }
       ],

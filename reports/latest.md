@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-25 01:19 UTC &nbsp;|&nbsp; **Total:** 10 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 9 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 13
+> **Generated:** 2026-12-25 10:26 UTC &nbsp;|&nbsp; **Total:** 9 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 8 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 13
 
 ---
 
@@ -10,38 +10,39 @@ _For defenders: what's being exploited, so you know what to patch first._
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files
+### 1. 🔴 CISA KEV — Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities
 
-**CVE:** `CVE-2026-156441` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
-**EPSS:** 1.4% (percentile 74%)
-**KEV:** in catalog, due 2026-12-26 (1 day left) · 🔎 CISA asks to check for compromise
+**CVE:** `CVE-2026-82078` | `CVE-2026-81578` | `CVE-2023-27351` | `CVE-2023-2533` | `CVE-2023-27350` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-25
+**EPSS:** 100.0% (percentile 100%)
+**KEV:** in catalog, due 2023-05-12 (⏰ overdue by 1323 days) · ☠️ known ransomware use
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-08-27\)
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** Quantum CatDV: &lt; 10.8.1 → fixed in 10.8.1
-**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html>
+**Affected / Fixed (check your version):** CVE-2026-82078, PaperCut MF/NG: &lt; 24.1.10; &gt;= 25.0.0, &lt; 25.0.13; &gt;= 26.0.0, &lt; 26.0.5 → fixed in 24.1.10; 25.0.13; 26.0.5 \(by branch\) · CVE-2026-81578, PaperCut MF/NG: &lt; 24.1.10; &gt;= 25.0.0, &lt; 25.0.13; &gt;= 26.0.0, &lt; 26.0.5 → fixed in 24.1.10; 25.0.13; 26.0.5 \(by branch\) · CVE-2023-27351, PaperCut NG: 22.0.5 \(Build 63914\) → no fixed version listed
+**Reference:** <https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities>
 
-> The U.S. Cybersecurity and Infrastructure Security Agency \(CISA\) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities \(KEV\) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-156441 \(CVSS v3 score: 9.1\) - A missing authentication for critical function
+> Zero-day vulnerabilities in PaperCut NG/MF are being exploited in targeted attacks on internet-facing servers. Fixes are scheduled for December 28, and PaperCut advises customers to block internet access to these servers until then. Key takeaways PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. It has not published CVE identifiers or technical details. The fixes have no…
 
 ---
 
-### 2. 🟠 Zero-Day — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers
+### 2. 🟠 Zero-Day — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor
+
+**CVE:** `CVE-2026-159651` | `CVE-2024-3094` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-25
+**EPSS:** 90.9% (percentile 100%)
+**CISA SSVC:** exploitation none · automatable yes · technical impact total
+**My Stack:** `linux`, `ubuntu`
+**Affected / Fixed (check your version):** CVE-2026-159651, itzur Anacron: &gt;= 2.3-46, &lt; 2.3-53.1 → fixed in 2.3-53.1
+**Reference:** <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
+
+> Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian's stable releases and Ubuntu's LTS releases are not affected. Key takeaways CVE-2026-159651 is a backdoor added to Debian's anacron package in December 2025. It can run one specific p…
+
+---
+
+### 3. 🟠 Zero-Day — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
 **Reference:** <https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html>
 
 > PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence \(AI\)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about
-
----
-
-### 3. 🟠 Zero-Day — Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw
-
-**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
-**EPSS:** 0.7% (percentile 55%)
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
-**CISA SSVC:** exploitation none · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
-**Reference:** <https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html>
-
-> Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 \(CVSS score: 9.2\) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.
 
 ---
 
@@ -63,14 +64,21 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 🎯 My Stack Highlights
+## ⚡ Changed since last run (2)
 
-- 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw — _No CVE_ — EPSS n/a — `windows`
-- 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server — _No CVE_ — EPSS n/a — `windows`
+- 🎯 New My Stack hit: CVE-2024-3094 \[linux, ubuntu\] — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
+- 🎯 New My Stack hit: CVE-2026-159651 \[linux, ubuntu\] — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
 
 ---
 
-## 📋 New advisories (5)
+## 🎯 My Stack Highlights
+
+- 🟠 Zero-Day — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor — `CVE-2026-159651`, `CVE-2024-3094` — EPSS 91% — `linux`, `ubuntu`
+- 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw — _No CVE_ — EPSS n/a — `windows`
+
+---
+
+## 📋 New advisories (4)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
@@ -111,16 +119,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 10. 🟠 Zero-Day — Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
-**My Stack:** `windows`
-**Reference:** <https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html>
-
-> Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.
-
----
-
 ## 🏴 Breach disclosures (13)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
@@ -151,7 +149,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (320 reports in 7 days)
+## 📦 Malicious packages (328 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -159,7 +157,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rust | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-25 | 0 | 6 | 0 | 0 | 6 |
+| 2026-12-25 | 3 | 11 | 0 | 0 | 14 |
 | 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
 | 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
@@ -167,6 +165,14 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
 | 2026-12-19 | 8 | 26 | 0 | 0 | 34 |
 
+- pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
+- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
+- pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
+- pip `bitget-wallet-skill-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-3m7w-2497-pfq6>
+- npm `@zervonexdev/baileys` — \= 6.0.4 · 2026-12-25 · <https://github.com/advisories/GHSA-g3r2-r2wc-6cgx>
+- pip `bitget-wallet-skill` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-25 · <https://github.com/advisories/GHSA-c78v-2mw2-9f9j>
+- pip `bitget-wallet-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-88v9-859v-8453>
+- npm `@gcss/win32-x64` — \= 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-rj92-q3fg-83hh>
 - pip `adalflow` — \= 1.1.5; = 1.1.6; = 1.1.7; = 1.1.8; = 1.1.9; = 1.1.10; = 1.1.11; = 1.1.12; = 1.1.13 · 2026-12-25 · <https://github.com/advisories/GHSA-6vh8-p8w5-5x5q>
 - pip `zz-probe-387217693` — \= 0.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-974j-w63w-4x45>
 - pip `adalflow-common` — \= 0.1798155361.0 · 2026-12-25 · <https://github.com/advisories/GHSA-5cp2-4275-j6mq>
@@ -179,16 +185,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - pip `tg-pyhost-sync` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-w5rp-qc7x-rr22>
 - pip `tg-pyhost-sync-2` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-rq64-rj34-7hc2>
 - npm `dsh-plugin-realtime-agent` — \= 0.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-6cvj-q4mm-j86v>
-- npm `@khafaxyz2010/baileys` — all versions · 2026-12-24 · <https://github.com/advisories/GHSA-h5mm-c65m-7jjg>
-- npm `@vantaloom/plugin-conversations` — \= 3.3.0-win32-x64 · 2026-12-24 · <https://github.com/advisories/GHSA-qhhp-j634-xjq4>
-- npm `dsh-whaley` — \= 0.6.1; = 0.6.0 · 2026-12-24 · <https://github.com/advisories/GHSA-xq7x-pqmx-c786>
-- pip `tg-cyber-token-get` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-rxgr-jgf7-rfvp>
-- npm `oa-skill` — \= 10.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-m6hf-p459-vfxw>
-- npm `ip-simple-helper` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-g8f9-chgx-mx2h>
-- rubygems `newrelic_nsq_plugin` — \= 9.9.9; = 9.9.11; = 9.9.12 · 2026-12-24 · <https://github.com/advisories/GHSA-gv39-x2v4-573g>
-- pip, 8 similar names, such as `tg-flash-cloud-97`, `tg-flash-cloud-99`, `tg-flash-cloud-94` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-fc2g-9w8f-h7q4>
 
-_288 more reports are counted but not listed here._  
+_303 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
