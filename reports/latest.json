@@ -1,34 +1,15 @@
 {
-  "generated": "2026-12-24T20:39:50.744676+00:00",
-  "total": 13,
-  "exploited_now": 8,
-  "kev": 4,
+  "generated": "2026-12-25T01:19:33.624159+00:00",
+  "total": 10,
+  "exploited_now": 5,
+  "kev": 1,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
   "zero_day": 9,
-  "high_epss": 1,
+  "high_epss": 0,
   "my_stack": 2,
-  "run_id": "51662998594",
-  "changes": [
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-125615",
-      "title": "CVE-2026-125615 \u2014 Six Apart Movable Type OS Command Injection Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-      "threshold": 0.5,
-      "old_epss": 0.26413,
-      "new_epss": 0.74634
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-154269",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.01687,
-      "new_epss": 0.11303
-    }
-  ],
+  "run_id": "51700491413",
+  "changes": [],
   "breaches": [
     {
       "kind": "hibp",
@@ -149,18 +130,6 @@
       "also": []
     },
     {
-      "kind": "wa",
-      "company": "GoFundMe, Inc.",
-      "title": "GoFundMe, Inc.: 7,045 Washington residents affected",
-      "detail": "Breach notice, counts Washington residents only \u00b7 Unauthorized Access \u00b7 breach dated 2026-10-10 to 2026-11-09",
-      "link": "https://www.atg.wa.gov/data-breach-notifications",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "Washington State Attorney General's Office",
-      "record": "wa:26606",
-      "washington_residents": 7045,
-      "also": []
-    },
-    {
       "kind": "news",
       "title": "Singapore healthcare data breach impacts 1.1 million people",
       "detail": "",
@@ -185,15 +154,6 @@
       "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
       "published": "2026-12-24T12:19:04+00:00",
       "source": "SecurityWeek",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "published": "2026-12-23T20:56:29+00:00",
-      "source": "Bleeping Computer",
       "also": []
     }
   ],
@@ -221,21 +181,19 @@
   ],
   "findings": [
     {
-      "id": "CVE-2026-156441",
-      "title": "CVE-2026-156441 \u2014 Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
-      "summary": "Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-26)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
-      "published": "2026-12-23",
-      "source": "CISA KEV",
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -\n\n\n  CVE-2026-156441 (CVSS v3 score: 9.1) - A missing authentication for critical function",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "published": "2026-12-24T05:48:28+00:00",
+      "source": "The Hacker News Security",
       "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
+        "news",
+        "zeroday"
       ],
       "cve_ids": [
         "CVE-2026-156441"
       ],
-      "is_kev": true,
       "in_kev": true,
       "kev_date_added": "2026-12-23",
       "kev_due_date": "2026-12-26",
@@ -247,13 +205,6 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
-          "cve_ids": [
-            "CVE-2026-156441"
-          ]
-        },
         {
           "source": "The Hacker News Security",
           "link": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
@@ -279,189 +230,6 @@
         "automatable": "yes",
         "technical_impact": "total"
       },
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-125615",
-      "title": "CVE-2026-125615 \u2014 Six Apart Movable Type OS Command Injection Vulnerability",
-      "summary": "Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-26)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-      "published": "2026-12-23",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-125615"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-23",
-      "kev_due_date": "2026-12-26",
-      "kev_vendor": "Six Apart",
-      "kev_product": "Movable Type",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-          "cve_ids": [
-            "CVE-2026-125615"
-          ]
-        }
-      ],
-      "epss": 0.74634,
-      "epss_percentile": 0.99518,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.2; 9.0.12; 8.8.8",
-          "cve": "CVE-2026-125615"
-        },
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type Advanced",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.2; 9.0.12; 8.8.8",
-          "cve": "CVE-2026-125615"
-        },
-        {
-          "ecosystem": "",
-          "name": "Alfasado Inc. PowerCMS",
-          "affected": ">= 7.00, <= 7.2; >= 6.00, <= 6.84; >= 5.00, <= 5.44",
-          "fixed": "",
-          "cve": "CVE-2026-125615"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-156442",
-      "title": "CVE-2026-156442 \u2014 Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
-      "summary": "Vendor: Quantum | Product: CatDV. Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-26)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
-      "published": "2026-12-23",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-156442"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-23",
-      "kev_due_date": "2026-12-26",
-      "kev_vendor": "Quantum",
-      "kev_product": "CatDV",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
-          "cve_ids": [
-            "CVE-2026-156442"
-          ]
-        }
-      ],
-      "epss": 0.00868,
-      "epss_percentile": 0.60734,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Quantum CatDV",
-          "affected": "< 10.8.1",
-          "fixed": "10.8.1",
-          "cve": "CVE-2026-156442"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-144980",
-      "title": "CVE-2026-144980 \u2014 Six Apart Movable Type Observable Discrepancy Vulnerability",
-      "summary": "Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-26)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
-      "published": "2026-12-23",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-144980"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-23",
-      "kev_due_date": "2026-12-26",
-      "kev_vendor": "Six Apart",
-      "kev_product": "Movable Type",
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
-          "cve_ids": [
-            "CVE-2026-144980"
-          ]
-        }
-      ],
-      "epss": 0.01172,
-      "epss_percentile": 0.69279,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.3; 9.0.13; 8.8.9",
-          "cve": "CVE-2026-144980"
-        },
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type Advanced",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.3; 9.0.13; 8.8.9",
-          "cve": "CVE-2026-144980"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
-      "exploited_now": true,
       "stack_match": []
     },
     {
