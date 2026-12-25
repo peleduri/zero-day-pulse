@@ -1,26 +1,24 @@
 {
-  "run_id": "51770112901",
-  "generated_at": "2026-12-25T10:26:29.354356+00:00",
+  "run_id": "51830902193",
+  "generated_at": "2026-12-25T18:43:53.181832+00:00",
   "changes": [
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-3094",
-      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "stack_match": [
-        "linux",
-        "ubuntu"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-131524",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.09849,
+      "new_epss": 0.15465
     },
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-159651",
-      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "stack_match": [
-        "linux",
-        "ubuntu"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-151084",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.01194,
+      "new_epss": 0.11291
     }
   ]
 }

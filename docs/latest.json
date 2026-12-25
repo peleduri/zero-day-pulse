@@ -1,34 +1,32 @@
 {
-  "generated": "2026-12-25T10:26:29.354356+00:00",
-  "total": 9,
-  "exploited_now": 5,
+  "generated": "2026-12-25T18:43:53.181832+00:00",
+  "total": 4,
+  "exploited_now": 3,
   "kev": 1,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 8,
+  "zero_day": 3,
   "high_epss": 2,
   "my_stack": 2,
-  "run_id": "51770112901",
+  "run_id": "51830902193",
   "changes": [
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2024-3094",
-      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "stack_match": [
-        "linux",
-        "ubuntu"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-131524",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.09849,
+      "new_epss": 0.15465
     },
     {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-159651",
-      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "stack_match": [
-        "linux",
-        "ubuntu"
-      ]
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-151084",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.01194,
+      "new_epss": 0.11291
     }
   ],
   "breaches": [
@@ -157,24 +155,6 @@
       "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
       "published": "2026-12-24T20:35:45+00:00",
       "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "published": "2026-12-24T14:00:43+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
-      "detail": "",
-      "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
-      "published": "2026-12-24T12:19:04+00:00",
-      "source": "SecurityWeek",
       "also": []
     }
   ],
@@ -341,11 +321,11 @@
       ]
     },
     {
-      "id": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "summary": "PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks.\n\nThe software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about",
-      "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "published": "2026-12-24T16:02:30+00:00",
+      "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said.\n\nIt called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.\n\n\"Earlier this morning we detected a deposit processing bug that was exploited",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "published": "2026-12-25T17:19:21+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
@@ -360,12 +340,12 @@
       "kev_ransomware": false,
       "kev_forensic_triage": false,
       "is_zero_day": true,
-      "is_high_severity": true,
+      "is_high_severity": false,
       "is_priority_product": false,
       "sources": [
         {
           "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+          "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
           "cve_ids": []
         }
       ],
@@ -375,45 +355,11 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "published": "2026-12-24T13:02:50+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
-      "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
-      "summary": "The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
-      "published": "2026-12-24T12:25:47+00:00",
+      "id": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "summary": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "published": "2026-12-25T12:33:46+00:00",
       "source": "SecurityWeek",
       "tags": [
         "news",
@@ -433,143 +379,7 @@
       "sources": [
         {
           "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
-      "title": "Pentagon turns to private sector to bolster offensive cyber capabilities",
-      "summary": "The move marks another significant shift by the Trump administration from the more restrained approach practiced by previous ones for fear of geopolitical blowback or online escalation between nation-states.",
-      "link": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
-      "published": "2026-12-24T15:00:00+00:00",
-      "source": "The Record by Recorded Future",
-      "tags": [
-        "news",
-        "threat-intel"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Record by Recorded Future",
-          "link": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
-      "title": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
-      "summary": "The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
-      "published": "2026-12-24T12:34:14+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
-      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
-      "summary": "A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB\u2019s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
-      "published": "2026-12-24T12:19:04+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
-      "summary": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-      "published": "2026-12-24T10:50:25+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+          "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
           "cve_ids": []
         }
       ],

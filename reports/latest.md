@@ -2,11 +2,11 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-25 10:26 UTC &nbsp;|&nbsp; **Total:** 9 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 8 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 13
+> **Generated:** 2026-12-25 18:43 UTC &nbsp;|&nbsp; **Total:** 4 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 11
 
 ---
 
-## 🔥 Exploited now (5)
+## 🔥 Exploited now (3)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
@@ -37,89 +37,44 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 3. 🟠 Zero-Day — PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers
+### 3. 🟠 Zero-Day — Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-25
+**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html>
 
-> PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence \(AI\)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about
-
----
-
-### 4. 🟠 Zero-Day — PaperCut NG, MF servers targeted in AI-assisted zero-day attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/>
-
-> Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. \[...\]
-
----
-
-### 5. 🟠 Zero-Day — Three Movable Type Vulnerabilities Exploited in Attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/>
-
-> The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .
+> Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss "a small amount" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. "Earlier this morning we detected a deposit processing bug that was exploited
 
 ---
 
 ## ⚡ Changed since last run (2)
 
-- 🎯 New My Stack hit: CVE-2024-3094 \[linux, ubuntu\] — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
-- 🎯 New My Stack hit: CVE-2026-159651 \[linux, ubuntu\] — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
+- 📈 CVE-2026-131524 EPSS 10% → 15% \(crossed 10%\)
+- 📈 CVE-2026-151084 EPSS 1% → 11% \(crossed 10%\)
 
 ---
 
 ## 🎯 My Stack Highlights
 
 - 🟠 Zero-Day — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor — `CVE-2026-159651`, `CVE-2024-3094` — EPSS 91% — `linux`, `ubuntu`
-- 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw — _No CVE_ — EPSS n/a — `windows`
+- 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw — _No CVE_ — EPSS n/a — `windows`
 
 ---
 
-## 📋 New advisories (4)
+## 📋 New advisories (1)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 6. 🟠 Zero-Day — Pentagon turns to private sector to bolster offensive cyber capabilities
+### 4. 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Record by Recorded Future &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking>
-
-> The move marks another significant shift by the Trump administration from the more restrained approach practiced by previous ones for fear of geopolitical blowback or online escalation between nation-states.
-
----
-
-### 7. 🟠 Zero-Day — CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/>
-
-> The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .
-
----
-
-### 8. 🟠 Zero-Day — ScyllaDB Cloud Breach Exposes Customer Data and Source Code
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-24
-**Reference:** <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
-
-> A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .
-
----
-
-### 9. 🟠 Zero-Day — Microsoft shares mitigations for unpatched Windows SMB flaw
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-24
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-25
 **My Stack:** `windows`
-**Reference:** <https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/>
+**Reference:** <https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/>
 
-> Microsoft warned customers of an unpatched flaw in the Server Message Block \(SMB\) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. \[...\]
+> Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek .
 
 ---
 
-## 🏴 Breach disclosures (13)
+## 🏴 Breach disclosures (11)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -132,8 +87,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
 - **📰 News** — Singapore healthcare data breach impacts 1.1 million people — Bleeping Computer, 2026-12-24 <https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/>
-- **📰 News** — KFC Japan warns of data breach affecting up to 17.45 million customers — Bleeping Computer, 2026-12-24 <https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/>
-- **📰 News** — ScyllaDB Cloud Breach Exposes Customer Data and Source Code — SecurityWeek, 2026-12-24 <https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/>
 
 ---
 
@@ -149,7 +102,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (328 reports in 7 days)
+## 📦 Malicious packages (330 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -157,7 +110,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rust | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-25 | 3 | 11 | 0 | 0 | 14 |
+| 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
 | 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
 | 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
@@ -165,6 +118,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
 | 2026-12-19 | 8 | 26 | 0 | 0 | 34 |
 
+- pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
+- npm `awan-baileys` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
 - pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
 - npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
 - pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
@@ -183,10 +138,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - npm, 6 similar names, such as `mtsso-moa-feature-probe`, `mtsso-client-credentials`, `mtsso-token-exchange` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-gfgj-gxx9-389p>
 - npm `grayswan-forge-debug-utils` — \= 1.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-8q9j-6cc6-cp69>
 - pip `tg-pyhost-sync` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-w5rp-qc7x-rr22>
-- pip `tg-pyhost-sync-2` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-rq64-rj34-7hc2>
-- npm `dsh-plugin-realtime-agent` — \= 0.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-6cvj-q4mm-j86v>
 
-_303 more reports are counted but not listed here._  
+_305 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
