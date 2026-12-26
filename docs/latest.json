@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-26T01:09:33.745340+00:00",
-  "total": 4,
-  "exploited_now": 3,
-  "kev": 1,
+  "generated": "2026-12-26T09:52:57.927133+00:00",
+  "total": 2,
+  "exploited_now": 1,
+  "kev": 0,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 3,
-  "high_epss": 2,
-  "my_stack": 2,
-  "run_id": "51875301727",
+  "zero_day": 2,
+  "high_epss": 0,
+  "my_stack": 1,
+  "run_id": "51930662821",
   "changes": [],
   "breaches": [
     {
@@ -128,6 +128,15 @@
       "record": "wa:26618",
       "washington_residents": 698,
       "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "published": "2026-12-26T08:47:44+00:00",
+      "source": "The Hacker News Security",
+      "also": []
     }
   ],
   "campaigns": [
@@ -153,145 +162,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
-      "title": "Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities",
-      "summary": "Zero-day vulnerabilities in PaperCut NG/MF are being exploited in targeted attacks on internet-facing servers. Fixes are scheduled for December 28, and PaperCut advises customers to block internet access to these servers until then. Key takeaways PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. It has not published CVE identifiers or technical details. The fixes have not been released yet. Versions 26.0.8 and 25.0.15 are scheduled for Monday, December 28, 2026 at 3 PM PT (23:00 UTC), and PaperCut says it is not feasible to bring the fixes to version 24 and earlier. Block internet access to these servers now and check them for signs of compromise. Servers that are not exposed to the internet will also need the update. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the zero-day vulnerabilities in PaperCut NG/MF, PaperCut's print management software. PaperCut published an advance notice on December 24, 2026 (AEDT) about an upcoming security release. The notice gives the release time as Tuesday, December 29 at 10 AM AEDT, which is 3 PM PT on Monday, December 28. Current status Question Answer As of Have these vulnerabilities been exploited? Yes. PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. December 24, 2026 Have CVEs been published? Not yet. PaperCut says it will publish them with the fixed versions. December 24, 2026 Is a fix available? No. Versions 26.0.8 and 25.0.15 are scheduled for December 28 at 3 PM PT (23:00 UTC). PaperCut says it is not feasible to bring the fixes to version 24 and earlier. December 24, 2026 Which systems should I check? Any PaperCut NG/MF server, including those on 26.0.7 or 25.0.14. Start with internet-facing servers. December 24, 2026 What should I do now? Block internet access to these servers and check them for signs of compromise. Prepare to upgrade on December 28. December 24, 2026 FAQ What is PaperCut NG/MF? PaperCut NG/M",
-      "link": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
-      "published": "2026-12-25T04:49:21+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-82078",
-        "CVE-2026-81578",
-        "CVE-2023-27351",
-        "CVE-2023-2533",
-        "CVE-2023-27350"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2023-04-21",
-      "kev_due_date": "2023-05-12",
-      "kev_vendor": "PaperCut",
-      "kev_product": "MF/NG",
-      "kev_ransomware": true,
-      "kev_forensic_triage": false,
-      "exploited_claims": [
-        {
-          "by": "ENISA / EU CSIRTs network",
-          "date": "2026-08-27"
-        }
-      ],
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Tenable Security Research",
-          "link": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
-          "cve_ids": [
-            "CVE-2026-82078",
-            "CVE-2026-81578",
-            "CVE-2023-27351",
-            "CVE-2023-2533",
-            "CVE-2023-27350"
-          ]
-        }
-      ],
-      "epss": 0.99999,
-      "epss_percentile": 0.99994,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "PaperCut MF/NG",
-          "affected": "< 24.1.10; >= 25.0.0, < 25.0.13; >= 26.0.0, < 26.0.5",
-          "fixed": "24.1.10; 25.0.13; 26.0.5",
-          "cve": "CVE-2026-82078"
-        },
-        {
-          "ecosystem": "",
-          "name": "PaperCut MF/NG",
-          "affected": "< 24.1.10; >= 25.0.0, < 25.0.13; >= 26.0.0, < 26.0.5",
-          "fixed": "24.1.10; 25.0.13; 26.0.5",
-          "cve": "CVE-2026-81578"
-        },
-        {
-          "ecosystem": "",
-          "name": "PaperCut NG",
-          "affected": "22.0.5 (Build 63914)",
-          "fixed": "",
-          "cve": "CVE-2023-27351"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "summary": "Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian\u2019s stable releases and Ubuntu\u2019s LTS releases are not affected. Change log Update December 25: The blog has been updated to include the fixed packages for Kali Linux and for Ubuntu 26.10 and 27.04. The fixed version for Ubuntu 26.10, 2.3-50ubuntu1.1, falls within the affected version range, so we have also updated the steps for checking your version. Click here to review the change log history Update December 25: The blog has been updated to include the fixed packages for Kali Linux and for Ubuntu 26.10 and 27.04. The fixed version for Ubuntu 26.10, 2.3-50ubuntu1.1, falls within the affected version range, so we have also updated the steps for checking your version. December 25: Original publication. Key takeaways CVE-2026-159651 is a backdoor added to Debian\u2019s anacron package in December 2025. It can run one specific payload as root. Google says that payload is unknown. The affected package shipped with Ubuntu 26.10 Desktop when it was released on October 15, 2026, 10 weeks before the backdoor was publicly disclosed. Affected versions also reached Debian testing and Kali Linux. Debian 12 and 13 are not affected, and neither are Ubuntu 24.04 LTS and 26.04 LTS. Debian testing has a fixed package, and Ubuntu 26.10 and Kali Linux now do too. To use the backdoor, someone has to put that specific payload on an affected system. Google\u2019s post does not report any exploitation. Background Tenable\u2019s Research Special Operations (RSO) team compiled this FAQ to answer questions about the backdoor that Google Security disclosed in the anacron package on December 24, 2026 (UTC). Current status Question Answer As of Has the backdoor been exploited? Google\u2019s post does not report any exploitation. That does not mean it was never used. December 25, 2026 Is there a CVE? Yes,",
-      "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "published": "2026-12-25T08:58:32+00:00",
-      "source": "Tenable Security Research",
-      "tags": [
-        "cloud",
-        "research",
-        "vuln"
-      ],
-      "cve_ids": [
-        "CVE-2026-159651",
-        "CVE-2024-3094"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Tenable Security Research",
-          "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-          "cve_ids": [
-            "CVE-2026-159651",
-            "CVE-2024-3094"
-          ]
-        }
-      ],
-      "exploited_now": true,
-      "epss": 0.909,
-      "epss_percentile": 0.99811,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "itzur Anacron",
-          "affected": ">= 2.3-46, < 2.3-53.1",
-          "fixed": "2.3-53.1",
-          "cve": "CVE-2026-159651"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "stack_match": [
-        "linux",
-        "ubuntu"
-      ]
-    },
     {
       "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
       "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",

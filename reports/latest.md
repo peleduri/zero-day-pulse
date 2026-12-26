@@ -2,42 +2,15 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-26 01:09 UTC &nbsp;|&nbsp; **Total:** 4 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 10
+> **Generated:** 2026-12-26 09:52 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 1 &nbsp;|&nbsp; 🏴 Breaches: 11
 
 ---
 
-## 🔥 Exploited now (3)
+## 🔥 Exploited now (1)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — Frequently asked questions about PaperCut NG/MF zero-day vulnerabilities
-
-**CVE:** `CVE-2026-82078` | `CVE-2026-81578` | `CVE-2023-27351` | `CVE-2023-2533` | `CVE-2023-27350` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-25
-**EPSS:** 100.0% (percentile 100%)
-**KEV:** in catalog, due 2023-05-12 (⏰ overdue by 1324 days) · ☠️ known ransomware use
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-08-27\)
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** CVE-2026-82078, PaperCut MF/NG: &lt; 24.1.10; &gt;= 25.0.0, &lt; 25.0.13; &gt;= 26.0.0, &lt; 26.0.5 → fixed in 24.1.10; 25.0.13; 26.0.5 \(by branch\) · CVE-2026-81578, PaperCut MF/NG: &lt; 24.1.10; &gt;= 25.0.0, &lt; 25.0.13; &gt;= 26.0.0, &lt; 26.0.5 → fixed in 24.1.10; 25.0.13; 26.0.5 \(by branch\) · CVE-2023-27351, PaperCut NG: 22.0.5 \(Build 63914\) → no fixed version listed
-**Reference:** <https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities>
-
-> Zero-day vulnerabilities in PaperCut NG/MF are being exploited in targeted attacks on internet-facing servers. Fixes are scheduled for December 28, and PaperCut advises customers to block internet access to these servers until then. Key takeaways PaperCut says it knows of targeted attacks on internet-facing NG/MF servers. It has not published CVE identifiers or technical details. The fixes have no…
-
----
-
-### 2. 🟠 Zero-Day — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor
-
-**CVE:** `CVE-2026-159651` | `CVE-2024-3094` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-25
-**EPSS:** 90.9% (percentile 100%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
-**My Stack:** `linux`, `ubuntu`
-**Affected / Fixed (check your version):** CVE-2026-159651, itzur Anacron: &gt;= 2.3-46, &lt; 2.3-53.1 → fixed in 2.3-53.1
-**Reference:** <https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor>
-
-> Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian’s stable releases and Ubuntu’s LTS releases are not affected. Change log Update December 25: The blog has been updated to include the fixed packages for Kali Linux and for Ubuntu 26.1…
-
----
-
-### 3. 🟠 Zero-Day — Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds
+### 1. 🟠 Zero-Day — Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-25
 **Reference:** <https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html>
@@ -48,7 +21,6 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ## 🎯 My Stack Highlights
 
-- 🟠 Zero-Day — CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor — `CVE-2026-159651`, `CVE-2024-3094` — EPSS 91% — `linux`, `ubuntu`
 - 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw — _No CVE_ — EPSS n/a — `windows`
 
 ---
@@ -57,7 +29,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 4. 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw
+### 2. 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-25
 **My Stack:** `windows`
@@ -67,7 +39,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-## 🏴 Breach disclosures (10)
+## 🏴 Breach disclosures (11)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -79,6 +51,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs — The Hacker News Security, 2026-12-26 <https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html>
 
 ---
 
@@ -94,7 +67,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (296 reports in 7 days)
+## 📦 Malicious packages (297 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -102,7 +75,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rust | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-26 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-26 | 1 | 0 | 0 | 0 | 1 |
 | 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
 | 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
@@ -110,6 +83,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
 | 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
 
+- npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
 - pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
 - npm `awan-baileys` — \= 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
 - pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
@@ -129,9 +103,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - npm `sophia-ctf-probe-7f3c` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-9x4v-2x99-mx7c>
 - npm, 6 similar names, such as `mtsso-moa-feature-probe`, `mtsso-client-credentials`, `mtsso-token-exchange` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-gfgj-gxx9-389p>
 - npm `grayswan-forge-debug-utils` — \= 1.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-8q9j-6cc6-cp69>
-- pip `tg-pyhost-sync` — \= 0.1.0 · 2026-12-24 · <https://github.com/advisories/GHSA-w5rp-qc7x-rr22>
 
-_271 more reports are counted but not listed here._  
+_272 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
