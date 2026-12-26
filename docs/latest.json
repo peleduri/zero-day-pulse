@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T18:43:53.181832+00:00",
+  "generated": "2026-12-26T01:09:33.745340+00:00",
   "total": 4,
   "exploited_now": 3,
   "kev": 1,
@@ -8,27 +8,8 @@
   "zero_day": 3,
   "high_epss": 2,
   "my_stack": 2,
-  "run_id": "51830902193",
-  "changes": [
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-131524",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.09849,
-      "new_epss": 0.15465
-    },
-    {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-151084",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.01194,
-      "new_epss": 0.11291
-    }
-  ],
+  "run_id": "51875301727",
+  "changes": [],
   "breaches": [
     {
       "kind": "hibp",
@@ -147,15 +128,6 @@
       "record": "wa:26618",
       "washington_residents": 698,
       "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "published": "2026-12-24T20:35:45+00:00",
-      "source": "Bleeping Computer",
-      "also": []
     }
   ],
   "campaigns": [
@@ -265,7 +237,7 @@
     {
       "id": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
       "title": "CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor",
-      "summary": "Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian's stable releases and Ubuntu's LTS releases are not affected. Key takeaways CVE-2026-159651 is a backdoor added to Debian's anacron package in December 2025. It can run one specific payload as root. Google says that payload is unknown. The affected package shipped with Ubuntu 26.10 Desktop when it was released on October 15, 2026, 10 weeks before the backdoor was publicly disclosed. Affected versions also reached Debian testing and Kali Linux. Debian 12 and 13 are not affected, and neither are Ubuntu 24.04 LTS and 26.04 LTS. To use the backdoor, someone has to put that specific payload on an affected system. Google's post does not report any exploitation. Background Tenable's Research Special Operations (RSO) team compiled this FAQ to answer questions about the backdoor that Google Security disclosed in the anacron package on December 24, 2026 (UTC). Current status Question Answer As of Has the backdoor been exploited? Google's post does not report any exploitation. That does not mean it was never used. December 25, 2026 Is there a CVE? Yes, CVE-2026-159651 , with a CVSSv3.1 score of 7.0. December 25, 2026 Is a fix available? Partly. Debian testing and unstable have a fixed package, 2.3-53.1. Kali's rolling index still lists 2.3-53, which is affected. A fix for Ubuntu 26.10 is in progress . December 25, 2026 Which systems should I check? Any system running anacron 2.3-46 through 2.3-53. See the distribution table below. December 25, 2026 How has Tenable Research classified the anacron backdoor in Vulnerability Watch ? Vulnerability Being Monitored (VBM) . December 25, 2026 FAQ What is anacron? Anacron is a job scheduling utility for Linux and Unix-like operating systems. It is designed to run recurring tasks on systems that are not continuously powered ",
+      "summary": "Google Security disclosed a backdoor in anacron, a Linux job scheduler packaged by Debian, that can run one specific payload as root. Affected versions reached Kali Linux and shipped with Ubuntu 26.10 Desktop. Debian\u2019s stable releases and Ubuntu\u2019s LTS releases are not affected. Change log Update December 25: The blog has been updated to include the fixed packages for Kali Linux and for Ubuntu 26.10 and 27.04. The fixed version for Ubuntu 26.10, 2.3-50ubuntu1.1, falls within the affected version range, so we have also updated the steps for checking your version. Click here to review the change log history Update December 25: The blog has been updated to include the fixed packages for Kali Linux and for Ubuntu 26.10 and 27.04. The fixed version for Ubuntu 26.10, 2.3-50ubuntu1.1, falls within the affected version range, so we have also updated the steps for checking your version. December 25: Original publication. Key takeaways CVE-2026-159651 is a backdoor added to Debian\u2019s anacron package in December 2025. It can run one specific payload as root. Google says that payload is unknown. The affected package shipped with Ubuntu 26.10 Desktop when it was released on October 15, 2026, 10 weeks before the backdoor was publicly disclosed. Affected versions also reached Debian testing and Kali Linux. Debian 12 and 13 are not affected, and neither are Ubuntu 24.04 LTS and 26.04 LTS. Debian testing has a fixed package, and Ubuntu 26.10 and Kali Linux now do too. To use the backdoor, someone has to put that specific payload on an affected system. Google\u2019s post does not report any exploitation. Background Tenable\u2019s Research Special Operations (RSO) team compiled this FAQ to answer questions about the backdoor that Google Security disclosed in the anacron package on December 24, 2026 (UTC). Current status Question Answer As of Has the backdoor been exploited? Google\u2019s post does not report any exploitation. That does not mean it was never used. December 25, 2026 Is there a CVE? Yes,",
       "link": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
       "published": "2026-12-25T08:58:32+00:00",
       "source": "Tenable Security Research",
