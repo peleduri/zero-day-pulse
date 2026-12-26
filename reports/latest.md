@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-26 09:52 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 1 &nbsp;|&nbsp; 🏴 Breaches: 11
+> **Generated:** 2026-12-26 17:40 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 12
 
 ---
 
@@ -10,36 +10,22 @@ _For defenders: what's being exploited, so you know what to patch first._
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🟠 Zero-Day — Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds
+### 1. 🟠 Zero-Day — Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-25
-**Reference:** <https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-26
+**Reference:** <https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/>
 
-> Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss "a small amount" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. "Earlier this morning we detected a deposit processing bug that was exploited
-
----
-
-## 🎯 My Stack Highlights
-
-- 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw — _No CVE_ — EPSS n/a — `windows`
+> Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. \[...\]
 
 ---
 
-## 📋 New advisories (1)
+## ⚡ Changed since last run (1)
 
-_We did not recognise a report of exploitation in our sources. There may still be one._
-
-### 2. 🟠 Zero-Day — In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-25
-**My Stack:** `windows`
-**Reference:** <https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/>
-
-> Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek .
+- 📈 CVE-2024-37152 EPSS 20% → 80% \(crossed 50%\)
 
 ---
 
-## 🏴 Breach disclosures (11)
+## 🏴 Breach disclosures (12)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
@@ -51,6 +37,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack — Bleeping Computer, 2026-12-26 <https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/>
 - **📰 News** — Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs — The Hacker News Security, 2026-12-26 <https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html>
 
 ---
@@ -64,10 +51,11 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 - Source: Microsoft defender guidance <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
 - Source: FBI FLASH \(PDF\) <https://www.ic3.gov/CSA/2026/261113.pdf>
 - Source: CrowdStrike explainer <https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/>
+- 📰 Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack — Bleeping Computer, 2026-12-26 <https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/>
 
 ---
 
-## 📦 Malicious packages (297 reports in 7 days)
+## 📦 Malicious packages (298 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -75,7 +63,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rust | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-26 | 1 | 0 | 0 | 0 | 1 |
+| 2026-12-26 | 1 | 1 | 0 | 0 | 2 |
 | 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
 | 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
@@ -83,11 +71,12 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
 | 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
 
+- pip `httpfetch` — \= 1.0.0; = 1.1.0; = 2.0.0; = 2.1.0 · 2026-12-26 · <https://github.com/advisories/GHSA-v5mq-w32q-3jmg>
 - npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
 - pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
 - npm `awan-baileys` — \= 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
 - pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
-- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
+- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55; = 1.0.50 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
 - pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
 - pip `bitget-wallet-skill-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-3m7w-2497-pfq6>
 - npm `@zervonexdev/baileys` — \= 6.0.4 · 2026-12-25 · <https://github.com/advisories/GHSA-g3r2-r2wc-6cgx>
@@ -102,9 +91,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - pip `acme-internal` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-xqr4-x5vq-w8ph>
 - npm `sophia-ctf-probe-7f3c` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-9x4v-2x99-mx7c>
 - npm, 6 similar names, such as `mtsso-moa-feature-probe`, `mtsso-client-credentials`, `mtsso-token-exchange` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-gfgj-gxx9-389p>
-- npm `grayswan-forge-debug-utils` — \= 1.0.3 · 2026-12-24 · <https://github.com/advisories/GHSA-8q9j-6cc6-cp69>
 
-_272 more reports are counted but not listed here._  
+_273 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV

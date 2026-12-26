@@ -1,15 +1,25 @@
 {
-  "generated": "2026-12-26T09:52:57.927133+00:00",
-  "total": 2,
+  "generated": "2026-12-26T17:40:56.846619+00:00",
+  "total": 1,
   "exploited_now": 1,
   "kev": 0,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 2,
+  "zero_day": 1,
   "high_epss": 0,
-  "my_stack": 1,
-  "run_id": "51930662821",
-  "changes": [],
+  "my_stack": 0,
+  "run_id": "51983887071",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2024-37152",
+      "title": null,
+      "link": null,
+      "threshold": 0.5,
+      "old_epss": 0.20011,
+      "new_epss": 0.80107
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
@@ -131,6 +141,15 @@
     },
     {
       "kind": "news",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "published": "2026-12-26T16:49:38+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
       "detail": "",
       "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
@@ -158,20 +177,27 @@
           "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/"
         }
       ],
-      "headlines": []
+      "headlines": [
+        {
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+          "published": "2026-12-26T16:49:38+00:00",
+          "source": "Bleeping Computer"
+        }
+      ]
     }
   ],
   "findings": [
     {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said.\n\nIt called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.\n\n\"Earlier this morning we detected a deposit processing bug that was exploited",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "published": "2026-12-25T17:19:21+00:00",
-      "source": "The Hacker News Security",
+      "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "published": "2026-12-26T15:32:34+00:00",
+      "source": "Bleeping Computer",
       "tags": [
         "news",
-        "zeroday"
+        "malware"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -186,8 +212,8 @@
       "is_priority_product": false,
       "sources": [
         {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+          "source": "Bleeping Computer",
+          "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
           "cve_ids": []
         }
       ],
@@ -195,42 +221,6 @@
       "epss": null,
       "epss_percentile": null,
       "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
-      "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
-      "summary": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices. The post In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
-      "published": "2026-12-25T12:33:46+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": [
-        "windows"
-      ]
     }
   ]
 }
