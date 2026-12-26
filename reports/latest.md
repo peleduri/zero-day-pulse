@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-26 17:40 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 12
+> **Generated:** 2026-12-26 21:47 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 12
 
 ---
 
@@ -16,12 +16,6 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **Reference:** <https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/>
 
 > Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. \[...\]
-
----
-
-## ⚡ Changed since last run (1)
-
-- 📈 CVE-2024-37152 EPSS 20% → 80% \(crossed 50%\)
 
 ---
 
@@ -55,45 +49,9 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (298 reports in 7 days)
+## 📦 Malicious packages
 
-_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
-
-**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
-
-| Day (UTC) | npm | pip | rust | other | all |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-26 | 1 | 1 | 0 | 0 | 2 |
-| 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
-| 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
-| 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
-| 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
-| 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
-| 2026-12-20 | 35 | 12 | 3 | 1 | 51 |
-
-- pip `httpfetch` — \= 1.0.0; = 1.1.0; = 2.0.0; = 2.1.0 · 2026-12-26 · <https://github.com/advisories/GHSA-v5mq-w32q-3jmg>
-- npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
-- pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
-- npm `awan-baileys` — \= 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
-- pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
-- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55; = 1.0.50 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
-- pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
-- pip `bitget-wallet-skill-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-3m7w-2497-pfq6>
-- npm `@zervonexdev/baileys` — \= 6.0.4 · 2026-12-25 · <https://github.com/advisories/GHSA-g3r2-r2wc-6cgx>
-- pip `bitget-wallet-skill` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-25 · <https://github.com/advisories/GHSA-c78v-2mw2-9f9j>
-- pip `bitget-wallet-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-88v9-859v-8453>
-- npm `@gcss/win32-x64` — \= 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-rj92-q3fg-83hh>
-- pip `adalflow` — \= 1.1.5; = 1.1.6; = 1.1.7; = 1.1.8; = 1.1.9; = 1.1.10; = 1.1.11; = 1.1.12; = 1.1.13 · 2026-12-25 · <https://github.com/advisories/GHSA-6vh8-p8w5-5x5q>
-- pip `zz-probe-387217693` — \= 0.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-974j-w63w-4x45>
-- pip `adalflow-common` — \= 0.1798155361.0 · 2026-12-25 · <https://github.com/advisories/GHSA-5cp2-4275-j6mq>
-- pip `alkosw4r` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-wrcv-rr7p-w2rg>
-- pip `adalflow-runtime` — \= 0.499485.0; = 0.499486.0; = 0.1798150875.0; = 0.1798153140.0; = 0.1798153224.0; = 0.1798153762.0; ... · 2026-12-25 · <https://github.com/advisories/GHSA-8gpv-8vf9-f4c6>
-- pip `acme-internal` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-xqr4-x5vq-w8ph>
-- npm `sophia-ctf-probe-7f3c` — \= 1.0.0 · 2026-12-24 · <https://github.com/advisories/GHSA-9x4v-2x99-mx7c>
-- npm, 6 similar names, such as `mtsso-moa-feature-probe`, `mtsso-client-credentials`, `mtsso-token-exchange` — 2026-12-24 · newest: <https://github.com/advisories/GHSA-gfgj-gxx9-389p>
-
-_273 more reports are counted but not listed here._  
-_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
+_GitHub's list of malicious packages could not be read in this run. That does not mean there are none._
 
 ## 🏁 Beat KEV
 
