@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-27T13:10:21.290019+00:00",
-  "total": 1,
-  "exploited_now": 1,
+  "generated": "2026-12-27T19:44:33.791952+00:00",
+  "total": 0,
+  "exploited_now": 0,
   "kev": 0,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 1,
+  "zero_day": 0,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "52113249453",
+  "run_id": "52161466010",
   "changes": [],
   "breaches": [
     {
@@ -120,10 +120,19 @@
     },
     {
       "kind": "news",
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "title": "Vodafone data breach exposes banking details of some UK customers",
       "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "published": "2026-12-26T16:49:38+00:00",
+      "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "published": "2026-12-27T16:40:59+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "published": "2026-12-27T15:37:46+00:00",
       "source": "Bleeping Computer",
       "also": []
     }
@@ -147,50 +156,8 @@
           "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/"
         }
       ],
-      "headlines": [
-        {
-          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-          "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-          "published": "2026-12-26T16:49:38+00:00",
-          "source": "Bleeping Computer"
-        }
-      ]
+      "headlines": []
     }
   ],
-  "findings": [
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-      "published": "2026-12-26T15:32:34+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    }
-  ]
+  "findings": []
 }
