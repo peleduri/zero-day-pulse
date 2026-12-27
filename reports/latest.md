@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-27 05:40 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 12
+> **Generated:** 2026-12-27 13:10 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 10
 
 ---
 
@@ -19,10 +19,9 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 🏴 Breach disclosures (12)
+## 🏴 Breach disclosures (10)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
-- **🔓 Leak** — Nestlé: 1,048,287 accounts leaked — Breached 2026-12-07 · Email addresses, Employers, Geographic locations, Job titles +2 more — Have I Been Pwned, 2026-12-20 <https://haveibeenpwned.com/Breach/Nestle>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Consumer Portfolio Services, Inc.: 71,185 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 — Washington State Attorney General's Office, 2026-12-18 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
@@ -32,7 +31,6 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
 - **📰 News** — Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack — Bleeping Computer, 2026-12-26 <https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/>
-- **📰 News** — Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs — The Hacker News Security, 2026-12-26 <https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html>
 
 ---
 
@@ -49,45 +47,9 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (253 reports in 7 days)
+## 📦 Malicious packages
 
-_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
-
-**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
-
-| Day (UTC) | npm | pip | rust | other | all |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-27 | 4 | 1 | 0 | 0 | 5 |
-| 2026-12-26 | 2 | 1 | 0 | 0 | 3 |
-| 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
-| 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
-| 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
-| 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
-| 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
-
-- pip `pkgdiagpygl6ybc` — \= 0.0.1; = 0.0.2 · 2026-12-27 · <https://github.com/advisories/GHSA-6mqq-4f2f-54hg>
-- npm `supunfernando-bail` — \= 0.0.27 · 2026-12-27 · <https://github.com/advisories/GHSA-9498-gm39-h39q>
-- npm `relax.7` — \= 0.1.15; = 0.1.11; = 0.1.12; = 0.1.10; = 0.1.13; = 0.1.14; = 0.1.9 · 2026-12-27 · <https://github.com/advisories/GHSA-qf6r-r246-gfr3>
-- npm `fanza-baileys` — \= 7.3.2 · 2026-12-27 · <https://github.com/advisories/GHSA-fqff-3m83-4w6f>
-- npm `ati-scrolls-popups` — \= 9.10.10 · 2026-12-27 · <https://github.com/advisories/GHSA-wm36-fvp3-grhg>
-- npm `epismo` — \= 1.42.0 · 2026-12-26 · <https://github.com/advisories/GHSA-h7vp-6jqg-xxgm>
-- pip `httpfetch` — \= 1.0.0; = 1.1.0; = 2.0.0; = 2.1.0 · 2026-12-26 · <https://github.com/advisories/GHSA-v5mq-w32q-3jmg>
-- npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
-- pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
-- npm `awan-baileys` — \= 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
-- pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
-- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55; = 1.0.50 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
-- pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
-- pip `bitget-wallet-skill-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-3m7w-2497-pfq6>
-- npm `@zervonexdev/baileys` — \= 6.0.4 · 2026-12-25 · <https://github.com/advisories/GHSA-g3r2-r2wc-6cgx>
-- pip `bitget-wallet-skill` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-25 · <https://github.com/advisories/GHSA-c78v-2mw2-9f9j>
-- pip `bitget-wallet-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-88v9-859v-8453>
-- npm `@gcss/win32-x64` — \= 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-rj92-q3fg-83hh>
-- pip `adalflow` — \= 1.1.5; = 1.1.6; = 1.1.7; = 1.1.8; = 1.1.9; = 1.1.10; = 1.1.11; = 1.1.12; = 1.1.13 · 2026-12-25 · <https://github.com/advisories/GHSA-6vh8-p8w5-5x5q>
-- pip `zz-probe-387217693` — \= 0.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-974j-w63w-4x45>
-
-_233 more reports are counted but not listed here._  
-_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
+_GitHub's list of malicious packages could not be read in this run. That does not mean there are none._
 
 ## 🏁 Beat KEV
 
