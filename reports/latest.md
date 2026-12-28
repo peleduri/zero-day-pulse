@@ -2,13 +2,13 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-27 19:44 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 11
+> **Generated:** 2026-12-28 01:03 UTC &nbsp;|&nbsp; **Total:** 0 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 0 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 10
 
 ---
 
 _No actionable findings in this period._
 
-## 🏴 Breach disclosures (11)
+## 🏴 Breach disclosures (10)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
@@ -18,7 +18,6 @@ _No actionable findings in this period._
 - **📋 State notice** — Proliance Surgeons, Inc.: 1,689,801 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 — Washington State Attorney General's Office, 2026-12-01 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
-- **📋 State notice** — Northwest Montessori School: 698 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-29 — Washington State Attorney General's Office, 2026-11-28 <https://www.atg.wa.gov/data-breach-notifications>
 - **📰 News** — Vodafone data breach exposes banking details of some UK customers — Bleeping Computer, 2026-12-27 <https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/>
 - **📰 News** — Rogers warns of data breach impacting internet and TV customers — Bleeping Computer, 2026-12-27 <https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/>
 
@@ -36,45 +35,9 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (265 reports in 7 days)
+## 📦 Malicious packages
 
-_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
-
-**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
-
-| Day (UTC) | npm | pip | rust | other | all |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-27 | 6 | 11 | 0 | 0 | 17 |
-| 2026-12-26 | 2 | 1 | 0 | 0 | 3 |
-| 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
-| 2026-12-24 | 16 | 12 | 0 | 3 | 31 |
-| 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
-| 2026-12-22 | 82 | 4 | 3 | 0 | 89 |
-| 2026-12-21 | 68 | 6 | 1 | 0 | 75 |
-
-- npm `@rudyrustam/cobalt` — \= 6.0.1 · 2026-12-27 · <https://github.com/advisories/GHSA-cqv2-v487-6x6m>
-- pip `legacy-heleket-gateway` — \= 1.0.0; = 1.0.1; = 1.1.0; = 1.1.1; = 1.1.2 · 2026-12-27 · <https://github.com/advisories/GHSA-m55x-6p2q-mvq6>
-- pip, 7 similar names, such as `heleket-sanctions`, `heleket-payment-statuses`, `heleket-invoice-creation` — 2026-12-27 · newest: <https://github.com/advisories/GHSA-m385-7r2m-78gx>
-- pip `usdt-invoice-no-kyc` — \= 1.0.1; = 1.1.0; = 1.2.0; = 1.2.1; = 1.3.0; = 1.3.1; = 1.3.2 · 2026-12-27 · <https://github.com/advisories/GHSA-q86h-fqmr-rv6f>
-- npm `vega-player-demos` — \= 4.7.13 · 2026-12-27 · <https://github.com/advisories/GHSA-g52w-j2q8-43v6>
-- pip `centaur-sdk-py` — \= 0.2.1; = 0.0.2; = 1.0.2; = 0.1.2 · 2026-12-27 · <https://github.com/advisories/GHSA-44jh-3wpw-4rhh>
-- pip `pkgdiagpygl6ybc` — \= 0.0.1; = 0.0.2 · 2026-12-27 · <https://github.com/advisories/GHSA-6mqq-4f2f-54hg>
-- npm `supunfernando-bail` — \= 0.0.27; = 0.0.28 · 2026-12-27 · <https://github.com/advisories/GHSA-9498-gm39-h39q>
-- npm `relax.7` — \= 0.1.15; = 0.1.11; = 0.1.12; = 0.1.10; = 0.1.13; = 0.1.14; = 0.1.9 · 2026-12-27 · <https://github.com/advisories/GHSA-qf6r-r246-gfr3>
-- npm `fanza-baileys` — \= 7.3.2; = 7.3.3 · 2026-12-27 · <https://github.com/advisories/GHSA-fqff-3m83-4w6f>
-- npm `ati-scrolls-popups` — \= 9.10.10 · 2026-12-27 · <https://github.com/advisories/GHSA-wm36-fvp3-grhg>
-- npm `epismo` — \= 1.42.0 · 2026-12-26 · <https://github.com/advisories/GHSA-h7vp-6jqg-xxgm>
-- pip `httpfetch` — \= 1.0.0; = 1.1.0; = 2.0.0; = 2.1.0 · 2026-12-26 · <https://github.com/advisories/GHSA-v5mq-w32q-3jmg>
-- npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
-- pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
-- npm `awan-baileys` — \= 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-25 · <https://github.com/advisories/GHSA-jp4g-3w4m-px43>
-- pip `centaur-sdk` — \= 0.0.1; = 0.1.0; = 0.1.1; = 0.2.0; = 1.0.0; = 1.0.1 · 2026-12-25 · <https://github.com/advisories/GHSA-h5w8-x64p-fffx>
-- npm `@tfnb666/taffy-ver` — \= 1.0.39; = 1.0.55; = 1.0.50 · 2026-12-25 · <https://github.com/advisories/GHSA-m72c-vwr4-86vf>
-- pip `bitget-wallet-mcp` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-q5mp-qqvh-6877>
-- pip `bitget-wallet-skill-cli` — \= 1.0.0 · 2026-12-25 · <https://github.com/advisories/GHSA-3m7w-2497-pfq6>
-
-_239 more reports are counted but not listed here._  
-_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
+_GitHub's list of malicious packages could not be read in this run. That does not mean there are none._
 
 ## 🏁 Beat KEV
 
