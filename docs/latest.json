@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-28T01:03:29.855908+00:00",
-  "total": 0,
-  "exploited_now": 0,
+  "generated": "2026-12-28T11:22:08.612951+00:00",
+  "total": 1,
+  "exploited_now": 1,
   "kev": 0,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 0,
+  "zero_day": 1,
   "high_epss": 0,
   "my_stack": 0,
-  "run_id": "52199191573",
+  "run_id": "52284148308",
   "changes": [],
   "breaches": [
     {
@@ -108,6 +108,24 @@
     },
     {
       "kind": "news",
+      "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "detail": "",
+      "link": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "published": "2026-12-28T09:57:23+00:00",
+      "source": "SecurityWeek",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "detail": "",
+      "link": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "published": "2026-12-28T05:41:08+00:00",
+      "source": "SecurityWeek",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "Vodafone data breach exposes banking details of some UK customers",
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
@@ -147,5 +165,40 @@
       "headlines": []
     }
   ],
-  "findings": []
+  "findings": [
+    {
+      "id": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "summary": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "published": "2026-12-28T07:27:09+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    }
+  ]
 }
