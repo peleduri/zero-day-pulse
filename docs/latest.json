@@ -1,15 +1,43 @@
 {
-  "generated": "2026-12-28T11:22:08.612951+00:00",
-  "total": 1,
-  "exploited_now": 1,
-  "kev": 0,
+  "generated": "2026-12-28T22:25:47.605600+00:00",
+  "total": 11,
+  "exploited_now": 7,
+  "kev": 5,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 1,
+  "zero_day": 4,
   "high_epss": 0,
-  "my_stack": 0,
-  "run_id": "52284148308",
-  "changes": [],
+  "my_stack": 2,
+  "run_id": "52398488678",
+  "changes": [
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-152654",
+      "title": "CVE-2026-152654 \u2014 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "kev_date_added": "2026-12-28",
+      "kev_due_date": "2026-12-31",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-125160",
+      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
+      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161211",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "stack_match": [
+        "docker"
+      ]
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
@@ -108,6 +136,69 @@
     },
     {
       "kind": "news",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "published": "2026-12-28T21:37:41+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Cyberattack disrupts access to hundreds of scientific journals",
+      "detail": "",
+      "link": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "published": "2026-12-28T18:59:00+00:00",
+      "source": "The Record by Recorded Future",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+      "detail": "",
+      "link": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "published": "2026-12-28T16:45:00+00:00",
+      "source": "The Record by Recorded Future",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "published": "2026-12-28T15:45:22+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "French law firm whose clients include Telegram\u2019s Durov confirms cyberattack",
+      "detail": "",
+      "link": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "published": "2026-12-28T14:45:00+00:00",
+      "source": "The Record by Recorded Future",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Academic publishing giant Springer Nature hit by cyberattack",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "published": "2026-12-28T12:23:41+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+      "detail": "",
+      "link": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "published": "2026-12-28T12:15:22+00:00",
+      "source": "SecurityWeek",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
       "detail": "",
       "link": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
@@ -122,24 +213,6 @@
       "link": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
       "published": "2026-12-28T05:41:08+00:00",
       "source": "SecurityWeek",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "published": "2026-12-27T16:40:59+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "published": "2026-12-27T15:37:46+00:00",
-      "source": "Bleeping Computer",
       "also": []
     }
   ],
@@ -166,6 +239,386 @@
     }
   ],
   "findings": [
+    {
+      "id": "CVE-2026-152654",
+      "title": "CVE-2026-152654 \u2014 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Vendor: SonicWall | Product: SMA1000 Appliances. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "published": "2026-12-28",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-152654"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-28",
+      "kev_due_date": "2026-12-31",
+      "kev_vendor": "SonicWall",
+      "kev_product": "SMA1000 Appliances",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+          "cve_ids": [
+            "CVE-2026-152654"
+          ]
+        }
+      ],
+      "epss": 0.01991,
+      "epss_percentile": 0.81857,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "SonicWall SMA1000",
+          "affected": "12.4.3-03670 (platform-hotfix) and older versions",
+          "fixed": "",
+          "cve": "CVE-2026-152654"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "title": "28th December\u2013 Threat Intelligence Report",
+      "summary": "For the latest discoveries in cyber research for the week of 28th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Cryptocurrency exchange Coinbase confirmed that attackers exploited a platform bug to steal corporate funds. The theft was estimated at $85.6 million across 40 wallets. Coinbase did not confirm that figure but said [\u2026] The post 28th December\u2013 Threat Intelligence Report appeared first on Check Point Research .",
+      "link": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "published": "2026-12-28T14:50:18+00:00",
+      "source": "Check Point Research",
+      "tags": [
+        "network",
+        "checkpoint",
+        "research",
+        "threat-intel"
+      ],
+      "cve_ids": [
+        "CVE-2026-125351",
+        "CVE-2026-145459",
+        "CVE-2026-121278",
+        "CVE-2026-149407"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-12-22",
+      "kev_due_date": "2026-12-25",
+      "kev_vendor": "Apple",
+      "kev_product": "iOS and iPadOS",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-12-22"
+        }
+      ],
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Check Point Research",
+          "link": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+          "cve_ids": [
+            "CVE-2026-125351",
+            "CVE-2026-145459",
+            "CVE-2026-121278",
+            "CVE-2026-149407"
+          ]
+        }
+      ],
+      "epss": 0.01835,
+      "epss_percentile": 0.80218,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "IBM Verify Identity Access",
+          "affected": ">= 11.0, <= 11.0.3.2 Interim Fix 001",
+          "fixed": "",
+          "cve": "CVE-2026-125351"
+        },
+        {
+          "ecosystem": "",
+          "name": "IBM Security Verify Access",
+          "affected": ">= 10.0, <= 10.0.9.4 Interim Fix 001",
+          "fixed": "",
+          "cve": "CVE-2026-125351"
+        },
+        {
+          "ecosystem": "",
+          "name": "Apple iOS and iPadOS",
+          "affected": "< 27.3.1",
+          "fixed": "27.3.1",
+          "cve": "CVE-2026-145459"
+        },
+        {
+          "ecosystem": "",
+          "name": "Adobe Experience Manager 6.5 LTS",
+          "affected": "<= SP3",
+          "fixed": "",
+          "cve": "CVE-2026-121278"
+        },
+        {
+          "ecosystem": "",
+          "name": "Adobe Experience Manager 6.5",
+          "affected": "<= 6.5.26",
+          "fixed": "",
+          "cve": "CVE-2026-121278"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "no",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-155261",
+      "title": "CVE-2026-155261 \u2014 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "summary": "Vendor: Rocket Software | Product: Rocket Terminal Emulator. Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "published": "2026-12-28",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-155261"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-28",
+      "kev_due_date": "2026-12-31",
+      "kev_vendor": "Rocket Software",
+      "kev_product": "Rocket Terminal Emulator",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+          "cve_ids": [
+            "CVE-2026-155261"
+          ]
+        }
+      ],
+      "epss": 0.00584,
+      "epss_percentile": 0.49252,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web)",
+          "affected": ">= 10.0.0",
+          "fixed": "",
+          "cve": "CVE-2026-155261"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-125160",
+      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
+      "summary": "### Problem\nFiles uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form.\n\nIf a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be **actively exploited**.\n\n### Solution\nUpdate to TYPO3 version 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS that fix the problem described.\n\nInstallations are advised to ensure that files in the *form upload target folder* are delivered with a *restrictive Content-Security-Policy*. The fileadmin/.htaccess file shipped with TYPO3 applies such a policy on Apache web servers for the default storage. Other web servers, such as nginx, need to be configured manually.\n\n### Credits\nTYPO3 thanks its Core and Security Team member Torben Hansen (@derhansen) for reporting this issue, and TYPO3 Core Team member Andreas Kienast (@andreaskienast) for fixing it.\n\n### Resources\n* [TYPO3-CORE-SA-2026-029](https://news.typo3.com/security/advisory/typo3-core-sa-2026-029)",
+      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
+      "published": "2026-12-28T21:27:59Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-125160"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "typo3/cms-form",
+          "affected": ">= 14.0.0, < 14.3.12",
+          "fixed": "14.3.12",
+          "cve": "CVE-2026-125160"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "typo3/cms-form",
+          "affected": ">= 13.0.0, < 13.4.40",
+          "fixed": "13.4.40",
+          "cve": "CVE-2026-125160"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "typo3/cms-form",
+          "affected": ">= 12.0.0, < 12.4.52",
+          "fixed": "12.4.52",
+          "cve": "CVE-2026-125160"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "typo3/cms-form",
+          "affected": ">= 11.0.0, < 11.5.57",
+          "fixed": "11.5.57",
+          "cve": "CVE-2026-125160"
+        },
+        {
+          "ecosystem": "composer",
+          "name": "typo3/cms-form",
+          "affected": ">= 10.0.0, < 10.4.63",
+          "fixed": "10.4.63",
+          "cve": "CVE-2026-125160"
+        }
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-11-30",
+      "kev_due_date": "2026-12-14",
+      "kev_vendor": "TYPO3",
+      "kev_product": "TYPO3 CMS",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
+          "cve_ids": [
+            "CVE-2026-125160"
+          ]
+        }
+      ],
+      "exploited_now": true,
+      "epss": 0.00912,
+      "epss_percentile": 0.61908,
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "id": "CVE-2026-139968",
+      "title": "CVE-2026-139968 \u2014 Six Apart Movable Type Code Injection Vulnerability",
+      "summary": "Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "published": "2026-12-28",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-139968"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-28",
+      "kev_due_date": "2026-12-31",
+      "kev_vendor": "Six Apart",
+      "kev_product": "Movable Type",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+          "cve_ids": [
+            "CVE-2026-139968"
+          ]
+        }
+      ],
+      "epss": 0.02231,
+      "epss_percentile": 0.83826,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Six Apart Ltd. Movable Type",
+          "affected": "all versions except the fixed ones",
+          "fixed": "9.3.3; 9.0.13; 8.8.9",
+          "cve": "CVE-2026-139968"
+        },
+        {
+          "ecosystem": "",
+          "name": "Six Apart Ltd. Movable Type Advanced",
+          "affected": "all versions except the fixed ones",
+          "fixed": "9.3.3; 9.0.13; 8.8.9",
+          "cve": "CVE-2026-139968"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "published": "2026-12-28T19:59:35+00:00",
+      "source": "Bleeping Computer",
+      "tags": [
+        "news",
+        "malware"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Bleeping Computer",
+          "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
     {
       "id": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
       "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
@@ -198,6 +651,180 @@
       "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "title": "\u26a1 Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in.\n\nSomeone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds?\n\nIt works the other way around, too.",
+      "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "published": "2026-12-28T17:00:39+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+      "title": "Abuse With RMMs: The Needle in a Haystack",
+      "summary": "Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42 .",
+      "link": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+      "published": "2026-12-28T15:00:14+00:00",
+      "source": "Unit 42 (Palo Alto)",
+      "tags": [
+        "cloud",
+        "research",
+        "threat-intel"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "Unit 42 (Palo Alto)",
+          "link": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-161211",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "summary": "### Impact\n\nWhen the checker runs as a web service\u00a0\u2014 `nu.validator.servlet.Main`, `vnu.war`, or the Docker image\u00a0\u2014 an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read.\n\nThe service\u2019s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled\u00a0\u2014 so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs.\n\nThe Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the `nu.validator:validator` Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them\u00a0\u2014 but `unparsed-text()` still reads local files there.\n\nThe command-line checker (`vnu`, or `java -jar vnu.jar`) isn\u2019t affected by itself: Its `--schema` option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to `SimpleDocumentValidator`, is affected the same way.\n\n### Patches\n\nFixed in 26.12.22. The service now uses only the schemas it preloads at startup (from its presets file, and the built-in checkers), and reports \u201cOnly built-in schemas are supported.\u201d for any other schema URL (cf8fa88594). And the bundled jing no longer includes Schematron support at all (d604c23c94), so the CLI\u2019s `--schema` option no longer takes Schematron schemas either. Saxon itself is no longer bundled, or declared as a dependency (f180e4c48f).\n\nThe fixed version isn\u2019t on Maven Central yet, since a limit on how much a project can r",
+      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "published": "2026-12-28T20:30:37Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-161211"
+      ],
+      "packages": [
+        {
+          "ecosystem": "maven",
+          "name": "nu.validator:validator",
+          "affected": "<= 26.12.12",
+          "fixed": "",
+          "cve": "CVE-2026-161211"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "vnu-jar",
+          "affected": "< 26.12.22",
+          "fixed": "26.12.22",
+          "cve": "CVE-2026-161211"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+          "cve_ids": [
+            "CVE-2026-161211"
+          ]
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "id": "CVE-2026-161167",
+      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+      "summary": "### Summary\n\nA low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public.\n\nHidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private note remains hidden.\n\n### Details\n\nfile_copy_attachments() function copies every row from the *bug_file* table belonging to the source issue, and re-inserts each row without the bugnote_id column.\n\nThis is a distinct code path from CVE-2026-42071  (Issue [#36985](https://mantisbt.org/bugs/view.php?id=36985), [GHSA-pw5x-2mf9-3xc8](https://github.com/mantisbt/mantisbt/security/advisories/GHSA-pw5x-2mf9-3xc8)).\n\n### Proof of concept\n\n1. Fresh MantisBT 2.28.4 with default configuration.\n2. Create users: \n    * _attacker_ = REPORTER member of project P; \n    * _victim_dev_ = DEVELOPER; \n    * _victim_viewer_ = VIEWER.\n3. Create a public issue in project P (id = 1).\n4. As _victim_dev_, add a PRIVATE bugnote to the issue, with a file attached (assume file_id = 4)\n5. As attacker, request: `GET /file_download.php?file_id=4&type=bug`\n6. Observed: HTTP 403 Access Denied (correct behaviour).\n7. As _attacker_, open `/bug_report_page.php?m_id=1`, tick \"copy attachments from parent\" and submit\n8. MantisBT creates a new issue (id = 5) with view_state = VS_PUBLIC and copies the attachment with bugnote_id = 0.\n9. As _attacker_, download the new attachment: HTTP 200, body \"SECRET-BUGNOTE-ATTACHMENT-9271\"\n10. As _victim_viewer_, download the same new attachment: HTTP 200, same content.\n\n### Impact\n\nInformation disclosure.\n\n### Credits\nMantisBT thanks the following security researchers for responsibly reporting the vulnerability:\n- Vishal Shukla (@shukla304)\n- Ahmed Mahmoud from Haktrak Networks (@ahmedxmahmoud2)\n- Tang Cheuk Hei (@siunam321) \n- Tony from EZO Labs Security (https://ezolabs.n",
+      "link": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
+      "published": "2026-12-28T19:05:10Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-161167"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "mantisbt/mantisbt",
+          "affected": "<= 2.28.4",
+          "fixed": "2.29.0",
+          "cve": "CVE-2026-161167"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
+          "cve_ids": [
+            "CVE-2026-161167"
+          ]
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
       "stack_match": []
     }
   ]

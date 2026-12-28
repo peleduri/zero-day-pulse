@@ -1,5 +1,33 @@
 {
-  "run_id": "52284148308",
-  "generated_at": "2026-12-28T11:22:08.612951+00:00",
-  "changes": []
+  "run_id": "52398488678",
+  "generated_at": "2026-12-28T22:25:47.605600+00:00",
+  "changes": [
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-152654",
+      "title": "CVE-2026-152654 \u2014 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "kev_date_added": "2026-12-28",
+      "kev_due_date": "2026-12-31",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-125160",
+      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
+      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
+      "stack_match": [
+        "nginx"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161211",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "stack_match": [
+        "docker"
+      ]
+    }
+  ]
 }

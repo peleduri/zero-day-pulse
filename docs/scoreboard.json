@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:22:00.226206+00:00",
+  "generated_at": "2026-12-28T22:25:46.073097+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,47 +18,47 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 51,
-        "earlier": 5,
-        "earlier_pct": 9.8,
-        "median_lead": 6,
+        "counted": 54,
+        "earlier": 6,
+        "earlier_pct": 11.1,
+        "median_lead": 8,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 44,
+        "missed": 46,
         "collecting": false
       },
       "edge": {
-        "counted": 8,
-        "earlier": 0,
-        "earlier_pct": 0.0,
-        "median_lead": null,
-        "max_lead": null,
+        "counted": 9,
+        "earlier": 1,
+        "earlier_pct": 11.1,
+        "median_lead": 10,
+        "max_lead": 10,
         "same_day_or_late": 0,
         "missed": 8,
         "collecting": true
       },
       "fair": {
         "all": {
-          "counted": 51,
-          "beatable": 33,
-          "earlier": 5,
+          "counted": 54,
+          "beatable": 36,
+          "earlier": 6,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 27,
-          "earlier_pct": 15.2,
+          "missed": 29,
+          "earlier_pct": 16.7,
           "unknown_date": 0,
           "collecting": false
         },
         "edge": {
-          "counted": 8,
-          "beatable": 4,
-          "earlier": 0,
+          "counted": 9,
+          "beatable": 5,
+          "earlier": 1,
           "not_beatable": 4,
           "same_run": 0,
           "same_day_or_late": 0,
           "missed": 4,
-          "earlier_pct": 0.0,
+          "earlier_pct": 20.0,
           "unknown_date": 0,
           "collecting": true
         }
@@ -70,47 +70,47 @@
     },
     "90": {
       "all": {
-        "counted": 51,
-        "earlier": 5,
-        "earlier_pct": 9.8,
-        "median_lead": 6,
+        "counted": 54,
+        "earlier": 6,
+        "earlier_pct": 11.1,
+        "median_lead": 8,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 44,
+        "missed": 46,
         "collecting": false
       },
       "edge": {
-        "counted": 8,
-        "earlier": 0,
-        "earlier_pct": 0.0,
-        "median_lead": null,
-        "max_lead": null,
+        "counted": 9,
+        "earlier": 1,
+        "earlier_pct": 11.1,
+        "median_lead": 10,
+        "max_lead": 10,
         "same_day_or_late": 0,
         "missed": 8,
         "collecting": true
       },
       "fair": {
         "all": {
-          "counted": 51,
-          "beatable": 33,
-          "earlier": 5,
+          "counted": 54,
+          "beatable": 36,
+          "earlier": 6,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 27,
-          "earlier_pct": 15.2,
+          "missed": 29,
+          "earlier_pct": 16.7,
           "unknown_date": 0,
           "collecting": false
         },
         "edge": {
-          "counted": 8,
-          "beatable": 4,
-          "earlier": 0,
+          "counted": 9,
+          "beatable": 5,
+          "earlier": 1,
           "not_beatable": 4,
           "same_run": 0,
           "same_day_or_late": 0,
           "missed": 4,
-          "earlier_pct": 0.0,
+          "earlier_pct": 20.0,
           "unknown_date": 0,
           "collecting": true
         }
@@ -142,6 +142,15 @@
       "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
     },
     {
+      "cve": "CVE-2026-152654",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "kev_date_added": "2026-12-28",
+      "lead_days": 10,
+      "source": "The Hacker News Security",
+      "link": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    },
+    {
       "cve": "CVE-2026-136858",
       "vendor": "JetBrains",
       "product": "TeamCity",
@@ -158,18 +167,9 @@
       "lead_days": 4,
       "source": "The Hacker News Security",
       "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
-    },
-    {
-      "cve": "CVE-2026-145705",
-      "vendor": "Microsoft",
-      "product": "Windows",
-      "kev_date_added": "2026-12-16",
-      "lead_days": 2,
-      "source": "The Hacker News Security",
-      "link": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
     }
   ],
-  "total_rows": 87,
+  "total_rows": 90,
   "rows": [
     {
       "bucket": "missed",
@@ -1231,6 +1231,51 @@
       "same_run": false,
       "source": null,
       "vendor": "Quantum"
+    },
+    {
+      "cve": "CVE-2026-139968",
+      "kev_date_added": "2026-12-28",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-152654",
+      "kev_date_added": "2026-12-28",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "cve_year": 2026,
+      "observed_at": "2026-12-18T11:42:46.643400+00:00",
+      "source": "The Hacker News Security",
+      "link": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "lead_days": 10,
+      "bucket": "earlier",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": null
+    },
+    {
+      "cve": "CVE-2026-155261",
+      "kev_date_added": "2026-12-28",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": "2026-12-18"
     }
   ],
   "rule_version": 2,
@@ -1330,7 +1375,10 @@
     "CVE-2026-125615": "missed",
     "CVE-2026-144980": "not_beatable",
     "CVE-2026-156441": "missed",
-    "CVE-2026-156442": "missed"
+    "CVE-2026-156442": "missed",
+    "CVE-2026-139968": "missed",
+    "CVE-2026-152654": "earlier",
+    "CVE-2026-155261": "missed"
   },
   "annotations": {
     "CVE-2025-29927": {
@@ -1516,23 +1564,31 @@
     "CVE-2026-87887": {
       "cve_published": "2026-12-03",
       "tries": 0
+    },
+    "CVE-2026-139968": {
+      "cve_published": "2026-12-23",
+      "tries": 0
+    },
+    "CVE-2026-155261": {
+      "cve_published": "2026-12-18",
+      "tries": 0
     }
   },
   "run": {
     "new_signals": 0,
-    "new_rows": 0,
-    "capped_entries": 0
+    "new_rows": 3,
+    "capped_entries": 1
   },
   "catalogue_claims": {
     "since": "2026-12-23T18:39:00.385693+00:00",
     "windows": {
       "30": {
-        "counted": 0,
+        "counted": 3,
         "listed_earlier": 0,
         "only_list": 0
       },
       "90": {
-        "counted": 0,
+        "counted": 3,
         "listed_earlier": 0,
         "only_list": 0
       }

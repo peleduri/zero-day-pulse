@@ -2,15 +2,91 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-28 11:22 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 12
+> **Generated:** 2026-12-28 22:25 UTC &nbsp;|&nbsp; **Total:** 11 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 17
 
 ---
 
-## 🔥 Exploited now (1)
+## 🔥 Exploited now (7)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🟠 Zero-Day — PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks
+### 1. 🔴 CISA KEV — CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability
+
+**CVE:** `CVE-2026-152654` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
+**EPSS:** 2.0% (percentile 82%)
+**KEV:** in catalog, due 2026-12-31 (3 days left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** SonicWall SMA1000: 12.4.3-03670 \(platform-hotfix\) and older versions → no fixed version listed
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-152654>
+
+> Vendor: SonicWall \| Product: SMA1000 Appliances. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of…
+
+---
+
+### 2. 🔴 CISA KEV — 28th December– Threat Intelligence Report
+
+**CVE:** `CVE-2026-125351` | `CVE-2026-145459` | `CVE-2026-121278` | `CVE-2026-149407` &nbsp;|&nbsp; **Source:** Check Point Research &nbsp;|&nbsp; **Published:** 2026-12-28
+**EPSS:** 1.8% (percentile 80%)
+**KEV:** in catalog, due 2026-12-25 (⏰ overdue by 3 days) · 🔎 CISA asks to check for compromise
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-22\)
+**CISA SSVC:** exploitation active · automatable no · technical impact total
+**Affected / Fixed (check your version):** CVE-2026-125351, IBM Verify Identity Access: &gt;= 11.0, &lt;= 11.0.3.2 Interim Fix 001 → no fixed version listed · CVE-2026-125351, IBM Security Verify Access: &gt;= 10.0, &lt;= 10.0.9.4 Interim Fix 001 → no fixed version listed · CVE-2026-145459, Apple iOS and iPadOS: &lt; 27.3.1 → fixed in 27.3.1 · 2 more in the advisory
+**Reference:** <https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/>
+
+> For the latest discoveries in cyber research for the week of 28th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Cryptocurrency exchange Coinbase confirmed that attackers exploited a platform bug to steal corporate funds. The theft was estimated at $85.6 million across 40 wallets. Coinbase did not confirm that figure but said \[…\] The post 28th December– Threat…
+
+---
+
+### 3. 🔴 CISA KEV — CVE-2026-155261 — Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability
+
+**CVE:** `CVE-2026-155261` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
+**EPSS:** 0.6% (percentile 49%)
+**KEV:** in catalog, due 2026-12-31 (3 days left)
+**CISA SSVC:** exploitation active · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** Rocket Software Rocket Terminal Emulator Web Edition \(RTE Web\): &gt;= 10.0.0 → no fixed version listed
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-155261>
+
+> Vendor: Rocket Software \| Product: Rocket Terminal Emulator. Rocket Software Rocket Terminal Emulator Web Edition \(RTE Web\) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise…
+
+---
+
+### 4. 🔴 CISA KEV — TYPO3 CMS: Information Disclosure in Form Framework
+
+**CVE:** `CVE-2026-125160` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
+**EPSS:** 0.9% (percentile 62%)
+**KEV:** in catalog, due 2026-12-14 (⏰ overdue by 14 days)
+**CISA SSVC:** exploitation active · automatable no · technical impact partial
+**My Stack:** `nginx`
+**Affected / Fixed (check your version):** composer typo3/cms-form: &gt;= 14.0.0, &lt; 14.3.12 → fixed in 14.3.12 · composer typo3/cms-form: &gt;= 13.0.0, &lt; 13.4.40 → fixed in 13.4.40 · composer typo3/cms-form: &gt;= 12.0.0, &lt; 12.4.52 → fixed in 12.4.52 · 2 more in the advisory
+**Reference:** <https://github.com/advisories/GHSA-98gj-8653-gqjx>
+
+> Problem Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the serv…
+
+---
+
+### 5. 🔴 CISA KEV — CVE-2026-139968 — Six Apart Movable Type Code Injection Vulnerability
+
+**CVE:** `CVE-2026-139968` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
+**EPSS:** 2.2% (percentile 84%)
+**KEV:** in catalog, due 2026-12-31 (3 days left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\)
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-139968>
+
+> Vendor: Six Apart \| Product: Movable Type. Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk \(see URL in Notes\) guidance and CISA’s “Forensics Tr…
+
+---
+
+### 6. 🟠 Zero-Day — HaloPSA urges self-hosted users to go offline amid zero-day attacks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-28
+**Reference:** <https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/>
+
+> Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. \[...\]
+
+---
+
+### 7. 🟠 Zero-Day — PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-28
 **Reference:** <https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/>
@@ -19,7 +95,65 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 🏴 Breach disclosures (12)
+## ⚡ Changed since last run (3)
+
+- 🔴 CVE-2026-152654 entered KEV \(due 2026-12-31\) — CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-152654>
+- 🎯 New My Stack hit: CVE-2026-125160 \[nginx\] — TYPO3 CMS: Information Disclosure in Form Framework <https://github.com/advisories/GHSA-98gj-8653-gqjx>
+- 🎯 New My Stack hit: CVE-2026-161211 \[docker\] — Validator has remote code execution in the checker service through request-supplied schemas <https://github.com/advisories/GHSA-h42g-x9f9-rgvr>
+
+---
+
+## 🎯 My Stack Highlights
+
+- 🔴 CISA KEV — TYPO3 CMS: Information Disclosure in Form Framework — `CVE-2026-125160` — EPSS 1% — `nginx`
+- 🟡 High Severity — Validator has remote code execution in the checker service through request-supplied schemas — `CVE-2026-161211` — EPSS n/a — `docker`
+
+---
+
+## 📋 New advisories (4)
+
+_We did not recognise a report of exploitation in our sources. There may still be one._
+
+### 8. 🟠 Zero-Day — ⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-28
+**Reference:** <https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html>
+
+> Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.
+
+---
+
+### 9. 🟠 Zero-Day — Abuse With RMMs: The Needle in a Haystack
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Unit 42 \(Palo Alto\) &nbsp;|&nbsp; **Published:** 2026-12-28
+**Reference:** <https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/>
+
+> Discover how attackers exploit legitimate RMM tools like ScreenConnect and AnyDesk to deploy malware, and how defenders can hunt malicious RMM abuse. The post Abuse With RMMs: The Needle in a Haystack appeared first on Unit 42 .
+
+---
+
+### 10. 🟡 High Severity — Validator has remote code execution in the checker service through request-supplied schemas
+
+**CVE:** `CVE-2026-161211` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
+**My Stack:** `docker`
+**Affected / Fixed (check your version):** maven nu.validator:validator: &lt;= 26.12.12 → no fixed version listed · npm vnu-jar: &lt; 26.12.22 → fixed in 26.12.22
+**Reference:** <https://github.com/advisories/GHSA-h42g-x9f9-rgvr>
+
+> Impact When the checker runs as a web service — \`nu.validator.servlet.Main\`, \`vnu.war\`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s \`schema\` and \`preset\` request parameters took arbitrary schema URLs, \`data:\` URLs included, and the checker fetched and compiled…
+
+---
+
+### 11. 🟡 High Severity — MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying
+
+**CVE:** `CVE-2026-161167` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
+**Affected / Fixed (check your version):** composer mantisbt/mantisbt: &lt;= 2.28.4 → fixed in 2.29.0
+**Reference:** <https://github.com/advisories/GHSA-jpf2-wjmq-x6cf>
+
+> Summary A low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public. Hidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private not…
+
+---
+
+## 🏴 Breach disclosures (17)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
@@ -29,10 +163,15 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 - **📋 State notice** — Proliance Surgeons, Inc.: 1,689,801 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 — Washington State Attorney General's Office, 2026-12-01 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Blackboard confirms security breach behind global LMS outage — Bleeping Computer, 2026-12-28 <https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/>
+- **📰 News** — Cyberattack disrupts access to hundreds of scientific journals — The Record by Recorded Future, 2026-12-28 <https://therecord.media/cyberattack-disrupts-access-to-science-journals>
+- **📰 News** — Coinbase confirms security incident after $84 million stolen on Christmas Day — The Record by Recorded Future, 2026-12-28 <https://therecord.media/coinbase-crypto-theft-cyberattack>
+- **📰 News** — Mistral AI discloses breach, asks users to rotate credentials — Bleeping Computer, 2026-12-28 <https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/>
+- **📰 News** — French law firm whose clients include Telegram’s Durov confirms cyberattack — The Record by Recorded Future, 2026-12-28 <https://therecord.media/france-cyberattack-ransomware-anubis>
+- **📰 News** — Academic publishing giant Springer Nature hit by cyberattack — Bleeping Computer, 2026-12-28 <https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/>
+- **📰 News** — Mistral AI Discloses Security Breach Affecting Vibe Users — SecurityWeek, 2026-12-28 <https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/>
 - **📰 News** — UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack — SecurityWeek, 2026-12-28 <https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/>
 - **📰 News** — Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 — SecurityWeek, 2026-12-28 <https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/>
-- **📰 News** — Vodafone data breach exposes banking details of some UK customers — Bleeping Computer, 2026-12-27 <https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/>
-- **📰 News** — Rogers warns of data breach impacting internet and TV customers — Bleeping Computer, 2026-12-27 <https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/>
 
 ---
 
@@ -48,7 +187,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (195 reports in 7 days)
+## 📦 Malicious packages (265 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -56,7 +195,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | other | all |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-28 | 1 | 0 | 0 | 0 | 1 |
+| 2026-12-28 | 68 | 3 | 0 | 0 | 71 |
 | 2026-12-27 | 9 | 12 | 0 | 0 | 21 |
 | 2026-12-26 | 2 | 1 | 0 | 0 | 3 |
 | 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
@@ -64,56 +203,56 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
 | 2026-12-22 | 82 | 4 | 0 | 3 | 89 |
 
-- npm `magpie-privacy-jp` — \= 0.1.0 · 2026-12-28 · <https://github.com/advisories/GHSA-gp39-w24w-j327>
-- npm `@shvmkj/shipsy-child-canary` — \= 1.0.2 · 2026-12-27 · <https://github.com/advisories/GHSA-g87w-x76r-54vq>
-- npm `@usaa-grp-payments-web-experience/bk-aem-tools` — \= 9.9.10 · 2026-12-27 · <https://github.com/advisories/GHSA-f8v9-c5w5-8f26>
-- npm `@rixxcodexyz/baileys` — \= 7.3.2; = 7.3.1 · 2026-12-27 · <https://github.com/advisories/GHSA-fw8j-3rq5-xh67>
-- pip `tg-rizzu-sync` — \= 0.1.0 · 2026-12-27 · <https://github.com/advisories/GHSA-9fg5-6w64-94mv>
-- npm `@rudyrustam/cobalt` — \= 6.0.1 · 2026-12-27 · <https://github.com/advisories/GHSA-cqv2-v487-6x6m>
-- pip `legacy-heleket-gateway` — \= 1.0.0; = 1.0.1; = 1.1.0; = 1.1.1; = 1.1.2 · 2026-12-27 · <https://github.com/advisories/GHSA-m55x-6p2q-mvq6>
-- pip, 7 similar names, such as `heleket-sanctions`, `heleket-payment-statuses`, `heleket-invoice-creation` — 2026-12-27 · newest: <https://github.com/advisories/GHSA-m385-7r2m-78gx>
-- pip `usdt-invoice-no-kyc` — \= 1.0.1; = 1.1.0; = 1.2.0; = 1.2.1; = 1.3.0; = 1.3.1; = 1.3.2 · 2026-12-27 · <https://github.com/advisories/GHSA-q86h-fqmr-rv6f>
-- npm `vega-player-demos` — \= 4.7.13 · 2026-12-27 · <https://github.com/advisories/GHSA-g52w-j2q8-43v6>
-- pip `centaur-sdk-py` — \= 0.2.1; = 0.0.2; = 1.0.2; = 0.1.2 · 2026-12-27 · <https://github.com/advisories/GHSA-44jh-3wpw-4rhh>
-- pip `pkgdiagpygl6ybc` — \= 0.0.1; = 0.0.2 · 2026-12-27 · <https://github.com/advisories/GHSA-6mqq-4f2f-54hg>
-- npm `supunfernando-bail` — \= 0.0.27; = 0.0.28; = 0.0.30 · 2026-12-27 · <https://github.com/advisories/GHSA-9498-gm39-h39q>
-- npm `relax.7` — \= 0.1.15; = 0.1.11; = 0.1.12; = 0.1.10; = 0.1.13; = 0.1.14; = 0.1.9 · 2026-12-27 · <https://github.com/advisories/GHSA-qf6r-r246-gfr3>
-- npm `fanza-baileys` — \= 7.3.2; = 7.3.3 · 2026-12-27 · <https://github.com/advisories/GHSA-fqff-3m83-4w6f>
-- npm `ati-scrolls-popups` — \= 9.10.10 · 2026-12-27 · <https://github.com/advisories/GHSA-wm36-fvp3-grhg>
-- npm `epismo` — \= 1.42.0 · 2026-12-26 · <https://github.com/advisories/GHSA-h7vp-6jqg-xxgm>
-- pip `httpfetch` — \= 1.0.0; = 1.1.0; = 2.0.0; = 2.1.0 · 2026-12-26 · <https://github.com/advisories/GHSA-v5mq-w32q-3jmg>
-- npm `oh-my-gigabytes-win32-x64` — \= 0.4.1 · 2026-12-26 · <https://github.com/advisories/GHSA-4jfx-7h3v-m2v4>
-- pip `swiftfetch` — \= 2.34.2; = 2.34.3 · 2026-12-25 · <https://github.com/advisories/GHSA-wxf5-8phr-vj53>
+- pip `ebay-order-management-python-sdk` — \= 0.0.1; = 0.0.2 · 2026-12-28 · <https://github.com/advisories/GHSA-75j8-c65p-5pv2>
+- npm `fast-http-proxy` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-c3gg-r7hp-8r7x>
+- npm `assets-sync` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-rwvq-23wg-8q8j>
+- npm `@whatsva/baileys-interactive-message` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-r6h2-8jqq-6w24>
+- npm `waapico_multidevice` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-cjw4-8x6v-rh38>
+- npm `whatsvamd` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-4w6r-jfmq-59wv>
+- npm `sandbox_mywava` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-gjp4-8c5q-9qcr>
+- npm `types_test` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-8qq4-3wq8-fmhc>
+- npm `mywava` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-63p2-2c5f-m4f5>
+- npm `whatshay` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-hv48-m2p6-67w3>
+- npm `waapico` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-76f4-c792-9wg7>
+- npm `whatsva` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-g2xg-2h9w-hq98>
+- npm `mywa_server` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-r9h4-wjw8-phv5>
+- npm `whatsvi` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-fp7j-mr23-vqcm>
+- npm `passport-platform` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-62hv-qq32-633r>
+- npm `sonic-trading-lab` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-f6vv-254j-7r22>
+- npm `research-service-setup` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-cwx9-w44q-24rc>
+- npm `databse-json` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-vwx4-6v73-4c88>
+- npm `online-array` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-8pmh-q86f-2qff>
+- npm `@sudotoptesting/bc-gist-ba4377` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-g9jr-3vqc-78gf>
 
-_169 more reports are counted but not listed here._  
+_245 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44
-- Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18
-- Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
+- All: Counted 54 · Earlier 6 (11%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 46
+- Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
+- All, fairer count: Beatable 36 · Earlier 6 (17%) · Same run as KEV 0 · Same day/late 1 · Missed 29 · Not beatable 18
+- Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 2 warm-up, 8 old CVEs
 
 **Last 90 days**  
-- All: Counted 51 · Earlier 5 (10%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 44
-- Edge devices: collecting data since 2026-11-18 — Counted 8 · Earlier 0 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 33 · Earlier 5 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 27 · Not beatable 18
-- Edge devices, fairer count: Beatable 4 · Earlier 0 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
+- All: Counted 54 · Earlier 6 (11%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 46
+- Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
+- All, fairer count: Beatable 36 · Earlier 6 (17%) · Same run as KEV 0 · Same day/late 1 · Missed 29 · Not beatable 18
+- Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 28 warm-up, 8 old CVEs
 
 **Biggest leads (90 days)**
 
 - CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security <https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html>
 - CVE-2026-58072 Veeam +11d ← The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html>
+- CVE-2026-152654 SonicWall +10d ← The Hacker News Security <https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html>
 - CVE-2026-136858 JetBrains +6d ← Bleeping Computer <https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/>
 - CVE-2026-138442 ServiceNow +4d ← The Hacker News Security <https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html>
-- CVE-2026-145705 Microsoft +2d ← The Hacker News Security <https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html>
 
-- EU exploited list, last 30 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count
-- EU exploited list, last 90 days: named 0 of 0 KEV additions before CISA, 0 of them not in our own Earlier count
+- EU exploited list, last 30 days: named 0 of 3 KEV additions before CISA, 0 of them not in our own Earlier count
+- EU exploited list, last 90 days: named 0 of 3 KEV additions before CISA, 0 of them not in our own Earlier count
 - Counted from 2026-12-23, when we first read the list. These are the list's claims, not our wins.
 
 _Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them._
