@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:14:25.375201+00:00",
+  "generated_at": "2026-12-29T23:33:59.354820+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 54,
+        "counted": 57,
         "earlier": 6,
-        "earlier_pct": 11.1,
+        "earlier_pct": 10.5,
         "median_lead": 8,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 46,
+        "missed": 49,
         "collecting": false
       },
       "edge": {
@@ -39,15 +39,15 @@
       },
       "fair": {
         "all": {
-          "counted": 54,
-          "beatable": 36,
+          "counted": 57,
+          "beatable": 39,
           "earlier": 6,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 29,
-          "earlier_pct": 16.7,
-          "unknown_date": 0,
+          "missed": 32,
+          "earlier_pct": 15.4,
+          "unknown_date": 1,
           "collecting": false
         },
         "edge": {
@@ -65,18 +65,18 @@
       },
       "excluded": {
         "warm_up": 2,
-        "old_cve": 8
+        "old_cve": 9
       }
     },
     "90": {
       "all": {
-        "counted": 54,
+        "counted": 57,
         "earlier": 6,
-        "earlier_pct": 11.1,
+        "earlier_pct": 10.5,
         "median_lead": 8,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 46,
+        "missed": 49,
         "collecting": false
       },
       "edge": {
@@ -91,15 +91,15 @@
       },
       "fair": {
         "all": {
-          "counted": 54,
-          "beatable": 36,
+          "counted": 57,
+          "beatable": 39,
           "earlier": 6,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 29,
-          "earlier_pct": 16.7,
-          "unknown_date": 0,
+          "missed": 32,
+          "earlier_pct": 15.4,
+          "unknown_date": 1,
           "collecting": false
         },
         "edge": {
@@ -117,7 +117,7 @@
       },
       "excluded": {
         "warm_up": 28,
-        "old_cve": 8
+        "old_cve": 9
       }
     }
   },
@@ -169,7 +169,7 @@
       "link": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
     }
   ],
-  "total_rows": 90,
+  "total_rows": 94,
   "rows": [
     {
       "bucket": "missed",
@@ -1276,6 +1276,66 @@
       "same_run": false,
       "source": null,
       "vendor": "Rocket Software"
+    },
+    {
+      "cve": "CVE-2020-15175",
+      "kev_date_added": "2026-12-29",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "cve_year": 2020,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": null
+    },
+    {
+      "cve": "CVE-2026-149358",
+      "kev_date_added": "2026-12-29",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": null
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "kev_date_added": "2026-12-29",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-52728",
+      "kev_date_added": "2026-12-29",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": "2026-12-23"
     }
   ],
   "rule_version": 2,
@@ -1378,7 +1438,11 @@
     "CVE-2026-156442": "missed",
     "CVE-2026-139968": "missed",
     "CVE-2026-152654": "earlier",
-    "CVE-2026-155261": "missed"
+    "CVE-2026-155261": "missed",
+    "CVE-2020-15175": "missed",
+    "CVE-2026-149358": "missed",
+    "CVE-2026-161211": "missed",
+    "CVE-2026-52728": "missed"
   },
   "annotations": {
     "CVE-2025-29927": {
@@ -1572,23 +1636,35 @@
     "CVE-2026-87887": {
       "cve_published": "2026-12-03",
       "tries": 0
+    },
+    "CVE-2026-149358": {
+      "cve_published": null,
+      "tries": 1
+    },
+    "CVE-2026-161211": {
+      "cve_published": "2026-12-28",
+      "tries": 0
+    },
+    "CVE-2026-52728": {
+      "cve_published": "2026-12-23",
+      "tries": 0
     }
   },
   "run": {
-    "new_signals": 1,
-    "new_rows": 0,
+    "new_signals": 0,
+    "new_rows": 4,
     "capped_entries": 0
   },
   "catalogue_claims": {
     "since": "2026-12-23T18:39:00.385693+00:00",
     "windows": {
       "30": {
-        "counted": 3,
+        "counted": 6,
         "listed_earlier": 0,
         "only_list": 0
       },
       "90": {
-        "counted": 3,
+        "counted": 6,
         "listed_earlier": 0,
         "only_list": 0
       }

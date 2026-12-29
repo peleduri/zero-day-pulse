@@ -1,5 +1,60 @@
 {
-  "run_id": "52572141993",
-  "generated_at": "2026-12-29T17:14:29.673934+00:00",
-  "changes": []
+  "run_id": "52637476762",
+  "generated_at": "2026-12-29T23:34:03.735554+00:00",
+  "changes": [
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-161211",
+      "title": "CVE-2026-161211 \u2014 Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+      "kev_date_added": "2026-12-29",
+      "kev_due_date": "2027-01-01",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161314",
+      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
+      "link": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161315",
+      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
+      "link": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161316",
+      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
+      "link": "https://github.com/advisories/GHSA-x728-49rf-gm68",
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-161964",
+      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
+      "link": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
+      "stack_match": [
+        "docker"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-73246",
+      "title": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "link": "https://github.com/advisories/GHSA-m65f-q5gj-hg46",
+      "stack_match": [
+        "docker"
+      ]
+    }
+  ]
 }

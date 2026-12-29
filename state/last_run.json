@@ -1,5 +1,5 @@
 {
-  "covered_until": "2026-12-29T17:14:01.499749+00:00",
+  "covered_until": "2026-12-29T23:33:32.442232+00:00",
   "cves": {
     "CVE-2017-10271": {
       "epss": 0.99997,
@@ -16,7 +16,7 @@
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": true,
       "kev_ransomware": false,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "SANS Internet Storm Center"
       ],
@@ -45,12 +45,24 @@
       ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2020-15175": {
+      "epss": 0.69859,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": true,
+      "kev_ransomware": false,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "CISA KEV"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2020-4429": {
       "epss": 0.71951,
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": false,
       "kev_ransomware": null,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "SANS Internet Storm Center"
       ],
@@ -67,6 +79,18 @@
       "stack_match": [
         "kubernetes"
       ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2021-32790": {
+      "epss": 0.01265,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2022-0342": {
@@ -292,7 +316,7 @@
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": true,
       "kev_ransomware": true,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "SANS Internet Storm Center"
       ],
@@ -304,7 +328,7 @@
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": false,
       "kev_ransomware": null,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "SANS Internet Storm Center"
       ],
@@ -466,8 +490,9 @@
       "first_seen": "2026-11-18T00:07:12.176714+00:00",
       "in_kev": true,
       "kev_ransomware": false,
-      "last_seen": "2026-12-23T19:13:32.763615+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
+        "GitHub Security Advisories",
         "Palo Alto Security Advisories"
       ],
       "stack_match": [],
@@ -793,6 +818,18 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-131060": {
+      "epss": 0.0048,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "Full Disclosure"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-131524": {
       "epss": 0.15465,
       "first_seen": "2026-12-16T20:30:57.814877+00:00",
@@ -918,7 +955,7 @@
       "first_seen": "2026-12-28T22:25:47.439144+00:00",
       "in_kev": true,
       "kev_ransomware": false,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "CISA KEV"
       ],
@@ -1127,6 +1164,18 @@
       ],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-149358": {
+      "epss": null,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": true,
+      "kev_ransomware": false,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "CISA KEV"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-149407": {
       "epss": 0.01011,
       "first_seen": "2026-12-28T22:25:47.439144+00:00",
@@ -1194,7 +1243,7 @@
       "first_seen": "2026-12-18T11:42:57.893210+00:00",
       "in_kev": true,
       "kev_ransomware": false,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "CISA KEV"
       ],
@@ -1272,7 +1321,7 @@
       "first_seen": "2026-12-28T22:25:47.439144+00:00",
       "in_kev": true,
       "kev_ransomware": false,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "CISA KEV"
       ],
@@ -1334,15 +1383,106 @@
     "CVE-2026-161211": {
       "epss": 0.02955,
       "first_seen": "2026-12-28T22:25:47.439144+00:00",
+      "in_kev": true,
+      "kev_ransomware": false,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "CISA KEV",
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161308": {
+      "epss": 0.0023,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
       "in_kev": false,
       "kev_ransomware": null,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161314": {
+      "epss": 0.00555,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [
+        "node.js"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161315": {
+      "epss": 0.00555,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [
+        "node.js"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161316": {
+      "epss": 0.00264,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [
+        "node.js"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161320": {
+      "epss": 0.00378,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-161964": {
+      "epss": null,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "GitHub Security Advisories"
       ],
       "stack_match": [
         "docker"
       ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
+    "CVE-2026-162195": {
+      "epss": null,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
     "CVE-2026-20349": {
@@ -1415,6 +1555,18 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-52728": {
+      "epss": 0.00685,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": true,
+      "kev_ransomware": false,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "CISA KEV"
+      ],
+      "stack_match": [],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-55828": {
       "epss": 0.00452,
       "first_seen": "2026-12-16T08:12:56.695143+00:00",
@@ -1470,7 +1622,7 @@
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": false,
       "kev_ransomware": null,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
         "Embrace The Red (Prompt Injection Research)"
       ],
@@ -1573,6 +1725,20 @@
       "stack_match": [],
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     },
+    "CVE-2026-73246": {
+      "epss": 0.0043,
+      "first_seen": "2026-12-29T23:34:03.554545+00:00",
+      "in_kev": false,
+      "kev_ransomware": null,
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
+      "sources": [
+        "GitHub Security Advisories"
+      ],
+      "stack_match": [
+        "docker"
+      ],
+      "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
+    },
     "CVE-2026-73571": {
       "epss": 0.01889,
       "first_seen": "2026-12-17T17:42:41.657816+00:00",
@@ -1610,8 +1776,9 @@
       "first_seen": "2026-12-29T17:14:29.453900+00:00",
       "in_kev": false,
       "kev_ransomware": null,
-      "last_seen": "2026-12-29T17:14:29.453900+00:00",
+      "last_seen": "2026-12-29T23:34:03.554545+00:00",
       "sources": [
+        "Bleeping Computer",
         "The Hacker News Security"
       ],
       "stack_match": [],
@@ -1766,7 +1933,7 @@
       "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
     }
   },
-  "generated_at": "2026-12-29T17:14:29.453900+00:00",
-  "run_id": "52572141993",
+  "generated_at": "2026-12-29T23:34:03.554545+00:00",
+  "run_id": "52637476762",
   "stack_terms_hash": "040431bbd3dc948589ea4dfd8236d679e346f48ae22a40dc2d06a44331ef8a6e"
 }
