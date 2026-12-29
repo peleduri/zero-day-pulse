@@ -2,11 +2,11 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-28 22:25 UTC &nbsp;|&nbsp; **Total:** 11 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 4 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 17
+> **Generated:** 2026-12-29 07:01 UTC &nbsp;|&nbsp; **Total:** 14 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 7 &nbsp;|&nbsp; 🟡 High: 2 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 19
 
 ---
 
-## 🔥 Exploited now (7)
+## 🔥 Exploited now (9)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
@@ -14,7 +14,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-152654` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
 **EPSS:** 2.0% (percentile 82%)
-**KEV:** in catalog, due 2026-12-31 (3 days left) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2026-12-31 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** SonicWall SMA1000: 12.4.3-03670 \(platform-hotfix\) and older versions → no fixed version listed
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-152654>
@@ -27,7 +27,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-125351` | `CVE-2026-145459` | `CVE-2026-121278` | `CVE-2026-149407` &nbsp;|&nbsp; **Source:** Check Point Research &nbsp;|&nbsp; **Published:** 2026-12-28
 **EPSS:** 1.8% (percentile 80%)
-**KEV:** in catalog, due 2026-12-25 (⏰ overdue by 3 days) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2026-12-25 (⏰ overdue by 4 days) · 🔎 CISA asks to check for compromise
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-22\)
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** CVE-2026-125351, IBM Verify Identity Access: &gt;= 11.0, &lt;= 11.0.3.2 Interim Fix 001 → no fixed version listed · CVE-2026-125351, IBM Security Verify Access: &gt;= 10.0, &lt;= 10.0.9.4 Interim Fix 001 → no fixed version listed · CVE-2026-145459, Apple iOS and iPadOS: &lt; 27.3.1 → fixed in 27.3.1 · 2 more in the advisory
@@ -41,8 +41,8 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-155261` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
 **EPSS:** 0.6% (percentile 49%)
-**KEV:** in catalog, due 2026-12-31 (3 days left)
-**CISA SSVC:** exploitation active · automatable yes · technical impact partial
+**KEV:** in catalog, due 2026-12-31 (2 days left)
+**CISA SSVC:** exploitation none · automatable yes · technical impact partial
 **Affected / Fixed (check your version):** Rocket Software Rocket Terminal Emulator Web Edition \(RTE Web\): &gt;= 10.0.0 → no fixed version listed
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-155261>
 
@@ -54,7 +54,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-125160` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
 **EPSS:** 0.9% (percentile 62%)
-**KEV:** in catalog, due 2026-12-14 (⏰ overdue by 14 days)
+**KEV:** in catalog, due 2026-12-14 (⏰ overdue by 15 days)
 **CISA SSVC:** exploitation active · automatable no · technical impact partial
 **My Stack:** `nginx`
 **Affected / Fixed (check your version):** composer typo3/cms-form: &gt;= 14.0.0, &lt; 14.3.12 → fixed in 14.3.12 · composer typo3/cms-form: &gt;= 13.0.0, &lt; 13.4.40 → fixed in 13.4.40 · composer typo3/cms-form: &gt;= 12.0.0, &lt; 12.4.52 → fixed in 12.4.52 · 2 more in the advisory
@@ -68,7 +68,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-139968` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
 **EPSS:** 2.2% (percentile 84%)
-**KEV:** in catalog, due 2026-12-31 (3 days left) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2026-12-31 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\)
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-139968>
@@ -77,7 +77,16 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 6. 🟠 Zero-Day — HaloPSA urges self-hosted users to go offline amid zero-day attacks
+### 6. 🟠 Zero-Day — Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
+**Reference:** <https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html>
+
+> Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation \(PSA\) platform. "Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances," the company said in an update. "Hosted instances are all patched and show no evidence of
+
+---
+
+### 7. 🟠 Zero-Day — HaloPSA urges self-hosted users to go offline amid zero-day attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-28
 **Reference:** <https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/>
@@ -86,20 +95,21 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 7. 🟠 Zero-Day — PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks
+### 8. 🟠 Zero-Day — mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
+**Reference:** <https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html>
+
+> Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks. The bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server. The only release with
+
+---
+
+### 9. 🟠 Zero-Day — PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-28
 **Reference:** <https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/>
 
 > PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .
-
----
-
-## ⚡ Changed since last run (3)
-
-- 🔴 CVE-2026-152654 entered KEV \(due 2026-12-31\) — CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-152654>
-- 🎯 New My Stack hit: CVE-2026-125160 \[nginx\] — TYPO3 CMS: Information Disclosure in Form Framework <https://github.com/advisories/GHSA-98gj-8653-gqjx>
-- 🎯 New My Stack hit: CVE-2026-161211 \[docker\] — Validator has remote code execution in the checker service through request-supplied schemas <https://github.com/advisories/GHSA-h42g-x9f9-rgvr>
 
 ---
 
@@ -110,11 +120,20 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 📋 New advisories (4)
+## 📋 New advisories (5)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 8. 🟠 Zero-Day — ⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More
+### 10. 🟠 Zero-Day — Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
+**Reference:** <https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html>
+
+> An attacker broke into Citrix Endpoint Management \(CEM\), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that
+
+---
+
+### 11. 🟠 Zero-Day — ⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-28
 **Reference:** <https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html>
@@ -123,7 +142,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 9. 🟠 Zero-Day — Abuse With RMMs: The Needle in a Haystack
+### 12. 🟠 Zero-Day — Abuse With RMMs: The Needle in a Haystack
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Unit 42 \(Palo Alto\) &nbsp;|&nbsp; **Published:** 2026-12-28
 **Reference:** <https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/>
@@ -132,9 +151,10 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 10. 🟡 High Severity — Validator has remote code execution in the checker service through request-supplied schemas
+### 13. 🟡 High Severity — Validator has remote code execution in the checker service through request-supplied schemas
 
 **CVE:** `CVE-2026-161211` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
+**CISA SSVC:** exploitation none · automatable yes · technical impact total
 **My Stack:** `docker`
 **Affected / Fixed (check your version):** maven nu.validator:validator: &lt;= 26.12.12 → no fixed version listed · npm vnu-jar: &lt; 26.12.22 → fixed in 26.12.22
 **Reference:** <https://github.com/advisories/GHSA-h42g-x9f9-rgvr>
@@ -143,7 +163,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 11. 🟡 High Severity — MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying
+### 14. 🟡 High Severity — MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying
 
 **CVE:** `CVE-2026-161167` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-28
 **Affected / Fixed (check your version):** composer mantisbt/mantisbt: &lt;= 2.28.4 → fixed in 2.29.0
@@ -153,7 +173,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-## 🏴 Breach disclosures (17)
+## 🏴 Breach disclosures (19)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
@@ -163,6 +183,9 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Proliance Surgeons, Inc.: 1,689,801 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 — Washington State Attorney General's Office, 2026-12-01 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html>
+- **📰 News** — Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html>
+- **📰 News** — Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html>
 - **📰 News** — Blackboard confirms security breach behind global LMS outage — Bleeping Computer, 2026-12-28 <https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/>
 - **📰 News** — Cyberattack disrupts access to hundreds of scientific journals — The Record by Recorded Future, 2026-12-28 <https://therecord.media/cyberattack-disrupts-access-to-science-journals>
 - **📰 News** — Coinbase confirms security incident after $84 million stolen on Christmas Day — The Record by Recorded Future, 2026-12-28 <https://therecord.media/coinbase-crypto-theft-cyberattack>
@@ -171,7 +194,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📰 News** — Academic publishing giant Springer Nature hit by cyberattack — Bleeping Computer, 2026-12-28 <https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/>
 - **📰 News** — Mistral AI Discloses Security Breach Affecting Vibe Users — SecurityWeek, 2026-12-28 <https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/>
 - **📰 News** — UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack — SecurityWeek, 2026-12-28 <https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/>
-- **📰 News** — Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 — SecurityWeek, 2026-12-28 <https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/>
 
 ---
 
@@ -187,22 +209,26 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (265 reports in 7 days)
+## 📦 Malicious packages (180 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
 **If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
 
-| Day (UTC) | npm | pip | rubygems | other | all |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-28 | 68 | 3 | 0 | 0 | 71 |
-| 2026-12-27 | 9 | 12 | 0 | 0 | 21 |
-| 2026-12-26 | 2 | 1 | 0 | 0 | 3 |
-| 2026-12-25 | 4 | 12 | 0 | 0 | 16 |
-| 2026-12-24 | 16 | 12 | 3 | 0 | 31 |
-| 2026-12-23 | 27 | 7 | 0 | 0 | 34 |
-| 2026-12-22 | 82 | 4 | 0 | 3 | 89 |
+| Day (UTC) | npm | pip | rubygems | all |
+| --- | --- | --- | --- | --- |
+| 2026-12-29 | 3 | 0 | 0 | 3 |
+| 2026-12-28 | 69 | 3 | 0 | 72 |
+| 2026-12-27 | 9 | 12 | 0 | 21 |
+| 2026-12-26 | 2 | 1 | 0 | 3 |
+| 2026-12-25 | 4 | 12 | 0 | 16 |
+| 2026-12-24 | 16 | 12 | 3 | 31 |
+| 2026-12-23 | 27 | 7 | 0 | 34 |
 
+- npm `pixel-shell-assets-c5ee22` — \= 1.0.0 · 2026-12-29 · <https://github.com/advisories/GHSA-j246-q6mf-3m2m>
+- npm `@vinzzstarid/baileys` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-vh8q-43cr-rq68>
+- npm `mzazibaileys` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-jxg7-r9gv-v33w>
+- npm `awan-baileys` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-8xq7-v57h-45x8>
 - pip `ebay-order-management-python-sdk` — \= 0.0.1; = 0.0.2 · 2026-12-28 · <https://github.com/advisories/GHSA-75j8-c65p-5pv2>
 - npm `fast-http-proxy` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-c3gg-r7hp-8r7x>
 - npm `assets-sync` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-rwvq-23wg-8q8j>
@@ -219,12 +245,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - npm `whatsvi` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-fp7j-mr23-vqcm>
 - npm `passport-platform` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-62hv-qq32-633r>
 - npm `sonic-trading-lab` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-f6vv-254j-7r22>
-- npm `research-service-setup` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-cwx9-w44q-24rc>
-- npm `databse-json` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-vwx4-6v73-4c88>
-- npm `online-array` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-8pmh-q86f-2qff>
-- npm `@sudotoptesting/bc-gist-ba4377` — all versions · 2026-12-28 · <https://github.com/advisories/GHSA-g9jr-3vqc-78gf>
 
-_245 more reports are counted but not listed here._  
+_160 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV

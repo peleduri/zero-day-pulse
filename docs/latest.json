@@ -1,43 +1,15 @@
 {
-  "generated": "2026-12-28T22:25:47.605600+00:00",
-  "total": 11,
-  "exploited_now": 7,
+  "generated": "2026-12-29T07:01:51.733066+00:00",
+  "total": 14,
+  "exploited_now": 9,
   "kev": 5,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 4,
+  "zero_day": 7,
   "high_epss": 0,
   "my_stack": 2,
-  "run_id": "52398488678",
-  "changes": [
-    {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-152654",
-      "title": "CVE-2026-152654 \u2014 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-      "kev_date_added": "2026-12-28",
-      "kev_due_date": "2026-12-31",
-      "kev_ransomware": false
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-125160",
-      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
-      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
-      "stack_match": [
-        "nginx"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-161211",
-      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
-      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
-      "stack_match": [
-        "docker"
-      ]
-    }
-  ],
+  "run_id": "52468896225",
+  "changes": [],
   "breaches": [
     {
       "kind": "hibp",
@@ -136,6 +108,33 @@
     },
     {
       "kind": "news",
+      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "published": "2026-12-29T04:07:44+00:00",
+      "source": "The Hacker News Security",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "published": "2026-12-29T03:48:40+00:00",
+      "source": "The Hacker News Security",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "published": "2026-12-29T03:17:05+00:00",
+      "source": "The Hacker News Security",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "Blackboard confirms security breach behind global LMS outage",
       "detail": "",
       "link": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
@@ -203,15 +202,6 @@
       "detail": "",
       "link": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
       "published": "2026-12-28T09:57:23+00:00",
-      "source": "SecurityWeek",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
-      "detail": "",
-      "link": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
-      "published": "2026-12-28T05:41:08+00:00",
       "source": "SecurityWeek",
       "also": []
     }
@@ -434,7 +424,7 @@
         }
       ],
       "ssvc": {
-        "exploitation": "active",
+        "exploitation": "none",
         "automatable": "yes",
         "technical_impact": "partial"
       },
@@ -586,6 +576,40 @@
       "stack_match": []
     },
     {
+      "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.\n\n\"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of",
+      "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "published": "2026-12-29T04:18:04+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
       "id": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
       "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
       "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
@@ -611,6 +635,40 @@
         {
           "source": "Bleeping Computer",
           "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "summary": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks.\n\nThe bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server.\n\nThe only release with",
+      "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "published": "2026-12-29T03:01:25+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
           "cve_ids": []
         }
       ],
@@ -651,6 +709,40 @@
       "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "summary": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.\n\nThe theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.\n\nThe service stores secrets that",
+      "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "published": "2026-12-29T03:48:40+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
       "stack_match": []
     },
     {
@@ -774,6 +866,11 @@
       ],
       "epss": null,
       "epss_percentile": null,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
       "exploited_now": false,
       "stack_match": [
         "docker"
