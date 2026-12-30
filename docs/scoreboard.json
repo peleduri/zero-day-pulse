@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:33:59.354820+00:00",
+  "generated_at": "2026-12-30T06:15:10.125311+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -64,7 +64,7 @@
         }
       },
       "excluded": {
-        "warm_up": 2,
+        "warm_up": 0,
         "old_cve": 9
       }
     },
@@ -1278,64 +1278,64 @@
       "vendor": "Rocket Software"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2020-15175",
-      "kev_date_added": "2026-12-29",
-      "vendor": "GLPI Project / Teclib",
-      "product": "GLPI",
+      "cve_published": null,
       "cve_year": 2020,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-29",
       "lead_days": null,
-      "bucket": "missed",
+      "link": null,
+      "observed_at": null,
+      "product": "GLPI",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": null
+      "source": null,
+      "vendor": "GLPI Project / Teclib"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-149358",
+      "cve_published": null,
+      "cve_year": 2026,
       "kev_date_added": "2026-12-29",
-      "vendor": "CAREL",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
       "product": "boss Supervisors",
-      "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
-      "lead_days": null,
-      "bucket": "missed",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": null
+      "source": null,
+      "vendor": "CAREL"
     },
     {
+      "bucket": "missed",
       "cve": "CVE-2026-161211",
-      "kev_date_added": "2026-12-29",
-      "vendor": "Validator",
-      "product": "Nu.Validator",
+      "cve_published": "2026-12-28",
       "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
+      "kev_date_added": "2026-12-29",
       "lead_days": null,
-      "bucket": "missed",
+      "link": null,
+      "observed_at": null,
+      "product": "Nu.Validator",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-28"
+      "source": null,
+      "vendor": "Validator"
     },
     {
-      "cve": "CVE-2026-52728",
-      "kev_date_added": "2026-12-29",
-      "vendor": "pluginsGLPI",
-      "product": "GenericObject",
-      "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
-      "lead_days": null,
       "bucket": "missed",
+      "cve": "CVE-2026-52728",
+      "cve_published": "2026-12-23",
+      "cve_year": 2026,
+      "kev_date_added": "2026-12-29",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
+      "product": "GenericObject",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-23"
+      "source": null,
+      "vendor": "pluginsGLPI"
     }
   ],
   "rule_version": 2,
@@ -1569,6 +1569,10 @@
       "cve_published": "2026-12-09",
       "tries": 0
     },
+    "CVE-2026-149358": {
+      "cve_published": null,
+      "tries": 2
+    },
     "CVE-2026-151754": {
       "cve_published": "2026-12-16",
       "tries": 0
@@ -1609,8 +1613,16 @@
       "cve_published": "2026-12-21",
       "tries": 0
     },
+    "CVE-2026-161211": {
+      "cve_published": "2026-12-28",
+      "tries": 0
+    },
     "CVE-2026-41225": {
       "cve_published": "2026-05-13",
+      "tries": 0
+    },
+    "CVE-2026-52728": {
+      "cve_published": "2026-12-23",
       "tries": 0
     },
     "CVE-2026-52910": {
@@ -1636,23 +1648,11 @@
     "CVE-2026-87887": {
       "cve_published": "2026-12-03",
       "tries": 0
-    },
-    "CVE-2026-149358": {
-      "cve_published": null,
-      "tries": 1
-    },
-    "CVE-2026-161211": {
-      "cve_published": "2026-12-28",
-      "tries": 0
-    },
-    "CVE-2026-52728": {
-      "cve_published": "2026-12-23",
-      "tries": 0
     }
   },
   "run": {
     "new_signals": 0,
-    "new_rows": 4,
+    "new_rows": 0,
     "capped_entries": 0
   },
   "catalogue_claims": {

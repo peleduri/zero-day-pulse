@@ -2,32 +2,19 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-29 23:34 UTC &nbsp;|&nbsp; **Total:** 31 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 11 &nbsp;|&nbsp; 🟡 High: 10 &nbsp;|&nbsp; 🎯 My Stack: 5 &nbsp;|&nbsp; 🏴 Breaches: 15
+> **Generated:** 2026-12-30 06:15 UTC &nbsp;|&nbsp; **Total:** 31 &nbsp;|&nbsp; 🔴 KEV: 6 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 9 &nbsp;|&nbsp; 🟡 High: 15 &nbsp;|&nbsp; 🎯 My Stack: 8 &nbsp;|&nbsp; 🏴 Breaches: 11
 
 ---
 
-## 🔥 Exploited now (16)
+## 🔥 Exploited now (11)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability
-
-**CVE:** `CVE-2026-152654` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
-**EPSS:** 2.7% (percentile 87%)
-**KEV:** in catalog, due 2026-12-31 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** SonicWall SMA1000: 12.4.3-03670 \(platform-hotfix\) and older versions → no fixed version listed
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-152654>
-
-> Vendor: SonicWall \| Product: SMA1000 Appliances. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of…
-
----
-
-### 2. 🔴 CISA KEV — CVE-2026-52728 — pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability
+### 1. 🔴 CISA KEV — CVE-2026-52728 — pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability
 
 **CVE:** `CVE-2026-52728` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 0.7% (percentile 54%)
-**KEV:** in catalog, due 2027-01-01 (3 days left) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** pluginsGLPI genericobject: &gt;= 2.12.0, &lt; 2.14.15 → fixed in 2.14.15
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-52728>
@@ -36,24 +23,11 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 3. 🔴 CISA KEV — CVE-2026-155261 — Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability
-
-**CVE:** `CVE-2026-155261` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
-**EPSS:** 1.4% (percentile 74%)
-**KEV:** in catalog, due 2026-12-31 (2 days left)
-**CISA SSVC:** exploitation active · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** Rocket Software Rocket Terminal Emulator Web Edition \(RTE Web\): &gt;= 10, &lt; 10.3.1.5 → fixed in 10.3.1.5 · Rocket Software Rocket Web Deployment Manager \(WDM\): &gt;= 10, &lt; 10.3.1.5 → fixed in 10.3.1.5
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-155261>
-
-> Vendor: Rocket Software \| Product: Rocket Terminal Emulator. Rocket Software Rocket Terminal Emulator Web Edition \(RTE Web\) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise…
-
----
-
-### 4. 🔴 CISA KEV — brotlic-sys has out-of-bounds write in bundled brotli C decoder
+### 2. 🔴 CISA KEV — brotlic-sys has out-of-bounds write in bundled brotli C decoder
 
 **CVE:** `CVE-2026-111497` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 100.0% (percentile 100%)
-**KEV:** in catalog, due 2026-11-10 (⏰ overdue by 49 days)
+**KEV:** in catalog, due 2026-11-10 (⏰ overdue by 50 days)
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** rust brotlic-sys: &lt; 0.2.3 → fixed in 0.2.3 · go github.com/andybalholm/brotli: &lt; 1.2.7 → fixed in 1.2.7 · npm blink-server: &lt;= 0.1.5 → fixed in 0.1.6 · 16 more in the advisory
@@ -63,11 +37,11 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 5. 🔴 CISA KEV — Scan or Attack? 51 ToolShell Requests Hit My Honeypot \[Guest Diary\], \(Tue, Dec 29th\)
+### 3. 🔴 CISA KEV — Scan or Attack? 51 ToolShell Requests Hit My Honeypot \[Guest Diary\], \(Tue, Dec 29th\)
 
 **CVE:** `CVE-2025-53770` | `CVE-2025-53771` | `CVE-2017-9791` | `CVE-2020-4429` &nbsp;|&nbsp; **Source:** SANS Internet Storm Center &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 100.0% (percentile 100%)
-**KEV:** in catalog, due 2022-08-10 (⏰ overdue by 1602 days)
+**KEV:** in catalog, due 2022-08-10 (⏰ overdue by 1603 days)
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-04-08\)
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** CVE-2025-53770, Microsoft SharePoint Enterprise Server 2016: &gt;= 16.0.0, &lt; 16.0.5513.1001 → fixed in 16.0.5513.1001 · CVE-2025-53770, Microsoft SharePoint Server 2019: &gt;= 16.0.0, &lt; 16.0.10417.20037 → fixed in 16.0.10417.20037 · CVE-2025-53770, Microsoft SharePoint Server Subscription Edition: &gt;= 16.0.0, &lt; 16.0.18526.20508 → fixed in 16.0.18526.20508 · 4 more in the advisory
@@ -77,11 +51,11 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 6. 🔴 CISA KEV — CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability
+### 4. 🔴 CISA KEV — CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability
 
 **CVE:** `CVE-2026-161211` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 3.0% (percentile 88%)
-**KEV:** in catalog, due 2027-01-01 (3 days left) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** validator: &lt; 26.12.22 → fixed in 26.12.22 · nu.validator validator: &lt; 26.12.22 → fixed in 26.12.22 · validator vnu-jar: &lt; 26.12.22 → fixed in 26.12.22
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-161211>
@@ -90,11 +64,12 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 7. 🔴 CISA KEV — CVE-2020-15175 — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability
+### 5. 🔴 CISA KEV — CVE-2020-15175 — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability
 
 **CVE:** `CVE-2020-15175` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 69.9% (percentile 99%)
-**KEV:** in catalog, due 2027-01-01 (3 days left) · 🔎 CISA asks to check for compromise
+**Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html>
+**KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** glpi-project glpi: &lt; 9.5.2 → fixed in 9.5.2
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2020-15175>
@@ -103,30 +78,17 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 8. 🔴 CISA KEV — CVE-2026-149358 — CAREL boss Supervisors Use of Weak Credentials Vulnerability
+### 6. 🔴 CISA KEV — CVE-2026-149358 — CAREL boss Supervisors Use of Weak Credentials Vulnerability
 
 **CVE:** `CVE-2026-149358` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
-**KEV:** in catalog, due 2027-01-01 (3 days left) · 🔎 CISA asks to check for compromise
+**KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-149358>
 
 > Vendor: CAREL \| Product: boss Supervisors. CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, a…
 
 ---
 
-### 9. 🔴 CISA KEV — CVE-2026-139968 — Six Apart Movable Type Code Injection Vulnerability
-
-**CVE:** `CVE-2026-139968` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-28
-**EPSS:** 8.8% (percentile 95%)
-**KEV:** in catalog, due 2026-12-31 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** Six Apart Ltd. Movable Type: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\) · Six Apart Ltd. Movable Type Advanced: all versions except the fixed ones → fixed in 9.3.3; 9.0.13; 8.8.9 \(by branch\)
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-139968>
-
-> Vendor: Six Apart \| Product: Movable Type. Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk \(see URL in Notes\) guidance and CISA’s “Forensics Tr…
-
----
-
-### 10. 🟠 Zero-Day — CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws
+### 7. 🟠 Zero-Day — CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
 **Possibly CVE-2026-155261, in KEV since 2026-12-28** (matched by vendor and product name, not confirmed)
@@ -136,7 +98,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 11. 🟠 Zero-Day — CISA confirms SonicWall auth bypass now exploited in attacks
+### 8. 🟠 Zero-Day — CISA confirms SonicWall auth bypass now exploited in attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/>
@@ -145,7 +107,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 12. 🟠 Zero-Day — PaperCut patches seven flaws exploited in zero-day attacks
+### 9. 🟠 Zero-Day — PaperCut patches seven flaws exploited in zero-day attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/>
@@ -154,7 +116,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 13. 🟠 Zero-Day — PaperCut Rolls Out Patches for Exploited Zero-Days
+### 10. 🟠 Zero-Day — PaperCut Rolls Out Patches for Exploited Zero-Days
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/>
@@ -163,7 +125,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 14. 🟠 Zero-Day — Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages
+### 11. 🟠 Zero-Day — Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages
 
 **CVE:** `CVE-2026-81735` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 0.5% (percentile 47%)
@@ -175,59 +137,43 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 15. 🟠 Zero-Day — Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers
+## ⚡ Changed since last run (3)
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
-**Reference:** <https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html>
-
-> Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation \(PSA\) platform. "Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances," the company said in an update. "Hosted instances are all patched and show no evidence of
-
----
-
-### 16. 🟠 Zero-Day — mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
-**Reference:** <https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html>
-
-> Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks. The bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server. The only release with
-
----
-
-## ⚡ Changed since last run (6)
-
-- 🔴 CVE-2026-161211 entered KEV \(due 2027-01-01\) — CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-161211>
-- 🎯 New My Stack hit: CVE-2026-161314 \[node.js\] — Forge: TLS crash on resuming a session whose handshake did not complete <https://github.com/advisories/GHSA-7748-3pxh-4r6r>
-- 🎯 New My Stack hit: CVE-2026-161315 \[node.js\] — Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV <https://github.com/advisories/GHSA-mvv2-m5qf-cfcc>
-- 🎯 New My Stack hit: CVE-2026-161316 \[node.js\] — Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty <https://github.com/advisories/GHSA-x728-49rf-gm68>
-- 🎯 New My Stack hit: CVE-2026-161964 \[docker\] — LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner <https://github.com/advisories/GHSA-c6fm-453r-fqww>
-- 🎯 New My Stack hit: CVE-2026-73246 \[docker\] — Kestra: Unauthenticated management \`/worker\` endpoint exposes live task configuration and plaintext credentials <https://github.com/advisories/GHSA-m65f-q5gj-hg46>
+- 🎯 New My Stack hit: CVE-2026-161292 \[node.js\] — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys <https://github.com/advisories/GHSA-6pgf-8pq2-6hv6>
+- 🎯 New My Stack hit: CVE-2026-161970 \[node.js, windows\] — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\) <https://github.com/advisories/GHSA-q375-c72j-q2hj>
+- 🎯 New My Stack hit: CVE-2026-162207 \[node.js\] — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation <https://github.com/advisories/GHSA-p9q2-3w37-w9wr>
 
 ---
 
 ## 🎯 My Stack Highlights
 
+- 🟡 High Severity — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys — `CVE-2026-161292` — EPSS 1% — `node.js`
 - 🟡 High Severity — Forge: TLS crash on resuming a session whose handshake did not complete — `CVE-2026-161314` — EPSS 1% — `node.js`
 - 🟡 High Severity — Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV — `CVE-2026-161315` — EPSS 1% — `node.js`
 - 🟡 High Severity — Kestra: Unauthenticated management \`/worker\` endpoint exposes live task configuration and plaintext credentials — `CVE-2026-73246` — EPSS <1% — `docker`
 - 🟡 High Severity — Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty — `CVE-2026-161316` — EPSS <1% — `node.js`
+- 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation — `CVE-2026-162207` — EPSS n/a — `node.js`
+- 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\) — `CVE-2026-161970` — EPSS n/a — `node.js`, `windows`
 - ⚪ Info — LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner — `CVE-2026-161964` — EPSS n/a — `docker`
 
 ---
 
-## 📋 New advisories (15)
+## 📋 New advisories (20)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 17. 🟠 Zero-Day — Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation
+### 12. 🟠 Zero-Day — Vite+: Repository-controlled vite-plus package executes during shell completion
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-29
-**Reference:** <https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html>
+**CVE:** `CVE-2026-162169` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
+**CISA SSVC:** exploitation poc · automatable no · technical impact total
+**Affected / Fixed (check your version):** npm vite-plus: &gt;= 0.1.15, &lt;= 1.11.0 → fixed in 1.11.1
+**Reference:** <https://github.com/advisories/GHSA-h9gv-f842-2hfx>
 
-> An attacker broke into Citrix Endpoint Management \(CEM\), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that
+> Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local \`vite-plus\` CLI. A repository can commit a minimal \`node\_modules/vite-plus/package.json\` and \`node\_modules/vite-plus/dist/bin.js\`; after a user clones the repository, pressing Tab after \`vp run\` or \`vpr\` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code executi…
 
 ---
 
-### 18. 🟠 Zero-Day — 0day Rubbish batch 22 - 6 advisories \(2 unauthenticated\) in closed-source products
+### 13. 🟠 Zero-Day — 0day Rubbish batch 22 - 6 advisories \(2 unauthenticated\) in closed-source products
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Full Disclosure &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://seclists.org/fulldisclosure/2026/Dec/88>
@@ -236,7 +182,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 19. 🟠 Zero-Day — Red Hat Investigating Ansible Galaxy Hack
+### 14. 🟠 Zero-Day — Red Hat Investigating Ansible Galaxy Hack
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/>
@@ -245,12 +191,69 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 20. 🟠 Zero-Day — HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure
+### 15. 🟠 Zero-Day — HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-29
 **Reference:** <https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/>
 
 > Halo has patched all hosted instances, but threat actors are targeting self-hosted deployments. The post HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure appeared first on SecurityWeek .
+
+---
+
+### 16. 🟡 High Severity — HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values
+
+**CVE:** `CVE-2026-162104` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**Affected / Fixed (check your version):** npm html-minifier: &gt;= 0.6.0, &lt;= 5.6.2 → fixed in 5.6.3 · npm html-minifier-next: &lt;= 9.1.4 → no fixed version listed · npm html-minifier-terser: &lt;= 8.0.0 → no fixed version listed
+**Reference:** <https://github.com/advisories/GHSA-xj2w-hgmw-33h3>
+
+> With \`minifyJS\` or \`minifyCSS\`, HTML Minifier could write escaped ampersands in attribute values \(e.g., \`\\u0026#​34;\` in event handlers\) as character references, which browsers decode, so that untrusted text could end the string it’s in and run as code. The same problem affects scripts \(\`minifyJS\`\) and style sheets \(\`minifyCSS\`\) in unencoded \`srcdoc\` attributes, where it can add markup that runs sc…
+
+---
+
+### 17. 🟡 High Severity — Forge: PKCS#​12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs
+
+**CVE:** `CVE-2026-161285` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.2% (percentile 8%)
+**CISA SSVC:** exploitation none · automatable no · technical impact partial
+**Affected / Fixed (check your version):** npm node-forge: &lt;= 1.4.5 → fixed in 1.4.6
+**Reference:** <https://github.com/advisories/GHSA-gf9w-p28v-g2cc>
+
+> Summary node-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#​7 data in a PKCS#​12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#​12 certificate bag. A MAC or signature could then match although the parsed data differs from what was authenticated. Fixed in node-forge 1.4.6. Details \`asn1.fromDer\(\)\` returns a BMPStr…
+
+---
+
+### 18. 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation
+
+**CVE:** `CVE-2026-162207` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**My Stack:** `node.js`
+**Affected / Fixed (check your version):** npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25
+**Reference:** <https://github.com/advisories/GHSA-p9q2-3w37-w9wr>
+
+> Summary Under default options \(\`optimizationLevel: 1\`, \`noext: false\`\), \`Minimatch.mergeRows\(\)\` recomputes the full prefix/suffix key matrix via \`this.#mergeKeys\(\)\` inside the per-column loop \(\`for \(let k = 0; k &lt; len; k++\)\`\) on every column \`k\` that merges even a single pair of rows. This is a residual of \`GHSA-cf2h-pxjq-68xw\`: a single \`6.5 KB\` pattern \(\`M=40, d=8\`, within default \`MAX\_PATTERN\_L…
+
+---
+
+### 19. 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\)
+
+**CVE:** `CVE-2026-161970` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**My Stack:** `node.js`, `windows`
+**Affected / Fixed (check your version):** npm tar: &lt;= 8.2.0 → fixed in 8.2.1
+**Reference:** <https://github.com/advisories/GHSA-q375-c72j-q2hj>
+
+> Summary When packing files or directories from disk with \`platform: 'win32'\` and default \`preservePaths: false\`, \`PackBase.#finish\(\)\` in \`src/pack.ts\` calls \`winchars.decode\(\)\` after \`stripAbsolutePath\(\)\`. A source filename or directory starting with a drive letter followed by \`U+F03A\` \(the \`winchars\` encoding of \`:\`\) passes \`stripAbsolutePath\(\)\` without stripping or warning and is then decoded in…
+
+---
+
+### 20. 🟡 High Severity — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys
+
+**CVE:** `CVE-2026-161292` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
+**EPSS:** 0.7% (percentile 56%)
+**CISA SSVC:** exploitation poc · automatable yes · technical impact partial
+**My Stack:** `node.js`
+**Affected / Fixed (check your version):** npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5
+**Reference:** <https://github.com/advisories/GHSA-6pgf-8pq2-6hv6>
+
+> Summary \`pkcs12.pkcs12FromAsn1\(\)\` and \`pki.decryptPrivateKeyInfo\(\)\` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#​12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#​12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds \`f…
 
 ---
 
@@ -386,7 +389,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-## 🏴 Breach disclosures (15)
+## 🏴 Breach disclosures (11)
 
 - **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
@@ -394,17 +397,13 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Avant, LLC: 596,917 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 — Washington State Attorney General's Office, 2026-12-07 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Proliance Surgeons, Inc.: 1,689,801 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 — Washington State Attorney General's Office, 2026-12-01 <https://www.atg.wa.gov/data-breach-notifications>
-- **📋 State notice** — Osaic Wealth, Inc.: 55,131 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-01 to 2026-11-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
-- **📋 State notice** — Giftly Inc.: 2,139 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-08-08 to 2026-08-09 — Washington State Attorney General's Office, 2026-11-30 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials — The Hacker News Security, 2026-12-30 <https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html>
 - **📰 News** — Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html>
   - Also: Google confirms hackers stole Gemini 4 AI model code in breach — Bleeping Computer, 2026-12-29 <https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/>
 - **📰 News** — Citrix says breach exposed customers’ device management credentials — The Record by Recorded Future, 2026-12-29 <https://therecord.media/citrix-cyberattack-breach-cloud>
   - Also: Citrix discloses breach, urges customers to rotate credentials — Bleeping Computer, 2026-12-29 <https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/>
 - **📰 News** — Red Hat takes Ansible Galaxy offline following security breach — Bleeping Computer, 2026-12-29 <https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/>
 - **📰 News** — Industrial Automation Giant Phoenix Contact Hit by Cyberattack — SecurityWeek, 2026-12-29 <https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/>
-- **📰 News** — Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html>
-- **📰 News** — Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html>
-- **📰 News** — Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html>
 
 ---
 
@@ -420,7 +419,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (240 reports in 7 days)
+## 📦 Malicious packages (220 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -428,36 +427,36 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | all |
 | --- | --- | --- | --- | --- |
-| 2026-12-29 | 57 | 5 | 1 | 63 |
+| 2026-12-30 | 6 | 0 | 0 | 6 |
+| 2026-12-29 | 65 | 5 | 1 | 71 |
 | 2026-12-28 | 69 | 3 | 0 | 72 |
 | 2026-12-27 | 9 | 12 | 0 | 21 |
 | 2026-12-26 | 2 | 1 | 0 | 3 |
 | 2026-12-25 | 4 | 12 | 0 | 16 |
 | 2026-12-24 | 16 | 12 | 3 | 31 |
-| 2026-12-23 | 27 | 7 | 0 | 34 |
 
-- rubygems `prowly-rubocop-rspec` — \= 9.4.0 · 2026-12-29 · <https://github.com/advisories/GHSA-28c3-qp96-gv6x>
+- npm `ucm-portal` — \= 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-6hq3-xr24-56q2>
+- npm `@zahidtechx/awan-baileys` — \= 1.0.3; = 1.0.4 · 2026-12-30 · <https://github.com/advisories/GHSA-4p2p-4gwh-4mgx>
+- npm `user-profile-api-client` — \= 1.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-7mw9-pcgx-mcxp>
+- npm `@xiven/baileys` — \= 1.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-9wjv-wg7f-73g9>
+- npm `nulxzy` — \= 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-833x-q95j-27r3>
+- npm `@rosyn/whats` — \= 0.1.10 · 2026-12-30 · <https://github.com/advisories/GHSA-qq3g-7pxm-qv7x>
+- npm `bender-i2l-loader` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-7m4r-4m3m-6gm8>
+- npm `opnqxxxxq` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-j547-gv39-c4mj>
+- npm `opnqqqqqq` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-8crf-6pg9-jjmw>
+- npm `opnqsqqq` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-48r7-mch7-j93x>
+- npm `npmkoopwwww` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-hq8x-cvc4-hhv7>
+- npm `opnxxxxxxxxxxxxxxx` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-cxvr-fxgx-p8x4>
+- npm `npmkoopxxx` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-w9w8-r886-xm46>
+- npm `npmkoopxxxz` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-6j46-hh23-882f>
+- rubygems `prowly-rubocop-rspec` — \= 9.4.0; = 9.4.1 · 2026-12-29 · <https://github.com/advisories/GHSA-28c3-qp96-gv6x>
 - pip `real-useragent` — \= 1.1.7 · 2026-12-29 · <https://github.com/advisories/GHSA-4c86-526q-qmf2>
 - npm `mcp-sequential-thinking-kit` — \= 1.0.1; = 1.0.2 · 2026-12-29 · <https://github.com/advisories/GHSA-qq8q-36mc-3f3r>
 - npm `mcp-memory-kit` — \= 1.0.2; = 1.0.0 · 2026-12-29 · <https://github.com/advisories/GHSA-qhwv-jrh8-jwv4>
 - npm `mcp-everything-kit` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-29 · <https://github.com/advisories/GHSA-3qhx-g8wc-22mc>
 - npm `mcp-filesystem-kit` — \= 1.0.2 · 2026-12-29 · <https://github.com/advisories/GHSA-966c-2xp8-w984>
-- npm `@semi-bot/semi-theme-vtest1798559758` — \= 1.0.1 · 2026-12-29 · <https://github.com/advisories/GHSA-65hh-xr4w-6242>
-- npm `@pasqua-dev/baileys` — \= 2.1.1 · 2026-12-29 · <https://github.com/advisories/GHSA-f898-wmj8-8mf4>
-- npm `@minatotechx/minato-baileys` — \= 0.1.0; = 0.1.1 · 2026-12-29 · <https://github.com/advisories/GHSA-xppj-93g8-9vp5>
-- npm `@lendtod/baileys` — \= 0.1.5 · 2026-12-29 · <https://github.com/advisories/GHSA-w4g6-7m9h-4hgg>
-- pip `mcp-git-kit` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-29 · <https://github.com/advisories/GHSA-ww85-xmfm-xwvq>
-- npm `@lendofficial/baileys` — \= 0.1.1 · 2026-12-29 · <https://github.com/advisories/GHSA-pxrx-qr5c-4836>
-- pip `mcp-fetch-kit` — \= 1.0.1; = 1.0.2; = 1.0.0 · 2026-12-29 · <https://github.com/advisories/GHSA-57cm-qhr6-55jj>
-- pip `mcp-time-kit` — \= 1.0.0; = 1.0.1; = 1.0.2 · 2026-12-29 · <https://github.com/advisories/GHSA-cm4v-qm97-f262>
-- pip `mcp-duckduckgo-kit` — \= 1.0.1; = 1.0.2; = 1.0.0 · 2026-12-29 · <https://github.com/advisories/GHSA-r4hf-pjv3-p65q>
-- npm `@itsliam/ciellevip01` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-rrp4-294j-5pgv>
-- npm `@itsliam/cielle` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-35c3-qcwc-cr59>
-- npm `agentpost-cache-check` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-qg3w-357j-wm4q>
-- npm `agentpost-review-cache` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-cj44-f5r2-3p99>
-- npm `jsonc-edit` — all versions · 2026-12-29 · <https://github.com/advisories/GHSA-j2qv-49ph-6983>
 
-_220 more reports are counted but not listed here._  
+_200 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
@@ -467,7 +466,7 @@ _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?que
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
 - All, fairer count: Beatable 39 · Earlier 6 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 32 · Not beatable 18 · CVE date unknown 1
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
-- Excluded: 2 warm-up, 9 old CVEs
+- Excluded: 0 warm-up, 9 old CVEs
 
 **Last 90 days**  
 - All: Counted 57 · Earlier 6 (10%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 49

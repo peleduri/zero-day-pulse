@@ -1,67 +1,41 @@
 {
-  "generated": "2026-12-29T23:34:03.735554+00:00",
+  "generated": "2026-12-30T06:15:12.238730+00:00",
   "total": 31,
-  "exploited_now": 16,
-  "kev": 9,
+  "exploited_now": 11,
+  "kev": 6,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 11,
+  "zero_day": 9,
   "high_epss": 3,
-  "my_stack": 5,
-  "run_id": "52637476762",
+  "my_stack": 8,
+  "run_id": "52692833100",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-161211",
-      "title": "CVE-2026-161211 \u2014 Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
-      "kev_date_added": "2026-12-29",
-      "kev_due_date": "2027-01-01",
-      "kev_ransomware": false
-    },
-    {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-161314",
-      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
-      "link": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
+      "cve": "CVE-2026-161292",
+      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
       "stack_match": [
         "node.js"
       ]
     },
     {
       "kind": "new_stack_hit",
-      "cve": "CVE-2026-161315",
-      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
-      "link": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
+      "cve": "CVE-2026-161970",
+      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+      "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+      "stack_match": [
+        "node.js",
+        "windows"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-162207",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
       "stack_match": [
         "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-161316",
-      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
-      "link": "https://github.com/advisories/GHSA-x728-49rf-gm68",
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-161964",
-      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
-      "link": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
-      "stack_match": [
-        "docker"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-73246",
-      "title": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
-      "link": "https://github.com/advisories/GHSA-m65f-q5gj-hg46",
-      "stack_match": [
-        "docker"
       ]
     }
   ],
@@ -138,27 +112,12 @@
       "also": []
     },
     {
-      "kind": "wa",
-      "company": "Osaic Wealth, Inc.",
-      "title": "Osaic Wealth, Inc.: 55,131 Washington residents affected",
-      "detail": "Breach notice, counts Washington residents only \u00b7 Cyberattack \u00b7 breach dated 2026-11-01 to 2026-11-09",
-      "link": "https://www.atg.wa.gov/data-breach-notifications",
-      "published": "2026-11-30T00:00:00+00:00",
-      "source": "Washington State Attorney General's Office",
-      "record": "wa:26637",
-      "washington_residents": 55131,
-      "also": []
-    },
-    {
-      "kind": "wa",
-      "company": "Giftly Inc.",
-      "title": "Giftly Inc.: 2,139 Washington residents affected",
-      "detail": "Breach notice, counts Washington residents only \u00b7 Cyberattack \u00b7 breach dated 2026-08-08 to 2026-08-09",
-      "link": "https://www.atg.wa.gov/data-breach-notifications",
-      "published": "2026-11-30T00:00:00+00:00",
-      "source": "Washington State Attorney General's Office",
-      "record": "wa:26638",
-      "washington_residents": 2139,
+      "kind": "news",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "published": "2026-12-30T02:38:42+00:00",
+      "source": "The Hacker News Security",
       "also": []
     },
     {
@@ -210,33 +169,6 @@
       "published": "2026-12-29T08:22:46+00:00",
       "source": "SecurityWeek",
       "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-      "published": "2026-12-29T04:07:44+00:00",
-      "source": "The Hacker News Security",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-      "published": "2026-12-29T03:48:40+00:00",
-      "source": "The Hacker News Security",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-      "published": "2026-12-29T03:17:05+00:00",
-      "source": "The Hacker News Security",
-      "also": []
     }
   ],
   "campaigns": [
@@ -262,60 +194,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "CVE-2026-152654",
-      "title": "CVE-2026-152654 \u2014 SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "summary": "Vendor: SonicWall | Product: SMA1000 Appliances. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-      "published": "2026-12-28",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-152654"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-28",
-      "kev_due_date": "2026-12-31",
-      "kev_vendor": "SonicWall",
-      "kev_product": "SMA1000 Appliances",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-          "cve_ids": [
-            "CVE-2026-152654"
-          ]
-        }
-      ],
-      "epss": 0.02665,
-      "epss_percentile": 0.86638,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "SonicWall SMA1000",
-          "affected": "12.4.3-03670 (platform-hotfix) and older versions",
-          "fixed": "",
-          "cve": "CVE-2026-152654"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
     {
       "id": "CVE-2026-52728",
       "title": "CVE-2026-52728 \u2014 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
@@ -366,67 +244,6 @@
         "exploitation": "active",
         "automatable": "no",
         "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-155261",
-      "title": "CVE-2026-155261 \u2014 Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-      "summary": "Vendor: Rocket Software | Product: Rocket Terminal Emulator. Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
-      "published": "2026-12-28",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-155261"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-28",
-      "kev_due_date": "2026-12-31",
-      "kev_vendor": "Rocket Software",
-      "kev_product": "Rocket Terminal Emulator",
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
-          "cve_ids": [
-            "CVE-2026-155261"
-          ]
-        }
-      ],
-      "epss": 0.01396,
-      "epss_percentile": 0.74061,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web)",
-          "affected": ">= 10, < 10.3.1.5",
-          "fixed": "10.3.1.5",
-          "cve": "CVE-2026-155261"
-        },
-        {
-          "ecosystem": "",
-          "name": "Rocket Software Rocket Web Deployment Manager (WDM)",
-          "affected": ">= 10, < 10.3.1.5",
-          "fixed": "10.3.1.5",
-          "cve": "CVE-2026-155261"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "partial"
       },
       "exploited_now": true,
       "stack_match": []
@@ -804,8 +621,16 @@
           "cve_ids": [
             "CVE-2020-15175"
           ]
+        },
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+          "cve_ids": [
+            "CVE-2020-15175"
+          ]
         }
       ],
+      "exploited_now": true,
       "epss": 0.69859,
       "epss_percentile": 0.99401,
       "packages": [
@@ -822,7 +647,6 @@
         "automatable": "no",
         "technical_impact": "total"
       },
-      "exploited_now": true,
       "stack_match": []
     },
     {
@@ -862,67 +686,6 @@
       ],
       "epss": null,
       "epss_percentile": null,
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-139968",
-      "title": "CVE-2026-139968 \u2014 Six Apart Movable Type Code Injection Vulnerability",
-      "summary": "Vendor: Six Apart | Product: Movable Type. Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2026-12-31)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
-      "published": "2026-12-28",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-139968"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-28",
-      "kev_due_date": "2026-12-31",
-      "kev_vendor": "Six Apart",
-      "kev_product": "Movable Type",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
-          "cve_ids": [
-            "CVE-2026-139968"
-          ]
-        }
-      ],
-      "epss": 0.08812,
-      "epss_percentile": 0.95464,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.3; 9.0.13; 8.8.9",
-          "cve": "CVE-2026-139968"
-        },
-        {
-          "ecosystem": "",
-          "name": "Six Apart Ltd. Movable Type Advanced",
-          "affected": "all versions except the fixed ones",
-          "fixed": "9.3.3; 9.0.13; 8.8.9",
-          "cve": "CVE-2026-139968"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
       "exploited_now": true,
       "stack_match": []
     },
@@ -1118,51 +881,29 @@
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-      "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-      "summary": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.\n\n\"Exploitation of the zero-day vulnerability published yesterday has now been observed in some unpatched self-hosted instances,\" the company said in an update. \"Hosted instances are all patched and show no evidence of",
-      "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-      "published": "2026-12-29T04:18:04+00:00",
-      "source": "The Hacker News Security",
+      "id": "CVE-2026-162169",
+      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
+      "summary": "### Summary\n\nVite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect.\n\n### Details\n\n## Affected target\n\n- Package: `vite-plus`\n- Tested version: `1.6.0`\n- Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06`\n- Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0`\n- Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf`\n- Platform: macOS Darwin 25.6.0 arm64 with Zsh completion\n\nThe complete vulnerable source path has no diff between v1.6.0 and current main `380ddeafb9e1c833a1285ed9705afb533c7a7fbf`. Only 1.6.0 is entered as affected because that is the released version tested end to end. No patched version is known.\n\n## Preconditions\n\nDynamic shell completion is enabled, the victim clones an attacker-controlled repository containing the two force-added files shown in the proof, and the victim presses Tab after `vp run` or requests task completion through `vpr`. No dependency installation, lifecycle script, task execution, or Enter key is required.\n\n## Root cause at v1.6.0\n\n1. `crates/vp_global_cli/src/cli.rs:180-185` assigns `run_tasks_completions` to `vp run` arguments.\n2. `crates/vp_global_cli/src/cli.rs:642-657` calls `commands::delegate::execute_output(cwd, \"run\", &[])` during completion.\n3. `crates/vp_global_cli/src/commands/delegate.rs:38-47` delegates to the project-local CLI.\n4. `crates/vp_global_cli/src/js_executor.rs:363-395` starts Node for the resolved entry point.\n5. `crates/vp_global_cli/src/js_executor.rs:423",
+      "link": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+      "published": "2026-12-29T23:54:58Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "news",
-        "zeroday"
+        "github",
+        "advisories",
+        "oss"
       ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
+      "cve_ids": [
+        "CVE-2026-162169"
+      ],
+      "packages": [
         {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-          "cve_ids": []
+          "ecosystem": "npm",
+          "name": "vite-plus",
+          "affected": ">= 0.1.15, <= 1.11.0",
+          "fixed": "1.11.1",
+          "cve": "CVE-2026-162169"
         }
       ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
-      "summary": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks.\n\nThe bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server.\n\nThe only release with",
-      "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-      "published": "2026-12-29T03:01:25+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
@@ -1175,47 +916,20 @@
       "is_priority_product": false,
       "sources": [
         {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-      "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
-      "summary": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.\n\nThe theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted.\n\nThe service stores secrets that",
-      "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-      "published": "2026-12-29T03:48:40+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-          "cve_ids": []
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+          "cve_ids": [
+            "CVE-2026-162169"
+          ]
         }
       ],
       "epss": null,
       "epss_percentile": null,
+      "ssvc": {
+        "exploitation": "poc",
+        "automatable": "no",
+        "technical_impact": "total"
+      },
       "exploited_now": false,
       "stack_match": []
     },
@@ -1320,6 +1034,277 @@
       "epss_percentile": null,
       "exploited_now": false,
       "stack_match": []
+    },
+    {
+      "id": "CVE-2026-162104",
+      "title": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+      "summary": "With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it\u2019s in and run as code.\n\nThe same problem affects scripts (`minifyJS`) and style sheets (`minifyCSS`) in unencoded `srcdoc` attributes, where it can add markup that runs scripts without user interaction, and `style` attributes (`minifyCSS`), where it can add styles. These affect `html-minifier` from 5.0.0 and `html-minifier-next` (`srcdoc` scripts from 1.4.x, the others from 4.x), but not `html-minifier-terser`.\n\nUpdate to `html-minifier` 5.6.3. `html-minifier-next` is deprecated and will not get a fix; switch to `html-minifier`, which continues it. If you can\u2019t update or switch, disable `minifyJS` and `minifyCSS`.\n\nThe original report follows. It covers event handlers in 5.6.2 only; see above for the full scope and the affected versions. Don\u2019t use the fix it suggests, as it breaks encoded event handlers when `minifyJS` is off.\n\nOriginal report:\n\n## Summary\nWith `minifyJS: true`, a string escape such as `\\u0026` in an inline event handler is written back as a plain `&`. The browser then reads the text after it as a character reference. `\\u0026#34;` becomes `&#34;`, which is a double quote, and it ends the JavaScript string. Markup that was harmless before minification then runs script.\n\n## Reproduce\n```js\nimport { minify } from 'html-minifier'; // 5.6.2\n\nconst html = `<button onclick=\"f('\\\\u0026#34;);document.title=1337//')\">x</button>`;\nconsole.log(await minify(html, { minifyJS: true }));\n// <button onclick='f(\"&#34;);document.title=1337//\")'>x</button>\n```\n\nClicking the button in a real browser (Playwright's browser, one run each):\n\n| Page | `document.title` after the click | Argument that `f` received |\n|---|---|---|\n| Before minification | unchanged | the full text |\n| After minification | `1337` | empty string |\n\nThe same happens when t",
+      "link": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+      "published": "2026-12-30T00:51:28Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162104"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "html-minifier",
+          "affected": ">= 0.6.0, <= 5.6.2",
+          "fixed": "5.6.3",
+          "cve": "CVE-2026-162104"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "html-minifier-next",
+          "affected": "<= 9.1.4",
+          "fixed": "",
+          "cve": "CVE-2026-162104"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "html-minifier-terser",
+          "affected": "<= 8.0.0",
+          "fixed": "",
+          "cve": "CVE-2026-162104"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+          "cve_ids": [
+            "CVE-2026-162104"
+          ]
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-161285",
+      "title": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs",
+      "summary": "### Summary\nnode-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#7 data in a PKCS#12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#12 certificate bag. A MAC or signature could then match although the parsed data differs from what was authenticated. Fixed in node-forge 1.4.6.\n\n### Details\n`asn1.fromDer()` returns a BMPString as a string of 16-bit characters. The places above used the value as a binary string, with one byte per character, without checking its type. The hash functions read each character as one byte: depending on its position, the high bits of a character above 0xFF are dropped or change the preceding byte. The parsers see the whole character. So a value with such characters can have the same hash as the original bytes and still be parsed as something else.\n\n- `pkcs12.pkcs12FromAsn1()` joined the chunks of constructed PKCS#7 data without checking their types, before the MAC check.\n- `pki.certificateExtensionFromAsn1()`, used for certificates and CSRs, didn't check the type of the extension value.\n- The validator for PKCS#12 certificate bags used `asn1.Class.OCTETSTRING`, which is undefined, instead of `asn1.Type.OCTETSTRING`, so the type of the certificate wasn't checked.\n\nThe fix checks the types in all three places.\n\n### Patches\nFixed in node-forge 1.4.6.\n\n### Workarounds\nNone. Avoid loading PKCS#12 files from untrusted sources, and don't copy extensions from CSRs into certificates.\n\n### Related\n- RFC 5280, section 4.1 (extnValue is an OCTET STRING): https://www.rfc-editor.org/rfc/rfc5280#section-4.1\n- RFC 7292, section 4.2.3 (CertBag): https://www.rfc-editor.org/rfc/rfc7292#section-4.2.3\n- ITU-T X.690, section 8.7.3.2 (segments of a constructed OCTET STRING): https://www.itu.int/rec/T-REC-X.690\n\n### Proof of concept\nThe submitted PoC is in tests/pocs/ghsa-gf9w-p28v-g2cc.js. It covers all three cases. Regression tests are in tests/unit/pkcs12.js and tests/unit/x509",
+      "link": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+      "published": "2026-12-30T00:48:15Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-161285"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "affected": "<= 1.4.5",
+          "fixed": "1.4.6",
+          "cve": "CVE-2026-161285"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+          "cve_ids": [
+            "CVE-2026-161285"
+          ]
+        }
+      ],
+      "epss": 0.00189,
+      "epss_percentile": 0.08357,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-162207",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "summary": "### Summary\n\nUnder default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k < len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_LENGTH = 65,536` and `braceExpandMax = 100,000`) synchronously blocks the Node.js event loop for `3,762.8 ms` (`40.7x` slower than `noext: true`), exceeds `cacheMaxEntryWeight` so every repeated `minimatch()` call pays the full stall again, and scales by `~2x` per `+6` bytes (`d`) and superlinearly in `M`.\n\n### Details\n\n- **Tested version & commit**: `v11.0.23` (`main` commit `678d0729db75fa603e4b59f804aa92dcc48210b8`)\n- **Installation method**: Upstream source clone tested with `tsx` on Node.js `v20.16.0` (runtime dependencies installed via `npm install --omit=dev --ignore-scripts`)\n- **Deployment context**: Library (`minimatch`); affects any Node.js process compiling untrusted glob patterns via `minimatch()`, `minimatch.filter()`, or `new Minimatch()`\n- **Authentication mode & relevant config (secrets redacted)**: N/A (in-process glob-matching library)\n- **Default settings vs. opt-in features**: Affects **default settings** (`optimizationLevel: 1`, `noext: false`, `braceExpandMax: 100_000`, `MAX_PATTERN_LENGTH: 65_536`); requires no non-default options\n- **Affected files & symbols**:\n  - `src/index.ts` \u2014 `Minimatch.mergeRows()` (lines `1134\u20131190`, specifically line `1186`)\n  - `src/index.ts` \u2014 `Minimatch.#mergeKeys()` (lines `1197\u20131239`)\n\nVulnerable snippet (`src/index.ts:1161-1188`):\n```ts\n        const drop = new Set<number>()\n        for (const g of groups.values()) {\n          if (g.length < 2) continue\n          const [first, ...rest] = g as [number, ...number[]]\n          const alts = g.map(i => this.globParts[i]![k]!)\n          const glob = `@(${alts.join('|')}",
+      "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+      "published": "2026-12-30T00:40:10Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162207"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "minimatch",
+          "affected": ">= 11.0.0, < 11.0.25",
+          "fixed": "11.0.25",
+          "cve": "CVE-2026-162207"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+          "cve_ids": [
+            "CVE-2026-162207"
+          ]
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-161970",
+      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+      "summary": "### Summary\n\nWhen packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded into a drive-relative or absolute Windows drive path (`c:sample.txt`, `c:/`, or `c:/inside.txt`) in both async `create()` and sync `createSync()`.\n\n### Details\n\n- **Tested version & commit**: `v8.2.0` (`main` commit `b7e0c434597141493aa57eaba10361720e3fb355`, matching latest GitHub release and npm `tar@8.2.0`)\n- **Installation method**: Unmodified upstream `main` source executed directly with Node.js `v24.22.1` (`--experimental-transform-types` with a `.js`\u2192`.ts` ESM resolve hook; no repository modifications)\n- **Deployment context**: Archive creation via `create()`, `createSync()`, `replace()`, `update()`, or `Pack` on Windows (or any caller specifying `platform: 'win32'`)\n- **Authentication mode & relevant config (secrets redacted)**: N/A (library API; no authentication)\n- **Default settings vs. opt-in features**: Affects default settings on Windows (`preservePaths: false`, `platform: 'win32'`); reproducible on POSIX by explicitly passing `platform: 'win32'`. Triggered when the drive-prefixed entry is passed as a top-level path (e.g., `c\\uf03a`, `c\\uf03a/inside.txt`, `c\\uf03asample.txt`, or via `readdir()` entries); packing `'.'` prefixes `'./'` so `win32Root()` does not match.\n- **Affected files & symbols**:\n  - `src/pack.ts` \u2014 `PackBase.#finish()` (lines `472\u2013494`; specifically lines `479\u2013486`)\n  - `src/winchars.ts` \u2014 `decode()` (lines `15\u201316`)\n\nVulnerable snippet (`src/pack.ts:479-493`):\n```ts\n    const [root, stripped] = opt.preservePaths\n      ? ['', entry.path]\n      : stripAbsolutePath(entry.path)\n    entry.path = stripped\n    if (fromPath) {\n      if (win32) en",
+      "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+      "published": "2026-12-30T00:37:53Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-161970"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "tar",
+          "affected": "<= 8.2.0",
+          "fixed": "8.2.1",
+          "cve": "CVE-2026-161970"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+          "cve_ids": [
+            "CVE-2026-161970"
+          ]
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "node.js",
+        "windows"
+      ]
+    },
+    {
+      "id": "CVE-2026-161292",
+      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "summary": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000).\n\n### Details\nThree places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound:\n\n- PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is compared, so the file doesn't need to match the application's password.\n- PBES2 (`lib/pbe.js`, `getCipherForPBES2`): up to 2^31-1 iterations of PBKDF2, which runs in pure JavaScript on this path even in Node.js.\n- PKCS#12 PBE (`lib/pbe.js`, `getCipherForPKCS12PBE`): up to 2^31-1 iterations, run twice (key and IV).\n\nThese are reached by `pkcs12.pkcs12FromAsn1()` (MAC and encrypted bags), `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for \"ENCRYPTED PRIVATE KEY\" PEM. In our tests a million PBKDF2-HMAC-SHA256 iterations take about 5 s, so 2^31-1 iterations take hours, and the event loop is blocked for all of it.\n\nnode-forge 1.4.5 adds `forge.pbe.maxIterations`, default 1,000,000, and rejects larger counts read from PKCS#12 MACs and PBES2 / PKCS#12 PBE parameters before any key derivation. PKCS#12 MAC counts above 2^53-1 are always rejected. Counts chosen when encrypting are not limited. Files from common tools use far fewer iterations (OpenSSL 3 and forge default to 2048); applications that need more can raise the setting.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Wo",
+      "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+      "published": "2026-12-29T23:34:25Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-161292"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "node-forge",
+          "affected": "<= 1.4.4",
+          "fixed": "1.4.5",
+          "cve": "CVE-2026-161292"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+          "cve_ids": [
+            "CVE-2026-161292"
+          ]
+        }
+      ],
+      "epss": 0.00724,
+      "epss_percentile": 0.55751,
+      "ssvc": {
+        "exploitation": "poc",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": [
+        "node.js"
+      ]
     },
     {
       "id": "CVE-2026-161308",
