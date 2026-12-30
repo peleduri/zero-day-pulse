@@ -2,18 +2,72 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-30 14:19 UTC &nbsp;|&nbsp; **Total:** 25 &nbsp;|&nbsp; 🔴 KEV: 5 &nbsp;|&nbsp; 📈 High EPSS: 2 &nbsp;|&nbsp; 🟠 Zero-Day: 5 &nbsp;|&nbsp; 🟡 High: 14 &nbsp;|&nbsp; 🎯 My Stack: 8 &nbsp;|&nbsp; 🏴 Breaches: 11
+> **Generated:** 2026-12-30 21:20 UTC &nbsp;|&nbsp; **Total:** 29 &nbsp;|&nbsp; 🔴 KEV: 14 &nbsp;|&nbsp; 📈 High EPSS: 3 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 13 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 10
 
 ---
 
-## 🔥 Exploited now (8)
+## 🔥 Exploited now (16)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — CVE-2026-52728 — pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability
+### 1. 🔴 CISA KEV — Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds
+
+**CVE:** `CVE-2026-19490` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 74.2% (percentile 100%)
+**KEV:** in catalog, due 2026-09-12 (⏰ overdue by 109 days) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** NetScaler ADC: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed · NetScaler Gateway: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed
+**Reference:** <https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html>
+
+> A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 \(CVSS score: 9.3\), an authentication bypass vulnerability that was patched by
+
+---
+
+### 2. 🔴 CISA KEV — CVE-2026-107105 — Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
+
+**CVE:** `CVE-2026-107105` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.8% (percentile 58%)
+**KEV:** in catalog, due 2027-01-02 (3 days left)
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
+**CISA SSVC:** exploitation active · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-107105>
+
+> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can…
+
+---
+
+### 3. 🔴 CISA KEV — CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability
+
+**CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 1.3% (percentile 71%)
+**KEV:** in catalog, due 2027-01-02 (3 days left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable no · technical impact total
+**Affected / Fixed (check your version):** VMware vCenter: 9.0.x.x → no fixed version listed · VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n \(by branch\) · VMware Cloud Foundation \(vCenter\): 5.x → no fixed version listed · 2 more in the advisory
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-149566>
+
+> Vendor: Broadcom \| Product: VMware vCenter. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing…
+
+---
+
+### 4. 🔴 CISA KEV — CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability
+
+**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.8% (percentile 59%)
+**KEV:** in catalog, due 2027-01-02 (3 days left)
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
+**CISA SSVC:** exploitation active · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-107101>
+
+> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403. Required action: Appl…
+
+---
+
+### 5. 🔴 CISA KEV — CVE-2026-52728 — pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability
 
 **CVE:** `CVE-2026-52728` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.7% (percentile 54%)
+**EPSS:** 2.1% (percentile 83%)
 **KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** pluginsGLPI genericobject: &gt;= 2.12.0, &lt; 2.14.15 → fixed in 2.14.15
@@ -23,7 +77,73 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 2. 🔴 CISA KEV — brotlic-sys has out-of-bounds write in bundled brotli C decoder
+### 6. 🔴 CISA KEV — CVE-2026-13403 — Trellix HX Console Server-Side Request Forgery Vulnerability
+
+**CVE:** `CVE-2026-13403` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.7% (percentile 54%)
+**KEV:** in catalog, due 2027-01-02 (3 days left) · 🔎 CISA asks to check for compromise
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-13403>
+
+> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Requ…
+
+---
+
+### 7. 🔴 CISA KEV — CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability
+
+**CVE:** `CVE-2026-94182` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.8% (percentile 57%)
+**KEV:** in catalog, due 2027-01-02 (3 days left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** PaperCut NG/MF: &gt;= 26.0.0, &lt; 26.0.7; &lt; 25.0.14 → fixed in 26.0.7; 25.0.14 \(by branch\)
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-94182>
+
+> Vendor: PaperCut \| Product: PaperCut NG/MF. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-…
+
+---
+
+### 8. 🔴 CISA KEV — CVE-2026-160616 — PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability
+
+**CVE:** `CVE-2026-160616` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.5% (percentile 47%)
+**KEV:** in catalog, due 2027-01-13 (14 days left)
+**CISA SSVC:** exploitation active · automatable no · technical impact partial
+**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160616>
+
+> Vendor: PaperCut \| Product: PaperCut NG/MF. PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Upda…
+
+---
+
+### 9. 🔴 CISA KEV — CVE-2026-160618 — PaperCut MF External Control of File Name or Path Vulnerability
+
+**CVE:** `CVE-2026-160618` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.6% (percentile 51%)
+**KEV:** in catalog, due 2027-01-13 (14 days left)
+**CISA SSVC:** exploitation active · automatable no · technical impact partial
+**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160618>
+
+> Vendor: PaperCut \| Product: NG/MF. PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Ri…
+
+---
+
+### 10. 🔴 CISA KEV — CVE-2026-160619 — PaperCut MF Deserialization of Untrusted Data Vulnerability
+
+**CVE:** `CVE-2026-160619` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 1.5% (percentile 76%)
+**KEV:** in catalog, due 2027-01-02 (3 days left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable yes · technical impact total
+**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160619>
+
+> Vendor: PaperCut \| Product: MF. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on…
+
+---
+
+### 11. 🔴 CISA KEV — brotlic-sys has out-of-bounds write in bundled brotli C decoder
 
 **CVE:** `CVE-2026-111497` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 100.0% (percentile 100%)
@@ -37,10 +157,10 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 3. 🔴 CISA KEV — CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability
+### 12. 🔴 CISA KEV — CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability
 
 **CVE:** `CVE-2026-161211` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 3.0% (percentile 88%)
+**EPSS:** 6.3% (percentile 94%)
 **KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** validator: &lt; 26.12.22 → fixed in 26.12.22 · nu.validator validator: &lt; 26.12.22 → fixed in 26.12.22 · validator vnu-jar: &lt; 26.12.22 → fixed in 26.12.22
@@ -50,10 +170,10 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 4. 🔴 CISA KEV — CVE-2020-15175 — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability
+### 13. 🔴 CISA KEV — CVE-2020-15175 — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability
 
 **CVE:** `CVE-2020-15175` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 69.9% (percentile 99%)
+**EPSS:** 69.8% (percentile 99%)
 **Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html>
 **KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
@@ -64,7 +184,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 5. 🔴 CISA KEV — CVE-2026-149358 — CAREL boss Supervisors Use of Weak Credentials Vulnerability
+### 14. 🔴 CISA KEV — CVE-2026-149358 — CAREL boss Supervisors Use of Weak Credentials Vulnerability
 
 **CVE:** `CVE-2026-149358` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-29
 **KEV:** in catalog, due 2027-01-01 (2 days left) · 🔎 CISA asks to check for compromise
@@ -74,7 +194,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 6. 🟠 Zero-Day — Critical ByteDance AI Agent Vulnerability Exploited in Attacks
+### 15. 🟠 Zero-Day — Critical ByteDance AI Agent Vulnerability Exploited in Attacks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-30
 **Reference:** <https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/>
@@ -83,46 +203,38 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 7. 🟠 Zero-Day — PaperCut patches seven flaws exploited in zero-day attacks
+### 16. 🟡 High Severity — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-29
-**Reference:** <https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-30
+**Reference:** <https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/>
 
-> PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. \[...\]
+> The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .
 
 ---
 
-### 8. 🟠 Zero-Day — Hackers exploit critical RCE flaw in ByteDance AI agent
+## ⚡ Changed since last run (2)
 
-**CVE:** `CVE-2026-81735` &nbsp;|&nbsp; **Source:** Bleeping Computer &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.5% (percentile 47%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
-**Reference:** <https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/>
-
-> A critical vulnerability \(CVE-2026-81735\) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. \[...\]
+- 🔴 CVE-2026-107101 entered KEV \(due 2027-01-02\) — CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability <https://nvd.nist.gov/vuln/detail/CVE-2026-107101>
+- 📈 CVE-2026-149407 EPSS 1% → 15% \(crossed 10%\)
 
 ---
 
 ## 🎯 My Stack Highlights
 
 - 🟡 High Severity — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys — `CVE-2026-161292` — EPSS 1% — `node.js`
-- 🟡 High Severity — Forge: TLS crash on resuming a session whose handshake did not complete — `CVE-2026-161314` — EPSS 1% — `node.js`
-- 🟡 High Severity — Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV — `CVE-2026-161315` — EPSS 1% — `node.js`
-- 🟡 High Severity — Kestra: Unauthenticated management \`/worker\` endpoint exposes live task configuration and plaintext credentials — `CVE-2026-73246` — EPSS <1% — `docker`
-- 🟡 High Severity — Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty — `CVE-2026-161316` — EPSS <1% — `node.js`
-- 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation — `CVE-2026-162207` — EPSS n/a — `node.js`
-- 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\) — `CVE-2026-161970` — EPSS n/a — `node.js`, `windows`
-- ⚪ Info — LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner — `CVE-2026-161964` — EPSS n/a — `docker`
+- 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation — `CVE-2026-162207` — EPSS 1% — `node.js`
+- 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\) — `CVE-2026-161970` — EPSS <1% — `node.js`, `windows`
 
 ---
 
-## 📋 New advisories (17)
+## 📋 New advisories (13)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 9. 🟠 Zero-Day — Vite+: Repository-controlled vite-plus package executes during shell completion
+### 17. 🟠 Zero-Day — Vite+: Repository-controlled vite-plus package executes during shell completion
 
 **CVE:** `CVE-2026-162169` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
+**EPSS:** 0.3% (percentile 17%)
 **CISA SSVC:** exploitation poc · automatable no · technical impact total
 **Affected / Fixed (check your version):** npm vite-plus: &gt;= 0.1.15, &lt;= 1.11.0 → fixed in 1.11.1
 **Reference:** <https://github.com/advisories/GHSA-h9gv-f842-2hfx>
@@ -131,18 +243,59 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 10. 🟠 Zero-Day — 0day Rubbish batch 22 - 6 advisories \(2 unauthenticated\) in closed-source products
+### 18. 🟡 High Severity — ws: DoS via uncaught TypeError when parsing WebSocket frames
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** Full Disclosure &nbsp;|&nbsp; **Published:** 2026-12-29
-**Reference:** <https://seclists.org/fulldisclosure/2026/Dec/88>
+**CVE:** `CVE-2026-162252` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.7% (percentile 54%)
+**CISA SSVC:** exploitation poc · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** npm ws: &gt;= 5.0.0, &lt; 5.2.9 → fixed in 5.2.9 · npm ws: &gt;= 6.0.0, &lt; 6.2.8 → fixed in 6.2.8 · npm ws: &gt;= 7.0.0, &lt; 7.5.15 → fixed in 7.5.15 · 1 more in the advisory
+**Reference:** <https://github.com/advisories/GHSA-w7p6-25gg-jppr>
 
-> Posted by disclosure via Fulldisclosure on Dec 29 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. Oracle Enterprise Manager Ops Center - CVSS 9.8 unauthenticated JSP write into the runtime webroot through the OCDoctor ECUpload handler, root command execution https:​//0day-rubbish.com/blog…
+> Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught \`TypeError\`. Proof of concept \`\`\`js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer\({ perMessageDeflate: true, port: 0 }\); wss.on\('connection', function \(ws\) { ws.on\('error', console.e…
 
 ---
 
-### 11. 🟡 High Severity — HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values
+### 19. 🟡 High Severity — Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set
+
+**CVE:** `CVE-2026-162277` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.5% (percentile 43%)
+**CISA SSVC:** exploitation none · automatable no · technical impact partial
+**Affected / Fixed (check your version):** npm glob: &gt;= 14.0.6, &lt; 14.0.8 → fixed in 14.0.8 · npm glob: &gt;= 15.0.0, &lt; 15.0.1 → fixed in 15.0.1
+**Reference:** <https://github.com/advisories/GHSA-hp5p-9wvv-f553>
+
+> Summary The fix for GHSA-c6wh-w8c3-cv3g \(CVE-2026-144291\) is incomplete when \`windowsPathsNoEscape\` \(or \`allowWindowsEscape: false\`\) is set. An absolute \`ignore\` pattern is still silently dropped when the \`root\`/\`cwd\` path contains braces, so the excluded file is returned. \`src/ignore.ts\` now escapes the root with \`escape\(root, { magicalBraces: true, windowsPathsNoEscape }\)\`. In \`windowsPathsNoEsc…
+
+---
+
+### 20. 🟡 High Severity — AVideo has an incomplete fix for CVE-2026-45578: \`execAsync\(\)\` re-wrapping in \`sh -c "…"\`
+
+**CVE:** `CVE-2026-64625` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.4% (percentile 30%)
+**CISA SSVC:** exploitation none · automatable yes · technical impact total
+**Affected / Fixed (check your version):** composer wwbn/avideo: &lt;= 29.0 → fixed in 29.1.0
+**Reference:** <https://github.com/advisories/GHSA-rc5x-vh5v-473f>
+
+> Responsible-disclosure draft — AVideo \*\*Title:\*\* Incomplete fix for CVE-2026-45578: \`execAsync\(\)\` re-wrapping in \`sh -c "…"\` re-enables OS command injection via \`$\(\)\`/backtick despite \`escapeshellarg\(\)\` \*\*Summary\*\* The remediation for CVE-2026-45578 \(GHSA-xw67-cg5f-4m2r\) replaced unsafe single-quote interpolation in \`plugin/Live/on\_publish.php\` with \`escapeshellarg\(\)\` per token — the primitive the…
+
+---
+
+### 21. 🟡 High Severity — Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls
+
+**CVE:** `CVE-2026-162355` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.5% (percentile 46%)
+**CISA SSVC:** exploitation none · automatable no · technical impact total
+**Affected / Fixed (check your version):** Ubiquiti Inc Cloud Keys: &lt; 6.1.13 → fixed in 6.1.13 · Ubiquiti Inc Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13 · Ubiquiti Inc Enterprise Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13 · 9 more in the advisory
+**Reference:** <https://thehackernews.com/2026/12/ubiquiti-patches-critical.html>
+
+> UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 \(CVSS score: 9.6\) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the
+
+---
+
+### 22. 🟡 High Severity — HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values
 
 **CVE:** `CVE-2026-162104` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.4% (percentile 35%)
+**CISA SSVC:** exploitation none · automatable no · technical impact partial
 **Affected / Fixed (check your version):** npm html-minifier: &gt;= 0.6.0, &lt;= 5.6.2 → fixed in 5.6.3 · npm html-minifier-next: &lt;= 9.1.4 → no fixed version listed · npm html-minifier-terser: &lt;= 8.0.0 → no fixed version listed
 **Reference:** <https://github.com/advisories/GHSA-xj2w-hgmw-33h3>
 
@@ -150,7 +303,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 12. 🟡 High Severity — Forge: PKCS#​12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs
+### 23. 🟡 High Severity — Forge: PKCS#​12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs
 
 **CVE:** `CVE-2026-161285` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
 **EPSS:** 0.2% (percentile 8%)
@@ -162,9 +315,11 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 13. 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation
+### 24. 🟡 High Severity — minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation
 
 **CVE:** `CVE-2026-162207` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.7% (percentile 55%)
+**CISA SSVC:** exploitation none · automatable no · technical impact partial
 **My Stack:** `node.js`
 **Affected / Fixed (check your version):** npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25
 **Reference:** <https://github.com/advisories/GHSA-p9q2-3w37-w9wr>
@@ -173,9 +328,11 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 14. 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\)
+### 25. 🟡 High Severity — node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish\(\) via Post-Strip winchars.decode\(\)
 
 **CVE:** `CVE-2026-161970` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
+**EPSS:** 0.3% (percentile 17%)
+**CISA SSVC:** exploitation none · automatable no · technical impact partial
 **My Stack:** `node.js`, `windows`
 **Affected / Fixed (check your version):** npm tar: &lt;= 8.2.0 → fixed in 8.2.1
 **Reference:** <https://github.com/advisories/GHSA-q375-c72j-q2hj>
@@ -184,7 +341,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 15. 🟡 High Severity — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys
+### 26. 🟡 High Severity — Forge: Denial of service via unbounded PBE iteration counts in PKCS#​12 and encrypted private keys
 
 **CVE:** `CVE-2026-161292` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 0.7% (percentile 56%)
@@ -197,7 +354,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 16. 🟡 High Severity — Forge: Incomplete PKCS#​7 padding validation in RC2 decryption
+### 27. 🟡 High Severity — Forge: Incomplete PKCS#​7 padding validation in RC2 decryption
 
 **CVE:** `CVE-2026-161308` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 0.2% (percentile 14%)
@@ -209,9 +366,10 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 17. 🟡 High Severity — OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs
+### 28. 🟡 High Severity — OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs
 
 **CVE:** `CVE-2026-162195` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
+**EPSS:** 0.3% (percentile 18%)
 **Affected / Fixed (check your version):** go go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc: &gt;= 0.5.0, &lt;= 0.23.0 → fixed in 0.24.0 · go go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp: &gt;= 0.2.0-alpha, &lt;= 0.23.0 → fixed in 0.24.0 · go go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc: &gt;= 0.34.0, &lt;= 1.47.0 → fixed in 1.48.0 · 3 more in the advisory
 **Reference:** <https://github.com/advisories/GHSA-g3pw-h497-xqr9>
 
@@ -219,7 +377,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 18. 🟡 High Severity — WooCommerce: Blind SQL Injection in Authenticated Webhook Search API
+### 29. 🟡 High Severity — WooCommerce: Blind SQL Injection in Authenticated Webhook Search API
 
 **CVE:** `CVE-2021-32790` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
 **EPSS:** 1.3% (percentile 71%)
@@ -230,96 +388,9 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 19. 🟡 High Severity — Telegram for iOS 13.5/13.5.1: MP4 reachability and stock-client impact of FFmpeg CVE-2026-131060
+## 🏴 Breach disclosures (10)
 
-**CVE:** `CVE-2026-131060` &nbsp;|&nbsp; **Source:** Full Disclosure &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.5% (percentile 43%)
-**CISA SSVC:** exploitation none · automatable no · technical impact total
-**Affected / Fixed (check your version):** Google Chrome: &gt;= 158.0.8127.36, &lt; 158.0.8127.36 → fixed in 158.0.8127.36
-**Reference:** <https://seclists.org/fulldisclosure/2026/Dec/90>
-
-> Posted by Diaxid on Dec 29 Researcher: Diaxid, independent security researcher Publication date: 29 December 2026 Upstream CVE: CVE-2026-131060 SUMMARY I independently investigated whether the already-public upstream FFmpeg issue CVE-2026-131060 was reachable in Telegram for iOS through a normally received MP4 video. I confirmed the affected code path and reproduced memory corruption in Telegram 1…
-
----
-
-### 20. 🟡 High Severity — Forge: TLS crash on resuming a session whose handshake did not complete
-
-**CVE:** `CVE-2026-161314` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.6% (percentile 48%)
-**CISA SSVC:** exploitation poc · automatable no · technical impact partial
-**My Stack:** `node.js`
-**Affected / Fixed (check your version):** npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5
-**Reference:** <https://github.com/advisories/GHSA-7748-3pxh-4r6r>
-
-> Summary A \`forge.tls\` connection with a \`sessionCache\` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes \`connection.process\(\)\` throw an uncaught \`TypeError\`. A TLS client can use this to terminate a Node.js process that runs a \`forge.tls\` server, before any authentication. Fixed in node-forge 1.4.5. Details \`c.close\(\)\` in \`lib/…
-
----
-
-### 21. 🟡 High Severity — Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV
-
-**CVE:** `CVE-2026-161315` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.6% (percentile 48%)
-**CISA SSVC:** exploitation none · automatable no · technical impact partial
-**My Stack:** `node.js`
-**Affected / Fixed (check your version):** npm node-forge: &gt;= 0.9.1, &lt;= 1.4.4 → fixed in 1.4.5
-**Reference:** <https://github.com/advisories/GHSA-mvv2-m5qf-cfcc>
-
-> Summary A \`forge.tls\` client on a TLS 1.1 connection throws an uncaught \`Error\` from \`connection.process\(\)\` when it receives an encrypted record shorter than 16 bytes, before the record's MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5. Details In TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. \`decrypt…
-
----
-
-### 22. 🟡 High Severity — Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty
-
-**CVE:** `CVE-2026-161316` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.3% (percentile 19%)
-**CISA SSVC:** exploitation poc · automatable no · technical impact partial
-**My Stack:** `node.js`
-**Affected / Fixed (check your version):** npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5
-**Reference:** <https://github.com/advisories/GHSA-x728-49rf-gm68>
-
-> Summary The AES-GCM mode of \`forge.cipher\` accepted an empty IV, and read IVs of unsupported types \(such as arrays of bytes, numbers or \`undefined\`\) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5. Details \`modes.gcm.prototype.start\(\)\` in \`lib/cipherMo…
-
----
-
-### 23. 🟡 High Severity — Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain\(\)
-
-**CVE:** `CVE-2026-161320` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.4% (percentile 33%)
-**CISA SSVC:** exploitation poc · automatable no · technical impact total
-**Affected / Fixed (check your version):** npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5
-**Reference:** <https://github.com/advisories/GHSA-4f2g-8g52-xpr2>
-
-> Summary \`pki.verifyCertificateChain\(\)\` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first \`basicConstraints\` and \`keyUsage\` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a \`pathLenConstraint\`. Fixed in node-forge 1.4.5. Details RFC 5280 section 4.…
-
----
-
-### 24. 🟡 High Severity — Kestra: Unauthenticated management \`/worker\` endpoint exposes live task configuration and plaintext credentials
-
-**CVE:** `CVE-2026-73246` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**EPSS:** 0.4% (percentile 39%)
-**CISA SSVC:** exploitation poc · automatable yes · technical impact partial
-**My Stack:** `docker`
-**Affected / Fixed (check your version):** maven io.kestra:kestra: &gt;= 2.1.0-rc1, &lt; 2.1.3 → fixed in 2.1.3 · maven io.kestra:kestra: &gt;= 2.0.0-rc1, &lt; 2.0.18 → fixed in 2.0.18 · maven io.kestra:kestra: &lt;= 1.3.50 → fixed in 1.3.51
-**Reference:** <https://github.com/advisories/GHSA-m65f-q5gj-hg46>
-
-> Summary Kestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated \`GET /worker\`. This remains unauthenticated when Kestra OSS Basic Auth \(\`kestra.server.basic-auth\`\) is enabled and correctly protects the main API on port 8080. The returned \`Task\` object can include commands, environment variables, HTTP headers, connection d…
-
----
-
-### 25. ⚪ Info — LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner
-
-**CVE:** `CVE-2026-161964` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-29
-**My Stack:** `docker`
-**Affected / Fixed (check your version):** composer librenms/librenms: &lt; 26.11.0 → fixed in 26.11.0
-**Reference:** <https://github.com/advisories/GHSA-c6fm-453r-fqww>
-
-> Summary The device SLAs list view \(includes/html/pages/device/slas.inc.php\) renders the SNMP-sourced IP SLA \`tag\` and \`owner\` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user \(including admins\) who opens that device's SLAs tab. Commit 6782af94 \(PR #​19660\) escaped these fields in the s…
-
----
-
-## 🏴 Breach disclosures (11)
-
-- **🔓 Leak** — Stanley Black &amp; Decker: 4,571,203 accounts leaked — Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more — Have I Been Pwned, 2026-12-23 <https://haveibeenpwned.com/Breach/StanleyBlackAndDecker>
+- **🔓 Leak** — Vail Resorts: 8,945,406 accounts leaked — Breached 2026-12-01 · Dates of birth, Email addresses, Family members' names, Genders +8 more — Have I Been Pwned, 2026-12-30 <https://haveibeenpwned.com/Breach/Vail>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Consumer Portfolio Services, Inc.: 71,185 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 — Washington State Attorney General's Office, 2026-12-18 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
@@ -329,8 +400,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📰 News** — Slovakia confirms cyberattack on government systems — The Record by Recorded Future, 2026-12-30 <https://therecord.media/slovakia-cyberattack-government-office>
 - **📰 News** — ezTaxReturn Data Breach Impacts 2.6 Million People — SecurityWeek, 2026-12-30 <https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/>
 - **📰 News** — Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials — The Hacker News Security, 2026-12-30 <https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html>
-- **📰 News** — Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack — The Hacker News Security, 2026-12-29 <https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html>
-  - Also: Google confirms hackers stole Gemini 4 AI model code in breach — Bleeping Computer, 2026-12-29 <https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/>
 
 ---
 
@@ -343,10 +412,11 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 - Source: Microsoft defender guidance <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
 - Source: FBI FLASH \(PDF\) <https://www.ic3.gov/CSA/2026/261113.pdf>
 - Source: CrowdStrike explainer <https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/>
+- 📰 Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails — Unit 42 \(Palo Alto\), 2026-12-30 <https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/>
 
 ---
 
-## 📦 Malicious packages (235 reports in 7 days)
+## 📦 Malicious packages (248 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -354,7 +424,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | all |
 | --- | --- | --- | --- | --- |
-| 2026-12-30 | 13 | 8 | 0 | 21 |
+| 2026-12-30 | 26 | 8 | 0 | 34 |
 | 2026-12-29 | 65 | 5 | 1 | 71 |
 | 2026-12-28 | 69 | 3 | 0 | 72 |
 | 2026-12-27 | 9 | 12 | 0 | 21 |
@@ -362,6 +432,19 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-25 | 4 | 12 | 0 | 16 |
 | 2026-12-24 | 16 | 12 | 3 | 31 |
 
+- npm `tdhg-demp` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-x7fg-987r-9p5j>
+- npm `by-idb` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-x6p3-v86j-wrfc>
+- npm `by-sensors` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-j5rx-m2wr-w8gc>
+- npm `by-browser-detector` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-wg7f-5gw3-98hr>
+- npm `fcw-dashboard-components` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-xfm8-p7h9-4455>
+- npm `user-journey-tracker` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-m9rm-6hf4-4rr2>
+- npm `sftc-advance-components` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-f8g9-ggxx-fwr7>
+- npm `paasprint-sdk` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-8244-9r4x-jr93>
+- npm `ug-env-switch-ball` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-6qrc-vh2m-36wh>
+- npm `@semi-bot/semi-theme-vtest1798559758` — \= 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-g6ww-wpw7-27c7>
+- npm `@lendtod/baileys` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-c378-8ppx-f5f6>
+- npm `@roxylabss/baileys` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-79m5-m7gw-r769>
+- npm `@xyora/baileys` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-hj3g-973j-mgx6>
 - npm `amber-otter-helper` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-vcr7-9m4q-fhcv>
 - npm `amber-otter-helper.remote` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-974c-x9c9-q2qx>
 - npm `quiet-pine-helper.remote` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-v9w8-5r5m-3hmc>
@@ -369,36 +452,23 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - pip `neofetch` — \= 0.1.8 · 2026-12-30 · <https://github.com/advisories/GHSA-4396-w8g5-mwpg>
 - pip `fastfetch` — \= 0.1.3; = 0.1.8 · 2026-12-30 · <https://github.com/advisories/GHSA-j9w2-8p8f-wgr5>
 - npm `@ironwallet/mcp-server` — \= 1.3.2; = 1.3.1 · 2026-12-30 · <https://github.com/advisories/GHSA-mx29-vmmg-mmhj>
-- pip `tenpureto` — \= 99.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-rxx8-6qm2-jhxc>
-- pip `recursiveai-cli` — \= 99.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-7p4v-mg52-fcqx>
-- pip `recursiveai` — \= 99.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-pf93-7fv6-c6jr>
-- npm `fca-zynx` — \= 1.0.0; = 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-4w8f-p2x7-jx27>
-- pip `recursive-common` — \= 99.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-cm49-8jcj-pm4g>
-- pip `userhunt` — \= 0.1.0; = 0.1.1; = 0.1.2 · 2026-12-30 · <https://github.com/advisories/GHSA-x222-xghc-654v>
-- pip `reelpull` — \= 0.1.0; = 0.1.1; = 0.1.2 · 2026-12-30 · <https://github.com/advisories/GHSA-cjm6-c7wx-xfrh>
-- npm `@stainn/baileys` — \= 0.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-2f2j-vpx6-qvjj>
-- npm `ucm-portal` — \= 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-6hq3-xr24-56q2>
-- npm `@zahidtechx/awan-baileys` — \= 1.0.3; = 1.0.4 · 2026-12-30 · <https://github.com/advisories/GHSA-4p2p-4gwh-4mgx>
-- npm `user-profile-api-client` — \= 1.0.0 · 2026-12-30 · <https://github.com/advisories/GHSA-7mw9-pcgx-mcxp>
-- npm `@xiven/baileys` — \= 1.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-9wjv-wg7f-73g9>
-- npm `nulxzy` — \= 1.0.1 · 2026-12-30 · <https://github.com/advisories/GHSA-833x-q95j-27r3>
 
-_215 more reports are counted but not listed here._  
+_228 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 57 · Earlier 6 (10%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 49
+- All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 39 · Earlier 6 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 32 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 0 warm-up, 9 old CVEs
 
 **Last 90 days**  
-- All: Counted 57 · Earlier 6 (10%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 49
+- All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 39 · Earlier 6 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 32 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 28 warm-up, 9 old CVEs
 
@@ -408,10 +478,10 @@ _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?que
 - CVE-2026-58072 Veeam +11d ← The Hacker News Security <https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html>
 - CVE-2026-152654 SonicWall +10d ← The Hacker News Security <https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html>
 - CVE-2026-136858 JetBrains +6d ← Bleeping Computer <https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/>
-- CVE-2026-138442 ServiceNow +4d ← The Hacker News Security <https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html>
+- CVE-2026-107101 Trellix +6d ← The Hacker News Security <https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html>
 
-- EU exploited list, last 30 days: named 0 of 6 KEV additions before CISA, 0 of them not in our own Earlier count
-- EU exploited list, last 90 days: named 0 of 6 KEV additions before CISA, 0 of them not in our own Earlier count
+- EU exploited list, last 30 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count
+- EU exploited list, last 90 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count
 - Counted from 2026-12-23, when we first read the list. These are the list's claims, not our wins.
 
 _Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them._

@@ -1,25 +1,44 @@
 {
-  "generated": "2026-12-30T14:19:21.259985+00:00",
-  "total": 25,
-  "exploited_now": 8,
-  "kev": 5,
+  "generated": "2026-12-30T21:20:56.337489+00:00",
+  "total": 29,
+  "exploited_now": 16,
+  "kev": 14,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 5,
-  "high_epss": 2,
-  "my_stack": 8,
-  "run_id": "52768121841",
-  "changes": [],
+  "zero_day": 2,
+  "high_epss": 3,
+  "my_stack": 3,
+  "run_id": "52842048176",
+  "changes": [
+    {
+      "kind": "entered_kev",
+      "cve": "CVE-2026-107101",
+      "title": "CVE-2026-107101 \u2014 Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_ransomware": false
+    },
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-149407",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.01011,
+      "new_epss": 0.14625
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
-      "company": "Stanley Black & Decker",
-      "title": "Stanley Black & Decker: 4,571,203 accounts leaked",
-      "detail": "Breached 2026-12-17 \u00b7 Email addresses, Names, Phone numbers, Physical addresses +2 more",
-      "link": "https://haveibeenpwned.com/Breach/StanleyBlackAndDecker",
-      "published": "2026-12-23T18:38:13+00:00",
+      "company": "Vail Resorts",
+      "title": "Vail Resorts: 8,945,406 accounts leaked",
+      "detail": "Breached 2026-12-01 \u00b7 Dates of birth, Email addresses, Family members' names, Genders +8 more",
+      "link": "https://haveibeenpwned.com/Breach/Vail",
+      "published": "2026-12-30T14:30:42+00:00",
       "source": "Have I Been Pwned",
-      "accounts": 4571203,
+      "accounts": 8945406,
       "also": []
     },
     {
@@ -117,22 +136,6 @@
       "published": "2026-12-30T02:38:42+00:00",
       "source": "The Hacker News Security",
       "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-      "published": "2026-12-29T16:11:48+00:00",
-      "source": "The Hacker News Security",
-      "also": [
-        {
-          "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-          "link": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-          "source": "Bleeping Computer",
-          "published": "2026-12-29T15:00:16+00:00"
-        }
-      ]
     }
   ],
   "campaigns": [
@@ -154,10 +157,278 @@
           "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/"
         }
       ],
-      "headlines": []
+      "headlines": [
+        {
+          "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+          "link": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+          "published": "2026-12-30T21:00:43+00:00",
+          "source": "Unit 42 (Palo Alto)"
+        }
+      ]
     }
   ],
   "findings": [
+    {
+      "id": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar.\n\nThe activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by",
+      "link": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "published": "2026-12-30T15:18:58+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-19490"
+      ],
+      "in_kev": true,
+      "kev_date_added": "2026-09-09",
+      "kev_due_date": "2026-09-12",
+      "kev_vendor": "Citrix",
+      "kev_product": "NetScaler",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+          "cve_ids": [
+            "CVE-2026-19490"
+          ]
+        }
+      ],
+      "epss": 0.74238,
+      "epss_percentile": 0.99508,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "NetScaler ADC",
+          "affected": ">= 14.1, <= 73.32; >= 13.1, <= 63.21",
+          "fixed": "",
+          "cve": "CVE-2026-19490"
+        },
+        {
+          "ecosystem": "",
+          "name": "NetScaler Gateway",
+          "affected": ">= 14.1, <= 73.32; >= 13.1, <= 63.21",
+          "fixed": "",
+          "cve": "CVE-2026-19490"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-107105",
+      "title": "CVE-2026-107105 \u2014 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-107105"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "Trellix",
+      "kev_product": "Trellix HX Console",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-12-16"
+        }
+      ],
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+          "cve_ids": [
+            "CVE-2026-107105"
+          ]
+        }
+      ],
+      "epss": 0.00798,
+      "epss_percentile": 0.58412,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Trellix HX Console",
+          "affected": "10.0.5 and all prior versions",
+          "fixed": "",
+          "cve": "CVE-2026-107105"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-149566",
+      "title": "CVE-2026-149566 \u2014 Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "summary": "Vendor: Broadcom | Product: VMware vCenter. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-149566"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "Broadcom",
+      "kev_product": "VMware vCenter",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+          "cve_ids": [
+            "CVE-2026-149566"
+          ]
+        }
+      ],
+      "epss": 0.01263,
+      "epss_percentile": 0.71444,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "VMware vCenter",
+          "affected": "9.0.x.x",
+          "fixed": "",
+          "cve": "CVE-2026-149566"
+        },
+        {
+          "ecosystem": "",
+          "name": "VMware vCenter",
+          "affected": ">= 9.1.x.x, < 9.1.2.0100; >= 8.0, < 8.0 U3n",
+          "fixed": "9.1.2.0100; 8.0 U3n",
+          "cve": "CVE-2026-149566"
+        },
+        {
+          "ecosystem": "",
+          "name": "VMware Cloud Foundation (vCenter)",
+          "affected": "5.x",
+          "fixed": "",
+          "cve": "CVE-2026-149566"
+        },
+        {
+          "ecosystem": "",
+          "name": "VMware Telco Cloud Platform (vCenter)",
+          "affected": "3.0; 4.x; 5.0.x; 5.1.x; 5.2",
+          "fixed": "",
+          "cve": "CVE-2026-149566"
+        },
+        {
+          "ecosystem": "",
+          "name": "VMware Telco Cloud Infrastructure (vCenter)",
+          "affected": "3.0",
+          "fixed": "",
+          "cve": "CVE-2026-149566"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "no",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-107101",
+      "title": "CVE-2026-107101 \u2014 Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "summary": "Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-107101"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "Trellix",
+      "kev_product": "Trellix HX Console",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-12-16"
+        }
+      ],
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+          "cve_ids": [
+            "CVE-2026-107101"
+          ]
+        }
+      ],
+      "epss": 0.00808,
+      "epss_percentile": 0.58717,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Trellix HX Console",
+          "affected": "10.0.5 and all prior versions",
+          "fixed": "",
+          "cve": "CVE-2026-107101"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
     {
       "id": "CVE-2026-52728",
       "title": "CVE-2026-52728 \u2014 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
@@ -193,8 +464,8 @@
           ]
         }
       ],
-      "epss": 0.00685,
-      "epss_percentile": 0.54233,
+      "epss": 0.02113,
+      "epss_percentile": 0.82953,
       "packages": [
         {
           "ecosystem": "",
@@ -207,6 +478,282 @@
       "ssvc": {
         "exploitation": "active",
         "automatable": "no",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-13403",
+      "title": "CVE-2026-13403 \u2014 Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "summary": "Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-13403"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "Trellix",
+      "kev_product": "Trellix HX Console",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "exploited_claims": [
+        {
+          "by": "ENISA / EU CSIRTs network",
+          "date": "2026-12-16"
+        }
+      ],
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+          "cve_ids": [
+            "CVE-2026-13403"
+          ]
+        }
+      ],
+      "epss": 0.00679,
+      "epss_percentile": 0.54019,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Trellix HX Console",
+          "affected": "10.0.5 and all prior versions",
+          "fixed": "",
+          "cve": "CVE-2026-13403"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-94182",
+      "title": "CVE-2026-94182 \u2014 PaperCut NG/MF Weak Authentication Vulnerability",
+      "summary": "Vendor: PaperCut | Product: PaperCut NG/MF. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-94182"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "PaperCut",
+      "kev_product": "PaperCut NG/MF",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+          "cve_ids": [
+            "CVE-2026-94182"
+          ]
+        }
+      ],
+      "epss": 0.0076,
+      "epss_percentile": 0.5711,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "PaperCut NG/MF",
+          "affected": ">= 26.0.0, < 26.0.7; < 25.0.14",
+          "fixed": "26.0.7; 25.0.14",
+          "cve": "CVE-2026-94182"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-160616",
+      "title": "CVE-2026-160616 \u2014 PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "summary": "Vendor: PaperCut | Product: PaperCut NG/MF. PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-13)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-160616"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-13",
+      "kev_vendor": "PaperCut",
+      "kev_product": "PaperCut NG/MF",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+          "cve_ids": [
+            "CVE-2026-160616"
+          ]
+        }
+      ],
+      "epss": 0.0054,
+      "epss_percentile": 0.46749,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "PaperCut NG, MF",
+          "affected": "< 26.0.8; < 25.0.15",
+          "fixed": "26.0.8",
+          "cve": "CVE-2026-160616"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-160618",
+      "title": "CVE-2026-160618 \u2014 PaperCut MF External Control of File Name or Path Vulnerability",
+      "summary": "Vendor: PaperCut | Product: NG/MF. PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-13)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-160618"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-13",
+      "kev_vendor": "PaperCut",
+      "kev_product": "NG/MF",
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+          "cve_ids": [
+            "CVE-2026-160618"
+          ]
+        }
+      ],
+      "epss": 0.00613,
+      "epss_percentile": 0.5077,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "PaperCut NG, MF",
+          "affected": "< 26.0.8; < 25.0.15",
+          "fixed": "26.0.8",
+          "cve": "CVE-2026-160618"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "exploited_now": true,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-160619",
+      "title": "CVE-2026-160619 \u2014 PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "summary": "Vendor: PaperCut | Product: MF. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+      "published": "2026-12-30",
+      "source": "CISA KEV",
+      "tags": [
+        "cisa",
+        "kev",
+        "actively-exploited"
+      ],
+      "cve_ids": [
+        "CVE-2026-160619"
+      ],
+      "is_kev": true,
+      "in_kev": true,
+      "kev_date_added": "2026-12-30",
+      "kev_due_date": "2027-01-02",
+      "kev_vendor": "PaperCut",
+      "kev_product": "MF",
+      "kev_ransomware": false,
+      "kev_forensic_triage": true,
+      "is_zero_day": true,
+      "is_high_severity": false,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "CISA KEV",
+          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+          "cve_ids": [
+            "CVE-2026-160619"
+          ]
+        }
+      ],
+      "epss": 0.01479,
+      "epss_percentile": 0.75516,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "PaperCut NG, MF",
+          "affected": "< 26.0.8; < 25.0.15",
+          "fixed": "26.0.8",
+          "cve": "CVE-2026-160619"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "active",
+        "automatable": "yes",
         "technical_impact": "total"
       },
       "exploited_now": true,
@@ -413,8 +960,8 @@
           ]
         }
       ],
-      "epss": 0.02955,
-      "epss_percentile": 0.87987,
+      "epss": 0.06258,
+      "epss_percentile": 0.9396,
       "packages": [
         {
           "ecosystem": "",
@@ -489,8 +1036,8 @@
         }
       ],
       "exploited_now": true,
-      "epss": 0.69859,
-      "epss_percentile": 0.99401,
+      "epss": 0.69753,
+      "epss_percentile": 0.994,
       "packages": [
         {
           "ecosystem": "",
@@ -582,15 +1129,15 @@
       "stack_match": []
     },
     {
-      "id": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "published": "2026-12-29T20:36:45+00:00",
-      "source": "Bleeping Computer",
+      "id": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "summary": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "published": "2026-12-30T17:34:33+00:00",
+      "source": "SecurityWeek",
       "tags": [
         "news",
-        "malware"
+        "research"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -600,62 +1147,19 @@
       "kev_product": null,
       "kev_ransomware": false,
       "kev_forensic_triage": false,
-      "is_zero_day": true,
+      "is_zero_day": false,
       "is_high_severity": true,
-      "is_priority_product": false,
+      "is_priority_product": true,
       "sources": [
         {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
           "cve_ids": []
         }
       ],
       "exploited_now": true,
       "epss": null,
       "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "published": "2026-12-29T19:17:32+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [
-        "CVE-2026-81735"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-          "cve_ids": [
-            "CVE-2026-81735"
-          ]
-        }
-      ],
-      "exploited_now": true,
-      "epss": 0.00547,
-      "epss_percentile": 0.47142,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
       "stack_match": []
     },
     {
@@ -701,8 +1205,8 @@
           ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00254,
+      "epss_percentile": 0.17406,
       "ssvc": {
         "exploitation": "poc",
         "automatable": "no",
@@ -712,17 +1216,50 @@
       "stack_match": []
     },
     {
-      "id": "https://seclists.org/fulldisclosure/2026/Dec/88",
-      "title": "0day Rubbish batch 22 - 6 advisories (2 unauthenticated) in closed-source products",
-      "summary": "Posted by disclosure via Fulldisclosure on Dec 29 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. Oracle Enterprise Manager Ops Center - CVSS 9.8 unauthenticated JSP write into the runtime webroot through the OCDoctor ECUpload handler, root command execution https://0day-rubbish.com/blog/unauth-rce-ocdoctor-ecupload-jsp-rce 2. BEWARD B102S IP camera - CVSS 9.8...",
-      "link": "https://seclists.org/fulldisclosure/2026/Dec/88",
-      "published": "2026-12-29T20:51:38+00:00",
-      "source": "Full Disclosure",
+      "id": "CVE-2026-162252",
+      "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
+      "summary": "### Impact\n\nA peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`.\n\n### Proof of concept\n\n```js\nimport http from 'node:http';\nimport zlib from 'node:zlib';\nimport { Sender, WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({\n  perMessageDeflate: true,\n  port: 0\n});\n\nwss.on('connection', function (ws) {\n  ws.on('error', console.error);\n});\n\nwss.on('listening', function () {\n  const request = http.request({\n    port: wss.address().port,\n    headers: {\n      Connection: 'Upgrade',\n      Upgrade: 'websocket',\n      'Sec-WebSocket-Extensions': 'permessage-deflate',\n      'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==',\n      'Sec-WebSocket-Version': 13\n    }\n  });\n\n  request.on('error', console.error);\n\n  request.on('upgrade', function (response, socket) {\n    const data = Buffer.alloc(15 * 1024 * 1024, 'a');\n    let payload = zlib.deflateRawSync(data, {\n      finishFlush: zlib.constants.Z_SYNC_FLUSH\n    });\n\n    payload = payload.subarray(0, -4);\n\n    const options = {\n      fin: true,\n      rsv1: false,\n      opcode: 0x01,\n      mask: true,\n      readOnly: true\n    };\n\n    // A text frame with a compressed payload.\n    const frame1 = Buffer.concat(\n      Sender.frame(payload, { ...options, rsv1: true })\n    );\n\n    // A text frame with invalid UTF-8.\n    const frame2 = Buffer.concat(Sender.frame(Buffer.from([0xf8]), options));\n\n    socket.write(frame1);\n\n    setTimeout(function () {\n      socket.write(frame2);\n    }, 15);\n\n    setTimeout(function () {\n      socket.write('a');\n    }, 30);\n  });\n\n  request.end();\n});\n```\n\n### Workarounds\n\nIn vulnerable versions outside the 8.17.0 to 8.23.2 range, the issue can be prevented by disabling the `permessage-deflate` extension, which is already disabled by default on the server.\n\n### Patches\n\nThe vulnerability was fixed in ws@8.23.2 (https://github.com/websockets/ws/commit/3f52e49b796ea15af56bccfd0016e4c694477c19) and backported to ws@7.5.1",
+      "link": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+      "published": "2026-12-30T21:17:40Z",
+      "source": "GitHub Security Advisories",
       "tags": [
-        "disclosure",
-        "exploit"
+        "github",
+        "advisories",
+        "oss"
       ],
-      "cve_ids": [],
+      "cve_ids": [
+        "CVE-2026-162252"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 5.0.0, < 5.2.9",
+          "fixed": "5.2.9",
+          "cve": "CVE-2026-162252"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 6.0.0, < 6.2.8",
+          "fixed": "6.2.8",
+          "cve": "CVE-2026-162252"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 7.0.0, < 7.5.15",
+          "fixed": "7.5.15",
+          "cve": "CVE-2026-162252"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 8.0.0, < 8.23.2",
+          "fixed": "8.23.2",
+          "cve": "CVE-2026-162252"
+        }
+      ],
       "in_kev": false,
       "kev_date_added": null,
       "kev_due_date": null,
@@ -730,18 +1267,267 @@
       "kev_product": null,
       "kev_ransomware": false,
       "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
       "is_priority_product": false,
       "sources": [
         {
-          "source": "Full Disclosure",
-          "link": "https://seclists.org/fulldisclosure/2026/Dec/88",
-          "cve_ids": []
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+          "cve_ids": [
+            "CVE-2026-162252"
+          ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00683,
+      "epss_percentile": 0.54195,
+      "ssvc": {
+        "exploitation": "poc",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-162277",
+      "title": "Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set",
+      "summary": "## Summary\n\nThe fix for GHSA-c6wh-w8c3-cv3g (CVE-2026-144291) is incomplete when `windowsPathsNoEscape` (or `allowWindowsEscape: false`) is set. An absolute `ignore` pattern is still silently dropped when the `root`/`cwd` path contains braces, so the excluded file is returned.\n\n`src/ignore.ts` now escapes the root with `escape(root, { magicalBraces: true, windowsPathsNoEscape })`. In `windowsPathsNoEscape` mode, `escape()` writes a literal brace as a class, `[{]` / `[}]`. brace-expansion doesn't know about `[...]` classes, though, so `a[{]7,8[}]` is still split at the comma when the ignore pattern is re-parsed.\n\nminimatch fixed this in 11.0.8 (784603e, \"properly escape escaped braces, leading ! and #\"): `braceExpand()` now rewrites `[{]` / `[}]` so that brace-expansion leaves them alone. But glob's lockfile pins **minimatch 11.0.5**, and `scripts/build.sh` bundles that version into `index.min.js`. The bundle is what `import 'glob'` and `require('glob')` load (the `\".\"` export). The bundled `braceExpand` has no class handling:\n\n```\nnobrace||!/\\{(?:(?!\\{).)*\\}/.test(o)?[o]:ae(o,{max:t.braceExpandMax})\n```\n\nSo the default entry point of every fixed release still behaves like the vulnerable one in this mode. `glob/raw` (unbundled) is fine only when the installed minimatch happens to be at least 11.0.8. `\"minimatch\": \"^11.0.5\"` also allows 11.0.5 to 11.0.7.\n\n## Reproduction\n\n```js\n// node repro.mjs <scratch-dir>\nimport * as bundled from 'glob'          // \".\" export -> index.min.js\nimport * as raw from 'glob/raw'\nimport { mkdirSync, writeFileSync } from 'node:fs'\nimport { join } from 'node:path'\n\nconst root = join(process.argv[2], 'a{7,8}')\nmkdirSync(root, { recursive: true })\nwriteFileSync(join(root, 'skip.log'), 'secret')\nwriteFileSync(join(root, 'keep.txt'), 'ok')\n\nfor (const w of [false, true]) {\n  const o = { root, cwd: root, ignore: ['/skip.log'], windowsPathsNoEscape: w }\n  console.log('windowsPathsNoEscape=' + w,\n    'bundled:', bundled.globSync('/*', o).map(p =>",
+      "link": "https://github.com/advisories/GHSA-hp5p-9wvv-f553",
+      "published": "2026-12-30T21:04:49Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162277"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "glob",
+          "affected": ">= 14.0.6, < 14.0.8",
+          "fixed": "14.0.8",
+          "cve": "CVE-2026-162277"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "glob",
+          "affected": ">= 15.0.0, < 15.0.1",
+          "fixed": "15.0.1",
+          "cve": "CVE-2026-162277"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-hp5p-9wvv-f553",
+          "cve_ids": [
+            "CVE-2026-162277"
+          ]
+        }
+      ],
+      "epss": 0.00483,
+      "epss_percentile": 0.4296,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-64625",
+      "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"\u2026\"`",
+      "summary": "# Responsible-disclosure draft \u2014 AVideo\n\n**Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"\u2026\"` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()`\n\n**Summary**\n\nThe remediation for CVE-2026-45578 (GHSA-xw67-cg5f-4m2r) replaced unsafe single-quote interpolation in `plugin/Live/on_publish.php` with `escapeshellarg()` per token \u2014 the primitive the advisory recommended and that the project already uses in ~137 places. However, the patched code forwards the assembled command to the shared helper `execAsync()` (`objects/functionsExec.php`), which re-embeds the whole string inside an **outer double-quoted** `sh -c`:\n\n```php\n$command = addcslashes($command, '\"');   // escapes only \"\n$cmd = \"nohup sh -c \\\"$command & echo \\\\$!\\\" > /dev/null 2>&1 &\";\nexec($cmd);\n```\n\nInside those double quotes, `$( \u2026 )` command substitution and backticks remain active even when the value is wrapped in `escapeshellarg()`'s single quotes, and `addcslashes($command,'\"')` does not neutralise `$` or `` ` ``. A value carrying a `$( \u2026 )` payload therefore executes arbitrary commands \u2014 same sink, same impact as the original CVE.\n\nThis affects every `execAsync()` caller that forwards attacker-influenced data protected only by `escapeshellarg()`. The standalone FFmpeg path (`sanitizeFFmpegCommand()`) is the lone predecessor that strips `$()`/`` ` ``, and is not affected.\n\n**Proof (benign)**\n\nRunning the unmodified upstream `execAsync()` with a command built exactly as patched `on_publish.php` does, where one `escapeshellarg()`-quoted token is `$(touch /tmp/SENTINEL)`, creates the sentinel file \u2014 confirming command substitution. A control using `sanitizeFFmpegCommand()` (which strips `$()`) does not, and a benign value does not. No destructive action is performed; the sentinel is an empty marker file.\n\n**Remediation**\n\nFix the helper, not each call site:\n- have `execAsync()` execute via an **argv array** without a shell\n  (`proc_open` array form ",
+      "link": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+      "published": "2026-12-30T19:18:29Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-64625"
+      ],
+      "packages": [
+        {
+          "ecosystem": "composer",
+          "name": "wwbn/avideo",
+          "affected": "<= 29.0",
+          "fixed": "29.1.0",
+          "cve": "CVE-2026-64625"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+          "cve_ids": [
+            "CVE-2026-64625"
+          ]
+        }
+      ],
+      "epss": 0.00351,
+      "epss_percentile": 0.30135,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "yes",
+        "technical_impact": "total"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "summary": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication.\n\nThe list of critical- and high-severity flaws is below -\n\n\n  CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the",
+      "link": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "published": "2026-12-30T15:07:26+00:00",
+      "source": "The Hacker News Security",
+      "tags": [
+        "news",
+        "zeroday"
+      ],
+      "cve_ids": [
+        "CVE-2026-162355"
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+          "cve_ids": [
+            "CVE-2026-162355"
+          ]
+        }
+      ],
+      "epss": 0.00524,
+      "epss_percentile": 0.45742,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Cloud Keys",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Network Video Recorders",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Enterprise Network Video Recorders",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Network Attached Storage",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Enterprise Network Attached Storage",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Dream Machines",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Dream Routers",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Dream Wall",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Cloud Gateways",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Enterprise Firewalls",
+          "affected": "< 6.1.13",
+          "fixed": "6.1.13",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc Express 7",
+          "affected": "< 5.2.18",
+          "fixed": "5.2.18",
+          "cve": "CVE-2026-162355"
+        },
+        {
+          "ecosystem": "",
+          "name": "Ubiquiti Inc UniFi OS Server",
+          "affected": "< 6.0.27",
+          "fixed": "6.0.27",
+          "cve": "CVE-2026-162355"
+        }
+      ],
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "total"
+      },
       "exploited_now": false,
       "stack_match": []
     },
@@ -802,8 +1588,13 @@
           ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00389,
+      "epss_percentile": 0.34603,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
       "exploited_now": false,
       "stack_match": []
     },
@@ -851,7 +1642,7 @@
         }
       ],
       "epss": 0.00189,
-      "epss_percentile": 0.08357,
+      "epss_percentile": 0.08343,
       "ssvc": {
         "exploitation": "none",
         "automatable": "no",
@@ -903,8 +1694,13 @@
           ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00707,
+      "epss_percentile": 0.55125,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
       "exploited_now": false,
       "stack_match": [
         "node.js"
@@ -953,8 +1749,13 @@
           ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00253,
+      "epss_percentile": 0.1724,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
       "exploited_now": false,
       "stack_match": [
         "node.js",
@@ -1005,7 +1806,7 @@
         }
       ],
       "epss": 0.00724,
-      "epss_percentile": 0.55751,
+      "epss_percentile": 0.55777,
       "ssvc": {
         "exploitation": "poc",
         "automatable": "yes",
@@ -1060,7 +1861,7 @@
         }
       ],
       "epss": 0.0023,
-      "epss_percentile": 0.14028,
+      "epss_percentile": 0.13988,
       "ssvc": {
         "exploitation": "none",
         "automatable": "no",
@@ -1147,8 +1948,8 @@
           ]
         }
       ],
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00258,
+      "epss_percentile": 0.1782,
       "exploited_now": false,
       "stack_match": []
     },
@@ -1350,398 +2151,9 @@
         }
       ],
       "epss": 0.01265,
-      "epss_percentile": 0.71438,
+      "epss_percentile": 0.71478,
       "exploited_now": false,
       "stack_match": []
-    },
-    {
-      "id": "https://seclists.org/fulldisclosure/2026/Dec/90",
-      "title": "Telegram for iOS 13.5/13.5.1: MP4 reachability and stock-client impact of FFmpeg CVE-2026-131060",
-      "summary": "Posted by Diaxid on Dec 29 Researcher: Diaxid, independent security researcher Publication date: 29 December 2026 Upstream CVE: CVE-2026-131060 SUMMARY I independently investigated whether the already-public upstream FFmpeg issue CVE-2026-131060 was reachable in Telegram for iOS through a normally received MP4 video. I confirmed the affected code path and reproduced memory corruption in Telegram 13.5 (build 37946) and 13.5.1 (build 38160), which contain FFmpeg 8.1.2 /...",
-      "link": "https://seclists.org/fulldisclosure/2026/Dec/90",
-      "published": "2026-12-29T20:53:30+00:00",
-      "source": "Full Disclosure",
-      "tags": [
-        "disclosure",
-        "exploit"
-      ],
-      "cve_ids": [
-        "CVE-2026-131060"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Full Disclosure",
-          "link": "https://seclists.org/fulldisclosure/2026/Dec/90",
-          "cve_ids": [
-            "CVE-2026-131060"
-          ]
-        }
-      ],
-      "epss": 0.0048,
-      "epss_percentile": 0.42734,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Google Chrome",
-          "affected": ">= 158.0.8127.36, < 158.0.8127.36",
-          "fixed": "158.0.8127.36",
-          "cve": "CVE-2026-131060"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-161314",
-      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
-      "summary": "### Summary\nA `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs a `forge.tls` server, before any authentication. Fixed in node-forge 1.4.5.\n\n### Details\n`c.close()` in `lib/tls.js` saves the connection's session (ID, version and security parameters) to `sessionCache` whenever the connection hasn't failed. It does not check that the handshake completed. A server creates the session when it handles the ClientHello; the master secret is only set later. A `close_notify` alert during the handshake calls `c.close()` without failing the connection, so a session without a master secret is cached.\n\nWhen a later ClientHello resumes that session, `tls.generateKeys()` calls the PRF with a `null` master secret and `connection.process()` throws `TypeError: Cannot read properties of null (reading 'length')`. The cache from `forge.tls.createSessionCache()` returns its first session when the ClientHello's session ID is empty, so the attacker doesn't need the session ID:\n\n- With a per-connection `sessionCache: {}` (as in the README), a client sends a ClientHello, a `close_notify` alert and another ClientHello on the same connection.\n- With one cache shared by all connections, a client sends a ClientHello and a `close_notify` alert, then a ClientHello on a new connection.\n\nA session is also cached when the application calls `close()` before the handshake finished, for example when the socket closes.\n\nClients are affected the same way: if the server, or an on-path attacker, sends `close_notify` during the handshake, a client that reuses its `sessionCache` throws from its next `handshake()` call.\n\nConnections without a `sessionCache` are not affected. The fix saves a session only when its handshake completed (RFC 5246, section 7.4.1.2); completed sessions",
-      "link": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
-      "published": "2026-12-29T18:47:15Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161314"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161314"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
-          "cve_ids": [
-            "CVE-2026-161314"
-          ]
-        }
-      ],
-      "epss": 0.00555,
-      "epss_percentile": 0.47605,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-161315",
-      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
-      "summary": "### Summary\nA `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record's MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5.\n\n### Details\nIn TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. `decrypt_aes_cbc_sha1()` in `lib/aesCipherSuites.js` reads it with `record.fragment.getBytes(16)` without checking the fragment length. For a fragment of 0 to 15 bytes the IV is short, and `cipher.start()` throws `Error('Invalid IV length; got N bytes and expected 16 bytes.')`. The exception is raised before the MAC check and propagates out of `connection.process()`.\n\nThe record header isn't authenticated, so an on-path attacker can inject the 5-byte record `17 03 02 00 00` into an established TLS 1.1 connection, and a server can send it directly. A fake server doesn't need the real server's private key: the client processes the record after an unauthenticated ChangeCipherSpec, before the server's Finished message is checked. Applications that pass socket data to `process()` without catching exceptions terminate, including through `forge.tls.wrapSocket`.\n\nThe client offers TLS 1.1 by default, so it is affected when the server allows TLS 1.1. TLS 1.0 connections are not affected (the IV isn't in the record), and forge servers are not affected (they negotiate TLS 1.0). The exception comes from an IV length check added in 0.9.1; earlier versions don't throw here.\n\nThe fix fails records shorter than the IV with a `bad_record_mac` alert, through the connection's `error` callback, like any other record that doesn't decrypt.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nCatch exceptions thrown by `connection.process()` and close the socket.\n\n### Related\n- RFC 4346, section 6.2.3.2 (CBC Block Cipher, explicit IV): https://www.rfc-editor.org/rfc/rfc4346#section-6.2.3.2\n-",
-      "link": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
-      "published": "2026-12-29T18:43:35Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161315"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": ">= 0.9.1, <= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161315"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
-          "cve_ids": [
-            "CVE-2026-161315"
-          ]
-        }
-      ],
-      "epss": 0.00555,
-      "epss_percentile": 0.47605,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-161316",
-      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
-      "summary": "### Summary\nThe AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5.\n\n### Details\n`modes.gcm.prototype.start()` in `lib/cipherModes.js` checked only that an `iv` option was present, then converted it with `forge.util.createBuffer()`. It did not check the length, and `createBuffer()` reads any type other than a string, ArrayBuffer, typed array or forge byte buffer as an empty buffer. NIST SP 800-38D (section 5.2.1.1) requires an IV of at least one bit; Node.js and Web Crypto reject an empty GCM IV.\n\nWith an empty IV, the pre-counter block J0 is the GHASH of a single all-zero length block, which is zero. The tag of an empty message with no additional data is then E_K(0^128) = H, the GHASH key. With H and one message and tag under any IV, an attacker can compute valid tags for other additional data and modified ciphertext under that IV, without the key. Every message encrypted with an empty IV also uses the same keystream, so two such ciphertexts reveal the XOR of their plaintexts and H.\n\nAn empty IV can come from an empty field or a failed decode, or from passing the IV as an array of bytes, which is a supported IV form for the CBC, CFB, OFB and CTR modes. Additional data of an unsupported type was likewise read as empty, so it was not authenticated.\n\nDecryption alone does not reveal H; exploitation needs encryption with such an IV.\n\nThe fix requires the GCM IV to be a non-empty binary-encoded string, byte buffer, ArrayBuffer or typed array (including Node.js Buffers), and the additional data to be one of those types (or `null`/`undefined` for none). Other values throw an error.\n\n### Patches\nFixed in node-forge 1.4.5. `cipher.start()` throws \"Invalid IV parameter.\" for an empty IV or an IV of",
-      "link": "https://github.com/advisories/GHSA-x728-49rf-gm68",
-      "published": "2026-12-29T18:40:44Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161316"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161316"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-x728-49rf-gm68",
-          "cve_ids": [
-            "CVE-2026-161316"
-          ]
-        }
-      ],
-      "epss": 0.00264,
-      "epss_percentile": 0.18745,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-161320",
-      "title": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5.\n\n### Details\nRFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates.\n\nA CA that copies the extensions requested in a certificate signing request and then appends its own, as the \"set extensions from a csr\" example in the node-forge README does, can issue a certificate whose first `basicConstraints` says cA TRUE (with `keyUsage` keyCertSign) while the CA's own copies say cA FALSE, or set `pathLenConstraint` 0. node-forge accepted the holder of such a certificate as a CA, so it could issue certificates for any name that verify under the CA's root, or add sub-CAs beyond the path length the CA allowed.\n\nThis is the same outcome as GHSA-5x38-2vff-x55p (fixed in 1.4.1), which used deprecated extension OIDs; this variant uses two copies of the current OID.\n\nThe fix rejects any certificate in the chain that has more than one extension with the same OID (\"Certificate has a duplicate extension.\", `bad_certificate`). Certificates with duplicates still parse. It also rejects a critical extension with a deprecated basicConstraints OID (2.5.29.10 or 2.5.29.13), which was treated as supported but ignored, as an unsupported critical extension.\n\n### Patches\nFixed in node-forge 1.4.5. A `verify` callback can still override the error.\n\n### Workarounds\nPass an `options.ve",
-      "link": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
-      "published": "2026-12-29T18:04:57Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161320"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161320"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
-          "cve_ids": [
-            "CVE-2026-161320"
-          ]
-        }
-      ],
-      "epss": 0.00378,
-      "epss_percentile": 0.33222,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-73246",
-      "title": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
-      "summary": "## Summary\n\nKestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`.\n\nThis remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection details, and literal credentials.\n\nI reproduced this on the latest release, `v1.3.26`, using the official Docker image. In the test below, an anonymous request recovered the plaintext marker `SAMPLE-TASK-SECRET-91c04d` from a running script task's `env` configuration.\n\nSuggested severity: **High**, CVSS 3.1 **7.5** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`).\n\n**The fix was initially planned for 2.0.0 but it has only been available since 2.0.18 and 2.1.3 **\n\n## Affected version\n\nConfirmed on:\n\n- `kestra/kestra:v1.3.26`\n\nEarlier versions may also be affected, but I have not assigned an unverified lower bound.\n\n## Preconditions\n\n- The attacker can reach the management listener (8081 by default).\n- At least one worker task is running.\n- No separate `endpoints.all.basic-auth` credential has been configured.\n\nThe main Kestra API may be fully protected by `kestra.server.basic-auth`; no Kestra account is required for this issue.\n\n## Reproduction\n\n### 1. Enable Kestra OSS Basic Auth\n\nStart `kestra/kestra:v1.3.26` in standalone mode with the normal repository/storage/queue configuration and:\n\n```yaml\nkestra:\n  server:\n    basic-auth:\n      username: admin@example.com\n      password: Validation123!\n```\n\nKeep the default management endpoint settings. Publish ports 8080 and 8081 as shown in the repository's Docker Compose example.\n\nConfirm the boundary:\n\n```bash\ncurl -i http://localhost:8080/api/v1/main/flows/example\n# HTTP/1.1 401 Unauthorized\n\ncurl -i http://localhost:8081/worker\n# HTTP/1.1 200 OK\n```\n\n### 2. Create a long-running task as an authenticated administrator\n\n```yaml\nid: w",
-      "link": "https://github.com/advisories/GHSA-m65f-q5gj-hg46",
-      "published": "2026-12-29T17:33:44Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-73246"
-      ],
-      "packages": [
-        {
-          "ecosystem": "maven",
-          "name": "io.kestra:kestra",
-          "affected": ">= 2.1.0-rc1, < 2.1.3",
-          "fixed": "2.1.3",
-          "cve": "CVE-2026-73246"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.kestra:kestra",
-          "affected": ">= 2.0.0-rc1, < 2.0.18",
-          "fixed": "2.0.18",
-          "cve": "CVE-2026-73246"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "io.kestra:kestra",
-          "affected": "<= 1.3.50",
-          "fixed": "1.3.51",
-          "cve": "CVE-2026-73246"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-m65f-q5gj-hg46",
-          "cve_ids": [
-            "CVE-2026-73246"
-          ]
-        }
-      ],
-      "epss": 0.0043,
-      "epss_percentile": 0.38678,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "docker"
-      ]
-    },
-    {
-      "id": "CVE-2026-161964",
-      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
-      "summary": "### Summary\n\nThe device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device's SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in the single-SLA view but missed the list view in the same file. Confirmed on 26.10.2 (latest).\n\n### Details\n\nFile: `includes/html/pages/device/slas.inc.php` (master @ b3b2822d)\n\nLines 110-117 (list view) concatenate raw values:\n```php\n$name .= ': ' . $sla['tag'];\n$name .= ' (Owner: ' . $sla['owner'] . ')';\n```\n\nLines 120-124: for rtt_type `jitter`, `icmpjitter`, `IcmpEcho`, `IcmpTimeStamp`, `icmpAppl`, `$name` is wrapped in an `<a>` tag without escaping (other types go through `htmlentities()`).\n\nLine 142 (sink):\n```php\necho '<div class=\"panel panel-default ' . $danger . '\">\n    <div class=\"panel-heading\">\n        <h3 class=\"panel-title\">' . $name . '</h3>\n```\n\nLines 7 and 11 (single view, same file) already use `e($sla['tag'])` / `e($sla['owner'])` since 6782af94.\n\nSource: `LibreNMS/OS/Shared/Cisco.php:444-445` / `getSlaTag()` reads CISCO-RTTMON-MIB `rttMonCtrlAdminOwner` (.1.3.6.1.4.1.9.9.42.1.2.1.1.2) and `rttMonCtrlAdminTag` (.1.3.6.1.4.1.9.9.42.1.2.1.1.3). `Junos.php:191-192` and `Vrp.php:643-644` feed the same fields (not lab-tested). `app/Models/Sla.php` stores them unsanitized.\n\nSuggested fix:\n```php\n$name .= ': ' . e($sla['tag']);\n$name .= ' (Owner: ' . e($sla['owner']) . ')';\n```\nand remove the now-redundant `htmlentities($name)` in the else branch to avoid double-escaping. Verified in lab.\n\n### Proof of concept\n\nTested on LibreNMS 26.10.2 (official Docker image, isolated lab). Benign HTML marker only, no script payload.\n\n1. Simulated Cisco IOS device with snmpsim (community lab-sla, UDP 1161), jitter SLA #10:\n   1.3.6.1.4.1.9.9.42.1.2.1.1.3.10|4|<b>TAGMARK</b>\n   ",
-      "link": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
-      "published": "2026-12-29T20:30:07Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161964"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "librenms/librenms",
-          "affected": "< 26.11.0",
-          "fixed": "26.11.0",
-          "cve": "CVE-2026-161964"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": false,
-      "is_priority_product": true,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
-          "cve_ids": [
-            "CVE-2026-161964"
-          ]
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": [
-        "docker"
-      ]
     }
   ]
 }

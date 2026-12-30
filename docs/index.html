@@ -195,14 +195,14 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
               <div><h1>Zero Day Pulse</h1><p class="tagline">For defenders: what's being exploited, so you know what to patch first</p></div>
             </div>
             <div class="stats">
-              <div class="stat"><span class="stat-value kev">5</span><span class="stat-label">In KEV</span></div>
-              <div class="stat"><span class="stat-value epss">2</span><span class="stat-label">High EPSS</span></div>
-              <div class="stat"><span class="stat-value zeroday">5</span><span class="stat-label">Zero-Days</span></div>
-              <div class="stat"><span class="stat-value stack">8</span><span class="stat-label">My Stack</span></div>
-              <div class="stat"><span class="stat-value kev">11</span><span class="stat-label">Breaches</span></div>
-              <div class="stat"><span class="stat-value">25</span><span class="stat-label">Total</span></div>
+              <div class="stat"><span class="stat-value kev">14</span><span class="stat-label">In KEV</span></div>
+              <div class="stat"><span class="stat-value epss">3</span><span class="stat-label">High EPSS</span></div>
+              <div class="stat"><span class="stat-value zeroday">2</span><span class="stat-label">Zero-Days</span></div>
+              <div class="stat"><span class="stat-value stack">3</span><span class="stat-label">My Stack</span></div>
+              <div class="stat"><span class="stat-value kev">10</span><span class="stat-label">Breaches</span></div>
+              <div class="stat"><span class="stat-value">29</span><span class="stat-label">Total</span></div>
             </div>
-            <div class="generated">Updated <time id="generated" datetime="2026-12-30T14:19Z">2026-12-30 14:19 UTC</time></div>
+            <div class="generated">Updated <time id="generated" datetime="2026-12-30T21:20Z">2026-12-30 21:20 UTC</time></div>
           </header>
           <main>
             <div id="stale" class="stale" role="status" hidden>⚠️ This data is over 13 hours old. Recent runs may have failed.</div>
@@ -235,9 +235,73 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 <label id="ps-toggle" class="ps-toggle" hidden><input id="ps-only" type="checkbox"> Show only my stack</label>
 </div>
 </section>
-<section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">8</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev" data-names="pluginsGLPI&#10;GenericObject&#10;pluginsGLPI genericobject" data-tags="cisa&#10;kev&#10;actively-exploited">
+<section class="section"><h2 class="section-head exploited-head">🔥 Exploited now <span class="section-count">16</span></h2><p class="section-note">In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list.</p><article class="card card-kev" data-names="Citrix&#10;NetScaler&#10;NetScaler ADC&#10;NetScaler Gateway" data-tags="news&#10;zeroday">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-01 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-red">EPSS 74%</span><span class="badge badge-overdue">KEV due 2026-09-12 · overdue by 109 days</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <h2 class="card-title"><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener noreferrer">Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-19490.html"><code class="cve">CVE-2026-19490</code></a>
+    <span class="meta-sep">·</span>
+    <span>The Hacker News Security</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> NetScaler ADC: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> NetScaler Gateway: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed</div>
+  <p class='summary'>A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by</p>
+</article>
+
+<article class="card card-kev" data-names="Trellix&#10;Trellix HX Console" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener noreferrer">CVE-2026-107105 — Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-107105.html"><code class="cve">CVE-2026-107105</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed</div>
+  <p class='summary'>Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can…</p>
+</article>
+
+<article class="card card-kev" data-names="Broadcom&#10;VMware vCenter&#10;VMware Cloud Foundation (vCenter)&#10;VMware Telco Cloud Platform (vCenter)&#10;VMware Telco Cloud Infrastructure (vCenter)" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" target="_blank" rel="noopener noreferrer">CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-149566.html"><code class="cve">CVE-2026-149566</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> VMware vCenter: 9.0.x.x → no fixed version listed</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n (by branch)</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> VMware Cloud Foundation (vCenter): 5.x → no fixed version listed</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> 2 more in the advisory</div>
+  <p class='summary'>Vendor: Broadcom | Product: VMware vCenter. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing…</p>
+</article>
+
+<article class="card card-kev" data-names="Trellix&#10;Trellix HX Console" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer">CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-107101.html"><code class="cve">CVE-2026-107101</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed</div>
+  <p class='summary'>Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403. Required action: Appl…</p>
+</article>
+
+<article class="card card-kev" data-names="pluginsGLPI&#10;GenericObject&#10;pluginsGLPI genericobject" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 2%</span><span class="badge badge-kevdue">KEV due 2027-01-01 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52728" target="_blank" rel="noopener noreferrer">CVE-2026-52728 — pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability</a></h2>
   </div>
   <div class="card-meta">
@@ -249,6 +313,86 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   </div>
   <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> pluginsGLPI genericobject: &gt;= 2.12.0, &lt; 2.14.15 → fixed in 2.14.15</div>
   <p class='summary'>Vendor: pluginsGLPI | Product: GenericObject. pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained wi…</p>
+</article>
+
+<article class="card card-kev" data-names="Trellix&#10;Trellix HX Console" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span><span class="badge badge-kevdue">Exploited per ENISA / EU CSIRTs network (2026-12-16)</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener noreferrer">CVE-2026-13403 — Trellix HX Console Server-Side Request Forgery Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-13403.html"><code class="cve">CVE-2026-13403</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed</div>
+  <p class='summary'>Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Requ…</p>
+</article>
+
+<article class="card card-kev" data-names="PaperCut&#10;PaperCut NG/MF" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" target="_blank" rel="noopener noreferrer">CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-94182.html"><code class="cve">CVE-2026-94182</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> PaperCut NG/MF: &gt;= 26.0.0, &lt; 26.0.7; &lt; 25.0.14 → fixed in 26.0.7; 25.0.14 (by branch)</div>
+  <p class='summary'>Vendor: PaperCut | Product: PaperCut NG/MF. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-…</p>
+</article>
+
+<article class="card card-kev" data-names="PaperCut&#10;PaperCut NG/MF&#10;PaperCut NG, MF" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-13 · 14 days left</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" target="_blank" rel="noopener noreferrer">CVE-2026-160616 — PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-160616.html"><code class="cve">CVE-2026-160616</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8</div>
+  <p class='summary'>Vendor: PaperCut | Product: PaperCut NG/MF. PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Upda…</p>
+</article>
+
+<article class="card card-kev" data-names="PaperCut&#10;NG/MF&#10;PaperCut NG, MF" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-13 · 14 days left</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618" target="_blank" rel="noopener noreferrer">CVE-2026-160618 — PaperCut MF External Control of File Name or Path Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-160618.html"><code class="cve">CVE-2026-160618</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8</div>
+  <p class='summary'>Vendor: PaperCut | Product: NG/MF. PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Ri…</p>
+</article>
+
+<article class="card card-kev" data-names="PaperCut&#10;MF&#10;PaperCut NG, MF" data-tags="cisa&#10;kev&#10;actively-exploited">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-kevdue">KEV due 2027-01-02 · 3 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" target="_blank" rel="noopener noreferrer">CVE-2026-160619 — PaperCut MF Deserialization of Untrusted Data Vulnerability</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-160619.html"><code class="cve">CVE-2026-160619</code></a>
+    <span class="meta-sep">·</span>
+    <span>CISA KEV</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation active · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8</div>
+  <p class='summary'>Vendor: PaperCut | Product: MF. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on…</p>
 </article>
 
 <article class="card card-kev" data-names="Google&#10;Brotli&#10;brotlic-sys&#10;github.com/andybalholm/brotli&#10;blink-server&#10;@coder/xum&#10;mux&#10;code-server&#10;com.aayushatharva.brotli4j:brotli4j&#10;com.aayushatharva.brotli4j:all&#10;com.aayushatharva.brotli4j:native-linux-x86_64&#10;com.aayushatharva.brotli4j:native-linux-aarch64&#10;com.aayushatharva.brotli4j:native-linux-armv7&#10;com.aayushatharva.brotli4j:native-linux-ppc64le&#10;com.aayushatharva.brotli4j:native-linux-riscv64&#10;com.aayushatharva.brotli4j:native-linux-s390x&#10;com.aayushatharva.brotli4j:native-osx-x86_64&#10;com.aayushatharva.brotli4j:native-osx-aarch64&#10;com.aayushatharva.brotli4j:native-windows-x86_64&#10;com.aayushatharva.brotli4j:native-windows-aarch64&#10;bun" data-tags="github&#10;advisories&#10;oss">
@@ -269,7 +413,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 
 <article class="card card-kev" data-names="Validator&#10;Nu.Validator&#10;validator&#10;nu.validator validator&#10;validator vnu-jar" data-tags="cisa&#10;kev&#10;actively-exploited">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 3%</span><span class="badge badge-kevdue">KEV due 2027-01-01 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
+    <div class="badges"><span class="badge badge-kev">🔴 CISA KEV</span><span class="badge badge-epss epss-grey">EPSS 6%</span><span class="badge badge-kevdue">KEV due 2027-01-01 · 2 days left</span><span class="badge badge-kevdue">🔎 CISA asks to check for compromise</span></div>
     <h2 class="card-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161211" target="_blank" rel="noopener noreferrer">CVE-2026-161211 — Validator Nu.Validator Improper Control of Generation of Code Vulnerability</a></h2>
   </div>
   <div class="card-meta">
@@ -331,39 +475,24 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .</p>
 </article>
 
-<article class="card card-zeroday" data-tags="news&#10;malware">
+<article class="card card-high" data-tags="news&#10;research">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/" target="_blank" rel="noopener noreferrer">PaperCut patches seven flaws exploited in zero-day attacks</a></h2>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <h2 class="card-title"><a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/" target="_blank" rel="noopener noreferrer">CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</a></h2>
   </div>
   <div class="card-meta">
     <span class="no-cve">No CVE</span>
     <span class="meta-sep">·</span>
-    <span>Bleeping Computer</span>
+    <span>SecurityWeek</span>
     <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
+    <span>2026-12-30</span>
   </div>
 
-  <p class='summary'>PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]</p>
-</article>
-
-<article class="card card-zeroday" data-tags="news&#10;malware">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
-    <h2 class="card-title"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener noreferrer">Hackers exploit critical RCE flaw in ByteDance AI agent</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-81735.html"><code class="cve">CVE-2026-81735</code></a>
-    <span class="meta-sep">·</span>
-    <span>Bleeping Computer</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact total</div>
-  <p class='summary'>A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance&#x27;s open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]</p>
+  <p class='summary'>The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .</p>
 </article>
 </section>
-<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">8</span></h2><article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
+<section class="section changes-section"><h2 class="section-head changes-head">⚡ Changed since last run <span class="section-count">2</span></h2><ul class="changes"><li class="change change-entered_kev"><span class="change-icon">🔴</span> CVE-2026-107101 entered KEV (due 2027-01-02) — <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer">CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability</a> <span class="host">(nvd.nist.gov)</span></li><li class="change change-epss_crossed"><span class="change-icon">📈</span> CVE-2026-149407 EPSS 1% → 15% (crossed 10%)</li></ul></section>
+<section class="section stack-section"><h2 class="section-head stack-head">🎯 My Stack <span class="section-count">3</span></h2><article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
     <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-6pgf-8pq2-6hv6" target="_blank" rel="noopener noreferrer">Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys</a></h2>
@@ -379,73 +508,9 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary `pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `f…</p>
 </article>
 
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-7748-3pxh-4r6r" target="_blank" rel="noopener noreferrer">Forge: TLS crash on resuming a session whose handshake did not complete</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161314.html"><code class="cve">CVE-2026-161314</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary A `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs a `forge.tls` server, before any authentication. Fixed in node-forge 1.4.5. Details `c.close()` in `lib/…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-mvv2-m5qf-cfcc" target="_blank" rel="noopener noreferrer">Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161315.html"><code class="cve">CVE-2026-161315</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &gt;= 0.9.1, &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary A `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record&#x27;s MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5. Details In TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. `decrypt…</p>
-</article>
-
-<article class="card card-high" data-names="io.kestra:kestra" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">docker</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-m65f-q5gj-hg46" target="_blank" rel="noopener noreferrer">Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-73246.html"><code class="cve">CVE-2026-73246</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &gt;= 2.1.0-rc1, &lt; 2.1.3 → fixed in 2.1.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &gt;= 2.0.0-rc1, &lt; 2.0.18 → fixed in 2.0.18</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &lt;= 1.3.50 → fixed in 1.3.51</div>
-  <p class='summary'>Summary Kestra&#x27;s management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection d…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x728-49rf-gm68" target="_blank" rel="noopener noreferrer">Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161316.html"><code class="cve">CVE-2026-161316</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary The AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5. Details `modes.gcm.prototype.start()` in `lib/cipherMo…</p>
-</article>
-
 <article class="card card-high" data-names="minimatch" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">node.js</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-p9q2-3w37-w9wr" target="_blank" rel="noopener noreferrer">minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation</a></h2>
   </div>
   <div class="card-meta">
@@ -455,13 +520,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-30</span>
   </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25</div>
   <p class='summary'>Summary Under default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k &lt; len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_L…</p>
 </article>
 
 <article class="card card-high" data-names="tar" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">node.js</span><span class="badge badge-stack">windows</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">node.js</span><span class="badge badge-stack">windows</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q375-c72j-q2hj" target="_blank" rel="noopener noreferrer">node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()</a></h2>
   </div>
   <div class="card-meta">
@@ -471,29 +536,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-30</span>
   </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm tar: &lt;= 8.2.0 → fixed in 8.2.1</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm tar: &lt;= 8.2.0 → fixed in 8.2.1</div>
   <p class='summary'>Summary When packing files or directories from disk with `platform: &#x27;win32&#x27;` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded in…</p>
 </article>
-
-<article class="card card-info" data-names="librenms/librenms" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-info">⚪ Info</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">docker</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-c6fm-453r-fqww" target="_blank" rel="noopener noreferrer">LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161964.html"><code class="cve">CVE-2026-161964</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer librenms/librenms: &lt; 26.11.0 → fixed in 26.11.0</div>
-  <p class='summary'>Summary The device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device&#x27;s SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in the s…</p>
-</article>
 </section>
-<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">17</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-zeroday" data-names="vite-plus" data-tags="github&#10;advisories&#10;oss">
+<section class="section"><h2 class="section-head">📋 New advisories <span class="section-count">13</span></h2><p class="section-note">We did not recognise a report of exploitation in our sources. There may still be one.</p><article class="card card-zeroday" data-names="vite-plus" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-h9gv-f842-2hfx" target="_blank" rel="noopener noreferrer">Vite+: Repository-controlled vite-plus package executes during shell completion</a></h2>
   </div>
   <div class="card-meta">
@@ -507,25 +556,73 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <p class='summary'>Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code executi…</p>
 </article>
 
-<article class="card card-zeroday" data-tags="disclosure&#10;exploit">
+<article class="card card-high" data-names="ws" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-zeroday">🟠 Zero-Day</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
-    <h2 class="card-title"><a href="https://seclists.org/fulldisclosure/2026/Dec/88" target="_blank" rel="noopener noreferrer">0day Rubbish batch 22 - 6 advisories (2 unauthenticated) in closed-source products</a></h2>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
+    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-w7p6-25gg-jppr" target="_blank" rel="noopener noreferrer">ws: DoS via uncaught TypeError when parsing WebSocket frames</a></h2>
   </div>
   <div class="card-meta">
-    <span class="no-cve">No CVE</span>
+    <a href="cve/CVE-2026-162252.html"><code class="cve">CVE-2026-162252</code></a>
     <span class="meta-sep">·</span>
-    <span>Full Disclosure</span>
+    <span>GitHub Security Advisories</span>
     <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
+    <span>2026-12-30</span>
   </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm ws: &gt;= 5.0.0, &lt; 5.2.9 → fixed in 5.2.9</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm ws: &gt;= 6.0.0, &lt; 6.2.8 → fixed in 6.2.8</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm ws: &gt;= 7.0.0, &lt; 7.5.15 → fixed in 7.5.15</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> 1 more in the advisory</div>
+  <p class='summary'>Impact A peer can crash the other peer&#x27;s process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. Proof of concept ```js import http from &#x27;node:http&#x27;; import zlib from &#x27;node:zlib&#x27;; import { Sender, WebSocketServer } from &#x27;ws&#x27;; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on(&#x27;connection&#x27;, function (ws) { ws.on(&#x27;error&#x27;, console.e…</p>
+</article>
 
-  <p class='summary'>Posted by disclosure via Fulldisclosure on Dec 29 Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. Oracle Enterprise Manager Ops Center - CVSS 9.8 unauthenticated JSP write into the runtime webroot through the OCDoctor ECUpload handler, root command execution https://0day-rubbish.com/blog…</p>
+<article class="card card-high" data-names="glob" data-tags="github&#10;advisories&#10;oss">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
+    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-hp5p-9wvv-f553" target="_blank" rel="noopener noreferrer">Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-162277.html"><code class="cve">CVE-2026-162277</code></a>
+    <span class="meta-sep">·</span>
+    <span>GitHub Security Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm glob: &gt;= 14.0.6, &lt; 14.0.8 → fixed in 14.0.8</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm glob: &gt;= 15.0.0, &lt; 15.0.1 → fixed in 15.0.1</div>
+  <p class='summary'>Summary The fix for GHSA-c6wh-w8c3-cv3g (CVE-2026-144291) is incomplete when `windowsPathsNoEscape` (or `allowWindowsEscape: false`) is set. An absolute `ignore` pattern is still silently dropped when the `root`/`cwd` path contains braces, so the excluded file is returned. `src/ignore.ts` now escapes the root with `escape(root, { magicalBraces: true, windowsPathsNoEscape })`. In `windowsPathsNoEsc…</p>
+</article>
+
+<article class="card card-high" data-names="wwbn/avideo" data-tags="github&#10;advisories&#10;oss">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
+    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-rc5x-vh5v-473f" target="_blank" rel="noopener noreferrer">AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c &quot;…&quot;`</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-64625.html"><code class="cve">CVE-2026-64625</code></a>
+    <span class="meta-sep">·</span>
+    <span>GitHub Security Advisories</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable yes · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer wwbn/avideo: &lt;= 29.0 → fixed in 29.1.0</div>
+  <p class='summary'>Responsible-disclosure draft — AVideo **Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c &quot;…&quot;` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()` **Summary** The remediation for CVE-2026-45578 (GHSA-xw67-cg5f-4m2r) replaced unsafe single-quote interpolation in `plugin/Live/on_publish.php` with `escapeshellarg()` per token — the primitive the…</p>
+</article>
+
+<article class="card card-high" data-names="Ubiquiti Inc Cloud Keys&#10;Ubiquiti Inc Network Video Recorders&#10;Ubiquiti Inc Enterprise Network Video Recorders&#10;Ubiquiti Inc Network Attached Storage&#10;Ubiquiti Inc Enterprise Network Attached Storage&#10;Ubiquiti Inc Dream Machines&#10;Ubiquiti Inc Dream Routers&#10;Ubiquiti Inc Dream Wall&#10;Ubiquiti Inc Cloud Gateways&#10;Ubiquiti Inc Enterprise Firewalls&#10;Ubiquiti Inc Express 7&#10;Ubiquiti Inc UniFi OS Server" data-tags="news&#10;zeroday">
+  <div class="card-top">
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span></div>
+    <h2 class="card-title"><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener noreferrer">Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls</a></h2>
+  </div>
+  <div class="card-meta">
+    <a href="cve/CVE-2026-162355.html"><code class="cve">CVE-2026-162355</code></a>
+    <span class="meta-sep">·</span>
+    <span>The Hacker News Security</span>
+    <span class="meta-sep">·</span>
+    <span>2026-12-30</span>
+  </div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Ubiquiti Inc Cloud Keys: &lt; 6.1.13 → fixed in 6.1.13</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Ubiquiti Inc Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Ubiquiti Inc Enterprise Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> 9 more in the advisory</div>
+  <p class='summary'>UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the</p>
 </article>
 
 <article class="card card-high" data-names="html-minifier&#10;html-minifier-next&#10;html-minifier-terser" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-xj2w-hgmw-33h3" target="_blank" rel="noopener noreferrer">HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values</a></h2>
   </div>
   <div class="card-meta">
@@ -535,7 +632,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-30</span>
   </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier: &gt;= 0.6.0, &lt;= 5.6.2 → fixed in 5.6.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier-next: &lt;= 9.1.4 → no fixed version listed</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier-terser: &lt;= 8.0.0 → no fixed version listed</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier: &gt;= 0.6.0, &lt;= 5.6.2 → fixed in 5.6.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier-next: &lt;= 9.1.4 → no fixed version listed</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm html-minifier-terser: &lt;= 8.0.0 → no fixed version listed</div>
   <p class='summary'>With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it’s in and run as code. The same problem affects scripts (`minifyJS`) and style sheets (`minifyCSS`) in unencoded `srcdoc` attributes, where it can add markup that runs sc…</p>
 </article>
 
@@ -557,7 +654,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 
 <article class="card card-high" data-names="minimatch" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">node.js</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-p9q2-3w37-w9wr" target="_blank" rel="noopener noreferrer">minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation</a></h2>
   </div>
   <div class="card-meta">
@@ -567,13 +664,13 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-30</span>
   </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm minimatch: &gt;= 11.0.0, &lt; 11.0.25 → fixed in 11.0.25</div>
   <p class='summary'>Summary Under default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k &lt; len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_L…</p>
 </article>
 
 <article class="card card-high" data-names="tar" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">node.js</span><span class="badge badge-stack">windows</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">node.js</span><span class="badge badge-stack">windows</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-q375-c72j-q2hj" target="_blank" rel="noopener noreferrer">node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()</a></h2>
   </div>
   <div class="card-meta">
@@ -583,7 +680,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
     <span class="meta-sep">·</span>
     <span>2026-12-30</span>
   </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm tar: &lt;= 8.2.0 → fixed in 8.2.1</div>
+  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm tar: &lt;= 8.2.0 → fixed in 8.2.1</div>
   <p class='summary'>Summary When packing files or directories from disk with `platform: &#x27;win32&#x27;` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded in…</p>
 </article>
 
@@ -621,7 +718,7 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
 
 <article class="card card-high" data-names="go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc&#10;go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp&#10;go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc&#10;go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp&#10;go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc&#10;go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp" data-tags="github&#10;advisories&#10;oss">
   <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS n/a</span></div>
+    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
     <h2 class="card-title"><a href="https://github.com/advisories/GHSA-g3pw-h497-xqr9" target="_blank" rel="noopener noreferrer">OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs</a></h2>
   </div>
   <div class="card-meta">
@@ -650,123 +747,11 @@ footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 1.
   <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer woocommerce/woocommerce: &gt;= 3.3.0, &lt; 3.3.6 → fixed in 3.3.6</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer woocommerce/woocommerce: &gt;= 3.4.0, &lt; 3.4.8 → fixed in 3.4.8</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer woocommerce/woocommerce: &gt;= 3.5.0, &lt; 3.5.9 → fixed in 3.5.9</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> 20 more in the advisory</div>
   <p class='summary'>Impact This vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook listing API. Read-only SQL queries can be executed using this exploit, while data will not be returned,…</p>
 </article>
-
-<article class="card card-high" data-names="Google Chrome" data-tags="disclosure&#10;exploit">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
-    <h2 class="card-title"><a href="https://seclists.org/fulldisclosure/2026/Dec/90" target="_blank" rel="noopener noreferrer">Telegram for iOS 13.5/13.5.1: MP4 reachability and stock-client impact of FFmpeg CVE-2026-131060</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-131060.html"><code class="cve">CVE-2026-131060</code></a>
-    <span class="meta-sep">·</span>
-    <span>Full Disclosure</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> Google Chrome: &gt;= 158.0.8127.36, &lt; 158.0.8127.36 → fixed in 158.0.8127.36</div>
-  <p class='summary'>Posted by Diaxid on Dec 29 Researcher: Diaxid, independent security researcher Publication date: 29 December 2026 Upstream CVE: CVE-2026-131060 SUMMARY I independently investigated whether the already-public upstream FFmpeg issue CVE-2026-131060 was reachable in Telegram for iOS through a normally received MP4 video. I confirmed the affected code path and reproduced memory corruption in Telegram 1…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-7748-3pxh-4r6r" target="_blank" rel="noopener noreferrer">Forge: TLS crash on resuming a session whose handshake did not complete</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161314.html"><code class="cve">CVE-2026-161314</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary A `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs a `forge.tls` server, before any authentication. Fixed in node-forge 1.4.5. Details `c.close()` in `lib/…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS 1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-mvv2-m5qf-cfcc" target="_blank" rel="noopener noreferrer">Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161315.html"><code class="cve">CVE-2026-161315</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation none · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &gt;= 0.9.1, &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary A `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record&#x27;s MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5. Details In TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. `decrypt…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">node.js</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-x728-49rf-gm68" target="_blank" rel="noopener noreferrer">Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161316.html"><code class="cve">CVE-2026-161316</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary The AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5. Details `modes.gcm.prototype.start()` in `lib/cipherMo…</p>
-</article>
-
-<article class="card card-high" data-names="node-forge" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-4f2g-8g52-xpr2" target="_blank" rel="noopener noreferrer">Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161320.html"><code class="cve">CVE-2026-161320</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable no · technical impact total</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> npm node-forge: &lt;= 1.4.4 → fixed in 1.4.5</div>
-  <p class='summary'>Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. Details RFC 5280 section 4.…</p>
-</article>
-
-<article class="card card-high" data-names="io.kestra:kestra" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-high">🟡 High</span><span class="badge badge-epss epss-grey">EPSS &lt;1%</span><span class="badge badge-stack">docker</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-m65f-q5gj-hg46" target="_blank" rel="noopener noreferrer">Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-73246.html"><code class="cve">CVE-2026-73246</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">CISA SSVC:</span> exploitation poc · automatable yes · technical impact partial</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &gt;= 2.1.0-rc1, &lt; 2.1.3 → fixed in 2.1.3</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &gt;= 2.0.0-rc1, &lt; 2.0.18 → fixed in 2.0.18</div><div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> maven io.kestra:kestra: &lt;= 1.3.50 → fixed in 1.3.51</div>
-  <p class='summary'>Summary Kestra&#x27;s management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection d…</p>
-</article>
-
-<article class="card card-info" data-names="librenms/librenms" data-tags="github&#10;advisories&#10;oss">
-  <div class="card-top">
-    <div class="badges"><span class="badge badge-info">⚪ Info</span><span class="badge badge-epss epss-grey">EPSS n/a</span><span class="badge badge-stack">docker</span></div>
-    <h2 class="card-title"><a href="https://github.com/advisories/GHSA-c6fm-453r-fqww" target="_blank" rel="noopener noreferrer">LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner</a></h2>
-  </div>
-  <div class="card-meta">
-    <a href="cve/CVE-2026-161964.html"><code class="cve">CVE-2026-161964</code></a>
-    <span class="meta-sep">·</span>
-    <span>GitHub Security Advisories</span>
-    <span class="meta-sep">·</span>
-    <span>2026-12-29</span>
-  </div>
-  <div class="fact"><span class="fact-label">Affected / Fixed (check your version):</span> composer librenms/librenms: &lt; 26.11.0 → fixed in 26.11.0</div>
-  <p class='summary'>Summary The device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device&#x27;s SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in the s…</p>
-</article>
 </section>
-<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">11</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker: 4,571,203 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-17 · Email addresses, Names, Phone numbers, Physical addresses +2 more · Have I Been Pwned · 2026-12-23</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Vagaro: 71,910 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 · Washington State Attorney General&#x27;s Office · 2026-12-21</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Consumer Portfolio Services, Inc.: 71,185 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 · Washington State Attorney General&#x27;s Office · 2026-12-18</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Guitar Center, Inc.: 117,924 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 · Washington State Attorney General&#x27;s Office · 2026-12-15</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Avant, LLC: 596,917 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 · Washington State Attorney General&#x27;s Office · 2026-12-07</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Proliance Surgeons, Inc.: 1,689,801 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 · Washington State Attorney General&#x27;s Office · 2026-12-01</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener noreferrer">Apache Software Foundation discloses breach, resets credentials</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener noreferrer">Slovakia confirms cyberattack on government systems</a> <span class="host">(therecord.media)</span><div class="sb-muted">The Record by Recorded Future · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener noreferrer">ezTaxReturn Data Breach Impacts 2.6 Million People</a> <span class="host">(securityweek.com)</span><div class="sb-muted">SecurityWeek · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener noreferrer">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener noreferrer">Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-29</div><div class="sb-muted">Also: <a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener noreferrer">Google confirms hackers stole Gemini 4 AI model code in breach</a> <span class="host">(bleepingcomputer.com)</span> · Bleeping Computer · 2026-12-29</div></li></ul></section>
-<section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div></div></section>
-<section class="section malware-section"><h2 class="section-head">📦 Malicious packages <span class="section-count">235 reports in 7 days</span></h2><p class="section-note">Packages that GitHub&#x27;s advisory database lists as malware. There is usually no CVE. A package that isn&#x27;t listed here is not known to be safe.</p><div class="mal"><p><strong>If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.</strong></p><div class="mal-scroll"><table class="mal-counts"><thead><tr><th scope="col">UTC</th><th scope="col">npm</th><th scope="col">pip</th><th scope="col">rubygems</th><th scope="col">all</th></tr></thead><tbody><tr><th scope="row">12-30</th><td>13</td><td>8</td><td>0</td><td>21</td></tr><tr><th scope="row">12-29</th><td>65</td><td>5</td><td>1</td><td>71</td></tr><tr><th scope="row">12-28</th><td>69</td><td>3</td><td>0</td><td>72</td></tr><tr><th scope="row">12-27</th><td>9</td><td>12</td><td>0</td><td>21</td></tr><tr><th scope="row">12-26</th><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row">12-25</th><td>4</td><td>12</td><td>0</td><td>16</td></tr><tr><th scope="row">12-24</th><td>16</td><td>12</td><td>3</td><td>31</td></tr></tbody></table></div><details><summary>Latest reports (20 lines)</summary><ul class="mal-list"><li>npm <code>amber-otter-helper</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-vcr7-9m4q-fhcv" target="_blank" rel="noopener noreferrer">GHSA-vcr7-9m4q-fhcv</a></div></li><li>npm <code>amber-otter-helper.remote</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-974c-x9c9-q2qx" target="_blank" rel="noopener noreferrer">GHSA-974c-x9c9-q2qx</a></div></li><li>npm <code>quiet-pine-helper.remote</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-v9w8-5r5m-3hmc" target="_blank" rel="noopener noreferrer">GHSA-v9w8-5r5m-3hmc</a></div></li><li>npm <code>quiet-pine-helper</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-r7q4-f7pp-jgwp" target="_blank" rel="noopener noreferrer">GHSA-r7q4-f7pp-jgwp</a></div></li><li>pip <code>neofetch</code><div class="sb-muted">= 0.1.8 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-4396-w8g5-mwpg" target="_blank" rel="noopener noreferrer">GHSA-4396-w8g5-mwpg</a></div></li><li>pip <code>fastfetch</code><div class="sb-muted">= 0.1.3; = 0.1.8 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-j9w2-8p8f-wgr5" target="_blank" rel="noopener noreferrer">GHSA-j9w2-8p8f-wgr5</a></div></li><li>npm <code>@ironwallet/mcp-server</code><div class="sb-muted">= 1.3.2; = 1.3.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-mx29-vmmg-mmhj" target="_blank" rel="noopener noreferrer">GHSA-mx29-vmmg-mmhj</a></div></li><li>pip <code>tenpureto</code><div class="sb-muted">= 99.0.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-rxx8-6qm2-jhxc" target="_blank" rel="noopener noreferrer">GHSA-rxx8-6qm2-jhxc</a></div></li><li>pip <code>recursiveai-cli</code><div class="sb-muted">= 99.0.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-7p4v-mg52-fcqx" target="_blank" rel="noopener noreferrer">GHSA-7p4v-mg52-fcqx</a></div></li><li>pip <code>recursiveai</code><div class="sb-muted">= 99.0.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-pf93-7fv6-c6jr" target="_blank" rel="noopener noreferrer">GHSA-pf93-7fv6-c6jr</a></div></li><li>npm <code>fca-zynx</code><div class="sb-muted">= 1.0.0; = 1.0.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-4w8f-p2x7-jx27" target="_blank" rel="noopener noreferrer">GHSA-4w8f-p2x7-jx27</a></div></li><li>pip <code>recursive-common</code><div class="sb-muted">= 99.0.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-cm49-8jcj-pm4g" target="_blank" rel="noopener noreferrer">GHSA-cm49-8jcj-pm4g</a></div></li><li>pip <code>userhunt</code><div class="sb-muted">= 0.1.0; = 0.1.1; = 0.1.2 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-x222-xghc-654v" target="_blank" rel="noopener noreferrer">GHSA-x222-xghc-654v</a></div></li><li>pip <code>reelpull</code><div class="sb-muted">= 0.1.0; = 0.1.1; = 0.1.2 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-cjm6-c7wx-xfrh" target="_blank" rel="noopener noreferrer">GHSA-cjm6-c7wx-xfrh</a></div></li><li>npm <code>@stainn/baileys</code><div class="sb-muted">= 0.1.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-2f2j-vpx6-qvjj" target="_blank" rel="noopener noreferrer">GHSA-2f2j-vpx6-qvjj</a></div></li><li>npm <code>ucm-portal</code><div class="sb-muted">= 1.0.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-6hq3-xr24-56q2" target="_blank" rel="noopener noreferrer">GHSA-6hq3-xr24-56q2</a></div></li><li>npm <code>@zahidtechx/awan-baileys</code><div class="sb-muted">= 1.0.3; = 1.0.4 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-4p2p-4gwh-4mgx" target="_blank" rel="noopener noreferrer">GHSA-4p2p-4gwh-4mgx</a></div></li><li>npm <code>user-profile-api-client</code><div class="sb-muted">= 1.0.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-7mw9-pcgx-mcxp" target="_blank" rel="noopener noreferrer">GHSA-7mw9-pcgx-mcxp</a></div></li><li>npm <code>@xiven/baileys</code><div class="sb-muted">= 1.1.0 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-9wjv-wg7f-73g9" target="_blank" rel="noopener noreferrer">GHSA-9wjv-wg7f-73g9</a></div></li><li>npm <code>nulxzy</code><div class="sb-muted">= 1.0.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-833x-q95j-27r3" target="_blank" rel="noopener noreferrer">GHSA-833x-q95j-27r3</a></div></li></ul></details><p class="sb-muted">215 more reports are counted but not listed here.</p><p class="sb-muted"><a href="malware.json">Full list (JSON)</a> · <a href="https://github.com/advisories?query=type%3Amalware" target="_blank" rel="noopener noreferrer">GitHub Advisory Database, CC BY 4.0</a></p></div></section>
-<section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 57 · Earlier 6 (10%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 49</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 39 · Earlier 6 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 32 · Not beatable 18 · CVE date unknown 1</div><div class="sb-line">Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 0 warm-up, 9 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 57 · Earlier 6 (10%) · Median lead 8d · Max lead 19d · Same day/late 2 · Missed 49</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 39 · Earlier 6 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 32 · Not beatable 18 · CVE date unknown 1</div><div class="sb-line">Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 9 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener noreferrer">CVE-2026-152654 SonicWall +10d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">CVE-2026-138442 ServiceNow +4d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 0 of 6 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 0 of 6 KEV additions before CISA, 0 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
+<section class="section breaches-section"><h2 class="section-head breaches-head">🏴 Breach disclosures <span class="section-count">10</span></h2><ul class="breaches"><li><span class="badge badge-breach">🔓 Leak</span> <a href="https://haveibeenpwned.com/Breach/Vail" target="_blank" rel="noopener noreferrer">Vail Resorts: 8,945,406 accounts leaked</a> <span class="host">(haveibeenpwned.com)</span><div class="sb-muted">Breached 2026-12-01 · Dates of birth, Email addresses, Family members&#x27; names, Genders +8 more · Have I Been Pwned · 2026-12-30</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Vagaro: 71,910 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 · Washington State Attorney General&#x27;s Office · 2026-12-21</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Consumer Portfolio Services, Inc.: 71,185 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 · Washington State Attorney General&#x27;s Office · 2026-12-18</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Guitar Center, Inc.: 117,924 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 · Washington State Attorney General&#x27;s Office · 2026-12-15</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Avant, LLC: 596,917 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 · Washington State Attorney General&#x27;s Office · 2026-12-07</div></li><li><span class="badge badge-breach">📋 State notice</span> <a href="https://www.atg.wa.gov/data-breach-notifications" target="_blank" rel="noopener noreferrer">Proliance Surgeons, Inc.: 1,689,801 Washington residents affected</a> <span class="host">(atg.wa.gov)</span><div class="sb-muted">Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-07-30 to 2026-09-02 · Washington State Attorney General&#x27;s Office · 2026-12-01</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener noreferrer">Apache Software Foundation discloses breach, resets credentials</a> <span class="host">(bleepingcomputer.com)</span><div class="sb-muted">Bleeping Computer · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener noreferrer">Slovakia confirms cyberattack on government systems</a> <span class="host">(therecord.media)</span><div class="sb-muted">The Record by Recorded Future · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener noreferrer">ezTaxReturn Data Breach Impacts 2.6 Million People</a> <span class="host">(securityweek.com)</span><div class="sb-muted">SecurityWeek · 2026-12-30</div></li><li><span class="badge badge-breach">📰 News</span> <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener noreferrer">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a> <span class="host">(thehackernews.com)</span><div class="sb-muted">The Hacker News Security · 2026-12-30</div></li></ul></section>
+<section class="section context-section"><h2 class="section-head context-head">🧭 Threat context</h2><div class="context"><div class="sb-title">ARTEX</div><div>ARTEX is an AI pentest framework, released as open source in July 2026. Microsoft says state-backed and criminal actors now abuse it, and that it adds no new attack techniques. The FBI dates malicious use to at least August 2026. Reported ways in include stolen credentials, leaked secrets, password spraying and web app flaws. CrowdStrike says finding ARTEX is not enough to attribute an attack. An ARTEX headline does not mean a zero-day.</div><div class="sb-muted">As of 2026-12-23 · <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener noreferrer">Microsoft defender guidance</a> · <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener noreferrer">FBI FLASH (PDF)</a> · <a href="https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/" target="_blank" rel="noopener noreferrer">CrowdStrike explainer</a></div><ul class="context-news"><li><a href="https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/" target="_blank" rel="noopener noreferrer">Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails</a> <span class="host">(unit42.paloaltonetworks.com)</span><div class="sb-muted">Unit 42 (Palo Alto) · 2026-12-30</div></li></ul></div></section>
+<section class="section malware-section"><h2 class="section-head">📦 Malicious packages <span class="section-count">248 reports in 7 days</span></h2><p class="section-note">Packages that GitHub&#x27;s advisory database lists as malware. There is usually no CVE. A package that isn&#x27;t listed here is not known to be safe.</p><div class="mal"><p><strong>If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.</strong></p><div class="mal-scroll"><table class="mal-counts"><thead><tr><th scope="col">UTC</th><th scope="col">npm</th><th scope="col">pip</th><th scope="col">rubygems</th><th scope="col">all</th></tr></thead><tbody><tr><th scope="row">12-30</th><td>26</td><td>8</td><td>0</td><td>34</td></tr><tr><th scope="row">12-29</th><td>65</td><td>5</td><td>1</td><td>71</td></tr><tr><th scope="row">12-28</th><td>69</td><td>3</td><td>0</td><td>72</td></tr><tr><th scope="row">12-27</th><td>9</td><td>12</td><td>0</td><td>21</td></tr><tr><th scope="row">12-26</th><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row">12-25</th><td>4</td><td>12</td><td>0</td><td>16</td></tr><tr><th scope="row">12-24</th><td>16</td><td>12</td><td>3</td><td>31</td></tr></tbody></table></div><details><summary>Latest reports (20 lines)</summary><ul class="mal-list"><li>npm <code>tdhg-demp</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-x7fg-987r-9p5j" target="_blank" rel="noopener noreferrer">GHSA-x7fg-987r-9p5j</a></div></li><li>npm <code>by-idb</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-x6p3-v86j-wrfc" target="_blank" rel="noopener noreferrer">GHSA-x6p3-v86j-wrfc</a></div></li><li>npm <code>by-sensors</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-j5rx-m2wr-w8gc" target="_blank" rel="noopener noreferrer">GHSA-j5rx-m2wr-w8gc</a></div></li><li>npm <code>by-browser-detector</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-wg7f-5gw3-98hr" target="_blank" rel="noopener noreferrer">GHSA-wg7f-5gw3-98hr</a></div></li><li>npm <code>fcw-dashboard-components</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-xfm8-p7h9-4455" target="_blank" rel="noopener noreferrer">GHSA-xfm8-p7h9-4455</a></div></li><li>npm <code>user-journey-tracker</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-m9rm-6hf4-4rr2" target="_blank" rel="noopener noreferrer">GHSA-m9rm-6hf4-4rr2</a></div></li><li>npm <code>sftc-advance-components</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-f8g9-ggxx-fwr7" target="_blank" rel="noopener noreferrer">GHSA-f8g9-ggxx-fwr7</a></div></li><li>npm <code>paasprint-sdk</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-8244-9r4x-jr93" target="_blank" rel="noopener noreferrer">GHSA-8244-9r4x-jr93</a></div></li><li>npm <code>ug-env-switch-ball</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-6qrc-vh2m-36wh" target="_blank" rel="noopener noreferrer">GHSA-6qrc-vh2m-36wh</a></div></li><li>npm <code>@semi-bot/semi-theme-vtest1798559758</code><div class="sb-muted">= 1.0.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-g6ww-wpw7-27c7" target="_blank" rel="noopener noreferrer">GHSA-g6ww-wpw7-27c7</a></div></li><li>npm <code>@lendtod/baileys</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-c378-8ppx-f5f6" target="_blank" rel="noopener noreferrer">GHSA-c378-8ppx-f5f6</a></div></li><li>npm <code>@roxylabss/baileys</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-79m5-m7gw-r769" target="_blank" rel="noopener noreferrer">GHSA-79m5-m7gw-r769</a></div></li><li>npm <code>@xyora/baileys</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-hj3g-973j-mgx6" target="_blank" rel="noopener noreferrer">GHSA-hj3g-973j-mgx6</a></div></li><li>npm <code>amber-otter-helper</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-vcr7-9m4q-fhcv" target="_blank" rel="noopener noreferrer">GHSA-vcr7-9m4q-fhcv</a></div></li><li>npm <code>amber-otter-helper.remote</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-974c-x9c9-q2qx" target="_blank" rel="noopener noreferrer">GHSA-974c-x9c9-q2qx</a></div></li><li>npm <code>quiet-pine-helper.remote</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-v9w8-5r5m-3hmc" target="_blank" rel="noopener noreferrer">GHSA-v9w8-5r5m-3hmc</a></div></li><li>npm <code>quiet-pine-helper</code><div class="sb-muted">all versions · 2026-12-30 · <a href="https://github.com/advisories/GHSA-r7q4-f7pp-jgwp" target="_blank" rel="noopener noreferrer">GHSA-r7q4-f7pp-jgwp</a></div></li><li>pip <code>neofetch</code><div class="sb-muted">= 0.1.8 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-4396-w8g5-mwpg" target="_blank" rel="noopener noreferrer">GHSA-4396-w8g5-mwpg</a></div></li><li>pip <code>fastfetch</code><div class="sb-muted">= 0.1.3; = 0.1.8 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-j9w2-8p8f-wgr5" target="_blank" rel="noopener noreferrer">GHSA-j9w2-8p8f-wgr5</a></div></li><li>npm <code>@ironwallet/mcp-server</code><div class="sb-muted">= 1.3.2; = 1.3.1 · 2026-12-30 · <a href="https://github.com/advisories/GHSA-mx29-vmmg-mmhj" target="_blank" rel="noopener noreferrer">GHSA-mx29-vmmg-mmhj</a></div></li></ul></details><p class="sb-muted">228 more reports are counted but not listed here.</p><p class="sb-muted"><a href="malware.json">Full list (JSON)</a> · <a href="https://github.com/advisories?query=type%3Amalware" target="_blank" rel="noopener noreferrer">GitHub Advisory Database, CC BY 4.0</a></p></div></section>
+<section class="section scoreboard-section"><h2 class="section-head scoreboard-head">🏁 Beat KEV</h2><div class="scoreboard"><div class="sb-window"><div class="sb-title">Last 30 days</div><div class="sb-line">All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1</div><div class="sb-line">Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 0 warm-up, 9 old CVEs</div></div><div class="sb-window"><div class="sb-title">Last 90 days</div><div class="sb-line">All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56</div><div class="sb-line">Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8</div><div class="sb-line">All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1</div><div class="sb-line">Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4</div><div class="sb-muted">Excluded: 28 warm-up, 9 old CVEs</div></div><div class="sb-window"><div class="sb-title">Biggest leads (90 days)</div><ul class="sb-leads"><li><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html" target="_blank" rel="noopener noreferrer">CVE-2026-23871 Meta Platforms +19d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-58072 Veeam +11d ← The Hacker News Security</a></li><li><a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener noreferrer">CVE-2026-152654 SonicWall +10d ← The Hacker News Security</a></li><li><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">CVE-2026-136858 JetBrains +6d ← Bleeping Computer</a></li><li><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener noreferrer">CVE-2026-107101 Trellix +6d ← The Hacker News Security</a></li></ul></div><div class="sb-window"><div class="sb-muted">EU exploited list, last 30 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count</div><div class="sb-muted">EU exploited list, last 90 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count</div><div class="sb-muted">Counted from 2026-12-23, when we first read the list. These are the list&#x27;s claims, not our wins.</div></div><div class="sb-muted">Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them.</div><div class="sb-muted">Zero-days reported before a CVE ID exists can&#x27;t be matched and count as missed.</div></div></section>
 
           </main>
           <footer>
