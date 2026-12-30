@@ -1,44 +1,15 @@
 {
-  "generated": "2026-12-30T06:15:12.238730+00:00",
-  "total": 31,
-  "exploited_now": 11,
-  "kev": 6,
+  "generated": "2026-12-30T14:19:21.259985+00:00",
+  "total": 25,
+  "exploited_now": 8,
+  "kev": 5,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 9,
-  "high_epss": 3,
+  "zero_day": 5,
+  "high_epss": 2,
   "my_stack": 8,
-  "run_id": "52692833100",
-  "changes": [
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-161292",
-      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
-      "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-161970",
-      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
-      "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
-      "stack_match": [
-        "node.js",
-        "windows"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-162207",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
-      "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
-      "stack_match": [
-        "node.js"
-      ]
-    }
-  ],
+  "run_id": "52768121841",
+  "changes": [],
   "breaches": [
     {
       "kind": "hibp",
@@ -113,6 +84,33 @@
     },
     {
       "kind": "news",
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "detail": "",
+      "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "published": "2026-12-30T13:58:29+00:00",
+      "source": "Bleeping Computer",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "Slovakia confirms cyberattack on government systems",
+      "detail": "",
+      "link": "https://therecord.media/slovakia-cyberattack-government-office",
+      "published": "2026-12-30T13:15:00+00:00",
+      "source": "The Record by Recorded Future",
+      "also": []
+    },
+    {
+      "kind": "news",
+      "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "detail": "",
+      "link": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "published": "2026-12-30T07:23:20+00:00",
+      "source": "SecurityWeek",
+      "also": []
+    },
+    {
+      "kind": "news",
       "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
       "detail": "",
       "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
@@ -135,40 +133,6 @@
           "published": "2026-12-29T15:00:16+00:00"
         }
       ]
-    },
-    {
-      "kind": "news",
-      "title": "Citrix says breach exposed customers\u2019 device management credentials",
-      "detail": "",
-      "link": "https://therecord.media/citrix-cyberattack-breach-cloud",
-      "published": "2026-12-29T13:30:00+00:00",
-      "source": "The Record by Recorded Future",
-      "also": [
-        {
-          "title": "Citrix discloses breach, urges customers to rotate credentials",
-          "link": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-          "source": "Bleeping Computer",
-          "published": "2026-12-29T08:14:58+00:00"
-        }
-      ]
-    },
-    {
-      "kind": "news",
-      "title": "Red Hat takes Ansible Galaxy offline following security breach",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
-      "published": "2026-12-29T12:28:42+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
-      "detail": "",
-      "link": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
-      "published": "2026-12-29T08:22:46+00:00",
-      "source": "SecurityWeek",
-      "also": []
     }
   ],
   "campaigns": [
@@ -415,112 +379,6 @@
       "stack_match": []
     },
     {
-      "id": "https://isc.sans.edu/diary/rss/33658",
-      "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
-      "summary": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
-      "link": "https://isc.sans.edu/diary/rss/33658",
-      "published": "2026-12-29T11:22:43+00:00",
-      "source": "SANS Internet Storm Center",
-      "tags": [
-        "sans",
-        "isc"
-      ],
-      "cve_ids": [
-        "CVE-2025-53770",
-        "CVE-2025-53771",
-        "CVE-2017-9791",
-        "CVE-2020-4429"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2022-02-10",
-      "kev_due_date": "2022-08-10",
-      "kev_vendor": "Apache",
-      "kev_product": "Struts 1",
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "exploited_claims": [
-        {
-          "by": "ENISA / EU CSIRTs network",
-          "date": "2026-04-08"
-        }
-      ],
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SANS Internet Storm Center",
-          "link": "https://isc.sans.edu/diary/rss/33658",
-          "cve_ids": [
-            "CVE-2025-53770",
-            "CVE-2025-53771",
-            "CVE-2017-9791",
-            "CVE-2020-4429"
-          ]
-        }
-      ],
-      "epss": 0.99999,
-      "epss_percentile": 0.99992,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Enterprise Server 2016",
-          "affected": ">= 16.0.0, < 16.0.5513.1001",
-          "fixed": "16.0.5513.1001",
-          "cve": "CVE-2025-53770"
-        },
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Server 2019",
-          "affected": ">= 16.0.0, < 16.0.10417.20037",
-          "fixed": "16.0.10417.20037",
-          "cve": "CVE-2025-53770"
-        },
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Server Subscription Edition",
-          "affected": ">= 16.0.0, < 16.0.18526.20508",
-          "fixed": "16.0.18526.20508",
-          "cve": "CVE-2025-53770"
-        },
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Enterprise Server 2016",
-          "affected": ">= 16.0.0, < 16.0.5513.1001",
-          "fixed": "16.0.5513.1001",
-          "cve": "CVE-2025-53771"
-        },
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Server 2019",
-          "affected": ">= 16.0.0, < 16.0.10417.20037",
-          "fixed": "16.0.10417.20037",
-          "cve": "CVE-2025-53771"
-        },
-        {
-          "ecosystem": "",
-          "name": "Microsoft SharePoint Server Subscription Edition",
-          "affected": ">= 16.0.0, < 16.0.18526.20508",
-          "fixed": "16.0.18526.20508",
-          "cve": "CVE-2025-53771"
-        },
-        {
-          "ecosystem": "",
-          "name": "Apache Software Foundation Apache Struts",
-          "affected": "2.1.x series; 2.3.x series",
-          "fixed": "",
-          "cve": "CVE-2017-9791"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
       "id": "CVE-2026-161211",
       "title": "CVE-2026-161211 \u2014 Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
       "summary": "Vendor: Validator | Product: Nu.Validator. Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
@@ -690,15 +548,15 @@
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added three security flaws impacting Six Apart Movable Type, SonicWall Secure Mobile Access 1000 (SMA 1000) series appliances, and Rocket Software Rocket Terminal Emulator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe vulnerabilities are listed below -",
-      "link": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-      "published": "2026-12-29T12:03:05+00:00",
-      "source": "The Hacker News Security",
+      "id": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+      "summary": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "published": "2026-12-30T08:22:42+00:00",
+      "source": "SecurityWeek",
       "tags": [
         "news",
-        "zeroday"
+        "research"
       ],
       "cve_ids": [],
       "in_kev": false,
@@ -710,50 +568,11 @@
       "kev_forensic_triage": false,
       "is_zero_day": true,
       "is_high_severity": true,
-      "is_priority_product": true,
+      "is_priority_product": false,
       "sources": [
         {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "possible_kev": {
-        "cve": "CVE-2026-155261",
-        "date_added": "2026-12-28",
-        "due_date": "2026-12-31"
-      },
-      "stack_match": []
-    },
-    {
-      "id": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-      "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
-      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday. [...]",
-      "link": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-      "published": "2026-12-29T09:16:32+00:00",
-      "source": "Bleeping Computer",
-      "tags": [
-        "news",
-        "malware"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "sources": [
-        {
-          "source": "Bleeping Computer",
-          "link": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
           "cve_ids": []
         }
       ],
@@ -797,49 +616,15 @@
       "stack_match": []
     },
     {
-      "id": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
-      "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
-      "summary": "PaperCut has fixed 7 flaws, warning that attackers have been chaining up to 4 to achieve remote code execution. The post PaperCut Rolls Out Patches for Exploited Zero-Days appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
-      "published": "2026-12-29T08:42:00+00:00",
-      "source": "SecurityWeek",
+      "id": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+      "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "published": "2026-12-29T19:17:32+00:00",
+      "source": "Bleeping Computer",
       "tags": [
         "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
-      "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
-      "summary": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild.\n\nThe vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server.\n\nAccording to Pluto Security,",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
-      "published": "2026-12-29T07:50:25+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
+        "malware"
       ],
       "cve_ids": [
         "CVE-2026-81735"
@@ -855,13 +640,6 @@
       "is_high_severity": true,
       "is_priority_product": false,
       "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
-          "cve_ids": [
-            "CVE-2026-81735"
-          ]
-        },
         {
           "source": "Bleeping Computer",
           "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
@@ -959,74 +737,6 @@
         {
           "source": "Full Disclosure",
           "link": "https://seclists.org/fulldisclosure/2026/Dec/88",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
-      "title": "Red Hat Investigating Ansible Galaxy Hack",
-      "summary": "A zero-day flaw let an attacker run code during collection imports and expose API tokens, GitHub tokens, and admin credentials in public logs. The post Red Hat Investigating Ansible Galaxy Hack appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
-      "published": "2026-12-29T13:00:19+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
-      "title": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
-      "summary": "Halo has patched all hosted instances, but threat actors are targeting self-hosted deployments. The post HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
-      "published": "2026-12-29T10:25:43+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
           "cve_ids": []
         }
       ],
@@ -1982,60 +1692,6 @@
       "stack_match": [
         "docker"
       ]
-    },
-    {
-      "id": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
-      "title": "Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)",
-      "summary": "Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension. A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account. I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.",
-      "link": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
-      "published": "2026-12-29T06:17:26+00:00",
-      "source": "Embrace The Red (Prompt Injection Research)",
-      "tags": [
-        "ai",
-        "prompt-injection",
-        "agent",
-        "research"
-      ],
-      "cve_ids": [
-        "CVE-2026-62895"
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "Embrace The Red (Prompt Injection Research)",
-          "link": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
-          "cve_ids": [
-            "CVE-2026-62895"
-          ]
-        }
-      ],
-      "epss": 0.00891,
-      "epss_percentile": 0.61299,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Microsoft Azure Arc SQL Server Extension",
-          "affected": ">= 1.0.0.0, < 1.1.3518.465",
-          "fixed": "1.1.3518.465",
-          "cve": "CVE-2026-62895"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": false,
-      "stack_match": []
     },
     {
       "id": "CVE-2026-161964",
