@@ -1,32 +1,69 @@
 {
-  "generated": "2026-12-30T21:20:56.337489+00:00",
-  "total": 29,
-  "exploited_now": 16,
-  "kev": 14,
+  "generated": "2026-12-31T06:14:01.982488+00:00",
+  "total": 21,
+  "exploited_now": 12,
+  "kev": 9,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
   "zero_day": 2,
-  "high_epss": 3,
-  "my_stack": 3,
-  "run_id": "52842048176",
+  "high_epss": 1,
+  "my_stack": 2,
+  "run_id": "52913990210",
   "changes": [
     {
-      "kind": "entered_kev",
-      "cve": "CVE-2026-107101",
-      "title": "CVE-2026-107101 \u2014 Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
-      "kev_date_added": "2026-12-30",
-      "kev_due_date": "2027-01-02",
-      "kev_ransomware": false
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-136270",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "stack_match": [
+        "linux"
+      ]
     },
     {
-      "kind": "epss_crossed",
-      "cve": "CVE-2026-149407",
-      "title": null,
-      "link": null,
-      "threshold": 0.1,
-      "old_epss": 0.01011,
-      "new_epss": 0.14625
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-139281",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-151656",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-157642",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-157840",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "new_stack_hit",
+      "cve": "CVE-2026-162268",
+      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "link": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "stack_match": [
+        "linux",
+        "node.js"
+      ]
     }
   ],
   "breaches": [
@@ -90,15 +127,12 @@
       "also": []
     },
     {
-      "kind": "wa",
-      "company": "Proliance Surgeons, Inc.",
-      "title": "Proliance Surgeons, Inc.: 1,689,801 Washington residents affected",
-      "detail": "Breach notice, counts Washington residents only \u00b7 Unauthorized Access \u00b7 breach dated 2026-07-30 to 2026-09-02",
-      "link": "https://www.atg.wa.gov/data-breach-notifications",
-      "published": "2026-12-01T00:00:00+00:00",
-      "source": "Washington State Attorney General's Office",
-      "record": "wa:26639",
-      "washington_residents": 1689801,
+      "kind": "news",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "detail": "",
+      "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "published": "2026-12-31T01:18:44+00:00",
+      "source": "The Hacker News Security",
       "also": []
     },
     {
@@ -126,15 +160,6 @@
       "link": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
       "published": "2026-12-30T07:23:20+00:00",
       "source": "SecurityWeek",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-      "published": "2026-12-30T02:38:42+00:00",
-      "source": "The Hacker News Security",
       "also": []
     }
   ],
@@ -430,60 +455,6 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-52728",
-      "title": "CVE-2026-52728 \u2014 pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-      "summary": "Vendor: pluginsGLPI | Product: GenericObject. pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
-      "published": "2026-12-29",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-52728"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-29",
-      "kev_due_date": "2027-01-01",
-      "kev_vendor": "pluginsGLPI",
-      "kev_product": "GenericObject",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
-          "cve_ids": [
-            "CVE-2026-52728"
-          ]
-        }
-      ],
-      "epss": 0.02113,
-      "epss_percentile": 0.82953,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "pluginsGLPI genericobject",
-          "affected": ">= 2.12.0, < 2.14.15",
-          "fixed": "2.14.15",
-          "cve": "CVE-2026-52728"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
       "id": "CVE-2026-13403",
       "title": "CVE-2026-13403 \u2014 Trellix HX Console Server-Side Request Forgery Vulnerability",
       "summary": "Vendor: Trellix | Product: Trellix HX Console. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-02)",
@@ -760,339 +731,88 @@
       "stack_match": []
     },
     {
-      "id": "GHSA-764j-84wf-2r33",
-      "title": "brotlic-sys has out-of-bounds write in bundled brotli C decoder",
-      "summary": "`brotlic-sys` bundles and compiles Google's brotli C library. All releases before 0.2.3 bundle a brotli version affected by CVE-2026-111497, an out-of-bounds write in the decoder's block-switch handling. A crafted brotli stream can corrupt memory, potentially leading to a crash or code execution in applications that decompress untrusted data.\n\nOnly decompression is affected: `BrotliDecoder`, `DecompressorReader`, `DecompressorWriter` and `decompress` in `brotlic`, and the raw decoder functions in `brotlic-sys`. Compression is not affected.\n\n### Patches\n\n`brotlic-sys` 0.2.3 bundles brotli 1.2.1, which contains the upstream fix. `brotlic` 0.8.3 requires `brotlic-sys` 0.2.3 or later.\n\n- `brotlic` 0.6.2 and later: `cargo update -p brotlic-sys`\n- `brotlic` 0.6.0 and 0.6.1: `cargo update -p brotlic` (moves to 0.6.2)\n- `brotlic` 0.3.0 to 0.5.0: upgrade to `brotlic` 0.8.3\n\nRun `cargo tree -i brotlic-sys` to confirm that only 0.2.3 or later is in your dependency tree.\n\n### Workarounds\n\nDon't decompress untrusted brotli data with an affected version.\n\n### Resources\n\n- Release: https://github.com/stefan-zander/brotlic/releases/tag/0.8.3\n- Upstream fix release: https://github.com/google/brotli/releases/tag/v1.2.1\n- Upstream fix commit: https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
-      "link": "https://github.com/advisories/GHSA-764j-84wf-2r33",
-      "published": "2026-12-29T23:28:34Z",
-      "source": "GitHub Security Advisories",
+      "id": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
+      "summary": "Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Key takeaways glib*hit is a glibc flaw that can let a local user gain root. One of the researchers who found it published exploit code on December 30. Several major distributions, including Debian 12 and 13, have released updates. ConfusedTCP is a Linux kernel flaw that can let a remote, unauthenticated attacker corrupt kernel memory and crash a server. Six upstream kernel branches, from 6.1 to 7.4, now have fixes, as do Debian 12 and 13, but Red Hat Enterprise Linux (RHEL) had no kernel updates for it when we checked. Ikotas Labs says BunkerBuster, another kernel flaw, can let an attacker bypass a host firewall over IPv6. RootRelic in rsyslog can let a local user gain root on some default installations. Both have upstream fixes. When we checked, Debian 12 and 13 had updates for BunkerBuster but not RootRelic, and RHEL had updates for neither. Background Tenable's Research Special Operations (RSO) team compiled this FAQ about four Linux flaws disclosed in December 2026. The glib*hit fix came out on December 8, and the rsyslog maintainers published their RootRelic advisory on December 15. Researcher write-ups on ConfusedTCP, BunkerBuster and RootRelic followed on December 28 and 29. Current status As of December 30, 2026, none of the four flaws was in CISA's Known Exploited Vulnerabilities catalog. Vulnerability Exploited in the wild? Is exploit code public? Which systems should I check? Is a fix available? Vulnerability Watch glib*hit ( CVE-2026-136270 ) No reports Yes, from one of the researchers who found it. Third-party claims are unverified. We have not tested any of it Unpatched glibc, where attackers have local acces",
+      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
+      "published": "2026-12-31T03:20:34+00:00",
+      "source": "Tenable Security Research",
       "tags": [
-        "github",
-        "advisories",
-        "oss"
+        "cloud",
+        "research",
+        "vuln"
       ],
       "cve_ids": [
-        "CVE-2026-111497"
+        "CVE-2026-136270",
+        "CVE-2026-157840",
+        "CVE-2026-157642",
+        "CVE-2026-151656",
+        "CVE-2026-139281"
       ],
-      "packages": [
-        {
-          "ecosystem": "rust",
-          "name": "brotlic-sys",
-          "affected": "< 0.2.3",
-          "fixed": "0.2.3"
-        },
-        {
-          "ecosystem": "go",
-          "name": "github.com/andybalholm/brotli",
-          "affected": "< 1.2.7",
-          "fixed": "1.2.7"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "blink-server",
-          "affected": "<= 0.1.5",
-          "fixed": "0.1.6"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "@coder/xum",
-          "affected": "<= 0.31.0",
-          "fixed": "0.31.1"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "mux",
-          "affected": "<= 0.31.0",
-          "fixed": "0.31.1"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "code-server",
-          "affected": "<= 4.141.0",
-          "fixed": "4.141.1"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:brotli4j",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:all",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-x86_64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-aarch64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-armv7",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-ppc64le",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-riscv64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-linux-s390x",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-osx-x86_64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-osx-aarch64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-windows-x86_64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "maven",
-          "name": "com.aayushatharva.brotli4j:native-windows-aarch64",
-          "affected": "<= 1.23.0",
-          "fixed": "1.24.0"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "bun",
-          "affected": ">= 1.0.21, < 1.4.4",
-          "fixed": "1.4.4"
-        }
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-10-27",
-      "kev_due_date": "2026-11-10",
-      "kev_vendor": "Google",
-      "kev_product": "Brotli",
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
       "kev_ransomware": false,
       "kev_forensic_triage": false,
-      "exploited_claims": [
-        {
-          "by": "ENISA / EU CSIRTs network",
-          "date": "2026-12-16"
-        }
-      ],
       "is_zero_day": true,
-      "is_high_severity": false,
+      "is_high_severity": true,
       "is_priority_product": false,
       "sources": [
         {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-764j-84wf-2r33",
+          "source": "Tenable Security Research",
+          "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
           "cve_ids": [
-            "CVE-2026-111497"
+            "CVE-2026-136270",
+            "CVE-2026-157840",
+            "CVE-2026-157642",
+            "CVE-2026-151656",
+            "CVE-2026-139281"
           ]
         }
       ],
-      "epss": 0.99999,
-      "epss_percentile": 0.9999,
+      "epss": 0.01625,
+      "epss_percentile": 0.77682,
+      "packages": [
+        {
+          "ecosystem": "",
+          "name": "The GNU C Library glibc",
+          "affected": ">= 2.2, <= 2.44",
+          "fixed": "",
+          "cve": "CVE-2026-136270"
+        },
+        {
+          "ecosystem": "",
+          "name": "Linux",
+          "affected": ">= 2.6.12, < 6.1.197; >= 6.2, < 6.6.167; >= 6.7, < 6.12.124; >= 6.13, < 6.18.71; >= 6.19, < 7.3.11",
+          "fixed": "6.1.197; 6.6.167; 6.12.124; 6.18.71; 7.3.11",
+          "cve": "CVE-2026-157840"
+        },
+        {
+          "ecosystem": "",
+          "name": "Linux",
+          "affected": ">= 3.10.23, < 3.11; >= 3.12.4, < 3.13",
+          "fixed": "3.11",
+          "cve": "CVE-2026-157642"
+        },
+        {
+          "ecosystem": "",
+          "name": "Linux",
+          "affected": ">= 3.13, < 6.6.166; >= 6.7, < 6.12.123; >= 6.13, < 6.18.69; >= 6.19, < 7.3.10",
+          "fixed": "6.6.166; 6.12.123; 6.18.69; 7.3.10",
+          "cve": "CVE-2026-157642"
+        }
+      ],
       "ssvc": {
-        "exploitation": "active",
+        "exploitation": "none",
         "automatable": "no",
         "technical_impact": "total"
       },
       "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-161211",
-      "title": "CVE-2026-161211 \u2014 Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "summary": "Vendor: Validator | Product: Nu.Validator. Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
-      "published": "2026-12-29",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-161211"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-29",
-      "kev_due_date": "2027-01-01",
-      "kev_vendor": "Validator",
-      "kev_product": "Nu.Validator",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
-          "cve_ids": [
-            "CVE-2026-161211"
-          ]
-        }
-      ],
-      "epss": 0.06258,
-      "epss_percentile": 0.9396,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "validator",
-          "affected": "< 26.12.22",
-          "fixed": "26.12.22",
-          "cve": "CVE-2026-161211"
-        },
-        {
-          "ecosystem": "",
-          "name": "nu.validator validator",
-          "affected": "< 26.12.22",
-          "fixed": "26.12.22",
-          "cve": "CVE-2026-161211"
-        },
-        {
-          "ecosystem": "",
-          "name": "validator vnu-jar",
-          "affected": "< 26.12.22",
-          "fixed": "26.12.22",
-          "cve": "CVE-2026-161211"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2020-15175",
-      "title": "CVE-2020-15175 \u2014 Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-      "summary": "Vendor: GLPI Project / Teclib | Product: GLPI. Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint. An unauthenticated remote attacker can submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files including logs and user sessions and enabling theft of administrator session credentials. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
-      "published": "2026-12-29",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2020-15175"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-29",
-      "kev_due_date": "2027-01-01",
-      "kev_vendor": "GLPI Project / Teclib",
-      "kev_product": "GLPI",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
-          "cve_ids": [
-            "CVE-2020-15175"
-          ]
-        },
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-          "cve_ids": [
-            "CVE-2020-15175"
-          ]
-        }
-      ],
-      "exploited_now": true,
-      "epss": 0.69753,
-      "epss_percentile": 0.994,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "glpi-project glpi",
-          "affected": "< 9.5.2",
-          "fixed": "9.5.2",
-          "cve": "CVE-2020-15175"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-149358",
-      "title": "CVE-2026-149358 \u2014 CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-      "summary": "Vendor: CAREL | Product: boss Supervisors. CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account. Successful exploitation can provide administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. (due 2027-01-01)",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
-      "published": "2026-12-29",
-      "source": "CISA KEV",
-      "tags": [
-        "cisa",
-        "kev",
-        "actively-exploited"
-      ],
-      "cve_ids": [
-        "CVE-2026-149358"
-      ],
-      "is_kev": true,
-      "in_kev": true,
-      "kev_date_added": "2026-12-29",
-      "kev_due_date": "2027-01-01",
-      "kev_vendor": "CAREL",
-      "kev_product": "boss Supervisors",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": false,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "CISA KEV",
-          "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
-          "cve_ids": [
-            "CVE-2026-149358"
-          ]
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": true,
-      "stack_match": []
+      "stack_match": [
+        "linux"
+      ]
     },
     {
       "id": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
@@ -1163,11 +883,11 @@
       "stack_match": []
     },
     {
-      "id": "CVE-2026-162169",
-      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
-      "summary": "### Summary\n\nVite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect.\n\n### Details\n\n## Affected target\n\n- Package: `vite-plus`\n- Tested version: `1.6.0`\n- Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06`\n- Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0`\n- Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf`\n- Platform: macOS Darwin 25.6.0 arm64 with Zsh completion\n\nThe complete vulnerable source path has no diff between v1.6.0 and current main `380ddeafb9e1c833a1285ed9705afb533c7a7fbf`. Only 1.6.0 is entered as affected because that is the released version tested end to end. No patched version is known.\n\n## Preconditions\n\nDynamic shell completion is enabled, the victim clones an attacker-controlled repository containing the two force-added files shown in the proof, and the victim presses Tab after `vp run` or requests task completion through `vpr`. No dependency installation, lifecycle script, task execution, or Enter key is required.\n\n## Root cause at v1.6.0\n\n1. `crates/vp_global_cli/src/cli.rs:180-185` assigns `run_tasks_completions` to `vp run` arguments.\n2. `crates/vp_global_cli/src/cli.rs:642-657` calls `commands::delegate::execute_output(cwd, \"run\", &[])` during completion.\n3. `crates/vp_global_cli/src/commands/delegate.rs:38-47` delegates to the project-local CLI.\n4. `crates/vp_global_cli/src/js_executor.rs:363-395` starts Node for the resolved entry point.\n5. `crates/vp_global_cli/src/js_executor.rs:423",
-      "link": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
-      "published": "2026-12-29T23:54:58Z",
+      "id": "CVE-2026-162268",
+      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "summary": "### Summary\n\n`GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When an application configures a custom `IgnoreLike` enforcing subtree exclusions via `childrenIgnored()` (explicitly documented in `README.md:442-445` and `src/glob.ts:111-116`), any pattern containing a literal prefix (`secret/*`, `secret/**/canary.txt`, `a/secret/sub/*`, `secret/canary.txt`, `a/../secret/*`), a `root`-anchored prefix (`/secret/*`), or `**/..` (`**/../secret/*`, `**/../public.txt`) bypasses the exclusion completely and returns files inside the ignored directory; even built-in string `ignore: 'secret/**'` still executes `readdirSync()` on ignored directories (`secret` and `secret/deep`).\n\n### Details\n\n- **Tested version & commit**: `v15.0.12` (`main` commit `bbe5fd38059728de7b7b581864e0fb7536b38c0e`)\n- **Installation method**: Verified against unmodified published `glob@15.0.12` from npm (whose `src/*.ts` matches `v15.0.12` byte-for-byte; `minimatch@11.0.23`, `path-scurry@4.1.5`) across all three package entrypoints (CJS bundled `glob`, CJS raw `glob/raw`, and ESM bundled `import('glob')`) on Node.js `v20.16.0`\n- **Deployment context**: Verified locally on Linux (`x86_64`) against real filesystem (zero mocks for custom `IgnoreLike` bypasses); affects `glob()`, `globSync()`, `globIterate()`, and `globIterateSync()` whenever untrusted or caller-supplied patterns are evaluated with an `ignore` configuration\n- **Authentication mode & relevant config (secrets redacted)**: N/A (library); tested with `ignore: { childrenIgnored: (p) => p.isNamed('secret') }` (per `README.md:442-445`, `src/glob.ts:111-116`, and `test/custom-ignore.ts:35-53`), `ignore: { childrenIgnored: (p) => p.fullpath() === cwd }`, and built-in string `ignore: 'secret/**'`\n- **Default settings vs. o",
+      "link": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "published": "2026-12-31T00:30:44Z",
       "source": "GitHub Security Advisories",
       "tags": [
         "github",
@@ -1175,15 +895,15 @@
         "oss"
       ],
       "cve_ids": [
-        "CVE-2026-162169"
+        "CVE-2026-162268"
       ],
       "packages": [
         {
           "ecosystem": "npm",
-          "name": "vite-plus",
-          "affected": ">= 0.1.15, <= 1.11.0",
-          "fixed": "1.11.1",
-          "cve": "CVE-2026-162169"
+          "name": "glob",
+          "affected": ">= 9.2.0, < 15.0.14",
+          "fixed": "15.0.14",
+          "cve": "CVE-2026-162268"
         }
       ],
       "in_kev": false,
@@ -1193,24 +913,267 @@
       "kev_product": null,
       "kev_ransomware": false,
       "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
       "is_priority_product": false,
       "sources": [
         {
           "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+          "link": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
           "cve_ids": [
-            "CVE-2026-162169"
+            "CVE-2026-162268"
           ]
         }
       ],
-      "epss": 0.00254,
-      "epss_percentile": 0.17406,
+      "epss": 0.00371,
+      "epss_percentile": 0.32542,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "no",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": [
+        "linux",
+        "node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162208",
+      "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "summary": "### Summary\n\nminimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget.\n\nThe issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control patterns or options.\n\nIn local testing, four fixed patterns processing 6,400 synthetic filenames retained approximately 90 MB above baseline after garbage collection. A disposable Node process limited to a 64 MiB heap terminated with a fatal allocation error. A local correction to the eviction check prevented that termination.\n\n### Details\n\nThe root cause is in @isaacs/nonrecursive-glob-match, whose matching engine is also bundled into minimatch.\n\nData flow:\nUntrusted string \u2192 Minimatch.match() \u2192 Matcher.testUnchecked() \u2192 Dfa.next() \u2192 Dfa.#intern() \u2192 persistent transition map.\n\nDFA_BUDGET is set to 1 << 18. However, Dfa.#intern() checks this budget only after looking up an existing destination state:\n\nconst key = stateKey(state)\nconst found = this.#states.get(key)\nif (found) return found\nif (this.#size > DFA_BUDGET) this.#clear()\n\nWhen a destination state already exists, the early return skips eviction. Dfa.next() nevertheless stores previously unseen non-ASCII characters with d.next.set(c, n) and increments #size.\n\nMany different Unicode characters lead to the same existing states for the fixed patterns in the PoC. Consequently, their transition keys remain retained across calls after the intended budget is exceeded.\n\nSource:\nhttps://github.com/isaacs/nonrecursive-glob-match/blob/3746b98ee5eba0262863b8634bd1e0a7b2c22215/src/index.ts#L575\n\nTransition insertion:\nhttps://github.com/isaacs/nonrecursive-glob-match/blob/3746b98ee5eba0262863b8634bd1e0a7b2c22215/src/index.ts#L606\n\nRuntime reproduction:\n- minimatch 11.0.22: published bundled entry point and minimatch/raw.\n- minimatch 11.0.0: retained-cache growth also reproduced.\n- @isaacs/nonrecursive-glob-match 1.1.10: reproduced dire",
+      "link": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+      "published": "2026-12-31T00:27:09Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162208"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "minimatch",
+          "affected": ">= 11.0.0, <= 11.0.22",
+          "fixed": "11.0.23",
+          "cve": "CVE-2026-162208"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "@isaacs/nonrecursive-glob-match",
+          "affected": ">= 1.0.1, <= 1.1.10",
+          "fixed": "1.1.11",
+          "cve": "CVE-2026-162208"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+          "cve_ids": [
+            "CVE-2026-162208"
+          ]
+        }
+      ],
+      "epss": 0.01011,
+      "epss_percentile": 0.65085,
       "ssvc": {
         "exploitation": "poc",
         "automatable": "no",
-        "technical_impact": "total"
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-162251",
+      "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "summary": "### Impact\n\nThe event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks (such as single-byte chunks) to be delivered reliably, though it can also be triggered over plain TCP, where it is impractical. Stalling the event loop is a denial of service.\n\n### Proof of concept\n\nThe following example runs on `localhost`, but moving the server to a public cloud provider to reproduce real-world network conditions produces the same results.\n\n```js\n// server.mjs\nimport assert from 'node:assert';\nimport fs from 'node:fs';\nimport https from 'node:https';\nimport { WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({ noServer: true });\n\nconst server = https.createServer({\n  cert: fs.readFileSync('./cert.pem'),\n  key: fs.readFileSync('./key.pem')\n});\n\nserver.on('upgrade', function (request, socket, head) {\n  let chunkCount = 0;\n  let start;\n\n  socket.on('data', function (chunk) {\n    if (++chunkCount === 1) {\n      assert.strictEqual(chunk.length, 14);\n    } else {\n      // Each 1-byte TLS record reaches the server as its own chunk and `'data'`\n      // event regardless of how the TCP packets are merged.\n      assert.strictEqual(chunk.length, 1);\n    }\n\n    if (chunkCount === 204801) {\n      // The whole payload has been received. ws now removes the chunks from its\n      // queue calling `Array.prototype.shift()` for each one of them.\n      start = Date.now();\n    }\n  });\n\n  wss.handleUpgrade(request, socket, head, function (ws) {\n    ws.on('error', console.error);\n    ws.on('message', function () {\n      console.log('Event loop blocked for %d ms', Date.now() - start);\n      // Prints: Event loop blocked for 44284 ms\n    });\n  });\n});\n\nserver.listen",
+      "link": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "published": "2026-12-31T00:19:33Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162251"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 2.0.0, < 5.2.10",
+          "fixed": "5.2.10",
+          "cve": "CVE-2026-162251"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 6.0.0, < 6.2.9",
+          "fixed": "6.2.9",
+          "cve": "CVE-2026-162251"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 7.0.0, < 7.5.16",
+          "fixed": "7.5.16",
+          "cve": "CVE-2026-162251"
+        },
+        {
+          "ecosystem": "npm",
+          "name": "ws",
+          "affected": ">= 8.0.0, < 8.23.4",
+          "fixed": "8.23.4",
+          "cve": "CVE-2026-162251"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+          "cve_ids": [
+            "CVE-2026-162251"
+          ]
+        }
+      ],
+      "epss": 0.00552,
+      "epss_percentile": 0.47426,
+      "ssvc": {
+        "exploitation": "none",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-15977",
+      "title": "SGLang: `/server_info` discloses the configured API keys (CVE-2026-15977)",
+      "summary": "### Summary\n\nSGLang's `/server_info` and deprecated `/get_server_info` endpoints returned sensitive configuration values, including API keys and, when configured, the SSL key-file password.\n\nFrom 0.5.20, the response also included the original launch command, which could contain these credentials.\n\nDepending on the server configuration, clients could obtain credentials that granted them additional privileges.\n\nThis is CVE-2026-15977. CVE-2026-105245 also covers this issue.\n\n### Impact\n\nDisclosure of an admin key could give a client control over weight updates, LoRA loading, profiling and logging.\n\n### Patches\n\n**1.0.0** is the first release to redact these credentials from server-info responses (#48518). It replaces secret values with `<redacted>`, including where they appear in the launch command.\n\n### Workarounds\n\n- Block `/server_info` and `/get_server_info` at a reverse proxy.\n- If native gRPC is enabled, restrict its port (`--grpc-port` or `SGLANG_GRPC_PORT`) to trusted clients. Blocking the HTTP routes alone does not cover `GetServerInfo`.\n- Rotate keys and passwords that may have been exposed.\n\n### Credits\n\nReported by udolemi together with the other researchers credited on this advisory.",
+      "link": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+      "published": "2026-12-30T21:36:24Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-15977"
+      ],
+      "packages": [
+        {
+          "ecosystem": "pip",
+          "name": "sglang",
+          "affected": ">= 0.5.8, < 1.0.0",
+          "fixed": "1.0.0",
+          "cve": "CVE-2026-15977"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+          "cve_ids": [
+            "CVE-2026-15977"
+          ]
+        }
+      ],
+      "epss": 0.00342,
+      "epss_percentile": 0.29038,
+      "ssvc": {
+        "exploitation": "poc",
+        "automatable": "yes",
+        "technical_impact": "partial"
+      },
+      "exploited_now": false,
+      "stack_match": []
+    },
+    {
+      "id": "CVE-2026-162270",
+      "title": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "summary": "## Summary\nIn glob 15.0.3, `src/walker.ts` `#matchEmit` builds the internal ignore pattern for `includeChildMatches:false` by interpolating the literal directory name without escaping glob magic:\n\n```ts\nconst ign = `${e.relativePosix()}/**`\nthis.#ignore.add(ign)\n```\n\nA directory whose name contains glob magic therefore changes the meaning of the ignore pattern.\n\n## Impact (Low)\n- Directories named `a[b]/` and `x{y,z}/`: their children (`child.txt`, `sub/deep.txt`) are still returned even though `includeChildMatches:false` promises no children of matches.\n- Sibling directories `ab/` and `xy/` are suppressed entirely, because `a[b]/**` / `x{y,z}/**` match them.\n- A directory named `!(y)/` produces ignore pattern `!(y)/**`, which suppresses almost all siblings (result is only `[\"!(y)\", \"y\"]`; `keep1`/`keep2` disappear).\n\nThis affects file-enumeration integrity in applications that use `includeChildMatches:false` on trees whose directory names can be attacker-influenced (e.g. extracted archives or uploads): files can be hidden from a scan, or children that should be pruned can be enumerated. Not RCE or path traversal.\n\n## PoC\n```js\n// npm i glob@15.0.3 && node poc.cjs\nconst fs=require('fs'),os=require('os'),path=require('path');\nconst {globSync}=require('glob');\nconst root=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc-'));\nfor(const d of ['a[b]','ab','plain','x{y,z}','xy']){\n  fs.mkdirSync(path.join(root,d,'sub'),{recursive:true});\n  fs.writeFileSync(path.join(root,d,'child.txt'),'c');\n  fs.writeFileSync(path.join(root,d,'sub','deep.txt'),'d');\n}\n// Expected: only a[b], ab, plain, x{y,z}, xy\nconsole.log(globSync('**/*',{cwd:root,includeChildMatches:false}).sort());\n// Actual: children of a[b] and x{y,z} leak; ab and xy suppressed entirely.\nconst root2=fs.mkdtempSync(path.join(os.tmpdir(),'glob-poc2-'));\nfor(const d of ['!(y)','y','keep1','keep2']){\n  fs.mkdirSync(path.join(root2,d),{recursive:true});\n  fs.writeFileSync(path.join(root2,d,'child.txt'),'c');\n}\nconsole.log",
+      "link": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+      "published": "2026-12-30T21:25:41Z",
+      "source": "GitHub Security Advisories",
+      "tags": [
+        "github",
+        "advisories",
+        "oss"
+      ],
+      "cve_ids": [
+        "CVE-2026-162270"
+      ],
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "glob",
+          "affected": ">= 10.4.0, <= 15.0.4",
+          "fixed": "15.0.5",
+          "cve": "CVE-2026-162270"
+        }
+      ],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "GitHub Security Advisories",
+          "link": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+          "cve_ids": [
+            "CVE-2026-162270"
+          ]
+        }
+      ],
+      "epss": 0.00436,
+      "epss_percentile": 0.3923,
+      "ssvc": {
+        "exploitation": "poc",
+        "automatable": "no",
+        "technical_impact": "partial"
       },
       "exploited_now": false,
       "stack_match": []
@@ -1528,630 +1491,6 @@
         "automatable": "no",
         "technical_impact": "total"
       },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-162104",
-      "title": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
-      "summary": "With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it\u2019s in and run as code.\n\nThe same problem affects scripts (`minifyJS`) and style sheets (`minifyCSS`) in unencoded `srcdoc` attributes, where it can add markup that runs scripts without user interaction, and `style` attributes (`minifyCSS`), where it can add styles. These affect `html-minifier` from 5.0.0 and `html-minifier-next` (`srcdoc` scripts from 1.4.x, the others from 4.x), but not `html-minifier-terser`.\n\nUpdate to `html-minifier` 5.6.3. `html-minifier-next` is deprecated and will not get a fix; switch to `html-minifier`, which continues it. If you can\u2019t update or switch, disable `minifyJS` and `minifyCSS`.\n\nThe original report follows. It covers event handlers in 5.6.2 only; see above for the full scope and the affected versions. Don\u2019t use the fix it suggests, as it breaks encoded event handlers when `minifyJS` is off.\n\nOriginal report:\n\n## Summary\nWith `minifyJS: true`, a string escape such as `\\u0026` in an inline event handler is written back as a plain `&`. The browser then reads the text after it as a character reference. `\\u0026#34;` becomes `&#34;`, which is a double quote, and it ends the JavaScript string. Markup that was harmless before minification then runs script.\n\n## Reproduce\n```js\nimport { minify } from 'html-minifier'; // 5.6.2\n\nconst html = `<button onclick=\"f('\\\\u0026#34;);document.title=1337//')\">x</button>`;\nconsole.log(await minify(html, { minifyJS: true }));\n// <button onclick='f(\"&#34;);document.title=1337//\")'>x</button>\n```\n\nClicking the button in a real browser (Playwright's browser, one run each):\n\n| Page | `document.title` after the click | Argument that `f` received |\n|---|---|---|\n| Before minification | unchanged | the full text |\n| After minification | `1337` | empty string |\n\nThe same happens when t",
-      "link": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
-      "published": "2026-12-30T00:51:28Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-162104"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "html-minifier",
-          "affected": ">= 0.6.0, <= 5.6.2",
-          "fixed": "5.6.3",
-          "cve": "CVE-2026-162104"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "html-minifier-next",
-          "affected": "<= 9.1.4",
-          "fixed": "",
-          "cve": "CVE-2026-162104"
-        },
-        {
-          "ecosystem": "npm",
-          "name": "html-minifier-terser",
-          "affected": "<= 8.0.0",
-          "fixed": "",
-          "cve": "CVE-2026-162104"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
-          "cve_ids": [
-            "CVE-2026-162104"
-          ]
-        }
-      ],
-      "epss": 0.00389,
-      "epss_percentile": 0.34603,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-161285",
-      "title": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs",
-      "summary": "### Summary\nnode-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#7 data in a PKCS#12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#12 certificate bag. A MAC or signature could then match although the parsed data differs from what was authenticated. Fixed in node-forge 1.4.6.\n\n### Details\n`asn1.fromDer()` returns a BMPString as a string of 16-bit characters. The places above used the value as a binary string, with one byte per character, without checking its type. The hash functions read each character as one byte: depending on its position, the high bits of a character above 0xFF are dropped or change the preceding byte. The parsers see the whole character. So a value with such characters can have the same hash as the original bytes and still be parsed as something else.\n\n- `pkcs12.pkcs12FromAsn1()` joined the chunks of constructed PKCS#7 data without checking their types, before the MAC check.\n- `pki.certificateExtensionFromAsn1()`, used for certificates and CSRs, didn't check the type of the extension value.\n- The validator for PKCS#12 certificate bags used `asn1.Class.OCTETSTRING`, which is undefined, instead of `asn1.Type.OCTETSTRING`, so the type of the certificate wasn't checked.\n\nThe fix checks the types in all three places.\n\n### Patches\nFixed in node-forge 1.4.6.\n\n### Workarounds\nNone. Avoid loading PKCS#12 files from untrusted sources, and don't copy extensions from CSRs into certificates.\n\n### Related\n- RFC 5280, section 4.1 (extnValue is an OCTET STRING): https://www.rfc-editor.org/rfc/rfc5280#section-4.1\n- RFC 7292, section 4.2.3 (CertBag): https://www.rfc-editor.org/rfc/rfc7292#section-4.2.3\n- ITU-T X.690, section 8.7.3.2 (segments of a constructed OCTET STRING): https://www.itu.int/rec/T-REC-X.690\n\n### Proof of concept\nThe submitted PoC is in tests/pocs/ghsa-gf9w-p28v-g2cc.js. It covers all three cases. Regression tests are in tests/unit/pkcs12.js and tests/unit/x509",
-      "link": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
-      "published": "2026-12-30T00:48:15Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161285"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.5",
-          "fixed": "1.4.6",
-          "cve": "CVE-2026-161285"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
-          "cve_ids": [
-            "CVE-2026-161285"
-          ]
-        }
-      ],
-      "epss": 0.00189,
-      "epss_percentile": 0.08343,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-162207",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
-      "summary": "### Summary\n\nUnder default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k < len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_LENGTH = 65,536` and `braceExpandMax = 100,000`) synchronously blocks the Node.js event loop for `3,762.8 ms` (`40.7x` slower than `noext: true`), exceeds `cacheMaxEntryWeight` so every repeated `minimatch()` call pays the full stall again, and scales by `~2x` per `+6` bytes (`d`) and superlinearly in `M`.\n\n### Details\n\n- **Tested version & commit**: `v11.0.23` (`main` commit `678d0729db75fa603e4b59f804aa92dcc48210b8`)\n- **Installation method**: Upstream source clone tested with `tsx` on Node.js `v20.16.0` (runtime dependencies installed via `npm install --omit=dev --ignore-scripts`)\n- **Deployment context**: Library (`minimatch`); affects any Node.js process compiling untrusted glob patterns via `minimatch()`, `minimatch.filter()`, or `new Minimatch()`\n- **Authentication mode & relevant config (secrets redacted)**: N/A (in-process glob-matching library)\n- **Default settings vs. opt-in features**: Affects **default settings** (`optimizationLevel: 1`, `noext: false`, `braceExpandMax: 100_000`, `MAX_PATTERN_LENGTH: 65_536`); requires no non-default options\n- **Affected files & symbols**:\n  - `src/index.ts` \u2014 `Minimatch.mergeRows()` (lines `1134\u20131190`, specifically line `1186`)\n  - `src/index.ts` \u2014 `Minimatch.#mergeKeys()` (lines `1197\u20131239`)\n\nVulnerable snippet (`src/index.ts:1161-1188`):\n```ts\n        const drop = new Set<number>()\n        for (const g of groups.values()) {\n          if (g.length < 2) continue\n          const [first, ...rest] = g as [number, ...number[]]\n          const alts = g.map(i => this.globParts[i]![k]!)\n          const glob = `@(${alts.join('|')}",
-      "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
-      "published": "2026-12-30T00:40:10Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-162207"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "minimatch",
-          "affected": ">= 11.0.0, < 11.0.25",
-          "fixed": "11.0.25",
-          "cve": "CVE-2026-162207"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
-          "cve_ids": [
-            "CVE-2026-162207"
-          ]
-        }
-      ],
-      "epss": 0.00707,
-      "epss_percentile": 0.55125,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-161970",
-      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
-      "summary": "### Summary\n\nWhen packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded into a drive-relative or absolute Windows drive path (`c:sample.txt`, `c:/`, or `c:/inside.txt`) in both async `create()` and sync `createSync()`.\n\n### Details\n\n- **Tested version & commit**: `v8.2.0` (`main` commit `b7e0c434597141493aa57eaba10361720e3fb355`, matching latest GitHub release and npm `tar@8.2.0`)\n- **Installation method**: Unmodified upstream `main` source executed directly with Node.js `v24.22.1` (`--experimental-transform-types` with a `.js`\u2192`.ts` ESM resolve hook; no repository modifications)\n- **Deployment context**: Archive creation via `create()`, `createSync()`, `replace()`, `update()`, or `Pack` on Windows (or any caller specifying `platform: 'win32'`)\n- **Authentication mode & relevant config (secrets redacted)**: N/A (library API; no authentication)\n- **Default settings vs. opt-in features**: Affects default settings on Windows (`preservePaths: false`, `platform: 'win32'`); reproducible on POSIX by explicitly passing `platform: 'win32'`. Triggered when the drive-prefixed entry is passed as a top-level path (e.g., `c\\uf03a`, `c\\uf03a/inside.txt`, `c\\uf03asample.txt`, or via `readdir()` entries); packing `'.'` prefixes `'./'` so `win32Root()` does not match.\n- **Affected files & symbols**:\n  - `src/pack.ts` \u2014 `PackBase.#finish()` (lines `472\u2013494`; specifically lines `479\u2013486`)\n  - `src/winchars.ts` \u2014 `decode()` (lines `15\u201316`)\n\nVulnerable snippet (`src/pack.ts:479-493`):\n```ts\n    const [root, stripped] = opt.preservePaths\n      ? ['', entry.path]\n      : stripAbsolutePath(entry.path)\n    entry.path = stripped\n    if (fromPath) {\n      if (win32) en",
-      "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
-      "published": "2026-12-30T00:37:53Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161970"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "tar",
-          "affected": "<= 8.2.0",
-          "fixed": "8.2.1",
-          "cve": "CVE-2026-161970"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
-          "cve_ids": [
-            "CVE-2026-161970"
-          ]
-        }
-      ],
-      "epss": 0.00253,
-      "epss_percentile": 0.1724,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js",
-        "windows"
-      ]
-    },
-    {
-      "id": "CVE-2026-161292",
-      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
-      "summary": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000).\n\n### Details\nThree places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound:\n\n- PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is compared, so the file doesn't need to match the application's password.\n- PBES2 (`lib/pbe.js`, `getCipherForPBES2`): up to 2^31-1 iterations of PBKDF2, which runs in pure JavaScript on this path even in Node.js.\n- PKCS#12 PBE (`lib/pbe.js`, `getCipherForPKCS12PBE`): up to 2^31-1 iterations, run twice (key and IV).\n\nThese are reached by `pkcs12.pkcs12FromAsn1()` (MAC and encrypted bags), `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for \"ENCRYPTED PRIVATE KEY\" PEM. In our tests a million PBKDF2-HMAC-SHA256 iterations take about 5 s, so 2^31-1 iterations take hours, and the event loop is blocked for all of it.\n\nnode-forge 1.4.5 adds `forge.pbe.maxIterations`, default 1,000,000, and rejects larger counts read from PKCS#12 MACs and PBES2 / PKCS#12 PBE parameters before any key derivation. PKCS#12 MAC counts above 2^53-1 are always rejected. Counts chosen when encrypting are not limited. Files from common tools use far fewer iterations (OpenSSL 3 and forge default to 2048); applications that need more can raise the setting.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Wo",
-      "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
-      "published": "2026-12-29T23:34:25Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161292"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161292"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
-          "cve_ids": [
-            "CVE-2026-161292"
-          ]
-        }
-      ],
-      "epss": 0.00724,
-      "epss_percentile": 0.55777,
-      "ssvc": {
-        "exploitation": "poc",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": [
-        "node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-161308",
-      "title": "Forge: Incomplete PKCS#7 padding validation in RC2 decryption",
-      "summary": "### Summary\nRC2 decryption (`forge.rc2`) accepted malformed PKCS#7 padding: only a count larger than the output was rejected, so a zero count, counts larger than a block and mismatched padding bytes were accepted, and up to 255 bytes of plaintext could be silently removed. This affects encrypted private keys and PKCS#12 files that use RC2. The fix for GHSA-2vgq-wchc-25w7 in 1.4.1 covered AES and DES only. Fixed in node-forge 1.4.5.\n\n### Details\nRC2 is not a `forge.cipher` algorithm and has its own PKCS#7 unpadding in `finish()` in `lib/rc2.js`. GHSA-2vgq-wchc-25w7 (node-forge 1.4.1) fixed the unpadding in `lib/cipherModes.js`, used by AES and DES, but not this copy. It read the last decrypted byte as the padding count and rejected it only if it was larger than the output. It did not reject a count of 0 or a count larger than the 8-byte block, and did not check that every padding byte equals the count, as PKCS#7 (RFC 5652 section 6.3) requires.\n\nThe code is reached by:\n- `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for PKCS#8 `ENCRYPTED PRIVATE KEY` data using `pbewithSHAAnd40BitRC2-CBC`;\n- `pki.decryptRsaPrivateKey()` for legacy OpenSSL PEM keys with `DEK-Info: RC2-40-CBC`, `RC2-64-CBC` or `RC2-128-CBC`;\n- `pkcs12.pkcs12FromAsn1()` for encrypted SafeContents and shrouded key bags using `pbewithSHAAnd40BitRC2-CBC`;\n- direct use of `forge.rc2.createDecryptionCipher()` and `forge.rc2.startDecrypting()`.\n\nCBC without a MAC does not provide integrity: an attacker who can modify ciphertext can already change the plaintext. The effect of this bug is that malformed ciphertext is accepted as valid, and that flipping one byte of the second-to-last ciphertext block, without the key, removes up to 255 trailing bytes of plaintext. Encrypted PKCS#8 and PEM keys have no MAC; in PKCS#12 files the MAC, when present, detects the change first. Where the plaintext is DER, a truncation usually also makes parsing fail.\n\nThe fix applies the same check as AES and DES: a c",
-      "link": "https://github.com/advisories/GHSA-2j99-9xr9-8qvj",
-      "published": "2026-12-29T23:29:42Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-161308"
-      ],
-      "packages": [
-        {
-          "ecosystem": "npm",
-          "name": "node-forge",
-          "affected": "<= 1.4.4",
-          "fixed": "1.4.5",
-          "cve": "CVE-2026-161308"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-2j99-9xr9-8qvj",
-          "cve_ids": [
-            "CVE-2026-161308"
-          ]
-        }
-      ],
-      "epss": 0.0023,
-      "epss_percentile": 0.13988,
-      "ssvc": {
-        "exploitation": "none",
-        "automatable": "no",
-        "technical_impact": "partial"
-      },
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2026-162195",
-      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
-      "summary": "## Summary\n\nDuring OTLP exporter configuration, malformed header settings can place credentials in diagnostic output. In `otlploggrpc` and `otlploghttp`, one malformed entry in `OTEL_EXPORTER_OTLP_HEADERS` or `OTEL_EXPORTER_OTLP_LOGS_HEADERS` causes an error containing the **entire raw header setting**, including otherwise valid credential headers. The default OpenTelemetry error handler writes that error to stderr. The metric and trace exporters report the malformed entry or value, rather than the complete setting.\n\n## Affected components and configuration\n\nThe affected Go modules have the prefix `go.opentelemetry.io/otel/exporters/otlp/`. The affected released versions are:\n\n| Module suffix | Affected versions |\n| --- | --- |\n| `otlplog/otlploggrpc` | `0.5.0` through `0.23.0` |\n| `otlplog/otlploghttp` | `0.2.0-alpha` through `0.23.0` |\n| `otlpmetric/otlpmetricgrpc`, `otlpmetric/otlpmetrichttp` | `0.34.0` through `1.47.0` |\n| `otlptrace/otlptracegrpc`, `otlptrace/otlptracehttp` | `1.11.2` through `1.47.0` |\n\nThe application must resolve a malformed header setting during exporter construction. A valid option that takes precedence over the environment setting prevents that environment path from being reached. The diagnostic must then be recorded somewhere readable by an actor who cannot read the configuration or secret store. The affected variables are `OTEL_EXPORTER_OTLP_HEADERS` and the signal-specific `OTEL_EXPORTER_OTLP_{LOGS,METRICS,TRACES}_HEADERS`.\n\n## Attacker capability and security consequence\n\nThe demonstrated scenario gives an actor read access to application stderr or logs, but no access to exporter secrets. No attacker control over the malformed configuration has been demonstrated; it may result from an operator or deployment mistake. OTLP traffic and telemetry input have not been shown to reach this parser. The crossed boundary is from restricted configuration into less restricted error output. The confirmed impact is credential disclosure: the whole h",
-      "link": "https://github.com/advisories/GHSA-g3pw-h497-xqr9",
-      "published": "2026-12-29T23:12:04Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2026-162195"
-      ],
-      "packages": [
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
-          "affected": ">= 0.5.0, <= 0.23.0",
-          "fixed": "0.24.0",
-          "cve": "CVE-2026-162195"
-        },
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
-          "affected": ">= 0.2.0-alpha, <= 0.23.0",
-          "fixed": "0.24.0",
-          "cve": "CVE-2026-162195"
-        },
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
-          "affected": ">= 0.34.0, <= 1.47.0",
-          "fixed": "1.48.0",
-          "cve": "CVE-2026-162195"
-        },
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
-          "affected": ">= 0.34.0, <= 1.47.0",
-          "fixed": "1.48.0",
-          "cve": "CVE-2026-162195"
-        },
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
-          "affected": ">= 1.11.2, <= 1.47.0",
-          "fixed": "1.48.0",
-          "cve": "CVE-2026-162195"
-        },
-        {
-          "ecosystem": "go",
-          "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
-          "affected": ">= 1.11.2, <= 1.47.0",
-          "fixed": "1.48.0",
-          "cve": "CVE-2026-162195"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-g3pw-h497-xqr9",
-          "cve_ids": [
-            "CVE-2026-162195"
-          ]
-        }
-      ],
-      "epss": 0.00258,
-      "epss_percentile": 0.1782,
-      "exploited_now": false,
-      "stack_match": []
-    },
-    {
-      "id": "CVE-2021-32790",
-      "title": "WooCommerce: Blind SQL Injection in Authenticated Webhook Search API",
-      "summary": "### Impact\nThis vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook listing API. Read-only SQL queries can be executed using this exploit, while data will not be returned, by carefully crafting `search` parameter information can be disclosed using timing and related attacks.\n\n\n### Patches\n```diff\ndiff --git a/includes/data-stores/class-wc-webhook-data-store.php b/includes/data-stores/class-wc-webhook-data-store.php\nindex 7feed6e4cc..0815e28fe0 100644\n--- a/includes/data-stores/class-wc-webhook-data-store.php\n+++ b/includes/data-stores/class-wc-webhook-data-store.php\n@@ -277,7 +277,7 @@ class WC_Webhook_Data_Store implements WC_Webhook_Data_Store_Interface {\n                $limit           = -1 < $args['limit'] ? $wpdb->prepare( 'LIMIT %d', $args['limit'] ) : '';\n                $offset          = 0 < $args['offset'] ? $wpdb->prepare( 'OFFSET %d', $args['offset'] ) : '';\n                $status          = ! empty( $args['status'] ) ? $wpdb->prepare( 'AND `status` = %s', isset( $statuses[ $args['status'] ] ) ? $statuses[ $args['status'] ] : $args['status'] ) : '';\n-               $search          = ! empty( $args['search'] ) ? \"AND `name` LIKE '%\" . $wpdb->esc_like( sanitize_text_field( $args['search'] ) ) . \"%'\" : '';\n+               $search          = ! empty( $args['search'] ) ? $wpdb->prepare( \"AND `name` LIKE %s\", '%' . $wpdb->esc_like( sanitize_text_field( $args['search'] ) ) . '%' ) : '';\n                $include         = '';\n                $exclude         = '';\n                $date_created    = '';\n```\n\n### Workarounds\nNo workarounds are available for vulnerability.\n\n### Resources\nA8C SIRT: p3btAN-1ve-p2 (internal)\nPublic disclosure: https://woocommerce.com/posts/critical-vulnerability-detected-july-2021/",
-      "link": "https://github.com/advisories/GHSA-7vx5-x39w-q24g",
-      "published": "2026-12-29T22:57:15Z",
-      "source": "GitHub Security Advisories",
-      "tags": [
-        "github",
-        "advisories",
-        "oss"
-      ],
-      "cve_ids": [
-        "CVE-2021-32790"
-      ],
-      "packages": [
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.3.0, < 3.3.6",
-          "fixed": "3.3.6",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.4.0, < 3.4.8",
-          "fixed": "3.4.8",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.5.0, < 3.5.9",
-          "fixed": "3.5.9",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.6.0, < 3.6.6",
-          "fixed": "3.6.6",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.7.0, < 3.7.2",
-          "fixed": "3.7.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.8.0, < 3.8.2",
-          "fixed": "3.8.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 3.9.0, < 3.9.4",
-          "fixed": "3.9.4",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.0.0, < 4.0.2",
-          "fixed": "4.0.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.1.0, < 4.1.2",
-          "fixed": "4.1.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.2.0, < 4.2.3",
-          "fixed": "4.2.3",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.3.0, < 4.3.4",
-          "fixed": "4.3.4",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.4.0, < 4.4.2",
-          "fixed": "4.4.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.5.0, < 4.5.3",
-          "fixed": "4.5.3",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.6.0, < 4.6.3",
-          "fixed": "4.6.3",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.7.0, < 4.7.2",
-          "fixed": "4.7.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.8.0, < 4.8.1",
-          "fixed": "4.8.1",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 4.9.0, < 4.9.3",
-          "fixed": "4.9.3",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.0.0, < 5.0.1",
-          "fixed": "5.0.1",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.1.0, < 5.1.1",
-          "fixed": "5.1.1",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.2.0, < 5.2.3",
-          "fixed": "5.2.3",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.3.0, < 5.3.1",
-          "fixed": "5.3.1",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.4.0, < 5.4.2",
-          "fixed": "5.4.2",
-          "cve": "CVE-2021-32790"
-        },
-        {
-          "ecosystem": "composer",
-          "name": "woocommerce/woocommerce",
-          "affected": ">= 5.5.0, < 5.5.1",
-          "fixed": "5.5.1",
-          "cve": "CVE-2021-32790"
-        }
-      ],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "GitHub Security Advisories",
-          "link": "https://github.com/advisories/GHSA-7vx5-x39w-q24g",
-          "cve_ids": [
-            "CVE-2021-32790"
-          ]
-        }
-      ],
-      "epss": 0.01265,
-      "epss_percentile": 0.71478,
       "exploited_now": false,
       "stack_match": []
     }
