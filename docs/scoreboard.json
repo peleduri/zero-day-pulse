@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:29:25.541745+00:00",
+  "generated_at": "2026-12-31T21:24:23.304682+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -18,13 +18,13 @@
   "windows": {
     "30": {
       "all": {
-        "counted": 65,
+        "counted": 66,
         "earlier": 7,
-        "earlier_pct": 10.8,
+        "earlier_pct": 10.6,
         "median_lead": 6,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 56,
+        "missed": 57,
         "collecting": false
       },
       "edge": {
@@ -39,14 +39,14 @@
       },
       "fair": {
         "all": {
-          "counted": 65,
-          "beatable": 47,
+          "counted": 66,
+          "beatable": 48,
           "earlier": 7,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 39,
-          "earlier_pct": 14.9,
+          "missed": 40,
+          "earlier_pct": 14.6,
           "unknown_date": 1,
           "collecting": false
         },
@@ -70,13 +70,13 @@
     },
     "90": {
       "all": {
-        "counted": 65,
+        "counted": 66,
         "earlier": 7,
-        "earlier_pct": 10.8,
+        "earlier_pct": 10.6,
         "median_lead": 6,
         "max_lead": 19,
         "same_day_or_late": 2,
-        "missed": 56,
+        "missed": 57,
         "collecting": false
       },
       "edge": {
@@ -91,14 +91,14 @@
       },
       "fair": {
         "all": {
-          "counted": 65,
-          "beatable": 47,
+          "counted": 66,
+          "beatable": 48,
           "earlier": 7,
           "not_beatable": 18,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 39,
-          "earlier_pct": 14.9,
+          "missed": 40,
+          "earlier_pct": 14.6,
           "unknown_date": 1,
           "collecting": false
         },
@@ -169,7 +169,7 @@
       "link": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
     }
   ],
-  "total_rows": 102,
+  "total_rows": 103,
   "rows": [
     {
       "bucket": "missed",
@@ -1456,6 +1456,21 @@
       "same_run": false,
       "source": null,
       "vendor": "PaperCut"
+    },
+    {
+      "cve": "CVE-2026-160777",
+      "kev_date_added": "2026-12-31",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "cve_year": 2026,
+      "observed_at": null,
+      "source": null,
+      "link": null,
+      "lead_days": null,
+      "bucket": "missed",
+      "rule_version": 2,
+      "same_run": false,
+      "cve_published": "2026-12-28"
     }
   ],
   "rule_version": 2,
@@ -1570,7 +1585,8 @@
     "CVE-2026-160616": "missed",
     "CVE-2026-160618": "missed",
     "CVE-2026-160619": "missed",
-    "CVE-2026-94182": "missed"
+    "CVE-2026-94182": "missed",
+    "CVE-2026-160777": "missed"
   },
   "annotations": {
     "CVE-2025-29927": {
@@ -1707,7 +1723,7 @@
     },
     "CVE-2026-149358": {
       "cve_published": null,
-      "tries": 6
+      "tries": 7
     },
     "CVE-2026-149566": {
       "cve_published": "2026-12-17",
@@ -1804,23 +1820,27 @@
     "CVE-2026-94182": {
       "cve_published": "2026-12-10",
       "tries": 0
+    },
+    "CVE-2026-160777": {
+      "cve_published": "2026-12-28",
+      "tries": 0
     }
   },
   "run": {
     "new_signals": 0,
-    "new_rows": 0,
+    "new_rows": 1,
     "capped_entries": 0
   },
   "catalogue_claims": {
     "since": "2026-12-23T18:39:00.385693+00:00",
     "windows": {
       "30": {
-        "counted": 14,
+        "counted": 15,
         "listed_earlier": 3,
         "only_list": 2
       },
       "90": {
-        "counted": 14,
+        "counted": 15,
         "listed_earlier": 3,
         "only_list": 2
       }

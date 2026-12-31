@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <id>tag:peleduri.github.io,2026:zero-day-pulse/findings</id>
 <title type="text">Zero Day Pulse: exploited vulnerabilities</title>
-<updated>2026-12-31T06:14:02Z</updated>
+<updated>2026-12-31T21:24:25Z</updated>
 <author><name>Zero Day Pulse</name></author>
 <link rel="self" type="application/atom+xml" href="https://peleduri.github.io/zero-day-pulse/feeds/findings.xml"/>
 <link rel="alternate" type="text/html" href="https://peleduri.github.io/zero-day-pulse/"/>
+<entry>
+<id>tag:peleduri.github.io,2026:zero-day-pulse/finding/CVE-2026-160777</id>
+<title type="text">[KEV] CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability</title>
+<link rel="alternate" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777"/>
+<published>2026-12-31T21:24:25Z</published>
+<updated>2026-12-31T21:24:25Z</updated>
+<summary type="text">In CISA KEV, due 2027-01-03 · EPSS 1% · Halo Service Solutions HaloPSA: ‹ 2.250.115; ›= 2.251.0, ‹ 2.264.9 → fixed in 2.250.115; 2.264.9 (by branch) · Source: CISA KEV (nvd.nist.gov)</summary>
+</entry>
 <entry>
 <id>tag:peleduri.github.io,2026:zero-day-pulse/finding/016bafcf6b7677f0</id>
 <title type="text">[Exploited] glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities</title>
@@ -13,14 +21,6 @@
 <published>2026-12-31T06:14:02Z</published>
 <updated>2026-12-31T06:14:02Z</updated>
 <summary type="text">Reported as exploited · Source: Tenable Security Research (www.tenable.com)</summary>
-</entry>
-<entry>
-<id>tag:peleduri.github.io,2026:zero-day-pulse/finding/CVE-2026-19490</id>
-<title type="text">[KEV] CVE-2026-19490: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</title>
-<link rel="alternate" href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"/>
-<published>2026-12-30T21:20:56Z</published>
-<updated>2026-12-30T21:20:56Z</updated>
-<summary type="text">In CISA KEV, due 2026-09-12 · EPSS 74% · NetScaler ADC: ›= 14.1, ‹= 73.32; ›= 13.1, ‹= 63.21 → no fixed version listed · Source: The Hacker News Security (thehackernews.com)</summary>
 </entry>
 <entry>
 <id>tag:peleduri.github.io,2026:zero-day-pulse/finding/CVE-2026-107105</id>
@@ -77,6 +77,14 @@
 <published>2026-12-30T21:20:56Z</published>
 <updated>2026-12-30T21:20:56Z</updated>
 <summary type="text">In CISA KEV, due 2027-01-02 · EPSS 1% · PaperCut NG, MF: ‹ 26.0.8; ‹ 25.0.15 → fixed in 26.0.8 · Source: CISA KEV (nvd.nist.gov)</summary>
+</entry>
+<entry>
+<id>tag:peleduri.github.io,2026:zero-day-pulse/finding/CVE-2026-19490</id>
+<title type="text">[KEV] CVE-2026-19490: Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</title>
+<link rel="alternate" href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"/>
+<published>2026-12-30T21:20:56Z</published>
+<updated>2026-12-30T21:20:56Z</updated>
+<summary type="text">In CISA KEV, due 2026-09-12 · EPSS 74% · NetScaler ADC: ›= 14.1, ‹= 73.32; ›= 13.1, ‹= 63.21 → no fixed version listed · Source: The Hacker News Security (thehackernews.com)</summary>
 </entry>
 <entry>
 <id>tag:peleduri.github.io,2026:zero-day-pulse/finding/838d661789b70f03</id>

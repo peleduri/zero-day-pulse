@@ -2,31 +2,31 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-31 14:29 UTC &nbsp;|&nbsp; **Total:** 21 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 10 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 7
+> **Generated:** 2026-12-31 21:24 UTC &nbsp;|&nbsp; **Total:** 17 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 10
 
 ---
 
-## 🔥 Exploited now (10)
+## 🔥 Exploited now (9)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds
+### 1. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
 
-**CVE:** `CVE-2026-19490` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 74.2% (percentile 100%)
-**KEV:** in catalog, due 2026-09-12 (⏰ overdue by 110 days) · 🔎 CISA asks to check for compromise
+**CVE:** `CVE-2026-160777` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-31
+**EPSS:** 1.4% (percentile 75%)
+**KEV:** in catalog, due 2027-01-03 (3 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** NetScaler ADC: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed · NetScaler Gateway: &gt;= 14.1, &lt;= 73.32; &gt;= 13.1, &lt;= 63.21 → no fixed version listed
-**Reference:** <https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html>
+**Affected / Fixed (check your version):** Halo Service Solutions HaloPSA: &lt; 2.250.115; &gt;= 2.251.0, &lt; 2.264.9 → fixed in 2.250.115; 2.264.9 \(by branch\)
+**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160777>
 
-> A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 \(CVSS score: 9.3\), an authentication bypass vulnerability that was patched by
+> Vendor: Halo Service Solutions \| Product: HaloPSA. Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrato…
 
 ---
 
 ### 2. 🔴 CISA KEV — CVE-2026-107105 — Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
 
 **CVE:** `CVE-2026-107105` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.8% (percentile 58%)
+**EPSS:** 1.4% (percentile 74%)
 **KEV:** in catalog, due 2027-01-02 (2 days left)
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
 **CISA SSVC:** exploitation active · automatable yes · technical impact partial
@@ -40,7 +40,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 3. 🔴 CISA KEV — CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability
 
 **CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.3% (percentile 71%)
+**EPSS:** 2.2% (percentile 84%)
 **Also reported by:** SecurityWeek <https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/>
 **KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
@@ -54,7 +54,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 4. 🔴 CISA KEV — CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability
 
 **CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.8% (percentile 59%)
+**EPSS:** 1.3% (percentile 73%)
 **Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html>
 **KEV:** in catalog, due 2027-01-02 (2 days left)
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
@@ -69,7 +69,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 5. 🔴 CISA KEV — CVE-2026-13403 — Trellix HX Console Server-Side Request Forgery Vulnerability
 
 **CVE:** `CVE-2026-13403` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.7% (percentile 54%)
+**EPSS:** 1.7% (percentile 78%)
 **KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
@@ -83,7 +83,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 6. 🔴 CISA KEV — CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability
 
 **CVE:** `CVE-2026-94182` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.8% (percentile 57%)
+**EPSS:** 1.7% (percentile 79%)
 **KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** PaperCut NG/MF: &gt;= 26.0.0, &lt; 26.0.7; &lt; 25.0.14 → fixed in 26.0.7; 25.0.14 \(by branch\)
@@ -96,7 +96,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 7. 🔴 CISA KEV — CVE-2026-160616 — PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability
 
 **CVE:** `CVE-2026-160616` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.5% (percentile 47%)
+**EPSS:** 1.0% (percentile 64%)
 **KEV:** in catalog, due 2027-01-13 (13 days left)
 **CISA SSVC:** exploitation active · automatable no · technical impact partial
 **Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
@@ -109,7 +109,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 8. 🔴 CISA KEV — CVE-2026-160618 — PaperCut MF External Control of File Name or Path Vulnerability
 
 **CVE:** `CVE-2026-160618` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.6% (percentile 51%)
+**EPSS:** 1.0% (percentile 65%)
 **KEV:** in catalog, due 2027-01-13 (13 days left)
 **CISA SSVC:** exploitation active · automatable no · technical impact partial
 **Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
@@ -122,22 +122,13 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 ### 9. 🔴 CISA KEV — CVE-2026-160619 — PaperCut MF Deserialization of Untrusted Data Vulnerability
 
 **CVE:** `CVE-2026-160619` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.5% (percentile 76%)
+**EPSS:** 3.9% (percentile 91%)
 **KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160619>
 
 > Vendor: PaperCut \| Product: MF. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on…
-
----
-
-### 10. 🟡 High Severity — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-30
-**Reference:** <https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/>
-
-> The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .
 
 ---
 
@@ -149,9 +140,18 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 📋 New advisories (11)
+## 📋 New advisories (8)
 
-_We did not recognise a report of exploitation in our sources. There may still be one. CISA's exploitation data (SSVC) could not be checked for 1 of 10 with a CVE in this run._
+_We did not recognise a report of exploitation in our sources. There may still be one. CISA's exploitation data (SSVC) could not be checked for 1 of 6 with a CVE in this run._
+
+### 10. 🟠 Zero-Day — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-31
+**Reference:** <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
+
+> ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In
+
+---
 
 ### 11. 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
 
@@ -166,13 +166,13 @@ _We did not recognise a report of exploitation in our sources. There may still b
 ### 12. 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities
 
 **CVE:** `CVE-2026-136270` | `CVE-2026-157840` | `CVE-2026-157642` | `CVE-2026-151656` | `CVE-2026-139281` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 1.6% (percentile 78%)
+**EPSS:** 2.2% (percentile 83%)
 **CISA SSVC:** exploitation none · automatable no · technical impact total
 **My Stack:** `linux`, `ubuntu`
 **Affected / Fixed (check your version):** CVE-2026-136270, The GNU C Library glibc: &gt;= 2.2, &lt;= 2.44 → no fixed version listed · CVE-2026-157840, Linux: &gt;= 2.6.12, &lt; 6.1.197; &gt;= 6.2, &lt; 6.6.167; &gt;= 6.7, &lt; 6.12.124; &gt;= 6.13, &lt; 6.18.71; &gt;= 6.19, &lt; 7.3.11 → fixed in 6.1.197; 6.6.167; 6.12.124; 6.18.71; 7.3.11 \(by branch\) · CVE-2026-157642, Linux: &gt;= 3.10.23, &lt; 3.11; &gt;= 3.12.4, &lt; 3.13 → fixed in 3.11 · 1 more in the advisory
 **Reference:** <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
 
-> Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib\*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Change log Update December 30: The blog has been u…
+> Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib\*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Change log Update December 31: The blog has been u…
 
 ---
 
@@ -228,7 +228,7 @@ _We did not recognise a report of exploitation in our sources. There may still b
 ### 17. 🟡 High Severity — Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings
 
 **CVE:** `CVE-2026-162270` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.4% (percentile 39%)
+**EPSS:** 0.5% (percentile 41%)
 **CISA SSVC:** exploitation poc · automatable no · technical impact partial
 **Affected / Fixed (check your version):** npm glob: &gt;= 10.4.0, &lt;= 15.0.4 → fixed in 15.0.5
 **Reference:** <https://github.com/advisories/GHSA-ph72-6qx5-m2gq>
@@ -237,63 +237,20 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 18. 🟡 High Severity — ws: DoS via uncaught TypeError when parsing WebSocket frames
-
-**CVE:** `CVE-2026-162252` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.7% (percentile 54%)
-**CISA SSVC:** exploitation poc · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** npm ws: &gt;= 5.0.0, &lt; 5.2.9 → fixed in 5.2.9 · npm ws: &gt;= 6.0.0, &lt; 6.2.8 → fixed in 6.2.8 · npm ws: &gt;= 7.0.0, &lt; 7.5.15 → fixed in 7.5.15 · 1 more in the advisory
-**Reference:** <https://github.com/advisories/GHSA-w7p6-25gg-jppr>
-
-> Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught \`TypeError\`. Proof of concept \`\`\`js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer\({ perMessageDeflate: true, port: 0 }\); wss.on\('connection', function \(ws\) { ws.on\('error', console.e…
-
----
-
-### 19. 🟡 High Severity — Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set
-
-**CVE:** `CVE-2026-162277` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.5% (percentile 43%)
-**CISA SSVC:** exploitation none · automatable no · technical impact partial
-**Affected / Fixed (check your version):** npm glob: &gt;= 14.0.6, &lt; 14.0.8 → fixed in 14.0.8 · npm glob: &gt;= 15.0.0, &lt; 15.0.1 → fixed in 15.0.1
-**Reference:** <https://github.com/advisories/GHSA-hp5p-9wvv-f553>
-
-> Summary The fix for GHSA-c6wh-w8c3-cv3g \(CVE-2026-144291\) is incomplete when \`windowsPathsNoEscape\` \(or \`allowWindowsEscape: false\`\) is set. An absolute \`ignore\` pattern is still silently dropped when the \`root\`/\`cwd\` path contains braces, so the excluded file is returned. \`src/ignore.ts\` now escapes the root with \`escape\(root, { magicalBraces: true, windowsPathsNoEscape }\)\`. In \`windowsPathsNoEsc…
-
----
-
-### 20. 🟡 High Severity — AVideo has an incomplete fix for CVE-2026-45578: \`execAsync\(\)\` re-wrapping in \`sh -c "…"\`
-
-**CVE:** `CVE-2026-64625` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.4% (percentile 30%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact total
-**Affected / Fixed (check your version):** composer wwbn/avideo: &lt;= 29.0 → fixed in 29.1.0
-**Reference:** <https://github.com/advisories/GHSA-rc5x-vh5v-473f>
-
-> Responsible-disclosure draft — AVideo \*\*Title:\*\* Incomplete fix for CVE-2026-45578: \`execAsync\(\)\` re-wrapping in \`sh -c "…"\` re-enables OS command injection via \`$\(\)\`/backtick despite \`escapeshellarg\(\)\` \*\*Summary\*\* The remediation for CVE-2026-45578 \(GHSA-xw67-cg5f-4m2r\) replaced unsafe single-quote interpolation in \`plugin/Live/on\_publish.php\` with \`escapeshellarg\(\)\` per token — the primitive the…
-
----
-
-### 21. 🟡 High Severity — Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls
-
-**CVE:** `CVE-2026-162355` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.5% (percentile 46%)
-**CISA SSVC:** exploitation none · automatable no · technical impact total
-**Affected / Fixed (check your version):** Ubiquiti Inc Cloud Keys: &lt; 6.1.13 → fixed in 6.1.13 · Ubiquiti Inc Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13 · Ubiquiti Inc Enterprise Network Video Recorders: &lt; 6.1.13 → fixed in 6.1.13 · 9 more in the advisory
-**Reference:** <https://thehackernews.com/2026/12/ubiquiti-patches-critical.html>
-
-> UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 \(CVSS score: 9.6\) - An external control of file name or path vulnerability that could be exploited by an attacker with access to the
-
----
-
-## 🏴 Breach disclosures (7)
+## 🏴 Breach disclosures (10)
 
 - **🔓 Leak** — Vail Resorts: 8,945,406 accounts leaked — Breached 2026-12-01 · Dates of birth, Email addresses, Family members' names, Genders +8 more — Have I Been Pwned, 2026-12-30 <https://haveibeenpwned.com/Breach/Vail>
+  - Also: Vail Resorts data breach exposed personal info of 8.9 million guests — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Consumer Portfolio Services, Inc.: 71,185 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 — Washington State Attorney General's Office, 2026-12-18 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Avant, LLC: 596,917 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 — Washington State Attorney General's Office, 2026-12-07 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Anthropic confirms failed cyberattacks amid Google AI breach — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/>
+- **📰 News** — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
+- **📰 News** — Zoho confirms data breach after hackers compromise employee accounts — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/>
+  - Also: Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html>
+- **📰 News** — Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand — The Record by Recorded Future, 2026-12-31 <https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom>
 - **📰 News** — Spanish soccer federation hit by cyberattack ahead of winter transfer window — The Record by Recorded Future, 2026-12-31 <https://therecord.media/spain-football-rfef-cyberattack>
-- **📰 News** — Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html>
 
 ---
 
@@ -306,11 +263,10 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 - Source: Microsoft defender guidance <https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/>
 - Source: FBI FLASH \(PDF\) <https://www.ic3.gov/CSA/2026/261113.pdf>
 - Source: CrowdStrike explainer <https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/>
-- 📰 Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails — Unit 42 \(Palo Alto\), 2026-12-30 <https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/>
 
 ---
 
-## 📦 Malicious packages (241 reports in 7 days)
+## 📦 Malicious packages (244 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -318,7 +274,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | all |
 | --- | --- | --- | --- | --- |
-| 2026-12-31 | 5 | 12 | 0 | 17 |
+| 2026-12-31 | 5 | 15 | 0 | 20 |
 | 2026-12-30 | 28 | 13 | 0 | 41 |
 | 2026-12-29 | 65 | 5 | 1 | 71 |
 | 2026-12-28 | 69 | 3 | 0 | 72 |
@@ -326,6 +282,9 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-26 | 2 | 1 | 0 | 3 |
 | 2026-12-25 | 4 | 12 | 0 | 16 |
 
+- pip `squirrel-signaling` — \= 0.1.1; = 0.1.3 · 2026-12-31 · <https://github.com/advisories/GHSA-2h3w-8pjc-7fc8>
+- pip `ankitx-helper` — \= 1.0.0; = 1.0.1 · 2026-12-31 · <https://github.com/advisories/GHSA-fpj9-hv6c-jw74>
+- pip `litespan` — \= 2.4.7 · 2026-12-31 · <https://github.com/advisories/GHSA-pcjx-77x6-2f4g>
 - npm `updated-license-checker` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-9gpm-ghpc-8q7q>
 - npm `mcp-usdt-invoice` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-87f7-68j2-gv7m>
 - npm `usdt-invoice-no-kyc` — \= 1.2.1 · 2026-12-31 · <https://github.com/advisories/GHSA-x42f-7gwh-f257>
@@ -343,26 +302,23 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - pip `evm-mcp` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-9m44-hr83-9cx6>
 - pip `mcp-wallet-kit` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-q547-2r6v-p9gg>
 - pip `evm-wallet-mcp` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-53hw-cg6q-p75p>
-- npm `dsh-codex-style-computer-use` — \= 2.2.6 · 2026-12-30 · <https://github.com/advisories/GHSA-97h3-pwwp-vjwc>
-- npm `supermap-plugin` — \= 1.1.5; = 1.1.4 · 2026-12-30 · <https://github.com/advisories/GHSA-6x4v-445f-mwh8>
-- pip `phantom-mcp` — \= 0.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-qjgr-6f7f-j87q>
 
-_221 more reports are counted but not listed here._  
+_224 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56
+- All: Counted 66 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 57
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 48 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 40 · Not beatable 18 · CVE date unknown 1
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 0 warm-up, 9 old CVEs
 
 **Last 90 days**  
-- All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56
+- All: Counted 66 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 57
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 48 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 40 · Not beatable 18 · CVE date unknown 1
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 28 warm-up, 9 old CVEs
 
@@ -374,8 +330,8 @@ _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?que
 - CVE-2026-136858 JetBrains +6d ← Bleeping Computer <https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/>
 - CVE-2026-107101 Trellix +6d ← The Hacker News Security <https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html>
 
-- EU exploited list, last 30 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count
-- EU exploited list, last 90 days: named 3 of 14 KEV additions before CISA, 2 of them not in our own Earlier count
+- EU exploited list, last 30 days: named 3 of 15 KEV additions before CISA, 2 of them not in our own Earlier count
+- EU exploited list, last 90 days: named 3 of 15 KEV additions before CISA, 2 of them not in our own Earlier count
 - Counted from 2026-12-23, when we first read the list. These are the list's claims, not our wins.
 
 _Fairer count: leaves out CVEs published on or after their KEV date, which no CVE feed could have beaten. The first lines count them._
