@@ -1,71 +1,15 @@
 {
-  "generated": "2026-12-31T06:14:01.982488+00:00",
+  "generated": "2026-12-31T14:29:26.935595+00:00",
   "total": 21,
-  "exploited_now": 12,
+  "exploited_now": 10,
   "kev": 9,
   "kev_catalog_read": true,
-  "ssvc_unchecked": 0,
+  "ssvc_unchecked": 1,
   "zero_day": 2,
   "high_epss": 1,
-  "my_stack": 2,
-  "run_id": "52913990210",
-  "changes": [
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-136270",
-      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-139281",
-      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-151656",
-      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-157642",
-      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-157840",
-      "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
-      "stack_match": [
-        "linux"
-      ]
-    },
-    {
-      "kind": "new_stack_hit",
-      "cve": "CVE-2026-162268",
-      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
-      "link": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
-      "stack_match": [
-        "linux",
-        "node.js"
-      ]
-    }
-  ],
+  "my_stack": 3,
+  "run_id": "52981660967",
+  "changes": [],
   "breaches": [
     {
       "kind": "hibp",
@@ -128,38 +72,20 @@
     },
     {
       "kind": "news",
-      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
       "detail": "",
-      "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-      "published": "2026-12-31T01:18:44+00:00",
-      "source": "The Hacker News Security",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Apache Software Foundation discloses breach, resets credentials",
-      "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
-      "published": "2026-12-30T13:58:29+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Slovakia confirms cyberattack on government systems",
-      "detail": "",
-      "link": "https://therecord.media/slovakia-cyberattack-government-office",
-      "published": "2026-12-30T13:15:00+00:00",
+      "link": "https://therecord.media/spain-football-rfef-cyberattack",
+      "published": "2026-12-31T13:15:00+00:00",
       "source": "The Record by Recorded Future",
       "also": []
     },
     {
       "kind": "news",
-      "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
       "detail": "",
-      "link": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
-      "published": "2026-12-30T07:23:20+00:00",
-      "source": "SecurityWeek",
+      "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "published": "2026-12-31T01:18:44+00:00",
+      "source": "The Hacker News Security",
       "also": []
     }
   ],
@@ -345,6 +271,13 @@
           "cve_ids": [
             "CVE-2026-149566"
           ]
+        },
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+          "cve_ids": [
+            "CVE-2026-149566"
+          ]
         }
       ],
       "epss": 0.01263,
@@ -433,8 +366,16 @@
           "cve_ids": [
             "CVE-2026-107101"
           ]
+        },
+        {
+          "source": "The Hacker News Security",
+          "link": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+          "cve_ids": [
+            "CVE-2026-107101"
+          ]
         }
       ],
+      "exploited_now": true,
       "epss": 0.00808,
       "epss_percentile": 0.58717,
       "packages": [
@@ -451,7 +392,6 @@
         "automatable": "yes",
         "technical_impact": "partial"
       },
-      "exploited_now": true,
       "stack_match": []
     },
     {
@@ -731,9 +671,79 @@
       "stack_match": []
     },
     {
+      "id": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "summary": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "published": "2026-12-30T17:34:33+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": false,
+      "is_high_severity": true,
+      "is_priority_product": true,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+          "cve_ids": []
+        }
+      ],
+      "exploited_now": true,
+      "epss": null,
+      "epss_percentile": null,
+      "stack_match": []
+    },
+    {
+      "id": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "summary": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .",
+      "link": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "published": "2026-12-31T10:47:21+00:00",
+      "source": "SecurityWeek",
+      "tags": [
+        "news",
+        "research"
+      ],
+      "cve_ids": [],
+      "in_kev": false,
+      "kev_date_added": null,
+      "kev_due_date": null,
+      "kev_vendor": null,
+      "kev_product": null,
+      "kev_ransomware": false,
+      "kev_forensic_triage": false,
+      "is_zero_day": true,
+      "is_high_severity": true,
+      "is_priority_product": false,
+      "sources": [
+        {
+          "source": "SecurityWeek",
+          "link": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+          "cve_ids": []
+        }
+      ],
+      "epss": null,
+      "epss_percentile": null,
+      "exploited_now": false,
+      "stack_match": [
+        "linux"
+      ]
+    },
+    {
       "id": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
       "title": "glib*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities",
-      "summary": "Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Key takeaways glib*hit is a glibc flaw that can let a local user gain root. One of the researchers who found it published exploit code on December 30. Several major distributions, including Debian 12 and 13, have released updates. ConfusedTCP is a Linux kernel flaw that can let a remote, unauthenticated attacker corrupt kernel memory and crash a server. Six upstream kernel branches, from 6.1 to 7.4, now have fixes, as do Debian 12 and 13, but Red Hat Enterprise Linux (RHEL) had no kernel updates for it when we checked. Ikotas Labs says BunkerBuster, another kernel flaw, can let an attacker bypass a host firewall over IPv6. RootRelic in rsyslog can let a local user gain root on some default installations. Both have upstream fixes. When we checked, Debian 12 and 13 had updates for BunkerBuster but not RootRelic, and RHEL had updates for neither. Background Tenable's Research Special Operations (RSO) team compiled this FAQ about four Linux flaws disclosed in December 2026. The glib*hit fix came out on December 8, and the rsyslog maintainers published their RootRelic advisory on December 15. Researcher write-ups on ConfusedTCP, BunkerBuster and RootRelic followed on December 28 and 29. Current status As of December 30, 2026, none of the four flaws was in CISA's Known Exploited Vulnerabilities catalog. Vulnerability Exploited in the wild? Is exploit code public? Which systems should I check? Is a fix available? Vulnerability Watch glib*hit ( CVE-2026-136270 ) No reports Yes, from one of the researchers who found it. Third-party claims are unverified. We have not tested any of it Unpatched glibc, where attackers have local acces",
+      "summary": "Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Change log Update December 30: The blog has been updated to include additional mitigation guidance for ConfusedTCP, BunkerBuster and RootRelic, along with the status of Ubuntu's cloud kernels for BunkerBuster. Click here to review the change log history Update December 30: The blog has been updated to include additional mitigation guidance for ConfusedTCP, BunkerBuster and RootRelic, along with the status of Ubuntu's cloud kernels for BunkerBuster. December 30: Original publication. Key takeaways glib*hit is a glibc flaw that can let a local user gain root. One of the researchers who found it published exploit code on December 30. Several major distributions, including Debian 12 and 13, have released updates. ConfusedTCP is a Linux kernel flaw that can let a remote, unauthenticated attacker corrupt kernel memory and crash a server. Six upstream kernel branches, from 6.1 to 7.4, now have fixes, as do Debian 12 and 13, but Red Hat Enterprise Linux (RHEL) had no kernel updates for it when we checked. Ikotas Labs says BunkerBuster, another kernel flaw, can let an attacker bypass a host firewall over IPv6. RootRelic in rsyslog can let a local user gain root on some default installations. Both have upstream fixes. When we checked, Debian 12 and 13 had updates for BunkerBuster but not RootRelic, and RHEL had updates for neither. Background Tenable's Research Special Operations (RSO) team compiled this FAQ about four Linux flaws disclosed in December 2026. The glib*hit fix came out on December 8, and the rsyslog maintainers published their RootRelic advisory on December 15. Researcher write-ups on ConfusedTCP, BunkerBuster and Roo",
       "link": "https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux",
       "published": "2026-12-31T03:20:34+00:00",
       "source": "Tenable Security Research",
@@ -774,6 +784,7 @@
       ],
       "epss": 0.01625,
       "epss_percentile": 0.77682,
+      "ssvc_unchecked": true,
       "packages": [
         {
           "ecosystem": "",
@@ -809,78 +820,11 @@
         "automatable": "no",
         "technical_impact": "total"
       },
-      "exploited_now": true,
+      "exploited_now": false,
       "stack_match": [
-        "linux"
+        "linux",
+        "ubuntu"
       ]
-    },
-    {
-      "id": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-      "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
-      "summary": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-      "published": "2026-12-30T08:22:42+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
-      "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
-      "summary": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog. The post CISA Urges Immediate Patching of Seven Exploited Vulnerabilities appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
-      "published": "2026-12-30T17:34:33+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": false,
-      "is_high_severity": true,
-      "is_priority_product": true,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
-          "cve_ids": []
-        }
-      ],
-      "exploited_now": true,
-      "epss": null,
-      "epss_percentile": null,
-      "stack_match": []
     },
     {
       "id": "CVE-2026-162268",

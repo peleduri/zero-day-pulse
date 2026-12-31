@@ -2,11 +2,11 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-31 06:14 UTC &nbsp;|&nbsp; **Total:** 21 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 10 &nbsp;|&nbsp; 🎯 My Stack: 2 &nbsp;|&nbsp; 🏴 Breaches: 9
+> **Generated:** 2026-12-31 14:29 UTC &nbsp;|&nbsp; **Total:** 21 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 1 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 10 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 7
 
 ---
 
-## 🔥 Exploited now (12)
+## 🔥 Exploited now (10)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
@@ -41,6 +41,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
 **EPSS:** 1.3% (percentile 71%)
+**Also reported by:** SecurityWeek <https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/>
 **KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable no · technical impact total
 **Affected / Fixed (check your version):** VMware vCenter: 9.0.x.x → no fixed version listed · VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n \(by branch\) · VMware Cloud Foundation \(vCenter\): 5.x → no fixed version listed · 2 more in the advisory
@@ -54,6 +55,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 **CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
 **EPSS:** 0.8% (percentile 59%)
+**Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html>
 **KEV:** in catalog, due 2027-01-02 (2 days left)
 **Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
 **CISA SSVC:** exploitation active · automatable yes · technical impact partial
@@ -130,29 +132,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 10. 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities
-
-**CVE:** `CVE-2026-136270` | `CVE-2026-157840` | `CVE-2026-157642` | `CVE-2026-151656` | `CVE-2026-139281` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 1.6% (percentile 78%)
-**CISA SSVC:** exploitation none · automatable no · technical impact total
-**My Stack:** `linux`
-**Affected / Fixed (check your version):** CVE-2026-136270, The GNU C Library glibc: &gt;= 2.2, &lt;= 2.44 → no fixed version listed · CVE-2026-157840, Linux: &gt;= 2.6.12, &lt; 6.1.197; &gt;= 6.2, &lt; 6.6.167; &gt;= 6.7, &lt; 6.12.124; &gt;= 6.13, &lt; 6.18.71; &gt;= 6.19, &lt; 7.3.11 → fixed in 6.1.197; 6.6.167; 6.12.124; 6.18.71; 7.3.11 \(by branch\) · CVE-2026-157642, Linux: &gt;= 3.10.23, &lt; 3.11; &gt;= 3.12.4, &lt; 3.13 → fixed in 3.11 · 1 more in the advisory
-**Reference:** <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-
-> Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib\*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Key takeaways glib\*hit is a glibc flaw that can le…
-
----
-
-### 11. 🟠 Zero-Day — Critical ByteDance AI Agent Vulnerability Exploited in Attacks
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-30
-**Reference:** <https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/>
-
-> The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM. The post Critical ByteDance AI Agent Vulnerability Exploited in Attacks appeared first on SecurityWeek .
-
----
-
-### 12. 🟡 High Severity — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
+### 10. 🟡 High Severity — CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-30
 **Reference:** <https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/>
@@ -161,27 +141,40 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## ⚡ Changed since last run (6)
-
-- 🎯 New My Stack hit: CVE-2026-136270 \[linux\] — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-- 🎯 New My Stack hit: CVE-2026-139281 \[linux\] — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-- 🎯 New My Stack hit: CVE-2026-151656 \[linux\] — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-- 🎯 New My Stack hit: CVE-2026-157642 \[linux\] — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-- 🎯 New My Stack hit: CVE-2026-157840 \[linux\] — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-- 🎯 New My Stack hit: CVE-2026-162268 \[linux, node.js\] — Glob: Bypass of childrenIgnored\(\) in GlobWalker.#step\(\) and Processor.processPatterns\(\) for Literal Path Prefixes <https://github.com/advisories/GHSA-w4g8-mp59-hhc3>
-
----
-
 ## 🎯 My Stack Highlights
 
-- 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities — `CVE-2026-136270`, `CVE-2026-157840`, `CVE-2026-157642`, `CVE-2026-151656`, `CVE-2026-139281` — EPSS 2% — `linux`
+- 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities — `CVE-2026-136270`, `CVE-2026-157840`, `CVE-2026-157642`, `CVE-2026-151656`, `CVE-2026-139281` — EPSS 2% — `linux`, `ubuntu`
 - 🟡 High Severity — Glob: Bypass of childrenIgnored\(\) in GlobWalker.#step\(\) and Processor.processPatterns\(\) for Literal Path Prefixes — `CVE-2026-162268` — EPSS <1% — `linux`, `node.js`
+- 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor — _No CVE_ — EPSS n/a — `linux`
 
 ---
 
-## 📋 New advisories (9)
+## 📋 New advisories (11)
 
-_We did not recognise a report of exploitation in our sources. There may still be one._
+_We did not recognise a report of exploitation in our sources. There may still be one. CISA's exploitation data (SSVC) could not be checked for 1 of 10 with a CVE in this run._
+
+### 11. 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
+
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-31
+**My Stack:** `linux`
+**Reference:** <https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/>
+
+> Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .
+
+---
+
+### 12. 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities
+
+**CVE:** `CVE-2026-136270` | `CVE-2026-157840` | `CVE-2026-157642` | `CVE-2026-151656` | `CVE-2026-139281` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-31
+**EPSS:** 1.6% (percentile 78%)
+**CISA SSVC:** exploitation none · automatable no · technical impact total
+**My Stack:** `linux`, `ubuntu`
+**Affected / Fixed (check your version):** CVE-2026-136270, The GNU C Library glibc: &gt;= 2.2, &lt;= 2.44 → no fixed version listed · CVE-2026-157840, Linux: &gt;= 2.6.12, &lt; 6.1.197; &gt;= 6.2, &lt; 6.6.167; &gt;= 6.7, &lt; 6.12.124; &gt;= 6.13, &lt; 6.18.71; &gt;= 6.19, &lt; 7.3.11 → fixed in 6.1.197; 6.6.167; 6.12.124; 6.18.71; 7.3.11 \(by branch\) · CVE-2026-157642, Linux: &gt;= 3.10.23, &lt; 3.11; &gt;= 3.12.4, &lt; 3.13 → fixed in 3.11 · 1 more in the advisory
+**Reference:** <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
+
+> Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib\*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Change log Update December 30: The blog has been u…
+
+---
 
 ### 13. 🟡 High Severity — Glob: Bypass of childrenIgnored\(\) in GlobWalker.#step\(\) and Processor.processPatterns\(\) for Literal Path Prefixes
 
@@ -292,17 +285,15 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-## 🏴 Breach disclosures (9)
+## 🏴 Breach disclosures (7)
 
 - **🔓 Leak** — Vail Resorts: 8,945,406 accounts leaked — Breached 2026-12-01 · Dates of birth, Email addresses, Family members' names, Genders +8 more — Have I Been Pwned, 2026-12-30 <https://haveibeenpwned.com/Breach/Vail>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Consumer Portfolio Services, Inc.: 71,185 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 — Washington State Attorney General's Office, 2026-12-18 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Avant, LLC: 596,917 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 — Washington State Attorney General's Office, 2026-12-07 <https://www.atg.wa.gov/data-breach-notifications>
+- **📰 News** — Spanish soccer federation hit by cyberattack ahead of winter transfer window — The Record by Recorded Future, 2026-12-31 <https://therecord.media/spain-football-rfef-cyberattack>
 - **📰 News** — Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html>
-- **📰 News** — Apache Software Foundation discloses breach, resets credentials — Bleeping Computer, 2026-12-30 <https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/>
-- **📰 News** — Slovakia confirms cyberattack on government systems — The Record by Recorded Future, 2026-12-30 <https://therecord.media/slovakia-cyberattack-government-office>
-- **📰 News** — ezTaxReturn Data Breach Impacts 2.6 Million People — SecurityWeek, 2026-12-30 <https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/>
 
 ---
 
@@ -319,7 +310,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (232 reports in 7 days)
+## 📦 Malicious packages (241 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -327,7 +318,7 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | all |
 | --- | --- | --- | --- | --- |
-| 2026-12-31 | 0 | 8 | 0 | 8 |
+| 2026-12-31 | 5 | 12 | 0 | 17 |
 | 2026-12-30 | 28 | 13 | 0 | 41 |
 | 2026-12-29 | 65 | 5 | 1 | 71 |
 | 2026-12-28 | 69 | 3 | 0 | 72 |
@@ -335,6 +326,15 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 | 2026-12-26 | 2 | 1 | 0 | 3 |
 | 2026-12-25 | 4 | 12 | 0 | 16 |
 
+- npm `updated-license-checker` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-9gpm-ghpc-8q7q>
+- npm `mcp-usdt-invoice` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-87f7-68j2-gv7m>
+- npm `usdt-invoice-no-kyc` — \= 1.2.1 · 2026-12-31 · <https://github.com/advisories/GHSA-x42f-7gwh-f257>
+- pip `trustwallet-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-vcjx-q9f5-xw4v>
+- pip `coinbase-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-j8c3-prjg-j386>
+- npm `@yanzzxd/baileys` — \= 1.0.1 · 2026-12-31 · <https://github.com/advisories/GHSA-hr7v-hgp9-78m2>
+- pip `chain-wallet-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-hg4p-r6fw-84h8>
+- pip `machine-learning-safe-json` — \= 1.1.2 · 2026-12-31 · <https://github.com/advisories/GHSA-xcw4-7xwj-xq3f>
+- npm `@teamx32/baileys` — \= 1.3.2 · 2026-12-31 · <https://github.com/advisories/GHSA-f2rj-f6c7-cfjg>
 - pip `wallet-tools-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-vrcv-w96g-8f64>
 - pip `phantom-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-r53j-qcc5-9h4m>
 - pip `okx-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-32x4-4m5w-r3h5>
@@ -346,17 +346,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - npm `dsh-codex-style-computer-use` — \= 2.2.6 · 2026-12-30 · <https://github.com/advisories/GHSA-97h3-pwwp-vjwc>
 - npm `supermap-plugin` — \= 1.1.5; = 1.1.4 · 2026-12-30 · <https://github.com/advisories/GHSA-6x4v-445f-mwh8>
 - pip `phantom-mcp` — \= 0.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-qjgr-6f7f-j87q>
-- pip `okx-mcp` — \= 0.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-h5ww-7748-p628>
-- pip `ishanx-helper` — \= 1.0.1; = 1.0.0; = 1.0.2; = 1.0.3 · 2026-12-30 · <https://github.com/advisories/GHSA-vrcp-gq53-36x5>
-- pip `rabby-mcp` — \= 0.1.0 · 2026-12-30 · <https://github.com/advisories/GHSA-6pvf-cjqp-gf2p>
-- pip `metamask-mcp` — \= 0.1.0; = 0.1.1 · 2026-12-30 · <https://github.com/advisories/GHSA-9c57-mq7m-pf4w>
-- npm `tdhg-demp` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-x7fg-987r-9p5j>
-- npm `by-idb` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-x6p3-v86j-wrfc>
-- npm `by-sensors` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-j5rx-m2wr-w8gc>
-- npm `by-browser-detector` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-wg7f-5gw3-98hr>
-- npm `fcw-dashboard-components` — all versions · 2026-12-30 · <https://github.com/advisories/GHSA-xfm8-p7h9-4455>
 
-_212 more reports are counted but not listed here._  
+_221 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV
