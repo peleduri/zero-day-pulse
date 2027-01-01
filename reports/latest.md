@@ -2,7 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2027-01-01 17:22 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 7
+> **Generated:** 2027-01-01 23:34 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 7
 
 ---
 
@@ -21,12 +21,6 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160777>
 
 > Vendor: Halo Service Solutions \| Product: HaloPSA. Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrato…
-
----
-
-## ⚡ Changed since last run (1)
-
-- 📈 CVE-2026-139968 EPSS 9% → 11% \(crossed 10%\)
 
 ---
 
@@ -67,45 +61,9 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (233 reports in 7 days)
+## 📦 Malicious packages
 
-_Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
-
-**If you installed a listed version: treat that machine as compromised. From a clean machine, rotate every password, key and token it could reach. Updating or removing the package is not enough.**
-
-| Day (UTC) | npm | pip | rubygems | all |
-| --- | --- | --- | --- | --- |
-| 2027-01-01 | 4 | 1 | 0 | 5 |
-| 2026-12-31 | 5 | 15 | 0 | 20 |
-| 2026-12-30 | 28 | 13 | 0 | 41 |
-| 2026-12-29 | 65 | 5 | 1 | 71 |
-| 2026-12-28 | 69 | 3 | 0 | 72 |
-| 2026-12-27 | 9 | 12 | 0 | 21 |
-| 2026-12-26 | 2 | 1 | 0 | 3 |
-
-- npm `chatly-sdk` — \= 3.1.0 · 2027-01-01 · <https://github.com/advisories/GHSA-2jcw-6jv3-39qf>
-- npm `@kestiro/cli-linux-arm64` — \= 0.1.1 · 2027-01-01 · <https://github.com/advisories/GHSA-h7f5-hmcx-h4rr>
-- pip `nb-micromamba-kernels` — \= 99.0.0 · 2027-01-01 · <https://github.com/advisories/GHSA-4v6v-5m99-57gj>
-- npm `vite-plugin-asset-stamp` — \= 1.0.1; = 1.0.0 · 2027-01-01 · <https://github.com/advisories/GHSA-752f-g3mq-7vrg>
-- npm `ssrce-pkgpub-probe-cec9d9` — \= 1.1.15 · 2027-01-01 · <https://github.com/advisories/GHSA-9r7x-wxr2-3pch>
-- pip `squirrel-signaling` — \= 0.1.1; = 0.1.3 · 2026-12-31 · <https://github.com/advisories/GHSA-2h3w-8pjc-7fc8>
-- pip `ankitx-helper` — \= 1.0.0; = 1.0.1 · 2026-12-31 · <https://github.com/advisories/GHSA-fpj9-hv6c-jw74>
-- pip `litespan` — \= 2.4.7 · 2026-12-31 · <https://github.com/advisories/GHSA-pcjx-77x6-2f4g>
-- npm `updated-license-checker` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-9gpm-ghpc-8q7q>
-- npm `mcp-usdt-invoice` — \= 1.0.0 · 2026-12-31 · <https://github.com/advisories/GHSA-87f7-68j2-gv7m>
-- npm `usdt-invoice-no-kyc` — \= 1.2.1 · 2026-12-31 · <https://github.com/advisories/GHSA-x42f-7gwh-f257>
-- pip `trustwallet-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-vcjx-q9f5-xw4v>
-- pip `coinbase-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-j8c3-prjg-j386>
-- npm `@yanzzxd/baileys` — \= 1.0.1 · 2026-12-31 · <https://github.com/advisories/GHSA-hr7v-hgp9-78m2>
-- pip `chain-wallet-mcp` — \= 0.1.0; = 0.2.0; = 0.3.0; = 0.4.0 · 2026-12-31 · <https://github.com/advisories/GHSA-hg4p-r6fw-84h8>
-- pip `machine-learning-safe-json` — \= 1.1.2 · 2026-12-31 · <https://github.com/advisories/GHSA-xcw4-7xwj-xq3f>
-- npm `@teamx32/baileys` — \= 1.3.2 · 2026-12-31 · <https://github.com/advisories/GHSA-f2rj-f6c7-cfjg>
-- pip `wallet-tools-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-vrcv-w96g-8f64>
-- pip `phantom-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-r53j-qcc5-9h4m>
-- pip `okx-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-32x4-4m5w-r3h5>
-
-_213 more reports are counted but not listed here._  
-_Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
+_GitHub's list of malicious packages could not be read in this run. That does not mean there are none._
 
 ## 🏁 Beat KEV
 
