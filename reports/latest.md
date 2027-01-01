@@ -2,19 +2,47 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2026-12-31 21:24 UTC &nbsp;|&nbsp; **Total:** 17 &nbsp;|&nbsp; 🔴 KEV: 9 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 3 &nbsp;|&nbsp; 🟡 High: 5 &nbsp;|&nbsp; 🎯 My Stack: 3 &nbsp;|&nbsp; 🏴 Breaches: 10
+> **Generated:** 2027-01-01 06:47 UTC &nbsp;|&nbsp; **Total:** 5 &nbsp;|&nbsp; 🔴 KEV: 3 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 1 &nbsp;|&nbsp; 🏴 Breaches: 10
 
 ---
 
-## 🔥 Exploited now (9)
+## 🔥 Exploited now (3)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
+### 1. 🔴 CISA KEV — Third VMware vCenter Flaw Flagged as Exploited in Two Months
+
+**CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-31
+**EPSS:** 2.2% (percentile 84%)
+**KEV:** in catalog, due 2027-01-02 (1 day left) · 🔎 CISA asks to check for compromise
+**CISA SSVC:** exploitation active · automatable no · technical impact total
+**Affected / Fixed (check your version):** VMware vCenter: 9.0.x.x → no fixed version listed · VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n \(by branch\) · VMware Cloud Foundation \(vCenter\): 5.x → no fixed version listed · 2 more in the advisory
+**Reference:** <https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/>
+
+> CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .
+
+---
+
+### 2. 🔴 CISA KEV — CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut
+
+**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-31
+**EPSS:** 1.3% (percentile 73%)
+**KEV:** in catalog, due 2027-01-02 (1 day left)
+**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
+**CISA SSVC:** exploitation active · automatable yes · technical impact partial
+**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
+**Reference:** <https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html>
+
+> The U.S. Cybersecurity and Infrastructure Security Agency \(CISA\) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities \(KEV\) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 \(CVSS score: 9.2\) - An
+
+---
+
+### 3. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
 
 **CVE:** `CVE-2026-160777` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-31
 **EPSS:** 1.4% (percentile 75%)
-**KEV:** in catalog, due 2027-01-03 (3 days left) · 🔎 CISA asks to check for compromise
+**Also reported by:** The Hacker News Security <https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html>
+**KEV:** in catalog, due 2027-01-03 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
 **Affected / Fixed (check your version):** Halo Service Solutions HaloPSA: &lt; 2.250.115; &gt;= 2.251.0, &lt; 2.264.9 → fixed in 2.250.115; 2.264.9 \(by branch\)
 **Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160777>
@@ -23,128 +51,17 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-### 2. 🔴 CISA KEV — CVE-2026-107105 — Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
-
-**CVE:** `CVE-2026-107105` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.4% (percentile 74%)
-**KEV:** in catalog, due 2027-01-02 (2 days left)
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
-**CISA SSVC:** exploitation active · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-107105>
-
-> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can…
-
----
-
-### 3. 🔴 CISA KEV — CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability
-
-**CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 2.2% (percentile 84%)
-**Also reported by:** SecurityWeek <https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/>
-**KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable no · technical impact total
-**Affected / Fixed (check your version):** VMware vCenter: 9.0.x.x → no fixed version listed · VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n \(by branch\) · VMware Cloud Foundation \(vCenter\): 5.x → no fixed version listed · 2 more in the advisory
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-149566>
-
-> Vendor: Broadcom \| Product: VMware vCenter. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing…
-
----
-
-### 4. 🔴 CISA KEV — CVE-2026-107101 — Trellix HX Console Authentication Bypass by Spoofing Vulnerability
-
-**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.3% (percentile 73%)
-**Also reported by:** The Hacker News Security <https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html>
-**KEV:** in catalog, due 2027-01-02 (2 days left)
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
-**CISA SSVC:** exploitation active · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-107101>
-
-> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403. Required action: Appl…
-
----
-
-### 5. 🔴 CISA KEV — CVE-2026-13403 — Trellix HX Console Server-Side Request Forgery Vulnerability
-
-**CVE:** `CVE-2026-13403` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.7% (percentile 78%)
-**KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-13403>
-
-> Vendor: Trellix \| Product: Trellix HX Console. Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Requ…
-
----
-
-### 6. 🔴 CISA KEV — CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability
-
-**CVE:** `CVE-2026-94182` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.7% (percentile 79%)
-**KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** PaperCut NG/MF: &gt;= 26.0.0, &lt; 26.0.7; &lt; 25.0.14 → fixed in 26.0.7; 25.0.14 \(by branch\)
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-94182>
-
-> Vendor: PaperCut \| Product: PaperCut NG/MF. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-…
-
----
-
-### 7. 🔴 CISA KEV — CVE-2026-160616 — PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability
-
-**CVE:** `CVE-2026-160616` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.0% (percentile 64%)
-**KEV:** in catalog, due 2027-01-13 (13 days left)
-**CISA SSVC:** exploitation active · automatable no · technical impact partial
-**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160616>
-
-> Vendor: PaperCut \| Product: PaperCut NG/MF. PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Upda…
-
----
-
-### 8. 🔴 CISA KEV — CVE-2026-160618 — PaperCut MF External Control of File Name or Path Vulnerability
-
-**CVE:** `CVE-2026-160618` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 1.0% (percentile 65%)
-**KEV:** in catalog, due 2027-01-13 (13 days left)
-**CISA SSVC:** exploitation active · automatable no · technical impact partial
-**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160618>
-
-> Vendor: PaperCut \| Product: NG/MF. PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Ri…
-
----
-
-### 9. 🔴 CISA KEV — CVE-2026-160619 — PaperCut MF Deserialization of Untrusted Data Vulnerability
-
-**CVE:** `CVE-2026-160619` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 3.9% (percentile 91%)
-**KEV:** in catalog, due 2027-01-02 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** PaperCut NG, MF: &lt; 26.0.8; &lt; 25.0.15 → fixed in 26.0.8
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160619>
-
-> Vendor: PaperCut \| Product: MF. PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on…
-
----
-
 ## 🎯 My Stack Highlights
 
-- 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities — `CVE-2026-136270`, `CVE-2026-157840`, `CVE-2026-157642`, `CVE-2026-151656`, `CVE-2026-139281` — EPSS 2% — `linux`, `ubuntu`
-- 🟡 High Severity — Glob: Bypass of childrenIgnored\(\) in GlobWalker.#step\(\) and Processor.processPatterns\(\) for Literal Path Prefixes — `CVE-2026-162268` — EPSS <1% — `linux`, `node.js`
 - 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor — _No CVE_ — EPSS n/a — `linux`
 
 ---
 
-## 📋 New advisories (8)
+## 📋 New advisories (2)
 
-_We did not recognise a report of exploitation in our sources. There may still be one. CISA's exploitation data (SSVC) could not be checked for 1 of 6 with a CVE in this run._
+_We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 10. 🟠 Zero-Day — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks
+### 4. 🟠 Zero-Day — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-31
 **Reference:** <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
@@ -153,87 +70,13 @@ _We did not recognise a report of exploitation in our sources. There may still b
 
 ---
 
-### 11. 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
+### 5. 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-31
 **My Stack:** `linux`
 **Reference:** <https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/>
 
 > Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .
-
----
-
-### 12. 🟠 Zero-Day — glib\*hit, ConfusedTCP, BunkerBuster and RootRelic: Frequently asked questions about four Linux vulnerabilities
-
-**CVE:** `CVE-2026-136270` | `CVE-2026-157840` | `CVE-2026-157642` | `CVE-2026-151656` | `CVE-2026-139281` &nbsp;|&nbsp; **Source:** Tenable Security Research &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 2.2% (percentile 83%)
-**CISA SSVC:** exploitation none · automatable no · technical impact total
-**My Stack:** `linux`, `ubuntu`
-**Affected / Fixed (check your version):** CVE-2026-136270, The GNU C Library glibc: &gt;= 2.2, &lt;= 2.44 → no fixed version listed · CVE-2026-157840, Linux: &gt;= 2.6.12, &lt; 6.1.197; &gt;= 6.2, &lt; 6.6.167; &gt;= 6.7, &lt; 6.12.124; &gt;= 6.13, &lt; 6.18.71; &gt;= 6.19, &lt; 7.3.11 → fixed in 6.1.197; 6.6.167; 6.12.124; 6.18.71; 7.3.11 \(by branch\) · CVE-2026-157642, Linux: &gt;= 3.10.23, &lt; 3.11; &gt;= 3.12.4, &lt; 3.13 → fixed in 3.11 · 1 more in the advisory
-**Reference:** <https://www.tenable.com/blog/glibhit-confusedtcp-bunkerbuster-and-rootrelic-frequently-asked-questions-about-four-linux>
-
-> Four separate Linux flaws were disclosed in December 2026, and two can be reached over the network. Exploit code is public for glib\*hit, which can let a local user gain root. A public repository claims to trigger ConfusedTCP, but we have not verified it. We were not aware of any of the four being exploited in the wild when this blog was published. Change log Update December 31: The blog has been u…
-
----
-
-### 13. 🟡 High Severity — Glob: Bypass of childrenIgnored\(\) in GlobWalker.#step\(\) and Processor.processPatterns\(\) for Literal Path Prefixes
-
-**CVE:** `CVE-2026-162268` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 0.4% (percentile 33%)
-**CISA SSVC:** exploitation none · automatable no · technical impact partial
-**My Stack:** `linux`, `node.js`
-**Affected / Fixed (check your version):** npm glob: &gt;= 9.2.0, &lt; 15.0.14 → fixed in 15.0.14
-**Reference:** <https://github.com/advisories/GHSA-w4g8-mp59-hhc3>
-
-> Summary \`GlobWalker.#step\(\)\` only calls \`#childrenIgnored\(target\)\` on the step's input directory and never checks \`childrenIgnored\(\)\` on intermediate literal path segments, \`root\`-anchored starts, \`\*\*/..\` parents, or \`processor.subwalks.targets\` returned by \`Processor.processPatterns\(\)\`. When an application configures a custom \`IgnoreLike\` enforcing subtree exclusions via \`childrenIgnored\(\)\` \(expl…
-
----
-
-### 14. 🟡 High Severity — minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns
-
-**CVE:** `CVE-2026-162208` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 1.0% (percentile 65%)
-**CISA SSVC:** exploitation poc · automatable no · technical impact partial
-**Affected / Fixed (check your version):** npm minimatch: &gt;= 11.0.0, &lt;= 11.0.22 → fixed in 11.0.23 · npm @​isaacs/nonrecursive-glob-match: &gt;= 1.0.1, &lt;= 1.1.10 → fixed in 1.1.11
-**Reference:** <https://github.com/advisories/GHSA-69rp-mmxg-f33g>
-
-> Summary minimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget. The issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control patterns or options. In local testing, four fixed patterns processing 6,400 synthetic filenames retained approxim…
-
----
-
-### 15. 🟡 High Severity — ws: DoS via event loop blocking when parsing WebSocket frames
-
-**CVE:** `CVE-2026-162251` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 0.6% (percentile 47%)
-**CISA SSVC:** exploitation none · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** npm ws: &gt;= 2.0.0, &lt; 5.2.10 → fixed in 5.2.10 · npm ws: &gt;= 6.0.0, &lt; 6.2.9 → fixed in 6.2.9 · npm ws: &gt;= 7.0.0, &lt; 7.5.16 → fixed in 7.5.16 · 1 more in the advisory
-**Reference:** <https://github.com/advisories/GHSA-25qv-j4h4-x525>
-
-> Impact The event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks \(su…
-
----
-
-### 16. 🟡 High Severity — SGLang: \`/server\_info\` discloses the configured API keys \(CVE-2026-15977\)
-
-**CVE:** `CVE-2026-15977` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.3% (percentile 29%)
-**CISA SSVC:** exploitation poc · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** pip sglang: &gt;= 0.5.8, &lt; 1.0.0 → fixed in 1.0.0
-**Reference:** <https://github.com/advisories/GHSA-r8xv-p3w3-58q4>
-
-> Summary SGLang's \`/server\_info\` and deprecated \`/get\_server\_info\` endpoints returned sensitive configuration values, including API keys and, when configured, the SSL key-file password. From 0.5.20, the response also included the original launch command, which could contain these credentials. Depending on the server configuration, clients could obtain credentials that granted them additional privil…
-
----
-
-### 17. 🟡 High Severity — Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings
-
-**CVE:** `CVE-2026-162270` &nbsp;|&nbsp; **Source:** GitHub Security Advisories &nbsp;|&nbsp; **Published:** 2026-12-30
-**EPSS:** 0.5% (percentile 41%)
-**CISA SSVC:** exploitation poc · automatable no · technical impact partial
-**Affected / Fixed (check your version):** npm glob: &gt;= 10.4.0, &lt;= 15.0.4 → fixed in 15.0.5
-**Reference:** <https://github.com/advisories/GHSA-ph72-6qx5-m2gq>
-
-> Summary In glob 15.0.3, \`src/walker.ts\` \`#matchEmit\` builds the internal ignore pattern for \`includeChildMatches:false\` by interpolating the literal directory name without escaping glob magic: \`\`\`ts const ign = \`${e.relativePosix\(\)}/\*\*\` this.#ignore.add\(ign\) \`\`\` A directory whose name contains glob magic therefore changes the meaning of the ignore pattern. Impact \(Low\) - Directories named \`a\[b\]/\`…
 
 ---
 
@@ -248,7 +91,6 @@ _We did not recognise a report of exploitation in our sources. There may still b
 - **📰 News** — Anthropic confirms failed cyberattacks amid Google AI breach — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/>
 - **📰 News** — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
 - **📰 News** — Zoho confirms data breach after hackers compromise employee accounts — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/>
-  - Also: Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html>
 - **📰 News** — Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand — The Record by Recorded Future, 2026-12-31 <https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom>
 - **📰 News** — Spanish soccer federation hit by cyberattack ahead of winter transfer window — The Record by Recorded Future, 2026-12-31 <https://therecord.media/spain-football-rfef-cyberattack>
 
@@ -266,7 +108,7 @@ ARTEX is an AI pentest framework, released as open source in July 2026. Microsof
 
 ---
 
-## 📦 Malicious packages (244 reports in 7 days)
+## 📦 Malicious packages (233 reports in 7 days)
 
 _Packages that GitHub's advisory database lists as malware. There is usually no CVE. A package that isn't listed here is not known to be safe._
 
@@ -274,14 +116,19 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 
 | Day (UTC) | npm | pip | rubygems | all |
 | --- | --- | --- | --- | --- |
+| 2027-01-01 | 4 | 1 | 0 | 5 |
 | 2026-12-31 | 5 | 15 | 0 | 20 |
 | 2026-12-30 | 28 | 13 | 0 | 41 |
 | 2026-12-29 | 65 | 5 | 1 | 71 |
 | 2026-12-28 | 69 | 3 | 0 | 72 |
 | 2026-12-27 | 9 | 12 | 0 | 21 |
 | 2026-12-26 | 2 | 1 | 0 | 3 |
-| 2026-12-25 | 4 | 12 | 0 | 16 |
 
+- npm `chatly-sdk` — \= 3.1.0 · 2027-01-01 · <https://github.com/advisories/GHSA-2jcw-6jv3-39qf>
+- npm `@kestiro/cli-linux-arm64` — \= 0.1.1 · 2027-01-01 · <https://github.com/advisories/GHSA-h7f5-hmcx-h4rr>
+- pip `nb-micromamba-kernels` — \= 99.0.0 · 2027-01-01 · <https://github.com/advisories/GHSA-4v6v-5m99-57gj>
+- npm `vite-plugin-asset-stamp` — \= 1.0.1; = 1.0.0 · 2027-01-01 · <https://github.com/advisories/GHSA-752f-g3mq-7vrg>
+- npm `ssrce-pkgpub-probe-cec9d9` — \= 1.1.15 · 2027-01-01 · <https://github.com/advisories/GHSA-9r7x-wxr2-3pch>
 - pip `squirrel-signaling` — \= 0.1.1; = 0.1.3 · 2026-12-31 · <https://github.com/advisories/GHSA-2h3w-8pjc-7fc8>
 - pip `ankitx-helper` — \= 1.0.0; = 1.0.1 · 2026-12-31 · <https://github.com/advisories/GHSA-fpj9-hv6c-jw74>
 - pip `litespan` — \= 2.4.7 · 2026-12-31 · <https://github.com/advisories/GHSA-pcjx-77x6-2f4g>
@@ -297,13 +144,8 @@ _Packages that GitHub's advisory database lists as malware. There is usually no 
 - pip `wallet-tools-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-vrcv-w96g-8f64>
 - pip `phantom-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-r53j-qcc5-9h4m>
 - pip `okx-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-32x4-4m5w-r3h5>
-- pip `metamask-wallet-mcp` — \= 0.2.0 · 2026-12-31 · <https://github.com/advisories/GHSA-xg47-5m9c-w7m2>
-- pip `mcp-wallet` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-m2qc-r6pp-j5rf>
-- pip `evm-mcp` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-9m44-hr83-9cx6>
-- pip `mcp-wallet-kit` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-q547-2r6v-p9gg>
-- pip `evm-wallet-mcp` — \= 0.3.0 · 2026-12-31 · <https://github.com/advisories/GHSA-53hw-cg6q-p75p>
 
-_224 more reports are counted but not listed here._  
+_213 more reports are counted but not listed here._  
 _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?query=type%3Amalware>
 
 ## 🏁 Beat KEV

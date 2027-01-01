@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:24:23.304682+00:00",
+  "generated_at": "2027-01-01T06:47:47.926945+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -1458,19 +1458,19 @@
       "vendor": "PaperCut"
     },
     {
-      "cve": "CVE-2026-160777",
-      "kev_date_added": "2026-12-31",
-      "vendor": "Halo Service Solutions",
-      "product": "HaloPSA",
-      "cve_year": 2026,
-      "observed_at": null,
-      "source": null,
-      "link": null,
-      "lead_days": null,
       "bucket": "missed",
+      "cve": "CVE-2026-160777",
+      "cve_published": "2026-12-28",
+      "cve_year": 2026,
+      "kev_date_added": "2026-12-31",
+      "lead_days": null,
+      "link": null,
+      "observed_at": null,
+      "product": "HaloPSA",
       "rule_version": 2,
       "same_run": false,
-      "cve_published": "2026-12-28"
+      "source": null,
+      "vendor": "Halo Service Solutions"
     }
   ],
   "rule_version": 2,
@@ -1723,7 +1723,7 @@
     },
     "CVE-2026-149358": {
       "cve_published": null,
-      "tries": 7
+      "tries": 8
     },
     "CVE-2026-149566": {
       "cve_published": "2026-12-17",
@@ -1781,6 +1781,10 @@
       "cve_published": "2026-12-28",
       "tries": 0
     },
+    "CVE-2026-160777": {
+      "cve_published": "2026-12-28",
+      "tries": 0
+    },
     "CVE-2026-161211": {
       "cve_published": "2026-12-28",
       "tries": 0
@@ -1820,15 +1824,11 @@
     "CVE-2026-94182": {
       "cve_published": "2026-12-10",
       "tries": 0
-    },
-    "CVE-2026-160777": {
-      "cve_published": "2026-12-28",
-      "tries": 0
     }
   },
   "run": {
     "new_signals": 0,
-    "new_rows": 1,
+    "new_rows": 0,
     "capped_entries": 0
   },
   "catalogue_claims": {
