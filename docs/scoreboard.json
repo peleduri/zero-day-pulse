@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:47:47.926945+00:00",
+  "generated_at": "2027-01-01T17:22:50.414325+00:00",
   "go_live": "2026-11-18",
   "warmup_days": 14,
   "min_counted": 10,
@@ -40,14 +40,14 @@
       "fair": {
         "all": {
           "counted": 66,
-          "beatable": 48,
+          "beatable": 47,
           "earlier": 7,
-          "not_beatable": 18,
+          "not_beatable": 19,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 40,
-          "earlier_pct": 14.6,
-          "unknown_date": 1,
+          "missed": 39,
+          "earlier_pct": 14.9,
+          "unknown_date": 0,
           "collecting": false
         },
         "edge": {
@@ -92,14 +92,14 @@
       "fair": {
         "all": {
           "counted": 66,
-          "beatable": 48,
+          "beatable": 47,
           "earlier": 7,
-          "not_beatable": 18,
+          "not_beatable": 19,
           "same_run": 0,
           "same_day_or_late": 1,
-          "missed": 40,
-          "earlier_pct": 14.6,
-          "unknown_date": 1,
+          "missed": 39,
+          "earlier_pct": 14.9,
+          "unknown_date": 0,
           "collecting": false
         },
         "edge": {
@@ -1575,7 +1575,7 @@
     "CVE-2026-152654": "earlier",
     "CVE-2026-155261": "missed",
     "CVE-2020-15175": "missed",
-    "CVE-2026-149358": "missed",
+    "CVE-2026-149358": "not_beatable",
     "CVE-2026-161211": "missed",
     "CVE-2026-52728": "missed",
     "CVE-2026-107101": "earlier",
@@ -1722,8 +1722,8 @@
       "tries": 0
     },
     "CVE-2026-149358": {
-      "cve_published": null,
-      "tries": 8
+      "cve_published": "2027-01-01",
+      "tries": 0
     },
     "CVE-2026-149566": {
       "cve_published": "2026-12-17",

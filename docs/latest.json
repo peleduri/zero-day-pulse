@@ -1,15 +1,25 @@
 {
-  "generated": "2027-01-01T06:47:49.809959+00:00",
-  "total": 5,
-  "exploited_now": 3,
-  "kev": 3,
+  "generated": "2027-01-01T17:22:51.908311+00:00",
+  "total": 2,
+  "exploited_now": 1,
+  "kev": 1,
   "kev_catalog_read": true,
   "ssvc_unchecked": 0,
-  "zero_day": 2,
+  "zero_day": 1,
   "high_epss": 0,
-  "my_stack": 1,
-  "run_id": "53102591204",
-  "changes": [],
+  "my_stack": 0,
+  "run_id": "53172427872",
+  "changes": [
+    {
+      "kind": "epss_crossed",
+      "cve": "CVE-2026-139968",
+      "title": null,
+      "link": null,
+      "threshold": 0.1,
+      "old_epss": 0.09362,
+      "new_epss": 0.10898
+    }
+  ],
   "breaches": [
     {
       "kind": "hibp",
@@ -20,14 +30,7 @@
       "published": "2026-12-30T14:30:42+00:00",
       "source": "Have I Been Pwned",
       "accounts": 8945406,
-      "also": [
-        {
-          "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-          "link": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-          "source": "Bleeping Computer",
-          "published": "2026-12-31T15:49:47+00:00"
-        }
-      ]
+      "also": []
     },
     {
       "kind": "wa",
@@ -79,47 +82,20 @@
     },
     {
       "kind": "news",
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
       "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-      "published": "2026-12-31T16:14:11+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-      "detail": "",
-      "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "published": "2026-12-31T15:17:26+00:00",
+      "link": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "published": "2027-01-01T07:02:29+00:00",
       "source": "The Hacker News Security",
       "also": []
     },
     {
       "kind": "news",
-      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
       "detail": "",
-      "link": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
-      "published": "2026-12-31T14:45:30+00:00",
-      "source": "Bleeping Computer",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
-      "detail": "",
-      "link": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
-      "published": "2026-12-31T14:37:00+00:00",
-      "source": "The Record by Recorded Future",
-      "also": []
-    },
-    {
-      "kind": "news",
-      "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
-      "detail": "",
-      "link": "https://therecord.media/spain-football-rfef-cyberattack",
-      "published": "2026-12-31T13:15:00+00:00",
-      "source": "The Record by Recorded Future",
+      "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "published": "2027-01-01T06:54:38+00:00",
+      "source": "The Hacker News Security",
       "also": []
     }
   ],
@@ -146,144 +122,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
-      "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
-      "summary": "CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
-      "published": "2026-12-31T10:30:44+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [
-        "CVE-2026-149566"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-30",
-      "kev_due_date": "2027-01-02",
-      "kev_vendor": "Broadcom",
-      "kev_product": "VMware vCenter",
-      "kev_ransomware": false,
-      "kev_forensic_triage": true,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
-          "cve_ids": [
-            "CVE-2026-149566"
-          ]
-        }
-      ],
-      "epss": 0.02206,
-      "epss_percentile": 0.83692,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "VMware vCenter",
-          "affected": "9.0.x.x",
-          "fixed": "",
-          "cve": "CVE-2026-149566"
-        },
-        {
-          "ecosystem": "",
-          "name": "VMware vCenter",
-          "affected": ">= 9.1.x.x, < 9.1.2.0100; >= 8.0, < 8.0 U3n",
-          "fixed": "9.1.2.0100; 8.0 U3n",
-          "cve": "CVE-2026-149566"
-        },
-        {
-          "ecosystem": "",
-          "name": "VMware Cloud Foundation (vCenter)",
-          "affected": "5.x",
-          "fixed": "",
-          "cve": "CVE-2026-149566"
-        },
-        {
-          "ecosystem": "",
-          "name": "VMware Telco Cloud Platform (vCenter)",
-          "affected": "3.0; 4.x; 5.0.x; 5.1.x; 5.2",
-          "fixed": "",
-          "cve": "CVE-2026-149566"
-        },
-        {
-          "ecosystem": "",
-          "name": "VMware Telco Cloud Infrastructure (vCenter)",
-          "affected": "3.0",
-          "fixed": "",
-          "cve": "CVE-2026-149566"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "no",
-        "technical_impact": "total"
-      },
-      "exploited_now": true,
-      "stack_match": []
-    },
-    {
-      "id": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-      "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.\n\nThe Trellix HX Console flaws added to the KEV catalog are listed below -\n\n\n  CVE-2026-107101 (CVSS score: 9.2) - An",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-      "published": "2026-12-31T08:48:35+00:00",
-      "source": "The Hacker News Security",
-      "tags": [
-        "news",
-        "zeroday"
-      ],
-      "cve_ids": [
-        "CVE-2026-107101"
-      ],
-      "in_kev": true,
-      "kev_date_added": "2026-12-30",
-      "kev_due_date": "2027-01-02",
-      "kev_vendor": "Trellix",
-      "kev_product": "Trellix HX Console",
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "exploited_claims": [
-        {
-          "by": "ENISA / EU CSIRTs network",
-          "date": "2026-12-16"
-        }
-      ],
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
-          "cve_ids": [
-            "CVE-2026-107101"
-          ]
-        }
-      ],
-      "exploited_now": true,
-      "epss": 0.01346,
-      "epss_percentile": 0.73158,
-      "packages": [
-        {
-          "ecosystem": "",
-          "name": "Trellix HX Console",
-          "affected": "10.0.5 and all prior versions",
-          "fixed": "",
-          "cve": "CVE-2026-107101"
-        }
-      ],
-      "ssvc": {
-        "exploitation": "active",
-        "automatable": "yes",
-        "technical_impact": "partial"
-      },
-      "stack_match": []
-    },
     {
       "id": "CVE-2026-160777",
       "title": "CVE-2026-160777 \u2014 Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
@@ -327,8 +165,8 @@
         }
       ],
       "exploited_now": true,
-      "epss": 0.01446,
-      "epss_percentile": 0.74947,
+      "epss": 0.08548,
+      "epss_percentile": 0.95366,
       "packages": [
         {
           "ecosystem": "",
@@ -346,11 +184,11 @@
       "stack_match": []
     },
     {
-      "id": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.\n\nAccording to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories.\n\nIn",
-      "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-      "published": "2026-12-31T15:17:26+00:00",
+      "id": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "summary": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.\n\n\"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+      "link": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "published": "2027-01-01T07:02:29+00:00",
       "source": "The Hacker News Security",
       "tags": [
         "news",
@@ -370,7 +208,7 @@
       "sources": [
         {
           "source": "The Hacker News Security",
-          "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+          "link": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
           "cve_ids": []
         }
       ],
@@ -378,42 +216,6 @@
       "epss_percentile": null,
       "exploited_now": false,
       "stack_match": []
-    },
-    {
-      "id": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
-      "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
-      "summary": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .",
-      "link": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
-      "published": "2026-12-31T10:47:21+00:00",
-      "source": "SecurityWeek",
-      "tags": [
-        "news",
-        "research"
-      ],
-      "cve_ids": [],
-      "in_kev": false,
-      "kev_date_added": null,
-      "kev_due_date": null,
-      "kev_vendor": null,
-      "kev_product": null,
-      "kev_ransomware": false,
-      "kev_forensic_triage": false,
-      "is_zero_day": true,
-      "is_high_severity": true,
-      "is_priority_product": false,
-      "sources": [
-        {
-          "source": "SecurityWeek",
-          "link": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
-          "cve_ids": []
-        }
-      ],
-      "epss": null,
-      "epss_percentile": null,
-      "exploited_now": false,
-      "stack_match": [
-        "linux"
-      ]
     }
   ]
 }

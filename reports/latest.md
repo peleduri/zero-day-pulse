@@ -2,45 +2,18 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2027-01-01 06:47 UTC &nbsp;|&nbsp; **Total:** 5 &nbsp;|&nbsp; 🔴 KEV: 3 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 2 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 1 &nbsp;|&nbsp; 🏴 Breaches: 10
+> **Generated:** 2027-01-01 17:22 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 7
 
 ---
 
-## 🔥 Exploited now (3)
+## 🔥 Exploited now (1)
 
 _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
 
-### 1. 🔴 CISA KEV — Third VMware vCenter Flaw Flagged as Exploited in Two Months
-
-**CVE:** `CVE-2026-149566` &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 2.2% (percentile 84%)
-**KEV:** in catalog, due 2027-01-02 (1 day left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable no · technical impact total
-**Affected / Fixed (check your version):** VMware vCenter: 9.0.x.x → no fixed version listed · VMware vCenter: &gt;= 9.1.x.x, &lt; 9.1.2.0100; &gt;= 8.0, &lt; 8.0 U3n → fixed in 9.1.2.0100; 8.0 U3n \(by branch\) · VMware Cloud Foundation \(vCenter\): 5.x → no fixed version listed · 2 more in the advisory
-**Reference:** <https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/>
-
-> CVE-2026-149566 is a high-severity authenticated command injection in sendmail workflow that leads to arbitrary command execution. The post Third VMware vCenter Flaw Flagged as Exploited in Two Months appeared first on SecurityWeek .
-
----
-
-### 2. 🔴 CISA KEV — CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut
-
-**CVE:** `CVE-2026-107101` &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 1.3% (percentile 73%)
-**KEV:** in catalog, due 2027-01-02 (1 day left)
-**Exploited according to:** ENISA / EU CSIRTs network \(2026-12-16\)
-**CISA SSVC:** exploitation active · automatable yes · technical impact partial
-**Affected / Fixed (check your version):** Trellix HX Console: 10.0.5 and all prior versions → no fixed version listed
-**Reference:** <https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html>
-
-> The U.S. Cybersecurity and Infrastructure Security Agency \(CISA\) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities \(KEV\) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 \(CVSS score: 9.2\) - An
-
----
-
-### 3. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
+### 1. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
 
 **CVE:** `CVE-2026-160777` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 1.4% (percentile 75%)
+**EPSS:** 8.5% (percentile 95%)
 **Also reported by:** The Hacker News Security <https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html>
 **KEV:** in catalog, due 2027-01-03 (2 days left) · 🔎 CISA asks to check for compromise
 **CISA SSVC:** exploitation active · automatable yes · technical impact total
@@ -51,48 +24,34 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 ---
 
-## 🎯 My Stack Highlights
+## ⚡ Changed since last run (1)
 
-- 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor — _No CVE_ — EPSS n/a — `linux`
+- 📈 CVE-2026-139968 EPSS 9% → 11% \(crossed 10%\)
 
 ---
 
-## 📋 New advisories (2)
+## 📋 New advisories (1)
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 4. 🟠 Zero-Day — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks
+### 2. 🟠 Zero-Day — Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets
 
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2026-12-31
-**Reference:** <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
+**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2027-01-01
+**Reference:** <https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html>
 
-> ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In
-
----
-
-### 5. 🟠 Zero-Day — In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
-
-**CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** SecurityWeek &nbsp;|&nbsp; **Published:** 2026-12-31
-**My Stack:** `linux`
-**Reference:** <https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/>
-
-> Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor appeared first on SecurityWeek .
+> Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. "Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials," the company said in an advisory.
 
 ---
 
-## 🏴 Breach disclosures (10)
+## 🏴 Breach disclosures (7)
 
 - **🔓 Leak** — Vail Resorts: 8,945,406 accounts leaked — Breached 2026-12-01 · Dates of birth, Email addresses, Family members' names, Genders +8 more — Have I Been Pwned, 2026-12-30 <https://haveibeenpwned.com/Breach/Vail>
-  - Also: Vail Resorts data breach exposed personal info of 8.9 million guests — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/>
 - **📋 State notice** — Vagaro: 71,910 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-10-23 — Washington State Attorney General's Office, 2026-12-21 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Consumer Portfolio Services, Inc.: 71,185 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-11-12 — Washington State Attorney General's Office, 2026-12-18 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Guitar Center, Inc.: 117,924 Washington residents affected — Breach notice, counts Washington residents only · Cyberattack · breach dated 2026-11-27 — Washington State Attorney General's Office, 2026-12-15 <https://www.atg.wa.gov/data-breach-notifications>
 - **📋 State notice** — Avant, LLC: 596,917 Washington residents affected — Breach notice, counts Washington residents only · Unauthorized Access · breach dated 2026-04-08 to 2026-10-26 — Washington State Attorney General's Office, 2026-12-07 <https://www.atg.wa.gov/data-breach-notifications>
-- **📰 News** — Anthropic confirms failed cyberattacks amid Google AI breach — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/>
-- **📰 News** — ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks — The Hacker News Security, 2026-12-31 <https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html>
-- **📰 News** — Zoho confirms data breach after hackers compromise employee accounts — Bleeping Computer, 2026-12-31 <https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/>
-- **📰 News** — Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand — The Record by Recorded Future, 2026-12-31 <https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom>
-- **📰 News** — Spanish soccer federation hit by cyberattack ahead of winter transfer window — The Record by Recorded Future, 2026-12-31 <https://therecord.media/spain-football-rfef-cyberattack>
+- **📰 News** — Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets — The Hacker News Security, 2027-01-01 <https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html>
+- **📰 News** — Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens — The Hacker News Security, 2027-01-01 <https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html>
 
 ---
 
@@ -153,14 +112,14 @@ _Source: GitHub Advisory Database, CC BY 4.0_ <https://github.com/advisories?que
 **Last 30 days**  
 - All: Counted 66 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 57
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 48 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 40 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 19
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 0 warm-up, 9 old CVEs
 
 **Last 90 days**  
 - All: Counted 66 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 57
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 48 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 40 · Not beatable 18 · CVE date unknown 1
+- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 19
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 28 warm-up, 9 old CVEs
 
