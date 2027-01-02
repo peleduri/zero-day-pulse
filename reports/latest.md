@@ -2,25 +2,7 @@
 
 _For defenders: what's being exploited, so you know what to patch first._
 
-> **Generated:** 2027-01-01 23:34 UTC &nbsp;|&nbsp; **Total:** 2 &nbsp;|&nbsp; 🔴 KEV: 1 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 7
-
----
-
-## 🔥 Exploited now (1)
-
-_In CISA KEV, reported as exploited, or marked as actively exploited by CISA or the EU list._
-
-### 1. 🔴 CISA KEV — CVE-2026-160777 — Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability
-
-**CVE:** `CVE-2026-160777` &nbsp;|&nbsp; **Source:** CISA KEV &nbsp;|&nbsp; **Published:** 2026-12-31
-**EPSS:** 8.5% (percentile 95%)
-**Also reported by:** The Hacker News Security <https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html>
-**KEV:** in catalog, due 2027-01-03 (2 days left) · 🔎 CISA asks to check for compromise
-**CISA SSVC:** exploitation active · automatable yes · technical impact total
-**Affected / Fixed (check your version):** Halo Service Solutions HaloPSA: &lt; 2.250.115; &gt;= 2.251.0, &lt; 2.264.9 → fixed in 2.250.115; 2.264.9 \(by branch\)
-**Reference:** <https://nvd.nist.gov/vuln/detail/CVE-2026-160777>
-
-> Vendor: Halo Service Solutions \| Product: HaloPSA. Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrato…
+> **Generated:** 2027-01-02 06:03 UTC &nbsp;|&nbsp; **Total:** 1 &nbsp;|&nbsp; 🔴 KEV: 0 &nbsp;|&nbsp; 📈 High EPSS: 0 &nbsp;|&nbsp; 🟠 Zero-Day: 1 &nbsp;|&nbsp; 🟡 High: 0 &nbsp;|&nbsp; 🎯 My Stack: 0 &nbsp;|&nbsp; 🏴 Breaches: 7
 
 ---
 
@@ -28,7 +10,7 @@ _In CISA KEV, reported as exploited, or marked as actively exploited by CISA or 
 
 _We did not recognise a report of exploitation in our sources. There may still be one._
 
-### 2. 🟠 Zero-Day — Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets
+### 1. 🟠 Zero-Day — Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets
 
 **CVE:** _No CVE_ &nbsp;|&nbsp; **Source:** The Hacker News Security &nbsp;|&nbsp; **Published:** 2027-01-01
 **Reference:** <https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html>
@@ -68,9 +50,9 @@ _GitHub's list of malicious packages could not be read in this run. That does no
 ## 🏁 Beat KEV
 
 **Last 30 days**  
-- All: Counted 66 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 57
+- All: Counted 65 · Earlier 7 (11%) · Median lead 6d · Max lead 19d · Same day/late 2 · Missed 56
 - Edge devices: collecting data since 2026-11-18 — Counted 9 · Earlier 1 · Same day/late 0 · Missed 8
-- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 19
+- All, fairer count: Beatable 47 · Earlier 7 (15%) · Same run as KEV 0 · Same day/late 1 · Missed 39 · Not beatable 18
 - Edge devices, fairer count: Beatable 5 · Earlier 1 · Same run as KEV 0 · Same day/late 0 · Missed 4 · Not beatable 4
 - Excluded: 0 warm-up, 9 old CVEs
 
